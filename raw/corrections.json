@@ -1,0 +1,401 @@
+[
+ {
+  "match_url": "https://www.geoportail.gouv.fr/",
+  "action": "update",
+  "verified": true,
+  "reason": "Ressource officielle/connue, URL correcte"
+ },
+ {
+  "match_url": "https://www.alicjapawlowska.com/p/vn-041",
+  "action": "update",
+  "url": "https://www.alicjapawlowska.com/p/vn-041-free-osint-newsletter-windows-0day-claude-design-mcp",
+  "verified": true,
+  "reason": "Page vn-041 introuvable ; vraie URL trouvée via l'archive, technique confirmée (créditée à Yoni)"
+ },
+ {
+  "match_url": "https://www.alicjapawlowska.com/p/vn-040",
+  "action": "update",
+  "verified": true,
+  "reason": "Page existe (quiz posé dans VN#040) ; les réponses (pays) sont données dans VN#041, description conforme"
+ },
+ {
+  "match_url": "https://www.dcode.fr/",
+  "action": "update",
+  "verified": true,
+  "reason": "Ressource officielle/connue, URL correcte"
+ },
+ {
+  "match_url": "https://twitterviewer.net",
+  "action": "update",
+  "verified": true,
+  "reason": "Site actif : consultation de profils/tweets publics X sans connexion"
+ },
+ {
+  "match_url": "https://p3wifi.com",
+  "action": "update",
+  "description": "Base publique de points d'accès Wi-Fi (BSSID/ESSID) géolocalisés, dérivée de 3WiFi (données collectées par scan de routeurs). Utile pour géolocaliser un BSSID ; contient aussi des clés Wi-Fi : usage légal limité à la consultation BSSID→position.",
+  "verified": false,
+  "reason": "Site injoignable (robots/DNS) et aucune source web ne le confirme ; projet 3WiFi réel. Description 'alternative à WiGLE' trompeuse : ce sont des données issues de routeurs compromis"
+ },
+ {
+  "match_url": "https://www.infogreffe.fr/",
+  "action": "update",
+  "verified": true,
+  "reason": "Ressource officielle/connue, URL correcte"
+ },
+ {
+  "match_url": "https://data.inpi.fr/",
+  "action": "update",
+  "verified": true,
+  "reason": "Ressource officielle/connue, URL correcte"
+ },
+ {
+  "match_url": "https://www.societe.com/",
+  "action": "update",
+  "verified": true,
+  "reason": "Ressource officielle/connue, URL correcte"
+ },
+ {
+  "match_url": "https://app.ens.domains/",
+  "action": "update",
+  "verified": true,
+  "reason": "Ressource officielle/connue, URL correcte"
+ },
+ {
+  "match_url": "https://hacktoria.com/",
+  "action": "update",
+  "verified": true,
+  "reason": "Confirmé : Contracts OSINT gratuits + Discord/CTF"
+ },
+ {
+  "match_url": "https://subdomainfinder.c99.nl/",
+  "action": "update",
+  "verified": true,
+  "reason": "Confirmé : scan de sous-domaines en ligne"
+ },
+ {
+  "match_url": "https://toolbox.googleapps.com/apps/messageheader/",
+  "action": "update",
+  "verified": true,
+  "reason": "Ressource officielle/connue, URL correcte"
+ },
+ {
+  "match_url": "https://osintrack.com",
+  "action": "update",
+  "verified": true,
+  "reason": "Confirmé : 'The OSINT Rack', annuaire ~590 outils filtrables + lectures/cours/livres/événements (auteur non indiqué sur le site)"
+ },
+ {
+  "match_url": "https://georgeom.net/StegOnline/",
+  "action": "update",
+  "verified": true,
+  "reason": "Confirmé"
+ },
+ {
+  "match_url": "https://adresse.data.gouv.fr/",
+  "action": "update",
+  "verified": true,
+  "reason": "Ressource officielle/connue, URL correcte"
+ },
+ {
+  "match_url": "https://cadastre.data.gouv.fr/",
+  "action": "update",
+  "verified": true,
+  "reason": "Confirmé : données cadastrales ouvertes (DINUM) avec carte, sans propriétaires"
+ },
+ {
+  "match_url": "https://app.dvf.etalab.gouv.fr/",
+  "action": "update",
+  "url": "https://explore.data.gouv.fr/fr/immobilier",
+  "verified": true,
+  "reason": "L'ancienne app affiche un bandeau de refonte renvoyant vers le nouvel explorateur explore.data.gouv.fr/immobilier (l'ancienne fonctionne encore)"
+ },
+ {
+  "match_url": "https://www.movable-type.co.uk/scripts/geohash.html",
+  "action": "update",
+  "verified": true,
+  "reason": "Confirmé"
+ },
+ {
+  "match_url": "https://www.infoclimat.fr/",
+  "action": "update",
+  "verified": true,
+  "reason": "Ressource officielle/connue, URL correcte"
+ },
+ {
+  "match_url": "https://meteostat.net/",
+  "action": "update",
+  "verified": true,
+  "reason": "Ressource officielle/connue, URL correcte"
+ },
+ {
+  "match_url": "https://plus.codes/",
+  "action": "update",
+  "verified": true,
+  "reason": "Ressource officielle/connue, URL correcte"
+ },
+ {
+  "match_url": "https://openfacto.fr/",
+  "action": "update",
+  "verified": true,
+  "reason": "Confirmé : association loi 1901, formations OSINT"
+ },
+ {
+  "match_url": "https://osintfr.com/",
+  "action": "update",
+  "verified": true,
+  "reason": "Confirmé : association loi 1901 OSINT-FR, Discord, événements, CTF"
+ },
+ {
+  "match_url": "https://zxing.org/w/decode.jspx",
+  "action": "update",
+  "verified": true,
+  "reason": "Confirmé : décodeur 1D/2D par URL ou upload"
+ },
+ {
+  "match_url": "https://www.geneanet.org/",
+  "action": "update",
+  "verified": true,
+  "reason": "Ressource officielle/connue, URL correcte"
+ },
+ {
+  "match_url": "https://deces.matchid.io/",
+  "action": "update",
+  "verified": true,
+  "reason": "Confirmé : fichier INSEE des décès depuis 1970"
+ },
+ {
+  "match_url": "https://www.pagesjaunes.fr/pagesblanches",
+  "action": "update",
+  "verified": true,
+  "reason": "Confirmé"
+ },
+ {
+  "match_url": "https://www.pagesjaunes.fr/annuaireinverse",
+  "action": "update",
+  "description": "Annuaire inversé français : retrouve le titulaire d'un numéro (fixe ou mobile) présent dans l'annuaire, hors liste rouge.",
+  "verified": true,
+  "reason": "Confirmé ; couvre aussi les mobiles listés"
+ },
+ {
+  "match_url": "https://trevorfox.com/tools/linkedin/post-date-extractor/",
+  "action": "update",
+  "verified": true,
+  "reason": "Confirmé (Trevor Fox, aussi extension Chrome)"
+ },
+ {
+  "match_url": "https://think-pol.com",
+  "action": "update",
+  "description": "Plateforme de « grey web intelligence » (Paris) archivant Reddit, Telegram, Discord, etc., y compris contenus supprimés ; outils Reddit gratuits (recherche, profil d'un utilisateur, récupération de commentaires supprimés), accès complet via API sur demande.",
+  "verified": true,
+  "reason": "Site actif mais ce n'est plus une simple app Reddit ; pas de mention de R00M101 ni de licences à vie"
+ },
+ {
+  "match_url": "https://www.jetphotos.com/",
+  "action": "update",
+  "verified": true,
+  "reason": "Ressource officielle/connue, URL correcte"
+ },
+ {
+  "match_url": "https://steamid.io/",
+  "action": "update",
+  "verified": true,
+  "reason": "Confirmé"
+ },
+ {
+  "match_url": "https://cobalt.tools/",
+  "action": "update",
+  "verified": true,
+  "reason": "Confirmé"
+ },
+ {
+  "match_url": "https://tokscript.com",
+  "action": "update",
+  "description": "Extraction de transcriptions de vidéos TikTok (aussi Reels Instagram et YouTube Shorts) depuis un lien ; gratuit jusqu'à 5 transcriptions/jour.",
+  "verified": true,
+  "reason": "Confirmé ; précisions plateformes et quota gratuit"
+ },
+ {
+  "match_url": "https://www.cartoradio.fr/",
+  "action": "update",
+  "verified": true,
+  "reason": "Ressource officielle/connue, URL correcte"
+ },
+ {
+  "match_url": "https://www.anthropic.com/learn",
+  "action": "update",
+  "url": "https://academy.claude.com/",
+  "description": "Claude Academy (Anthropic) : cours gratuits sur Claude, l'IA et le développement avec Claude, avec quiz et badges de complétion.",
+  "verified": true,
+  "reason": "anthropic.com/learn redirige (302) vers academy.claude.com, renommé Claude Academy ; badges, pas de certificats"
+ },
+ {
+  "match_url": "https://www.legifrance.gouv.fr/",
+  "action": "update",
+  "verified": true,
+  "reason": "Ressource officielle/connue, URL correcte"
+ },
+ {
+  "match_url": "https://branddb.wipo.int/",
+  "action": "update",
+  "verified": true,
+  "reason": "Ressource officielle/connue, URL correcte"
+ },
+ {
+  "match_url": "https://debank.com/",
+  "action": "update",
+  "verified": true,
+  "reason": "Ressource officielle/connue, URL correcte"
+ },
+ {
+  "match_url": "https://tronscan.org/",
+  "action": "update",
+  "verified": true,
+  "reason": "Ressource officielle/connue, URL correcte"
+ },
+ {
+  "match_url": "https://kasescenarios.com/",
+  "action": "update",
+  "description": "Scénarios d'enquête OSINT interactifs et immersifs (payants, accès 1 an par scénario).",
+  "verified": true,
+  "reason": "Confirmé ; service payant"
+ },
+ {
+  "match_url": "https://openguessr.com/",
+  "action": "update",
+  "verified": true,
+  "reason": "Confirmé"
+ },
+ {
+  "match_url": "https://www.afnic.fr/",
+  "action": "update",
+  "verified": true,
+  "reason": "Confirmé : module WHOIS .fr/.re/.yt/etc. sur la page d'accueil"
+ },
+ {
+  "match_url": "https://email-checker.net/",
+  "action": "update",
+  "verified": true,
+  "reason": "Confirmé : vérif format/domaine/SMTP gratuite, résultat 'unknown' possible"
+ },
+ {
+  "match_url": "https://stat.ripe.net/",
+  "action": "update",
+  "verified": true,
+  "reason": "Ressource officielle/connue, URL correcte"
+ },
+ {
+  "match_url": "https://opentopomap.org/",
+  "action": "update",
+  "verified": true,
+  "reason": "Ressource officielle/connue, URL correcte"
+ },
+ {
+  "match_url": "https://dutchosintguy.com",
+  "action": "update",
+  "description": "Site/blog de Nico Dekens (Dutch_OSINTguy, ex-analyste police NL, ShadowDragon) : articles sur l'OSINT et les risques de l'IA, catégorie « vibe coding », formations.",
+  "verified": true,
+  "reason": "Confirmé ; pas de newsletter visible, contenu vibe coding = catégorie de blog"
+ },
+ {
+  "match_url": "https://ocr.space/",
+  "action": "update",
+  "verified": true,
+  "reason": "Ressource officielle/connue, URL correcte"
+ },
+ {
+  "match_url": "https://copainsdavant.linternaute.com/",
+  "action": "update",
+  "verified": false,
+  "reason": "Accès bloqué pour le fetch, aucune annonce de fermeture trouvée ; site historiquement actif"
+ },
+ {
+  "match_url": "https://clearsky.app/",
+  "action": "update",
+  "verified": true,
+  "reason": "Site en ligne (ClearSky) ; outil Bluesky connu"
+ },
+ {
+  "match_url": "https://www.airfleets.net/",
+  "action": "update",
+  "verified": true,
+  "reason": "Site en ligne (robots bloque le fetch) ; référence connue"
+ },
+ {
+  "match_url": "https://globe.airplanes.live/",
+  "action": "update",
+  "verified": true,
+  "reason": "Ressource officielle/connue, URL correcte"
+ },
+ {
+  "match_url": "https://ourairports.com/",
+  "action": "update",
+  "verified": true,
+  "reason": "Ressource officielle/connue, URL correcte"
+ },
+ {
+  "match_url": "https://immat.aviation-civile.gouv.fr/immat/servlet/aeronef_liste.html",
+  "action": "update",
+  "verified": true,
+  "reason": "URL confirmée comme lien officiel depuis ecologie.gouv.fr (aéronefs inscrits ou radiés)"
+ },
+ {
+  "match_url": "https://www.balticshipping.com/",
+  "action": "update",
+  "verified": true,
+  "reason": "Site en ligne avec Vessel Search"
+ },
+ {
+  "match_url": "https://haveibeenflocked.com",
+  "action": "update",
+  "verified": true,
+  "reason": "Confirmé : recherche dans les logs d'audit Flock ALPR obtenus par demandes d'accès publiques (US)"
+ },
+ {
+  "match_url": "https://index.commoncrawl.org/",
+  "action": "update",
+  "verified": true,
+  "reason": "Confirmé : serveur d'index CDX Common Crawl"
+ },
+ {
+  "match_url": "https://gallica.bnf.fr/",
+  "action": "update",
+  "verified": true,
+  "reason": "Ressource officielle/connue, URL correcte"
+ },
+ {
+  "match_url": "https://monreseaumobile.arcep.fr/",
+  "action": "update",
+  "verified": true,
+  "reason": "Confirmé : sites/antennes et couverture mobile"
+ },
+ {
+  "match_url": "https://github.com/obsidianforensics/unfurl",
+  "action": "update",
+  "url": "https://github.com/RyanDFIR/unfurl",
+  "verified": true,
+  "reason": "Dépôt déplacé : PyPI dfir-unfurl pointe vers RyanDFIR/unfurl (actif nov. 2026), l'org obsidianforensics n'existe plus côté API"
+ },
+ {
+  "match_url": "https://github.com/WebBreacher/WhatsMyName",
+  "action": "update",
+  "description": "Base de données JSON de détection de pseudos (691 sites) utilisée par de nombreux outils + interface web whatsmyname.app. Projet archivé le 9 nov. 2026 : données figées, de moins en moins fiables.",
+  "verified": true,
+  "reason": "Dépôt archivé/plus maintenu depuis le 9/11/2026 (README)"
+ },
+ {
+  "match_url": "https://ghostddit.pages.dev",
+  "action": "update",
+  "url": "https://ghostddit.aeddit.com/",
+  "description": "Visionneuse sans compte de l'historique Reddit d'un utilisateur ou subreddit (y compris comptes bannis/supprimés), basée sur l'archive Arctic Shift.",
+  "verified": true,
+  "reason": "pages.dev redirige (302) vers ghostddit.aeddit.com ; données issues d'Arctic Shift, pas de l'API Reddit ni de profils 'privés'"
+ },
+ {
+  "match_url": "https://etherscan.io",
+  "action": "update",
+  "description": "Explorateur Ethereum (et testnets Sepolia/Hoodi) : transactions, input data, tokens.",
+  "verified": true,
+  "reason": "Testnet Holesky arrêté en sept. 2025, remplacé par Hoodi"
+ }
+]

@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OSINT Toolbox</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap">
+<style>
+/* VOICE: un index de terrain, net et rapide, pour un challenge chronométré.
+   IDEA: le répertoire à onglets d'un enquêteur — on part de ce qu'on a en main.
+   PICTURE: la rangée d'onglets « J'ai… » et la liste d'outils qui réagit, c'est l'outil lui-même.
+   COLOUR and TYPE: blanc, encre #121212, rouge #e3120b, ardoise #2e6f8e, panneaux #e3ecf0 ; nuit #10191e. Source Serif 4 + Inter.
+   LAYOUT: titre et onglets pleine largeur, puis fiche méthode à gauche et outils à droite au-dessus de 1000px. */
+:root{color-scheme:light dark;
+  --bg:light-dark(#ffffff,#10191e);--ink:light-dark(#121212,#e9eef1);--mute:light-dark(#5b6670,#9aa9b3);
+  --red:light-dark(#e3120b,#ff5a4f);--slate:light-dark(#2e6f8e,#7fb8d4);--panel:light-dark(#e3ecf0,#18252c);
+  --rule:light-dark(#d5dde2,#26353d);--chip:light-dark(#f3f6f8,#1c2a32)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--slate)}
+.band{padding:clamp(20px,3vw,40px) max(4vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header .tab{display:inline-block;background:var(--red);color:#fff;font-weight:600;font-size:13px;padding:4px 10px;border-radius:2px}
+h1{font:600 clamp(32px,4.5vw,48px)/1.05 "Source Serif 4",Georgia,serif;margin:14px 0 6px;text-wrap:balance}
+.lede{color:var(--mute);margin:0 0 22px;max-width:68ch}
+.lede b{color:var(--ink)}
+.have{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.have .lab{font-weight:600;margin-right:4px}
+.ib{font:500 15px Inter,sans-serif;min-height:44px;padding:8px 14px;border:1px solid var(--rule);background:var(--chip);color:var(--ink);border-radius:6px;cursor:pointer}
+.ib small{color:var(--mute);margin-left:6px;font-size:13px}
+.ib-m{border-color:var(--red);color:var(--red);background:transparent}
+.ib[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.ib[aria-pressed=true] small{color:inherit;opacity:.7}
+.ib:focus-visible,input:focus-visible,select:focus-visible,button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+main .grid{display:grid;grid-template-columns:minmax(0,1fr);gap:28px}
+@media(min-width:1000px){main .grid.with-pb{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}}
+.pb{background:var(--panel);border-radius:8px;padding:20px 22px;align-self:start}
+@media(min-width:1000px){.pb{position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto}}
+.pb h2{font:600 26px/1.15 "Source Serif 4",Georgia,serif;margin:0 0 10px}
+.pb h3{font-size:17px;margin:20px 0 6px}
+.pb ol,.pb ul{padding-left:1.3em}.pb li{margin:4px 0}
+.pb pre{background:var(--bg);padding:10px;border-radius:6px;font-size:13px}
+.pb table{border-collapse:collapse;font-size:14px;width:100%}.pb td,.pb th{border-bottom:1px solid var(--rule);padding:5px 6px;text-align:left;vertical-align:top}
+code{font:13.5px "JetBrains Mono",ui-monospace,monospace;overflow-wrap:anywhere}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
+.bar input[type=search]{flex:1 1 260px;font:16px Inter,sans-serif;min-height:44px;padding:8px 12px;border:1px solid var(--rule);border-radius:6px;background:var(--bg);color:var(--ink)}
+.bar select{font:15px Inter,sans-serif;min-height:44px;padding:6px 10px;border:1px solid var(--rule);border-radius:6px;background:var(--bg);color:var(--ink)}
+.bar label.ck{display:flex;gap:6px;align-items:center;font-size:15px;min-height:44px}
+.count{color:var(--mute);font-size:14px;margin:0 0 8px}
+.tool{border-top:1px solid var(--rule);padding:12px 0}
+.tool .top{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.tool .nm{font-weight:600;font-size:17px;text-decoration:none;color:var(--ink)}
+.tool .nm:hover{color:var(--red)}
+.tool p{margin:4px 0 6px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;font-size:13px}
+.tags span{background:var(--chip);border:1px solid var(--rule);padding:1px 8px;border-radius:99px;color:var(--mute);white-space:nowrap}
+.tags .r3{background:var(--red);border-color:var(--red);color:#fff}
+.tags .r2{border-color:var(--red);color:var(--red)}
+.tags .dead{text-decoration:line-through}
+.ins{display:flex;gap:8px;align-items:center;margin-top:6px;background:var(--chip);border-radius:6px;padding:4px 4px 4px 10px}
+.ins code{flex:1}
+.sm{font:500 13px Inter,sans-serif;min-height:36px;padding:4px 10px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);border-radius:6px;cursor:pointer;white-space:nowrap}
+.fav{margin-left:auto}
+.fav[aria-pressed=true]{color:var(--red);border-color:var(--red)}
+.note{font-size:14px;color:var(--mute)}
+.empty{padding:30px 0;color:var(--mute)}
+.more{margin:16px 0}
+footer{color:var(--mute);font-size:13px}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+  <span class="tab">CTF OSINT</span>
+  <h1>Pars de ce que tu as, on te dit quoi lancer</h1>
+  <p class="lede" id="lede">Chargement de la base…</p>
+  <div class="have" id="have" role="group" aria-label="Type d'entrée"><span class="lab">J'ai…</span></div>
+</div></header>
+<main class="band" style="padding-top:0"><div class="wrap">
+  <div class="grid" id="grid">
+    <section class="pb" id="pb" hidden aria-live="polite"></section>
+    <section>
+      <div class="bar">
+        <input type="search" id="q" placeholder="Chercher un outil, un usage… ( / )" aria-label="Recherche">
+        <select id="cat" aria-label="Catégorie"><option value="">Toutes catégories</option></select>
+        <select id="kind" aria-label="Type d'outil"><option value="">Tous types</option></select>
+        <label class="ck"><input type="checkbox" id="free"> Gratuit</label>
+        <label class="ck"><input type="checkbox" id="favs"> Favoris</label>
+      </div>
+      <p class="count" id="count"></p>
+      <div id="list"></div>
+      <button class="sm more" id="more" hidden>Afficher plus</button>
+    </section>
+  </div>
+</div></main>
+<footer class="band"><div class="wrap" id="foot"></div></footer>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm=s=>String(s||'').normalize('NFKD').replace(/[̀-ͯ]/g,'').toLowerCase();
+const safeUrl=u=>/^https?:\/\//i.test(u||'')?u:'#';
+const INPUTS={image:'Une image',video:'Une vidéo',username:'Un pseudo',email:'Un e-mail',phone:'Un téléphone','person-name':'Un nom',domain:'Un domaine',ip:'Une IP',url:'Une URL',coordinates:'Des coordonnées','crypto-address':'Une adresse crypto',plate:'Une plaque',aircraft:'Un avion',vessel:'Un bateau',company:'Une entreprise',document:'Un document','social-account':'Un compte social',hash:'Un hash',wifi:'Un Wi-Fi'};
+const KINDS={cli:'CLI',web:'Site web',extension:'Extension',library:'Librairie',dataset:'Données',guide:'Guide',toolkit:'Toolkit',training:'Entraînement'};
+const CATS={username:'Pseudo',email:'E-mail',phone:'Téléphone',person:'Personne','social-media':'Réseaux sociaux','image-geoloc':'Géoloc image','image-forensics':'Analyse d\'image','maps-satellite':'Cartes & satellite','domain-dns':'Domaine & DNS','ip-network':'IP & réseau','web-archive':'Archives web','metadata-documents':'Métadonnées','company':'Entreprise','crypto-blockchain':'Crypto','transport-aviation':'Aviation','transport-maritime':'Maritime','transport-vehicles':'Véhicules','leaks-breaches':'Fuites','search-engines':'Moteurs de recherche','telegram-discord-messaging':'Telegram & Discord','video':'Vidéo','wifi-bssid':'Wi-Fi & antennes','code-git':'Code & Git','darkweb':'Dark web','framework-toolkit':'Frameworks','browser-extension':'Extensions','methodology-guide':'Guides & méthodes','ctf-training':'Entraînement CTF','ai-osint':'IA','misc':'Divers'};
+let TOOLS=[],PB={},PBMAP={},state={input:'',shown:60};
+let favs=new Set();
+try{favs=new Set(JSON.parse(localStorage.getItem('osint-favs')||'[]'))}catch(e){}
+const saveFavs=()=>{try{localStorage.setItem('osint-favs',JSON.stringify([...favs]))}catch(e){}};
+
+function md(src){
+  const inline=t=>esc(t).replace(/`([^`]+)`/g,'<code>$1</code>').replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>')
+    .replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g,'<a href="$2" target="_blank" rel="noopener">$1</a>');
+  const out=[];let list=null,code=null,table=null;
+  const close=()=>{if(list){out.push(`</${list}>`);list=null}if(table){out.push('</table>');table=null}};
+  for(const line of src.split('\n')){
+    if(code!==null){if(line.startsWith('```')){out.push(`<pre><code>${esc(code)}</code></pre>`);code=null}else code+=(code?'\n':'')+line;continue}
+    if(line.startsWith('```')){close();code='';continue}
+    let m;
+    if(m=line.match(/^(#{1,3})\s+(.*)/)){close();const l=m[1].length+1;out.push(`<h${l}>${inline(m[2])}</h${l}>`);continue}
+    if(m=line.match(/^\s*([-*]|\d+\.)\s+(.*)/)){const t=/\d/.test(m[1])?'ol':'ul';if(list!==t){close();out.push(`<${t}>`);list=t}out.push(`<li>${inline(m[2])}</li>`);continue}
+    if(/^\|/.test(line)){if(/^\|[\s:|-]+\|$/.test(line))continue;if(!table){close();out.push('<table>');table=1}
+      out.push('<tr>'+line.replace(/^\||\|$/g,'').split('|').map(c=>`<td>${inline(c.trim())}</td>`).join('')+'</tr>');continue}
+    close();if(line.trim())out.push(`<p>${inline(line)}</p>`);
+  }
+  close();return out.join('');
+}
+
+function filtered(){
+  const terms=norm($('#q').value).split(/\s+/).filter(w=>w.length>1);
+  const cat=$('#cat').value,kind=$('#kind').value,free=$('#free').checked,fo=$('#favs').checked;
+  const res=[];
+  for(const t of TOOLS){
+    if(state.input&&state.input!=='methode'&&!t.input_types.includes(state.input))continue;
+    if(cat&&t.category!==cat)continue;
+    if(kind&&t.kind!==kind)continue;
+    if(free&&t.pricing!=='free')continue;
+    if(fo&&!favs.has(t.url))continue;
+    let s=0;
+    if(terms.length){for(const w of terms){if(t._n.includes(w))s+=5;if(t._m.includes(w))s+=3;if(t._d.includes(w))s+=2}if(!s)continue}
+    res.push([s,t]);
+  }
+  const rk=t=>(t.ctf_relevance||1)*2+(t.input_types.length<=2?1.5:t.input_types.length<=4?.5:-1);
+  res.sort((a,b)=>b[0]-a[0]||rk(b[1])-rk(a[1])||(b[1].stars||0)-(a[1].stars||0));
+  return res.map(r=>r[1]);
+}
+
+function card(t){
+  const r=t.ctf_relevance||1;
+  const tags=[`<span class="r${r}">${'●'.repeat(r)}${'○'.repeat(3-r)} CTF</span>`,`<span>${esc(CATS[t.category]||t.category)}</span>`,`<span>${esc(KINDS[t.kind]||t.kind)}</span>`];
+  if(t.pricing&&t.pricing!=='free')tags.push(`<span>${t.pricing==='paid'?'Payant':'Freemium'}</span>`);
+  if(t.stars)tags.push(`<span>★ ${Number(t.stars).toLocaleString('fr-FR')}</span>`);
+  if(t.archived)tags.push('<span class="dead">archivé</span>');
+  if(t.verified===false)tags.push('<span title="Lien non confirmé automatiquement">lien à vérifier</span>');
+  if(t.last_commit)tags.push(`<span>maj ${esc(String(t.last_commit).slice(0,7))}</span>`);
+  return `<article class="tool"><div class="top"><a class="nm" href="${esc(safeUrl(t.url))}" target="_blank" rel="noopener">${esc(t.name)}</a>
+  <button class="sm fav" data-fav="${esc(t.url)}" aria-pressed="${favs.has(t.url)}">${favs.has(t.url)?'★ Favori':'☆ Favori'}</button></div>
+  <p>${esc(t.description)}</p>${t.notes?`<p class="note">${esc(t.notes)}</p>`:''}
+  <div class="tags">${tags.join('')}</div>
+  ${t.install?`<div class="ins"><code>${esc(t.install)}</code><button class="sm" data-copy="${esc(t.install)}">Copier</button></div>`:''}</article>`;
+}
+
+function render(){
+  const res=filtered();
+  $('#count').textContent=`${res.length} outil${res.length>1?'s':''}${state.input&&state.input!=='methode'?' pour « '+INPUTS[state.input].toLowerCase()+' »':''}`;
+  $('#list').innerHTML=res.length?res.slice(0,state.shown).map(card).join(''):'<p class="empty">Aucun outil ne correspond. Retire un filtre ou change de mots-clés.</p>';
+  $('#more').hidden=res.length<=state.shown;
+  const pb=state.input&&PB[PBMAP[state.input]];
+  $('#pb').hidden=!pb;$('#grid').classList.toggle('with-pb',!!pb);
+  if(pb)$('#pb').innerHTML=md(pb);
+  for(const b of document.querySelectorAll('#have .ib'))b.setAttribute('aria-pressed',b.dataset.in===state.input);
+}
+
+function setInput(i){state.input=state.input===i?'':i;state.shown=60;
+  try{history.replaceState(null,'',state.input?'#'+state.input:location.pathname)}catch(e){}render()}
+
+document.addEventListener('click',async e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.in!==undefined)return setInput(b.dataset.in);
+  if(b.dataset.fav){const u=b.dataset.fav;favs.has(u)?favs.delete(u):favs.add(u);saveFavs();render()}
+  if(b.dataset.copy){try{await navigator.clipboard.writeText(b.dataset.copy);b.textContent='Copié'}catch(err){b.textContent='Sélectionne et copie'}setTimeout(()=>b.textContent='Copier',1500)}
+  if(b.id==='more'){state.shown+=60;render()}
+});
+for(const id of ['#q','#cat','#kind','#free','#favs'])$(id).addEventListener('input',()=>{state.shown=60;render()});
+document.addEventListener('keydown',e=>{if(e.key==='/'&&document.activeElement.tagName!=='INPUT'){e.preventDefault();$('#q').focus()}});
+addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(h!==state.input&&(INPUTS[h]||h==='methode'||!h)){state.input=h;render()}});
+
+Promise.all([fetch('tools.json').then(r=>r.json()),fetch('playbooks.json').then(r=>r.json())]).then(([tools,pbs])=>{
+  TOOLS=tools.map(t=>({...t,input_types:t.input_types||[],_n:norm(t.name),_d:norm((t.description||'')+' '+(t.notes||'')),_m:norm([t.category,...(t.input_types||[])].join(' '))}));
+  PB=pbs.playbooks||{};PBMAP=pbs.map||{};
+  const cnt={};for(const t of TOOLS)for(const i of t.input_types)cnt[i]=(cnt[i]||0)+1;
+  $('#have').insertAdjacentHTML('beforeend',Object.entries(INPUTS).filter(([k])=>cnt[k]).map(([k,v])=>`<button class="ib" data-in="${k}" aria-pressed="false">${v}<small>${cnt[k]}</small></button>`).join('')
+    +(PB[PBMAP.methode]?'<button class="ib ib-m" data-in="methode" aria-pressed="false">Bloqué ? Méthode générale</button>':''));
+  const cats=[...new Set(TOOLS.map(t=>t.category))].sort((a,b)=>(CATS[a]||a).localeCompare(CATS[b]||b,'fr'));
+  $('#cat').insertAdjacentHTML('beforeend',cats.map(c=>`<option value="${esc(c)}">${esc(CATS[c]||c)}</option>`).join(''));
+  const kinds=[...new Set(TOOLS.map(t=>t.kind))].filter(Boolean).sort();
+  $('#kind').insertAdjacentHTML('beforeend',kinds.map(k=>`<option value="${esc(k)}">${esc(KINDS[k]||k)}</option>`).join(''));
+  $('#lede').innerHTML=`<b>${TOOLS.length} outils</b> et <b>${Object.keys(PB).length} fiches méthode</b>, triés par utilité en CTF. Choisis ce que le challenge te donne : la fiche méthode s'ouvre avec les outils associés.`;
+  $('#foot').textContent=`Base mise à jour le ${pbs.updated||'—'}. Sources : GitHub, communautés OSINT, writeups CTF, The OSINT Newsletter. Les favoris restent dans ce navigateur.`;
+  const h=location.hash.slice(1);if(INPUTS[h]||h==='methode')state.input=h;
+  render();
+}).catch(()=>{$('#lede').textContent="Impossible de charger la base (tools.json). Ouvre la page via un serveur, pas en fichier local."});
+}
+</script>
+</body>
+</html>

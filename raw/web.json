@@ -1,0 +1,7354 @@
+[
+  {
+    "name": "WhatsMyName Web",
+    "url": "https://whatsmyname.app/",
+    "repo": null,
+    "description": "Vérifie l'existence d'un pseudo sur plus de 600 sites depuis le navigateur.",
+    "category": "username",
+    "input_types": [
+      "username"
+    ],
+    "kind": "web",
+    "pricing": "free",
+    "install": null,
+    "ctf_relevance": 3,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": "Référence Trace Labs ; résultats plus fiables que Sherlock car les signatures sont maintenues à la main.",
+    "sources": [
+      "tracelabs:tofm",
+      "bellingcat-toolkit"
+    ]
+  },
+  {
+    "name": "Namechk",
+    "url": "https://namechk.com/",
+    "repo": null,
+    "description": "Vérifie la disponibilité d'un pseudo sur des dizaines de réseaux sociaux et noms de domaine.",
+    "category": "username",
+    "input_types": [
+      "username"
+    ],
+    "kind": "web",
+    "pricing": "free",
+    "install": null,
+    "ctf_relevance": 2,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": "Un nom 'pris' ne prouve pas que c'est la même personne : recouper photo/bio.",
+    "sources": [
+      "bellingcat-toolkit"
+    ]
+  },
+  {
+    "name": "Instant Username Search",
+    "url": "https://instantusername.com/",
+    "repo": null,
+    "description": "Recherche instantanée d'un pseudo sur des centaines de plateformes.",
+    "category": "username",
+    "input_types": [
+      "username"
+    ],
+    "kind": "web",
+    "pricing": "free",
+    "install": null,
+    "ctf_relevance": 2,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": null,
+    "sources": [
+      "agent-knowledge"
+    ]
+  },
+  {
+    "name": "Maigret",
+    "url": "https://github.com/soxoj/maigret",
+    "repo": "soxoj/maigret",
+    "description": "Recherche un pseudo sur 3000+ sites et extrait les infos des profils trouvés (rapport HTML/PDF).",
+    "category": "username",
+    "input_types": [
+      "username"
+    ],
+    "kind": "cli",
+    "pricing": "free",
+    "install": "pipx install maigret",
+    "ctf_relevance": 3,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": "Plus profond que Sherlock (parse les profils, pivote sur les nouveaux identifiants).",
+    "sources": [
+      "bellingcat-toolkit"
+    ]
+  },
+  {
+    "name": "Blackbird",
+    "url": "https://github.com/p1ngul1n0/blackbird",
+    "repo": "p1ngul1n0/blackbird",
+    "description": "Recherche un pseudo ou un e-mail sur des centaines de sites, basé sur la base WhatsMyName.",
+    "category": "username",
+    "input_types": [
+      "username",
+      "email"
+    ],
+    "kind": "cli",
+    "pricing": "free",
+    "install": "git clone https://github.com/p1ngul1n0/blackbird && pip install -r requirements.txt",
+    "ctf_relevance": 2,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": null,
+    "sources": [
+      "bellingcat-toolkit"
+    ]
+  },
+  {
+    "name": "IDCrawl",
+    "url": "https://www.idcrawl.com/",
+    "repo": null,
+    "description": "Moteur de recherche de personnes et de pseudos agrégeant réseaux sociaux et images.",
+    "category": "username",
+    "input_types": [
+      "username",
+      "person-name"
+    ],
+    "kind": "web",
+    "pricing": "free",
+    "install": null,
+    "ctf_relevance": 1,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": "Surtout orienté US.",
+    "sources": [
+      "agent-knowledge"
+    ]
+  },
+  {
+    "name": "Steam ID Finder (steamid.io)",
+    "url": "https://steamid.io/",
+    "repo": null,
+    "description": "Convertit et résout les identifiants Steam (vanity URL, SteamID64, SteamID3).",
+    "category": "username",
+    "input_types": [
+      "username",
+      "social-account"
+    ],
+    "kind": "web",
+    "pricing": "free",
+    "install": null,
+    "ctf_relevance": 2,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": "Les profils Steam (pseudos historiques, amis, commentaires) reviennent souvent en CTF.",
+    "sources": [
+      "agent-knowledge"
+    ]
+  },
+  {
+    "name": "discord.id",
+    "url": "https://discord.id/",
+    "repo": null,
+    "description": "Affiche le profil public (pseudo, avatar, date de création) associé à un ID Discord.",
+    "category": "telegram-discord-messaging",
+    "input_types": [
+      "social-account"
+    ],
+    "kind": "web",
+    "pricing": "free",
+    "install": null,
+    "ctf_relevance": 2,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": "La date de création est encodée dans l'ID (snowflake).",
+    "sources": [
+      "agent-knowledge"
+    ]
+  },
+  {
+    "name": "Epieos",
+    "url": "https://epieos.com/",
+    "repo": null,
+    "description": "Recherche inversée d'e-mail et de téléphone : compte Google (avis Maps, agenda), services inscrits.",
+    "category": "email",
+    "input_types": [
+      "email",
+      "phone"
+    ],
+    "kind": "web",
+    "pricing": "freemium",
+    "install": null,
+    "ctf_relevance": 3,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": "Outil français ; la partie Google (Gaia ID, avis Maps) est gratuite et très utile en CTF.",
+    "sources": [
+      "agent-knowledge"
+    ]
+  },
+  {
+    "name": "OSINT Industries",
+    "url": "https://www.osint.industries/",
+    "repo": null,
+    "description": "Recherche inversée e-mail/téléphone/pseudo sur des centaines de modules avec timeline.",
+    "category": "email",
+    "input_types": [
+      "email",
+      "phone",
+      "username"
+    ],
+    "kind": "web",
+    "pricing": "paid",
+    "install": null,
+    "ctf_relevance": 2,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": "Très puissant mais payant ; essai limité.",
+    "sources": [
+      "agent-knowledge"
+    ]
+  },
+  {
+    "name": "Hunter.io",
+    "url": "https://hunter.io/",
+    "repo": null,
+    "description": "Trouve les adresses e-mail d'un domaine et devine le format de mail d'une entreprise.",
+    "category": "email",
+    "input_types": [
+      "domain",
+      "person-name",
+      "email"
+    ],
+    "kind": "web",
+    "pricing": "freemium",
+    "install": null,
+    "ctf_relevance": 2,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": "25 recherches/mois en gratuit.",
+    "sources": [
+      "agent-knowledge"
+    ]
+  },
+  {
+    "name": "GHunt",
+    "url": "https://github.com/mxrch/GHunt",
+    "repo": "mxrch/GHunt",
+    "description": "Investigation d'un compte Google à partir d'un e-mail (Gaia ID, Maps, Drive, YouTube).",
+    "category": "email",
+    "input_types": [
+      "email"
+    ],
+    "kind": "cli",
+    "pricing": "free",
+    "install": "pipx install ghunt",
+    "ctf_relevance": 3,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": "Outil français (mxrch). Nécessite un compte Google de 'sock puppet' pour s'authentifier.",
+    "sources": [
+      "bellingcat-toolkit"
+    ]
+  },
+  {
+    "name": "Email Checker",
+    "url": "https://email-checker.net/",
+    "repo": null,
+    "description": "Vérifie si une adresse e-mail existe réellement (SMTP).",
+    "category": "email",
+    "input_types": [
+      "email"
+    ],
+    "kind": "web",
+    "pricing": "free",
+    "install": null,
+    "ctf_relevance": 1,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": null,
+    "sources": [
+      "agent-knowledge"
+    ]
+  },
+  {
+    "name": "MXToolbox",
+    "url": "https://mxtoolbox.com/",
+    "repo": null,
+    "description": "Diagnostics e-mail et DNS : MX, SPF, DMARC, blacklist, analyse d'en-têtes de mail.",
+    "category": "domain-dns",
+    "input_types": [
+      "domain",
+      "email",
+      "ip"
+    ],
+    "kind": "web",
+    "pricing": "freemium",
+    "install": null,
+    "ctf_relevance": 2,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": "L'analyseur d'en-têtes (Email Header Analyzer) aide à retrouver l'IP/serveur d'origine d'un mail.",
+    "sources": [
+      "agent-knowledge"
+    ]
+  },
+  {
+    "name": "Google Admin Toolbox Messageheader",
+    "url": "https://toolbox.googleapps.com/apps/messageheader/",
+    "repo": null,
+    "description": "Analyse les en-têtes d'un e-mail (chemin des relais, délais, IP).",
+    "category": "email",
+    "input_types": [
+      "text"
+    ],
+    "kind": "web",
+    "pricing": "free",
+    "install": null,
+    "ctf_relevance": 2,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": "Pratique quand le challenge fournit un .eml.",
+    "sources": [
+      "agent-knowledge"
+    ]
+  },
+  {
+    "name": "Truecaller",
+    "url": "https://www.truecaller.com/",
+    "repo": null,
+    "description": "Annuaire inversé participatif identifiant le nom associé à un numéro.",
+    "category": "phone",
+    "input_types": [
+      "phone"
+    ],
+    "kind": "web",
+    "pricing": "freemium",
+    "install": null,
+    "ctf_relevance": 2,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": "Nécessite un compte ; le nom vient des carnets d'adresses des utilisateurs.",
+    "sources": [
+      "bellingcat-toolkit"
+    ]
+  },
+  {
+    "name": "Sync.me",
+    "url": "https://sync.me/",
+    "repo": null,
+    "description": "Identification d'appelant : nom et photo associés à un numéro.",
+    "category": "phone",
+    "input_types": [
+      "phone"
+    ],
+    "kind": "web",
+    "pricing": "freemium",
+    "install": null,
+    "ctf_relevance": 1,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": null,
+    "sources": [
+      "agent-knowledge"
+    ]
+  },
+  {
+    "name": "Free Carrier Lookup",
+    "url": "https://freecarrierlookup.com/",
+    "repo": null,
+    "description": "Identifie l'opérateur et le type de ligne (mobile/fixe) d'un numéro.",
+    "category": "phone",
+    "input_types": [
+      "phone"
+    ],
+    "kind": "web",
+    "pricing": "free",
+    "install": null,
+    "ctf_relevance": 1,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": null,
+    "sources": [
+      "agent-knowledge"
+    ]
+  },
+  {
+    "name": "PagesJaunes Annuaire inversé",
+    "url": "https://www.pagesjaunes.fr/annuaireinverse",
+    "repo": null,
+    "description": "Annuaire inversé français : retrouve le titulaire d'un numéro fixe listé.",
+    "category": "phone",
+    "input_types": [
+      "phone"
+    ],
+    "kind": "web",
+    "pricing": "free",
+    "install": null,
+    "ctf_relevance": 2,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": "France uniquement, numéros publiés dans l'annuaire.",
+    "sources": [
+      "agent-knowledge"
+    ]
+  },
+  {
+    "name": "PagesBlanches",
+    "url": "https://www.pagesjaunes.fr/pagesblanches",
+    "repo": null,
+    "description": "Annuaire des particuliers en France (nom, adresse, téléphone).",
+    "category": "person",
+    "input_types": [
+      "person-name",
+      "phone"
+    ],
+    "kind": "web",
+    "pricing": "free",
+    "install": null,
+    "ctf_relevance": 2,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": "Utile pour recouper nom + ville en CTF francophone.",
+    "sources": [
+      "agent-knowledge"
+    ]
+  },
+  {
+    "name": "Telegram Phone Number Checker",
+    "url": "https://github.com/bellingcat/telegram-phone-number-checker",
+    "repo": "bellingcat/telegram-phone-number-checker",
+    "description": "Vérifie si un numéro est lié à un compte Telegram et récupère son pseudo.",
+    "category": "phone",
+    "input_types": [
+      "phone"
+    ],
+    "kind": "cli",
+    "pricing": "free",
+    "install": "pip install telegram-phone-number-checker",
+    "ctf_relevance": 2,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": "Nécessite un compte Telegram et une API key.",
+    "sources": [
+      "bellingcat-toolkit"
+    ]
+  },
+  {
+    "name": "NumLookup",
+    "url": "https://www.numlookup.com/",
+    "repo": null,
+    "description": "Recherche inversée gratuite de numéros (principalement US).",
+    "category": "phone",
+    "input_types": [
+      "phone"
+    ],
+    "kind": "web",
+    "pricing": "free",
+    "install": null,
+    "ctf_relevance": 1,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": null,
+    "sources": [
+      "agent-knowledge"
+    ]
+  },
+  {
+    "name": "Bellingcat Name Variant Search",
+    "url": "https://name-variant-search.bellingcat.com/",
+    "repo": null,
+    "description": "Génère les variantes orthographiques et translittérations d'un nom pour la recherche.",
+    "category": "person",
+    "input_types": [
+      "person-name"
+    ],
+    "kind": "web",
+    "pricing": "free",
+    "install": null,
+    "ctf_relevance": 2,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": "Utile pour les noms russes/arabes/asiatiques.",
+    "sources": [
+      "bellingcat-toolkit"
+    ]
+  },
+  {
+    "name": "PimEyes",
+    "url": "https://pimeyes.com/",
+    "repo": null,
+    "description": "Moteur de reconnaissance faciale sur le web ouvert.",
+    "category": "person",
+    "input_types": [
+      "image"
+    ],
+    "kind": "web",
+    "pricing": "paid",
+    "install": null,
+    "ctf_relevance": 2,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": "Payant et problématique pour la vie privée ; résultats floutés en gratuit. À utiliser avec éthique.",
+    "sources": [
+      "bellingcat-toolkit"
+    ]
+  },
+  {
+    "name": "FaceCheck.ID",
+    "url": "https://facecheck.id/",
+    "repo": null,
+    "description": "Reconnaissance faciale inversée sur réseaux sociaux et sites publics.",
+    "category": "person",
+    "input_types": [
+      "image"
+    ],
+    "kind": "web",
+    "pricing": "freemium",
+    "install": null,
+    "ctf_relevance": 2,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": "Mêmes réserves éthiques que PimEyes.",
+    "sources": [
+      "bellingcat-toolkit"
+    ]
+  },
+  {
+    "name": "Search4Faces",
+    "url": "https://search4faces.com/",
+    "repo": null,
+    "description": "Recherche faciale dans les photos de profils VK, OK.ru et TikTok.",
+    "category": "person",
+    "input_types": [
+      "image"
+    ],
+    "kind": "web",
+    "pricing": "freemium",
+    "install": null,
+    "ctf_relevance": 1,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": "Pertinent pour les cibles russophones.",
+    "sources": [
+      "bellingcat-toolkit"
+    ]
+  },
+  {
+    "name": "Face Comparison (ToolPie)",
+    "url": "https://www.toolpie.com/",
+    "repo": null,
+    "description": "Compare deux visages et donne un score de similarité.",
+    "category": "person",
+    "input_types": [
+      "image"
+    ],
+    "kind": "web",
+    "pricing": "free",
+    "install": null,
+    "ctf_relevance": 1,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": null,
+    "sources": [
+      "bellingcat-toolkit"
+    ]
+  },
+  {
+    "name": "TruePeopleSearch",
+    "url": "https://www.truepeoplesearch.com/",
+    "repo": null,
+    "description": "Recherche gratuite de personnes aux USA (adresses, proches, téléphones).",
+    "category": "person",
+    "input_types": [
+      "person-name",
+      "phone",
+      "email"
+    ],
+    "kind": "web",
+    "pricing": "free",
+    "install": null,
+    "ctf_relevance": 1,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": "US uniquement ; utilisé en Trace Labs, rarement en CTF classique.",
+    "sources": [
+      "agent-knowledge"
+    ]
+  },
+  {
+    "name": "FastPeopleSearch",
+    "url": "https://www.fastpeoplesearch.com/",
+    "repo": null,
+    "description": "Annuaire gratuit de personnes aux États-Unis.",
+    "category": "person",
+    "input_types": [
+      "person-name",
+      "phone"
+    ],
+    "kind": "web",
+    "pricing": "free",
+    "install": null,
+    "ctf_relevance": 1,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": "US uniquement.",
+    "sources": [
+      "bellingcat-toolkit"
+    ]
+  },
+  {
+    "name": "Webmii",
+    "url": "https://webmii.com/",
+    "repo": null,
+    "description": "Agrège la visibilité web d'une personne (liens, réseaux, images).",
+    "category": "person",
+    "input_types": [
+      "person-name"
+    ],
+    "kind": "web",
+    "pricing": "free",
+    "install": null,
+    "ctf_relevance": 1,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": null,
+    "sources": [
+      "agent-knowledge"
+    ]
+  },
+  {
+    "name": "matchID – Fichier des décès",
+    "url": "https://deces.matchid.io/",
+    "repo": null,
+    "description": "Recherche dans le fichier des personnes décédées de l'INSEE depuis 1970.",
+    "category": "person",
+    "input_types": [
+      "person-name"
+    ],
+    "kind": "web",
+    "pricing": "free",
+    "install": null,
+    "ctf_relevance": 2,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": "Ressource française ; donne date et lieu de naissance/décès.",
+    "sources": [
+      "agent-knowledge"
+    ]
+  },
+  {
+    "name": "Geneanet",
+    "url": "https://www.geneanet.org/",
+    "repo": null,
+    "description": "Site de généalogie français : arbres, actes, relevés.",
+    "category": "person",
+    "input_types": [
+      "person-name"
+    ],
+    "kind": "web",
+    "pricing": "freemium",
+    "install": null,
+    "ctf_relevance": 2,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": "Utile pour reconstituer une famille dans un CTF francophone.",
+    "sources": [
+      "agent-knowledge"
+    ]
+  },
+  {
+    "name": "FamilySearch",
+    "url": "https://www.familysearch.org/",
+    "repo": null,
+    "description": "Base généalogique mondiale gratuite (actes, recensements).",
+    "category": "person",
+    "input_types": [
+      "person-name"
+    ],
+    "kind": "web",
+    "pricing": "free",
+    "install": null,
+    "ctf_relevance": 1,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": null,
+    "sources": [
+      "agent-knowledge"
+    ]
+  },
+  {
+    "name": "Find a Grave",
+    "url": "https://www.findagrave.com/",
+    "repo": null,
+    "description": "Base mondiale de tombes et cimetières avec photos et dates.",
+    "category": "person",
+    "input_types": [
+      "person-name"
+    ],
+    "kind": "web",
+    "pricing": "free",
+    "install": null,
+    "ctf_relevance": 2,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": "Apparaît régulièrement dans des CTF (dates, lieux d'inhumation).",
+    "sources": [
+      "agent-knowledge"
+    ]
+  },
+  {
+    "name": "Copains d'avant",
+    "url": "https://copainsdavant.linternaute.com/",
+    "repo": null,
+    "description": "Réseau d'anciens élèves français : établissements et promotions.",
+    "category": "person",
+    "input_types": [
+      "person-name"
+    ],
+    "kind": "web",
+    "pricing": "freemium",
+    "install": null,
+    "ctf_relevance": 1,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": null,
+    "sources": [
+      "agent-knowledge"
+    ]
+  },
+  {
+    "name": "X/Twitter Advanced Search",
+    "url": "https://x.com/search-advanced",
+    "repo": null,
+    "description": "Recherche avancée X : opérateurs from:, since:, until:, geocode:, filter:.",
+    "category": "social-media",
+    "input_types": [
+      "username",
+      "text"
+    ],
+    "kind": "web",
+    "pricing": "free",
+    "install": null,
+    "ctf_relevance": 3,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": "Nécessite un compte ; les opérateurs fonctionnent aussi directement dans la barre de recherche.",
+    "sources": [
+      "bellingcat-toolkit"
+    ]
+  },
+  {
+    "name": "Who posted what?",
+    "url": "https://whopostedwhat.com/",
+    "repo": null,
+    "description": "Recherche de publications Facebook par mot-clé et par date.",
+    "category": "social-media",
+    "input_types": [
+      "text",
+      "social-account"
+    ],
+    "kind": "web",
+    "pricing": "free",
+    "install": null,
+    "ctf_relevance": 2,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": null,
+    "sources": [
+      "bellingcat-toolkit"
+    ]
+  },
+  {
+    "name": "RedditMetis",
+    "url": "https://redditmetis.com/",
+    "repo": null,
+    "description": "Statistiques d'un compte Reddit : subreddits, horaires d'activité, mots fréquents.",
+    "category": "social-media",
+    "input_types": [
+      "username"
+    ],
+    "kind": "web",
+    "pricing": "free",
+    "install": null,
+    "ctf_relevance": 2,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": "Les horaires d'activité aident à déduire un fuseau horaire.",
+    "sources": [
+      "bellingcat-toolkit",
+      "osintme:reddit-osint-tools"
+    ]
+  },
+  {
+    "name": "Reveddit",
+    "url": "https://www.reveddit.com/",
+    "repo": null,
+    "description": "Affiche les posts et commentaires Reddit supprimés ou retirés par la modération.",
+    "category": "social-media",
+    "input_types": [
+      "username",
+      "url"
+    ],
+    "kind": "web",
+    "pricing": "free",
+    "install": null,
+    "ctf_relevance": 2,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": null,
+    "sources": [
+      "osintme:reddit-osint-tools"
+    ]
+  },
+  {
+    "name": "Arctic Shift",
+    "url": "https://arctic-shift.photon-reddit.com/",
+    "repo": null,
+    "description": "Archive et moteur de recherche de l'historique Reddit (remplaçant de Pushshift).",
+    "category": "social-media",
+    "input_types": [
+      "username",
+      "text"
+    ],
+    "kind": "web",
+    "pricing": "free",
+    "install": null,
+    "ctf_relevance": 2,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": "Permet de retrouver des commentaires supprimés.",
+    "sources": [
+      "agent-knowledge"
+    ]
+  },
+  {
+    "name": "PullPush",
+    "url": "https://pullpush.io/",
+    "repo": null,
+    "description": "API d'archive Reddit compatible Pushshift.",
+    "category": "social-media",
+    "input_types": [
+      "username",
+      "text"
+    ],
+    "kind": "web",
+    "pricing": "free",
+    "install": null,
+    "ctf_relevance": 1,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": null,
+    "sources": [
+      "agent-knowledge"
+    ]
+  },
+  {
+    "name": "Imginn",
+    "url": "https://imginn.com/",
+    "repo": null,
+    "description": "Visionneuse anonyme de profils, posts et stories Instagram publics.",
+    "category": "social-media",
+    "input_types": [
+      "username"
+    ],
+    "kind": "web",
+    "pricing": "free",
+    "install": null,
+    "ctf_relevance": 2,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": "Ces viewers tombent souvent en panne ; avoir des alternatives.",
+    "sources": [
+      "agent-knowledge"
+    ]
+  },
+  {
+    "name": "Instaloader",
+    "url": "https://github.com/instaloader/instaloader",
+    "repo": "instaloader/instaloader",
+    "description": "Télécharge photos, vidéos, métadonnées et commentaires de comptes Instagram.",
+    "category": "social-media",
+    "input_types": [
+      "username"
+    ],
+    "kind": "cli",
+    "pricing": "free",
+    "install": "pipx install instaloader",
+    "ctf_relevance": 2,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": "Récupère les coordonnées de géotag des posts.",
+    "sources": [
+      "bellingcat-toolkit"
+    ]
+  },
+  {
+    "name": "YouTube Metadata (mattw)",
+    "url": "https://mattw.io/youtube-metadata/",
+    "repo": null,
+    "description": "Extrait toutes les métadonnées d'une vidéo YouTube : date/heure exacte d'upload, géolocalisation, tags.",
+    "category": "video",
+    "input_types": [
+      "url"
+    ],
+    "kind": "web",
+    "pricing": "free",
+    "install": null,
+    "ctf_relevance": 3,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": "Classique CTF : donne l'horodatage précis et parfois les coordonnées.",
+    "sources": [
+      "agent-knowledge"
+    ]
+  },
+  {
+    "name": "YouTube Geofind",
+    "url": "https://mattw.io/youtube-geofind/",
+    "repo": null,
+    "description": "Recherche les vidéos YouTube géotaguées autour d'un point.",
+    "category": "video",
+    "input_types": [
+      "coordinates",
+      "text"
+    ],
+    "kind": "web",
+    "pricing": "free",
+    "install": null,
+    "ctf_relevance": 2,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": null,
+    "sources": [
+      "github:the-osint-toolbox/geolocation-osint",
+      "bellingcat-toolkit"
+    ]
+  },
+  {
+    "name": "Snap Map",
+    "url": "https://map.snapchat.com/",
+    "repo": null,
+    "description": "Carte publique des Snaps géolocalisés partagés.",
+    "category": "social-media",
+    "input_types": [
+      "coordinates"
+    ],
+    "kind": "web",
+    "pricing": "free",
+    "install": null,
+    "ctf_relevance": 2,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": "Contenu éphémère (24 h).",
+    "sources": [
+      "github:the-osint-toolbox/geolocation-osint",
+      "bellingcat-toolkit",
+      "haax-cheatsheet"
+    ]
+  },
+  {
+    "name": "Strava Global Heatmap",
+    "url": "https://www.strava.com/maps/global-heatmap",
+    "repo": null,
+    "description": "Carte de chaleur des activités sportives, segments et clubs Strava.",
+    "category": "social-media",
+    "input_types": [
+      "coordinates",
+      "social-account"
+    ],
+    "kind": "web",
+    "pricing": "freemium",
+    "install": null,
+    "ctf_relevance": 2,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": "Les profils Strava peuvent révéler domicile/trajets.",
+    "sources": [
+      "bellingcat-toolkit"
+    ]
+  },
+  {
+    "name": "TweetedAt",
+    "url": "https://github.com/oduwsdl/tweetedat",
+    "repo": "oduwsdl/tweetedat",
+    "description": "Extrait l'horodatage exact d'un tweet à partir de son ID (snowflake).",
+    "category": "social-media",
+    "input_types": [
+      "url"
+    ],
+    "kind": "web",
+    "pricing": "free",
+    "install": null,
+    "ctf_relevance": 2,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": "Fonctionne même si le tweet est supprimé ; l'app web est liée depuis le dépôt.",
+    "sources": [
+      "agent-knowledge"
+    ]
+  },
+  {
+    "name": "Snowstamp",
+    "url": "https://snowsta.mp/",
+    "repo": null,
+    "description": "Convertit un ID Discord (snowflake) en date de création.",
+    "category": "telegram-discord-messaging",
+    "input_types": [
+      "text"
+    ],
+    "kind": "web",
+    "pricing": "free",
+    "install": null,
+    "ctf_relevance": 2,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": null,
+    "sources": [
+      "agent-knowledge"
+    ]
+  },
+  {
+    "name": "LinkedIn Post Date Extractor",
+    "url": "https://trevorfox.com/tools/linkedin/post-date-extractor/",
+    "repo": null,
+    "description": "Extrait la date exacte d'un post ou commentaire LinkedIn depuis son URL (ID encodant le timestamp).",
+    "category": "social-media",
+    "input_types": [
+      "url"
+    ],
+    "kind": "web",
+    "pricing": "free",
+    "install": null,
+    "ctf_relevance": 2,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": "Bellingcat recense un outil équivalent (LinkdTime).",
+    "sources": [
+      "agent-knowledge",
+      "bellingcat-toolkit"
+    ]
+  },
+  {
+    "name": "Lookup-ID (Facebook)",
+    "url": "https://lookup-id.com/",
+    "repo": null,
+    "description": "Trouve l'identifiant numérique d'un profil, groupe ou page Facebook.",
+    "category": "social-media",
+    "input_types": [
+      "url",
+      "social-account"
+    ],
+    "kind": "web",
+    "pricing": "free",
+    "install": null,
+    "ctf_relevance": 1,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": null,
+    "sources": [
+      "agent-knowledge"
+    ]
+  },
+  {
+    "name": "Social Searcher",
+    "url": "https://www.social-searcher.com/",
+    "repo": null,
+    "description": "Moteur de recherche de mentions sur plusieurs réseaux sociaux.",
+    "category": "social-media",
+    "input_types": [
+      "text",
+      "username"
+    ],
+    "kind": "web",
+    "pricing": "freemium",
+    "install": null,
+    "ctf_relevance": 1,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": null,
+    "sources": [
+      "agent-knowledge"
+    ]
+  },
+  {
+    "name": "4plebs",
+    "url": "https://archive.4plebs.org/",
+    "repo": null,
+    "description": "Archive de forums 4chan (/pol/, /x/, etc.) avec recherche.",
+    "category": "social-media",
+    "input_types": [
+      "text",
+      "image"
+    ],
+    "kind": "web",
+    "pricing": "free",
+    "install": null,
+    "ctf_relevance": 1,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": null,
+    "sources": [
+      "bellingcat-toolkit"
+    ]
+  },
+  {
+    "name": "Hoaxy",
+    "url": "https://hoaxy.osome.iu.edu/",
+    "repo": null,
+    "description": "Visualise la propagation d'informations sur les réseaux sociaux.",
+    "category": "social-media",
+    "input_types": [
+      "text",
+      "url"
+    ],
+    "kind": "web",
+    "pricing": "free",
+    "install": null,
+    "ctf_relevance": 1,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": null,
+    "sources": [
+      "bellingcat-toolkit"
+    ]
+  },
+  {
+    "name": "Clearsky",
+    "url": "https://clearsky.app/",
+    "repo": null,
+    "description": "Outils Bluesky : listes de blocage, historique de handles, résolution de DID.",
+    "category": "social-media",
+    "input_types": [
+      "username"
+    ],
+    "kind": "web",
+    "pricing": "free",
+    "install": null,
+    "ctf_relevance": 1,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": null,
+    "sources": [
+      "agent-knowledge"
+    ]
+  },
+  {
+    "name": "TGStat",
+    "url": "https://tgstat.com/",
+    "repo": null,
+    "description": "Catalogue et statistiques de chaînes et groupes Telegram, recherche de posts.",
+    "category": "telegram-discord-messaging",
+    "input_types": [
+      "text",
+      "social-account"
+    ],
+    "kind": "web",
+    "pricing": "freemium",
+    "install": null,
+    "ctf_relevance": 2,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": null,
+    "sources": [
+      "bellingcat-toolkit"
+    ]
+  },
+  {
+    "name": "Telemetrio",
+    "url": "https://telemetr.io/",
+    "repo": null,
+    "description": "Moteur de recherche et analytics de chaînes Telegram.",
+    "category": "telegram-discord-messaging",
+    "input_types": [
+      "text",
+      "social-account"
+    ],
+    "kind": "web",
+    "pricing": "freemium",
+    "install": null,
+    "ctf_relevance": 2,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": null,
+    "sources": [
+      "bellingcat-toolkit"
+    ]
+  },
+  {
+    "name": "Telegago",
+    "url": "https://cse.google.com/cse?cx=006368593537057042503:efxu7xprihg",
+    "repo": null,
+    "description": "Moteur Google personnalisé pour chercher dans les chaînes et groupes Telegram publics.",
+    "category": "telegram-discord-messaging",
+    "input_types": [
+      "text"
+    ],
+    "kind": "web",
+    "pricing": "free",
+    "install": null,
+    "ctf_relevance": 2,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": null,
+    "sources": [
+      "bellingcat-toolkit"
+    ]
+  },
+  {
+    "name": "Lyzem",
+    "url": "https://lyzem.com/",
+    "repo": null,
+    "description": "Moteur de recherche de contenu Telegram public.",
+    "category": "telegram-discord-messaging",
+    "input_types": [
+      "text"
+    ],
+    "kind": "web",
+    "pricing": "free",
+    "install": null,
+    "ctf_relevance": 1,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": null,
+    "sources": [
+      "agent-knowledge"
+    ]
+  },
+  {
+    "name": "Disboard",
+    "url": "https://disboard.org/",
+    "repo": null,
+    "description": "Annuaire public de serveurs Discord par tags.",
+    "category": "telegram-discord-messaging",
+    "input_types": [
+      "text"
+    ],
+    "kind": "web",
+    "pricing": "free",
+    "install": null,
+    "ctf_relevance": 1,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": null,
+    "sources": [
+      "agent-knowledge"
+    ]
+  },
+  {
+    "name": "Discord Chat Exporter",
+    "url": "https://github.com/Tyrrrz/DiscordChatExporter",
+    "repo": "Tyrrrz/DiscordChatExporter",
+    "description": "Exporte l'historique de salons Discord en HTML/JSON/CSV.",
+    "category": "telegram-discord-messaging",
+    "input_types": [
+      "social-account"
+    ],
+    "kind": "cli",
+    "pricing": "free",
+    "install": "dotnet tool / release binaire GitHub",
+    "ctf_relevance": 1,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": "Respecter les CGU de Discord.",
+    "sources": [
+      "bellingcat-toolkit"
+    ]
+  },
+  {
+    "name": "Google Lens",
+    "url": "https://lens.google/",
+    "repo": null,
+    "description": "Recherche inversée d'images et identification d'objets, lieux, textes.",
+    "category": "image-geoloc",
+    "input_types": [
+      "image"
+    ],
+    "kind": "web",
+    "pricing": "free",
+    "install": null,
+    "ctf_relevance": 3,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": "Recadrer sur un détail (enseigne, bâtiment) améliore énormément les résultats.",
+    "sources": [
+      "sans:geolocation-resources-blog",
+      "bellingcat-toolkit"
+    ]
+  },
+  {
+    "name": "Yandex Images",
+    "url": "https://yandex.com/images/",
+    "repo": null,
+    "description": "Recherche inversée d'images, très forte sur les visages et les lieux d'Europe de l'Est.",
+    "category": "image-geoloc",
+    "input_types": [
+      "image"
+    ],
+    "kind": "web",
+    "pricing": "free",
+    "install": null,
+    "ctf_relevance": 3,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": "Souvent meilleur que Google pour les paysages et bâtiments.",
+    "sources": [
+      "agent-knowledge"
+    ]
+  },
+  {
+    "name": "Bing Visual Search",
+    "url": "https://www.bing.com/visualsearch",
+    "repo": null,
+    "description": "Recherche visuelle Bing : images similaires, produits, lieux.",
+    "category": "image-geoloc",
+    "input_types": [
+      "image"
+    ],
+    "kind": "web",
+    "pricing": "free",
+    "install": null,
+    "ctf_relevance": 3,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": "Permet de sélectionner une zone de l'image.",
+    "sources": [
+      "agent-knowledge"
+    ]
+  },
+  {
+    "name": "TinEye",
+    "url": "https://tineye.com/",
+    "repo": null,
+    "description": "Recherche inversée d'images exacte avec tri par date de première apparition.",
+    "category": "image-geoloc",
+    "input_types": [
+      "image"
+    ],
+    "kind": "web",
+    "pricing": "freemium",
+    "install": null,
+    "ctf_relevance": 2,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": "Idéal pour trouver la source originale d'une image.",
+    "sources": [
+      "bellingcat-toolkit"
+    ]
+  },
+  {
+    "name": "Baidu Images",
+    "url": "https://image.baidu.com/",
+    "repo": null,
+    "description": "Recherche inversée d'images Baidu, forte sur le contenu chinois.",
+    "category": "image-geoloc",
+    "input_types": [
+      "image"
+    ],
+    "kind": "web",
+    "pricing": "free",
+    "install": null,
+    "ctf_relevance": 2,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": null,
+    "sources": [
+      "agent-knowledge"
+    ]
+  },
+  {
+    "name": "GeoHints",
+    "url": "https://geohints.com/",
+    "repo": null,
+    "description": "Base visuelle d'indices de géolocalisation : bornes, poteaux, panneaux, plaques par pays.",
+    "category": "image-geoloc",
+    "input_types": [
+      "image"
+    ],
+    "kind": "guide",
+    "pricing": "free",
+    "install": null,
+    "ctf_relevance": 3,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": "Indispensable pour identifier un pays à partir d'une photo.",
+    "sources": [
+      "bellingcat-toolkit",
+      "github:the-osint-toolbox/geolocation-osint",
+      "reddit:r/geoguessr"
+    ]
+  },
+  {
+    "name": "Plonk It",
+    "url": "https://www.plonkit.net/",
+    "repo": null,
+    "description": "Guide pays par pays des indices GeoGuessr (routes, panneaux, végétation, langues).",
+    "category": "image-geoloc",
+    "input_types": [
+      "image"
+    ],
+    "kind": "guide",
+    "pricing": "free",
+    "install": null,
+    "ctf_relevance": 3,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": "Recommandé sur r/geoguessr : section 'identifying the country'.",
+    "sources": [
+      "reddit:r/geoguessr"
+    ]
+  },
+  {
+    "name": "Learnable Meta",
+    "url": "https://learnablemeta.com/",
+    "repo": null,
+    "description": "Cartes d'entraînement GeoGuessr + extension expliquant les indices après chaque manche.",
+    "category": "ctf-training",
+    "input_types": [
+      "image"
+    ],
+    "kind": "training",
+    "pricing": "free",
+    "install": null,
+    "ctf_relevance": 2,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": "Très recommandé sur r/geoguessr pour apprendre les 'metas'.",
+    "sources": [
+      "reddit:r/geoguessr"
+    ]
+  },
+  {
+    "name": "GeoGuessr",
+    "url": "https://www.geoguessr.com/",
+    "repo": null,
+    "description": "Jeu de géolocalisation à partir de Street View, entraînement à la reconnaissance de lieux.",
+    "category": "ctf-training",
+    "input_types": [
+      "image"
+    ],
+    "kind": "training",
+    "pricing": "freemium",
+    "install": null,
+    "ctf_relevance": 2,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": "L'entraînement le plus efficace pour les challenges de géoloc.",
+    "sources": [
+      "sans:geolocation-resources-blog",
+      "haax-cheatsheet"
+    ]
+  },
+  {
+    "name": "OpenGuessr",
+    "url": "https://openguessr.com/",
+    "repo": null,
+    "description": "Alternative gratuite à GeoGuessr.",
+    "category": "ctf-training",
+    "input_types": [
+      "image"
+    ],
+    "kind": "training",
+    "pricing": "free",
+    "install": null,
+    "ctf_relevance": 1,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": null,
+    "sources": [
+      "agent-knowledge"
+    ]
+  },
+  {
+    "name": "Quick Geolocation Search (Cyber Detective)",
+    "url": "https://cybdetective.com/quickgeolocationsearch.html",
+    "repo": null,
+    "description": "Lance en un clic des recherches sur un lieu dans plusieurs cartes et réseaux.",
+    "category": "image-geoloc",
+    "input_types": [
+      "coordinates",
+      "text"
+    ],
+    "kind": "web",
+    "pricing": "free",
+    "install": null,
+    "ctf_relevance": 2,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": null,
+    "sources": [
+      "github:the-osint-toolbox/geolocation-osint",
+      "bellingcat-toolkit"
+    ]
+  },
+  {
+    "name": "Bellingcat OpenStreetMap Search",
+    "url": "https://osm-search.bellingcat.com/",
+    "repo": null,
+    "description": "Trouve des lieux où plusieurs éléments OSM coexistent à proximité (ex. église + pont + voie ferrée).",
+    "category": "image-geoloc",
+    "input_types": [
+      "text"
+    ],
+    "kind": "web",
+    "pricing": "free",
+    "install": null,
+    "ctf_relevance": 3,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": "Version simplifiée d'Overpass sans écrire de requête.",
+    "sources": [
+      "bellingcat-toolkit",
+      "github:the-osint-toolbox/geolocation-osint"
+    ]
+  },
+  {
+    "name": "SunCalc",
+    "url": "https://www.suncalc.org/",
+    "repo": null,
+    "description": "Calcule la position et l'azimut du soleil et les ombres à une date/heure/lieu.",
+    "category": "image-geoloc",
+    "input_types": [
+      "coordinates"
+    ],
+    "kind": "web",
+    "pricing": "free",
+    "install": null,
+    "ctf_relevance": 3,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": "Chronolocalisation : déduire l'heure ou l'orientation via les ombres.",
+    "sources": [
+      "bellingcat-toolkit",
+      "github:the-osint-toolbox/geolocation-osint",
+      "haax-cheatsheet"
+    ]
+  },
+  {
+    "name": "ShadeMap",
+    "url": "https://shademap.app/",
+    "repo": null,
+    "description": "Simule les ombres du relief et des bâtiments à n'importe quelle heure.",
+    "category": "image-geoloc",
+    "input_types": [
+      "coordinates"
+    ],
+    "kind": "web",
+    "pricing": "freemium",
+    "install": null,
+    "ctf_relevance": 2,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": null,
+    "sources": [
+      "bellingcat-toolkit",
+      "github:the-osint-toolbox/geolocation-osint"
+    ]
+  },
+  {
+    "name": "ShadowMap",
+    "url": "https://shadowmap.org/",
+    "repo": null,
+    "description": "Visualisation 3D de l'ensoleillement et des ombres des bâtiments.",
+    "category": "image-geoloc",
+    "input_types": [
+      "coordinates"
+    ],
+    "kind": "web",
+    "pricing": "freemium",
+    "install": null,
+    "ctf_relevance": 2,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": null,
+    "sources": [
+      "bellingcat-toolkit",
+      "github:the-osint-toolbox/geolocation-osint"
+    ]
+  },
+  {
+    "name": "ShadowFinder",
+    "url": "https://github.com/bellingcat/ShadowFinder",
+    "repo": "bellingcat/ShadowFinder",
+    "description": "Estime les zones possibles d'une photo à partir de la longueur d'une ombre et de l'heure.",
+    "category": "image-geoloc",
+    "input_types": [
+      "image"
+    ],
+    "kind": "library",
+    "pricing": "free",
+    "install": "pip install shadowfinder",
+    "ctf_relevance": 2,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": "Utilisable directement dans un notebook Colab.",
+    "sources": [
+      "bellingcat-toolkit",
+      "github:the-osint-toolbox/geolocation-osint"
+    ]
+  },
+  {
+    "name": "PeakVisor",
+    "url": "https://peakvisor.com/",
+    "repo": null,
+    "description": "Identifie les sommets en panorama 3D et en réalité augmentée.",
+    "category": "image-geoloc",
+    "input_types": [
+      "image",
+      "coordinates"
+    ],
+    "kind": "web",
+    "pricing": "freemium",
+    "install": null,
+    "ctf_relevance": 3,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": "Faire correspondre une ligne de crête pour géolocaliser une photo de montagne.",
+    "sources": [
+      "bellingcat-toolkit",
+      "github:the-osint-toolbox/geolocation-osint",
+      "haax-cheatsheet"
+    ]
+  },
+  {
+    "name": "PeakFinder",
+    "url": "https://www.peakfinder.com/",
+    "repo": null,
+    "description": "Panorama à 360° du relief et des noms de sommets depuis n'importe quel point.",
+    "category": "image-geoloc",
+    "input_types": [
+      "coordinates"
+    ],
+    "kind": "web",
+    "pricing": "free",
+    "install": null,
+    "ctf_relevance": 3,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": null,
+    "sources": [
+      "github:the-osint-toolbox/geolocation-osint"
+    ]
+  },
+  {
+    "name": "Flickr Map",
+    "url": "https://www.flickr.com/map",
+    "repo": null,
+    "description": "Carte des photos Flickr géotaguées.",
+    "category": "image-geoloc",
+    "input_types": [
+      "coordinates"
+    ],
+    "kind": "web",
+    "pricing": "free",
+    "install": null,
+    "ctf_relevance": 2,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": "Les photos Flickr conservent souvent leurs EXIF complets.",
+    "sources": [
+      "github:the-osint-toolbox/geolocation-osint"
+    ]
+  },
+  {
+    "name": "WikiShootMe",
+    "url": "https://wikishootme.toolforge.org/",
+    "repo": null,
+    "description": "Carte des photos géolocalisées de Wikimedia Commons et éléments Wikidata.",
+    "category": "image-geoloc",
+    "input_types": [
+      "coordinates"
+    ],
+    "kind": "web",
+    "pricing": "free",
+    "install": null,
+    "ctf_relevance": 1,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": null,
+    "sources": [
+      "github:the-osint-toolbox/geolocation-osint"
+    ]
+  },
+  {
+    "name": "Pano Date",
+    "url": "https://pano-date.emily.bz/",
+    "repo": null,
+    "description": "Trouve la date précise de capture d'un panorama Google Street View.",
+    "category": "image-geoloc",
+    "input_types": [
+      "url"
+    ],
+    "kind": "web",
+    "pricing": "free",
+    "install": null,
+    "ctf_relevance": 1,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": null,
+    "sources": [
+      "github:the-osint-toolbox/geolocation-osint"
+    ]
+  },
+  {
+    "name": "EarthKit",
+    "url": "https://earthkit.app/",
+    "repo": null,
+    "description": "Boîte à outils de géolocalisation assistée par IA.",
+    "category": "image-geoloc",
+    "input_types": [
+      "image"
+    ],
+    "kind": "web",
+    "pricing": "freemium",
+    "install": null,
+    "ctf_relevance": 2,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": "Toujours vérifier une prédiction IA par une correspondance visuelle.",
+    "sources": [
+      "github:the-osint-toolbox/geolocation-osint"
+    ]
+  },
+  {
+    "name": "Pl@ntNet",
+    "url": "https://identify.plantnet.org/",
+    "repo": null,
+    "description": "Identifie une plante à partir d'une photo (projet scientifique français).",
+    "category": "image-geoloc",
+    "input_types": [
+      "image"
+    ],
+    "kind": "web",
+    "pricing": "free",
+    "install": null,
+    "ctf_relevance": 2,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": "L'espèce d'une plante réduit fortement la zone géographique.",
+    "sources": [
+      "agent-knowledge",
+      "haax-cheatsheet"
+    ]
+  },
+  {
+    "name": "iNaturalist",
+    "url": "https://www.inaturalist.org/",
+    "repo": null,
+    "description": "Identification d'espèces et cartes d'observations naturalistes.",
+    "category": "image-geoloc",
+    "input_types": [
+      "image"
+    ],
+    "kind": "web",
+    "pricing": "free",
+    "install": null,
+    "ctf_relevance": 2,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": "La carte de répartition d'une espèce aide à restreindre une région.",
+    "sources": [
+      "agent-knowledge"
+    ]
+  },
+  {
+    "name": "BirdNET",
+    "url": "https://birdnet.cornell.edu/",
+    "repo": null,
+    "description": "Identifie les espèces d'oiseaux à partir d'un enregistrement sonore.",
+    "category": "image-geoloc",
+    "input_types": [
+      "video"
+    ],
+    "kind": "web",
+    "pricing": "free",
+    "install": null,
+    "ctf_relevance": 1,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": "Utile pour géolocaliser une vidéo par son audio.",
+    "sources": [
+      "bellingcat-toolkit"
+    ]
+  },
+  {
+    "name": "Skyscraper Page",
+    "url": "https://skyscraperpage.com/",
+    "repo": null,
+    "description": "Base de données des gratte-ciel et silhouettes de villes.",
+    "category": "image-geoloc",
+    "input_types": [
+      "text"
+    ],
+    "kind": "web",
+    "pricing": "free",
+    "install": null,
+    "ctf_relevance": 1,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": null,
+    "sources": [
+      "github:the-osint-toolbox/geolocation-osint"
+    ]
+  },
+  {
+    "name": "Calcmaps",
+    "url": "https://www.calcmaps.com/",
+    "repo": null,
+    "description": "Mesure de distances, surfaces, élévation et cercles sur carte.",
+    "category": "maps-satellite",
+    "input_types": [
+      "coordinates"
+    ],
+    "kind": "web",
+    "pricing": "free",
+    "install": null,
+    "ctf_relevance": 1,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": null,
+    "sources": [
+      "github:the-osint-toolbox/geolocation-osint"
+    ]
+  },
+  {
+    "name": "what3words",
+    "url": "https://what3words.com/",
+    "repo": null,
+    "description": "Convertit des adresses en 3 mots vers des coordonnées et inversement.",
+    "category": "maps-satellite",
+    "input_types": [
+      "text",
+      "coordinates"
+    ],
+    "kind": "web",
+    "pricing": "free",
+    "install": null,
+    "ctf_relevance": 2,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": "Des flags ou indices en 3 mots apparaissent parfois dans les CTF.",
+    "sources": [
+      "bellingcat-toolkit",
+      "github:the-osint-toolbox/geolocation-osint"
+    ]
+  },
+  {
+    "name": "Plus Codes",
+    "url": "https://plus.codes/",
+    "repo": null,
+    "description": "Convertit les Open Location Codes de Google (ex. 8FW4V75V+8Q) en coordonnées.",
+    "category": "maps-satellite",
+    "input_types": [
+      "text",
+      "coordinates"
+    ],
+    "kind": "web",
+    "pricing": "free",
+    "install": null,
+    "ctf_relevance": 2,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": null,
+    "sources": [
+      "agent-knowledge"
+    ]
+  },
+  {
+    "name": "Geohash (Movable Type)",
+    "url": "https://www.movable-type.co.uk/scripts/geohash.html",
+    "repo": null,
+    "description": "Encode/décode des geohash en coordonnées.",
+    "category": "maps-satellite",
+    "input_types": [
+      "text",
+      "coordinates"
+    ],
+    "kind": "web",
+    "pricing": "free",
+    "install": null,
+    "ctf_relevance": 2,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": null,
+    "sources": [
+      "agent-knowledge"
+    ]
+  },
+  {
+    "name": "Instant Street View",
+    "url": "https://www.instantstreetview.com/",
+    "repo": null,
+    "description": "Accès direct au Street View d'une adresse ou de coordonnées.",
+    "category": "maps-satellite",
+    "input_types": [
+      "coordinates",
+      "text"
+    ],
+    "kind": "web",
+    "pricing": "free",
+    "install": null,
+    "ctf_relevance": 1,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": null,
+    "sources": [
+      "github:the-osint-toolbox/geolocation-osint",
+      "haax-cheatsheet"
+    ]
+  },
+  {
+    "name": "Apple Look Around Viewer (lookmap)",
+    "url": "https://lookmap.eu.pythonanywhere.com/",
+    "repo": null,
+    "description": "Visionneuse web non officielle des panoramas Apple Look Around.",
+    "category": "maps-satellite",
+    "input_types": [
+      "coordinates"
+    ],
+    "kind": "web",
+    "pricing": "free",
+    "install": null,
+    "ctf_relevance": 1,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": null,
+    "sources": [
+      "github:the-osint-toolbox/geolocation-osint"
+    ]
+  },
+  {
+    "name": "Google Maps / Street View",
+    "url": "https://www.google.com/maps",
+    "repo": null,
+    "description": "Cartographie, imagerie satellite et Street View mondiales, avis et photos de lieux.",
+    "category": "maps-satellite",
+    "input_types": [
+      "coordinates",
+      "text"
+    ],
+    "kind": "web",
+    "pricing": "free",
+    "install": null,
+    "ctf_relevance": 3,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": "Street View dispose d'un historique de dates (icône horloge).",
+    "sources": [
+      "sans:geolocation-resources-blog",
+      "bellingcat-toolkit",
+      "github:the-osint-toolbox/geolocation-osint"
+    ]
+  },
+  {
+    "name": "Google Earth (web)",
+    "url": "https://earth.google.com/web/",
+    "repo": null,
+    "description": "Globe 3D avec bâtiments 3D et imagerie satellite.",
+    "category": "maps-satellite",
+    "input_types": [
+      "coordinates",
+      "text"
+    ],
+    "kind": "web",
+    "pricing": "free",
+    "install": null,
+    "ctf_relevance": 3,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": "La vue 3D aide à faire correspondre l'angle d'une photo.",
+    "sources": [
+      "github:the-osint-toolbox/geolocation-osint",
+      "haax-cheatsheet"
+    ]
+  },
+  {
+    "name": "Google Earth Pro",
+    "url": "https://www.google.com/earth/about/versions/",
+    "repo": null,
+    "description": "Application de bureau avec imagerie satellite historique et mesures.",
+    "category": "maps-satellite",
+    "input_types": [
+      "coordinates"
+    ],
+    "kind": "toolkit",
+    "pricing": "free",
+    "install": null,
+    "ctf_relevance": 3,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": "Application desktop ; l'outil 'images historiques' est clé pour dater un lieu.",
+    "sources": [
+      "bellingcat-toolkit",
+      "github:the-osint-toolbox/geolocation-osint"
+    ]
+  },
+  {
+    "name": "Esri World Imagery Wayback",
+    "url": "https://livingatlas.arcgis.com/wayback/",
+    "repo": null,
+    "description": "Compare toutes les versions historiques de l'imagerie satellite Esri depuis 2014.",
+    "category": "maps-satellite",
+    "input_types": [
+      "coordinates"
+    ],
+    "kind": "web",
+    "pricing": "free",
+    "install": null,
+    "ctf_relevance": 3,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": "Excellent pour dater une construction ou un changement.",
+    "sources": [
+      "agent-knowledge"
+    ]
+  },
+  {
+    "name": "Bing Maps",
+    "url": "https://www.bing.com/maps",
+    "repo": null,
+    "description": "Cartes et imagerie aérienne Bing, avec vue oblique (Bird's Eye) dans certaines villes.",
+    "category": "maps-satellite",
+    "input_types": [
+      "coordinates",
+      "text"
+    ],
+    "kind": "web",
+    "pricing": "free",
+    "install": null,
+    "ctf_relevance": 2,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": "Imagerie différente de Google : utile pour croiser.",
+    "sources": [
+      "github:the-osint-toolbox/geolocation-osint",
+      "bellingcat-toolkit"
+    ]
+  },
+  {
+    "name": "Yandex Maps",
+    "url": "https://yandex.com/maps/",
+    "repo": null,
+    "description": "Cartes et panoramas Yandex, excellente couverture Russie/ex-URSS/Turquie.",
+    "category": "maps-satellite",
+    "input_types": [
+      "coordinates",
+      "text"
+    ],
+    "kind": "web",
+    "pricing": "free",
+    "install": null,
+    "ctf_relevance": 3,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": null,
+    "sources": [
+      "bellingcat-toolkit",
+      "github:the-osint-toolbox/geolocation-osint"
+    ]
+  },
+  {
+    "name": "Baidu Maps",
+    "url": "https://map.baidu.com/",
+    "repo": null,
+    "description": "Cartes et vues de rue en Chine.",
+    "category": "maps-satellite",
+    "input_types": [
+      "coordinates",
+      "text"
+    ],
+    "kind": "web",
+    "pricing": "free",
+    "install": null,
+    "ctf_relevance": 2,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": "Coordonnées décalées (BD-09) par rapport au WGS84.",
+    "sources": [
+      "bellingcat-toolkit"
+    ]
+  },
+  {
+    "name": "Amap (Gaode)",
+    "url": "https://www.amap.com/",
+    "repo": null,
+    "description": "Cartographie chinoise Gaode/AutoNavi.",
+    "category": "maps-satellite",
+    "input_types": [
+      "coordinates",
+      "text"
+    ],
+    "kind": "web",
+    "pricing": "free",
+    "install": null,
+    "ctf_relevance": 1,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": "Système GCJ-02.",
+    "sources": [
+      "bellingcat-toolkit"
+    ]
+  },
+  {
+    "name": "Tencent Maps",
+    "url": "https://map.qq.com/",
+    "repo": null,
+    "description": "Cartographie et street view de Tencent (Chine).",
+    "category": "maps-satellite",
+    "input_types": [
+      "coordinates",
+      "text"
+    ],
+    "kind": "web",
+    "pricing": "free",
+    "install": null,
+    "ctf_relevance": 1,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": null,
+    "sources": [
+      "bellingcat-toolkit"
+    ]
+  },
+  {
+    "name": "Naver Map",
+    "url": "https://map.naver.com/",
+    "repo": null,
+    "description": "Cartes et panoramas de rue de la Corée du Sud.",
+    "category": "maps-satellite",
+    "input_types": [
+      "coordinates",
+      "text"
+    ],
+    "kind": "web",
+    "pricing": "free",
+    "install": null,
+    "ctf_relevance": 2,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": "Google Street View est très limité en Corée.",
+    "sources": [
+      "agent-knowledge"
+    ]
+  },
+  {
+    "name": "Kakao Map",
+    "url": "https://map.kakao.com/",
+    "repo": null,
+    "description": "Cartes et Road View de la Corée du Sud.",
+    "category": "maps-satellite",
+    "input_types": [
+      "coordinates",
+      "text"
+    ],
+    "kind": "web",
+    "pricing": "free",
+    "install": null,
+    "ctf_relevance": 2,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": null,
+    "sources": [
+      "github:the-osint-toolbox/geolocation-osint"
+    ]
+  },
+  {
+    "name": "Apple Maps (web)",
+    "url": "https://maps.apple.com/",
+    "repo": null,
+    "description": "Cartes Apple sur le web, avec fiches de lieux et photos.",
+    "category": "maps-satellite",
+    "input_types": [
+      "coordinates",
+      "text"
+    ],
+    "kind": "web",
+    "pricing": "free",
+    "install": null,
+    "ctf_relevance": 2,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": null,
+    "sources": [
+      "bellingcat-toolkit",
+      "github:the-osint-toolbox/geolocation-osint"
+    ]
+  },
+  {
+    "name": "HERE WeGo",
+    "url": "https://wego.here.com/",
+    "repo": null,
+    "description": "Cartographie HERE avec imagerie et itinéraires.",
+    "category": "maps-satellite",
+    "input_types": [
+      "coordinates",
+      "text"
+    ],
+    "kind": "web",
+    "pricing": "free",
+    "install": null,
+    "ctf_relevance": 1,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": null,
+    "sources": [
+      "bellingcat-toolkit"
+    ]
+  },
+  {
+    "name": "Mappy",
+    "url": "https://fr.mappy.com/",
+    "repo": null,
+    "description": "Cartographie française avec vue immersive dans des villes françaises.",
+    "category": "maps-satellite",
+    "input_types": [
+      "coordinates",
+      "text"
+    ],
+    "kind": "web",
+    "pricing": "free",
+    "install": null,
+    "ctf_relevance": 1,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": null,
+    "sources": [
+      "agent-knowledge"
+    ]
+  },
+  {
+    "name": "Mapillary",
+    "url": "https://www.mapillary.com/",
+    "repo": null,
+    "description": "Imagerie de rue participative mondiale (propriété de Meta).",
+    "category": "maps-satellite",
+    "input_types": [
+      "coordinates"
+    ],
+    "kind": "web",
+    "pricing": "free",
+    "install": null,
+    "ctf_relevance": 3,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": "Couvre des zones sans Google Street View ; filtres par date.",
+    "sources": [
+      "sans:geolocation-resources-blog",
+      "bellingcat-toolkit",
+      "github:the-osint-toolbox/geolocation-osint",
+      "haax-cheatsheet"
+    ]
+  },
+  {
+    "name": "KartaView",
+    "url": "https://kartaview.org/",
+    "repo": null,
+    "description": "Imagerie de rue collaborative (ex-OpenStreetCam).",
+    "category": "maps-satellite",
+    "input_types": [
+      "coordinates"
+    ],
+    "kind": "web",
+    "pricing": "free",
+    "install": null,
+    "ctf_relevance": 2,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": null,
+    "sources": [
+      "sans:geolocation-resources-blog",
+      "bellingcat-toolkit",
+      "github:the-osint-toolbox/geolocation-osint"
+    ]
+  },
+  {
+    "name": "Panoramax",
+    "url": "https://panoramax.fr/",
+    "repo": null,
+    "description": "Géocommun français d'imagerie de rue (IGN/OpenStreetMap France).",
+    "category": "maps-satellite",
+    "input_types": [
+      "coordinates"
+    ],
+    "kind": "web",
+    "pricing": "free",
+    "install": null,
+    "ctf_relevance": 2,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": "Ressource française, bonne couverture de certaines communes.",
+    "sources": [
+      "github:the-osint-toolbox/geolocation-osint"
+    ]
+  },
+  {
+    "name": "Mapilio",
+    "url": "https://mapilio.com/",
+    "repo": null,
+    "description": "Plateforme d'imagerie de rue communautaire.",
+    "category": "maps-satellite",
+    "input_types": [
+      "coordinates"
+    ],
+    "kind": "web",
+    "pricing": "free",
+    "install": null,
+    "ctf_relevance": 1,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": null,
+    "sources": [
+      "github:the-osint-toolbox/geolocation-osint"
+    ]
+  },
+  {
+    "name": "OpenStreetMap",
+    "url": "https://www.openstreetmap.org/",
+    "repo": null,
+    "description": "Carte mondiale collaborative et libre, avec données d'objets détaillées.",
+    "category": "maps-satellite",
+    "input_types": [
+      "coordinates",
+      "text"
+    ],
+    "kind": "web",
+    "pricing": "free",
+    "install": null,
+    "ctf_relevance": 2,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": null,
+    "sources": [
+      "github:the-osint-toolbox/geolocation-osint",
+      "haax-cheatsheet"
+    ]
+  },
+  {
+    "name": "Overpass Turbo",
+    "url": "https://overpass-turbo.eu/",
+    "repo": null,
+    "description": "Interroge les données OpenStreetMap (ex. tous les châteaux d'eau à 200 m d'une voie ferrée).",
+    "category": "maps-satellite",
+    "input_types": [
+      "text",
+      "coordinates"
+    ],
+    "kind": "web",
+    "pricing": "free",
+    "install": null,
+    "ctf_relevance": 3,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": "L'arme de géoloc avancée : combiner des contraintes spatiales. L'assistant ou un LLM aide à écrire les requêtes.",
+    "sources": [
+      "sans:geolocation-resources-blog",
+      "bellingcat-toolkit",
+      "github:the-osint-toolbox/geolocation-osint",
+      "haax-cheatsheet"
+    ]
+  },
+  {
+    "name": "Wikimapia",
+    "url": "https://wikimapia.org/",
+    "repo": null,
+    "description": "Carte collaborative où les lieux sont annotés et décrits.",
+    "category": "maps-satellite",
+    "input_types": [
+      "coordinates",
+      "text"
+    ],
+    "kind": "web",
+    "pricing": "free",
+    "install": null,
+    "ctf_relevance": 2,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": null,
+    "sources": [
+      "bellingcat-toolkit",
+      "github:the-osint-toolbox/geolocation-osint"
+    ]
+  },
+  {
+    "name": "F4Map",
+    "url": "https://demo.f4map.com/",
+    "repo": null,
+    "description": "Rendu 3D interactif des bâtiments OpenStreetMap.",
+    "category": "maps-satellite",
+    "input_types": [
+      "coordinates"
+    ],
+    "kind": "web",
+    "pricing": "free",
+    "install": null,
+    "ctf_relevance": 2,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": null,
+    "sources": [
+      "bellingcat-toolkit",
+      "github:the-osint-toolbox/geolocation-osint"
+    ]
+  },
+  {
+    "name": "Open Infrastructure Map",
+    "url": "https://openinframap.org/",
+    "repo": null,
+    "description": "Carte des infrastructures (lignes électriques, pipelines, télécoms) issue d'OSM.",
+    "category": "maps-satellite",
+    "input_types": [
+      "coordinates"
+    ],
+    "kind": "web",
+    "pricing": "free",
+    "install": null,
+    "ctf_relevance": 2,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": "Pylônes et lignes HT visibles sur une photo = indice fort.",
+    "sources": [
+      "github:the-osint-toolbox/geolocation-osint"
+    ]
+  },
+  {
+    "name": "OpenRailwayMap",
+    "url": "https://www.openrailwaymap.org/",
+    "repo": null,
+    "description": "Carte mondiale des voies ferrées, signalisation et vitesses.",
+    "category": "maps-satellite",
+    "input_types": [
+      "coordinates"
+    ],
+    "kind": "web",
+    "pricing": "free",
+    "install": null,
+    "ctf_relevance": 2,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": null,
+    "sources": [
+      "agent-knowledge"
+    ]
+  },
+  {
+    "name": "BBBike Map Compare",
+    "url": "https://mc.bbbike.org/mc/",
+    "repo": null,
+    "description": "Compare côte à côte plus de 200 fonds de carte et imageries.",
+    "category": "maps-satellite",
+    "input_types": [
+      "coordinates"
+    ],
+    "kind": "web",
+    "pricing": "free",
+    "install": null,
+    "ctf_relevance": 2,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": null,
+    "sources": [
+      "github:the-osint-toolbox/geolocation-osint"
+    ]
+  },
+  {
+    "name": "Copernicus Browser",
+    "url": "https://browser.dataspace.copernicus.eu/",
+    "repo": null,
+    "description": "Imagerie Sentinel (ex-Sentinel Hub EO Browser) avec historique et bandes spectrales.",
+    "category": "maps-satellite",
+    "input_types": [
+      "coordinates"
+    ],
+    "kind": "web",
+    "pricing": "free",
+    "install": null,
+    "ctf_relevance": 2,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": "Résolution 10 m : utile pour dater des événements à grande échelle (incendies, constructions).",
+    "sources": [
+      "bellingcat-toolkit",
+      "github:the-osint-toolbox/geolocation-osint",
+      "haax-cheatsheet"
+    ]
+  },
+  {
+    "name": "NASA Worldview",
+    "url": "https://worldview.earthdata.nasa.gov/",
+    "repo": null,
+    "description": "Imagerie satellite quotidienne mondiale (MODIS/VIIRS).",
+    "category": "maps-satellite",
+    "input_types": [
+      "coordinates"
+    ],
+    "kind": "web",
+    "pricing": "free",
+    "install": null,
+    "ctf_relevance": 1,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": null,
+    "sources": [
+      "bellingcat-toolkit"
+    ]
+  },
+  {
+    "name": "USGS EarthExplorer",
+    "url": "https://earthexplorer.usgs.gov/",
+    "repo": null,
+    "description": "Téléchargement d'imagerie Landsat et d'archives aériennes historiques.",
+    "category": "maps-satellite",
+    "input_types": [
+      "coordinates"
+    ],
+    "kind": "web",
+    "pricing": "free",
+    "install": null,
+    "ctf_relevance": 1,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": null,
+    "sources": [
+      "bellingcat-toolkit"
+    ]
+  },
+  {
+    "name": "Zoom Earth",
+    "url": "https://zoom.earth/",
+    "repo": null,
+    "description": "Imagerie satellite quasi temps réel et météo.",
+    "category": "maps-satellite",
+    "input_types": [
+      "coordinates"
+    ],
+    "kind": "web",
+    "pricing": "free",
+    "install": null,
+    "ctf_relevance": 1,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": null,
+    "sources": [
+      "github:the-osint-toolbox/geolocation-osint",
+      "haax-cheatsheet"
+    ]
+  },
+  {
+    "name": "Satellites.pro",
+    "url": "https://satellites.pro/",
+    "repo": null,
+    "description": "Compare plusieurs fournisseurs d'imagerie satellite sur un même point.",
+    "category": "maps-satellite",
+    "input_types": [
+      "coordinates"
+    ],
+    "kind": "web",
+    "pricing": "free",
+    "install": null,
+    "ctf_relevance": 2,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": null,
+    "sources": [
+      "bellingcat-toolkit"
+    ]
+  },
+  {
+    "name": "Soar",
+    "url": "https://soar.earth/",
+    "repo": null,
+    "description": "Atlas participatif de cartes et d'imagerie aérienne/drone.",
+    "category": "maps-satellite",
+    "input_types": [
+      "coordinates"
+    ],
+    "kind": "web",
+    "pricing": "freemium",
+    "install": null,
+    "ctf_relevance": 1,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": null,
+    "sources": [
+      "github:the-osint-toolbox/geolocation-osint"
+    ]
+  },
+  {
+    "name": "OpenAerialMap",
+    "url": "https://openaerialmap.org/",
+    "repo": null,
+    "description": "Imagerie aérienne et drone sous licence ouverte.",
+    "category": "maps-satellite",
+    "input_types": [
+      "coordinates"
+    ],
+    "kind": "web",
+    "pricing": "free",
+    "install": null,
+    "ctf_relevance": 1,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": null,
+    "sources": [
+      "bellingcat-toolkit",
+      "github:the-osint-toolbox/geolocation-osint"
+    ]
+  },
+  {
+    "name": "QGIS",
+    "url": "https://qgis.org/",
+    "repo": null,
+    "description": "SIG libre pour analyser et superposer des données géographiques.",
+    "category": "maps-satellite",
+    "input_types": [
+      "coordinates"
+    ],
+    "kind": "toolkit",
+    "pricing": "free",
+    "install": null,
+    "ctf_relevance": 1,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": "Application desktop ; surdimensionné pour la plupart des CTF.",
+    "sources": [
+      "bellingcat-toolkit",
+      "github:the-osint-toolbox/geolocation-osint"
+    ]
+  },
+  {
+    "name": "Géoportail",
+    "url": "https://www.geoportail.gouv.fr/",
+    "repo": null,
+    "description": "Portail cartographique de l'IGN : cartes, orthophotos, cadastre, historique.",
+    "category": "maps-satellite",
+    "input_types": [
+      "coordinates",
+      "text"
+    ],
+    "kind": "web",
+    "pricing": "free",
+    "install": null,
+    "ctf_relevance": 3,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": "Ressource française de référence ; couches cadastre, cartes anciennes, photos aériennes.",
+    "sources": [
+      "agent-knowledge"
+    ]
+  },
+  {
+    "name": "IGN Remonter le temps",
+    "url": "https://remonterletemps.ign.fr/",
+    "repo": null,
+    "description": "Compare cartes et photos aériennes françaises de 1950 à aujourd'hui.",
+    "category": "maps-satellite",
+    "input_types": [
+      "coordinates"
+    ],
+    "kind": "web",
+    "pricing": "free",
+    "install": null,
+    "ctf_relevance": 2,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": "Idéal pour dater une photo prise en France.",
+    "sources": [
+      "agent-knowledge"
+    ]
+  },
+  {
+    "name": "Cadastre (data.gouv)",
+    "url": "https://cadastre.data.gouv.fr/",
+    "repo": null,
+    "description": "Explorateur du plan cadastral français et des parcelles.",
+    "category": "maps-satellite",
+    "input_types": [
+      "coordinates",
+      "text"
+    ],
+    "kind": "web",
+    "pricing": "free",
+    "install": null,
+    "ctf_relevance": 2,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": "Pas de nom de propriétaire (données personnelles) mais références de parcelle.",
+    "sources": [
+      "agent-knowledge"
+    ]
+  },
+  {
+    "name": "DVF – Demandes de valeurs foncières",
+    "url": "https://app.dvf.etalab.gouv.fr/",
+    "repo": null,
+    "description": "Explore les ventes immobilières en France (prix, date, surface) par parcelle.",
+    "category": "maps-satellite",
+    "input_types": [
+      "coordinates",
+      "text"
+    ],
+    "kind": "web",
+    "pricing": "free",
+    "install": null,
+    "ctf_relevance": 2,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": "Ressource française ; utile pour dater/valoriser un bien.",
+    "sources": [
+      "agent-knowledge"
+    ]
+  },
+  {
+    "name": "Base Adresse Nationale",
+    "url": "https://adresse.data.gouv.fr/",
+    "repo": null,
+    "description": "Géocodage et recherche d'adresses officielles en France.",
+    "category": "maps-satellite",
+    "input_types": [
+      "text",
+      "coordinates"
+    ],
+    "kind": "web",
+    "pricing": "free",
+    "install": null,
+    "ctf_relevance": 2,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": null,
+    "sources": [
+      "agent-knowledge"
+    ]
+  },
+  {
+    "name": "Cartoradio (ANFR)",
+    "url": "https://www.cartoradio.fr/",
+    "repo": null,
+    "description": "Carte des antennes et sites radioélectriques en France.",
+    "category": "wifi-bssid",
+    "input_types": [
+      "coordinates"
+    ],
+    "kind": "web",
+    "pricing": "free",
+    "install": null,
+    "ctf_relevance": 2,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": "Ressource française ; une antenne visible sur une photo peut être localisée.",
+    "sources": [
+      "agent-knowledge"
+    ]
+  },
+  {
+    "name": "Windy Webcams",
+    "url": "https://www.windy.com/webcams",
+    "repo": null,
+    "description": "Carte mondiale de webcams publiques avec archives d'images.",
+    "category": "maps-satellite",
+    "input_types": [
+      "coordinates"
+    ],
+    "kind": "web",
+    "pricing": "free",
+    "install": null,
+    "ctf_relevance": 2,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": null,
+    "sources": [
+      "agent-knowledge"
+    ]
+  },
+  {
+    "name": "SkylineWebcams",
+    "url": "https://www.skylinewebcams.com/",
+    "repo": null,
+    "description": "Webcams en direct de lieux touristiques du monde entier.",
+    "category": "maps-satellite",
+    "input_types": [
+      "coordinates",
+      "text"
+    ],
+    "kind": "web",
+    "pricing": "free",
+    "install": null,
+    "ctf_relevance": 1,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": null,
+    "sources": [
+      "agent-knowledge"
+    ]
+  },
+  {
+    "name": "Waze Live Map",
+    "url": "https://www.waze.com/live-map",
+    "repo": null,
+    "description": "Carte du trafic en temps réel et signalements Waze.",
+    "category": "maps-satellite",
+    "input_types": [
+      "coordinates"
+    ],
+    "kind": "web",
+    "pricing": "free",
+    "install": null,
+    "ctf_relevance": 1,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": null,
+    "sources": [
+      "github:the-osint-toolbox/geolocation-osint"
+    ]
+  },
+  {
+    "name": "Liveuamap",
+    "url": "https://liveuamap.com/",
+    "repo": null,
+    "description": "Carte d'événements géopolitiques et conflits en temps réel.",
+    "category": "maps-satellite",
+    "input_types": [
+      "coordinates"
+    ],
+    "kind": "web",
+    "pricing": "freemium",
+    "install": null,
+    "ctf_relevance": 1,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": null,
+    "sources": [
+      "bellingcat-toolkit",
+      "github:the-osint-toolbox/geolocation-osint"
+    ]
+  },
+  {
+    "name": "GPSJam",
+    "url": "https://gpsjam.org/",
+    "repo": null,
+    "description": "Carte quotidienne du brouillage GPS déduit des données ADS-B.",
+    "category": "maps-satellite",
+    "input_types": [
+      "coordinates"
+    ],
+    "kind": "web",
+    "pricing": "free",
+    "install": null,
+    "ctf_relevance": 1,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": null,
+    "sources": [
+      "bellingcat-toolkit"
+    ]
+  },
+  {
+    "name": "NASA FIRMS",
+    "url": "https://firms.modaps.eosdis.nasa.gov/map/",
+    "repo": null,
+    "description": "Carte des incendies et anomalies thermiques détectés par satellite.",
+    "category": "maps-satellite",
+    "input_types": [
+      "coordinates"
+    ],
+    "kind": "web",
+    "pricing": "free",
+    "install": null,
+    "ctf_relevance": 1,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": null,
+    "sources": [
+      "bellingcat-toolkit"
+    ]
+  },
+  {
+    "name": "MapChecking",
+    "url": "https://www.mapchecking.com/",
+    "repo": null,
+    "description": "Estime la taille d'une foule sur une zone dessinée.",
+    "category": "maps-satellite",
+    "input_types": [
+      "coordinates"
+    ],
+    "kind": "web",
+    "pricing": "free",
+    "install": null,
+    "ctf_relevance": 1,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": null,
+    "sources": [
+      "bellingcat-toolkit",
+      "github:the-osint-toolbox/geolocation-osint"
+    ]
+  },
+  {
+    "name": "GeoNames",
+    "url": "https://www.geonames.org/",
+    "repo": null,
+    "description": "Base mondiale de toponymes avec coordonnées.",
+    "category": "maps-satellite",
+    "input_types": [
+      "text"
+    ],
+    "kind": "web",
+    "pricing": "free",
+    "install": null,
+    "ctf_relevance": 1,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": null,
+    "sources": [
+      "github:the-osint-toolbox/geolocation-osint"
+    ]
+  },
+  {
+    "name": "OpenTopoMap",
+    "url": "https://opentopomap.org/",
+    "repo": null,
+    "description": "Carte topographique libre basée sur OSM et SRTM.",
+    "category": "maps-satellite",
+    "input_types": [
+      "coordinates"
+    ],
+    "kind": "web",
+    "pricing": "free",
+    "install": null,
+    "ctf_relevance": 1,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": null,
+    "sources": [
+      "agent-knowledge"
+    ]
+  },
+  {
+    "name": "Meteostat",
+    "url": "https://meteostat.net/",
+    "repo": null,
+    "description": "Historique météo horaire de stations dans le monde.",
+    "category": "maps-satellite",
+    "input_types": [
+      "coordinates"
+    ],
+    "kind": "web",
+    "pricing": "free",
+    "install": null,
+    "ctf_relevance": 2,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": "Vérifier la météo d'une photo (pluie, neige) pour la dater.",
+    "sources": [
+      "agent-knowledge"
+    ]
+  },
+  {
+    "name": "Weather Underground History",
+    "url": "https://www.wunderground.com/history",
+    "repo": null,
+    "description": "Historique météorologique par station et par date.",
+    "category": "maps-satellite",
+    "input_types": [
+      "coordinates",
+      "text"
+    ],
+    "kind": "web",
+    "pricing": "free",
+    "install": null,
+    "ctf_relevance": 2,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": null,
+    "sources": [
+      "agent-knowledge"
+    ]
+  },
+  {
+    "name": "Infoclimat",
+    "url": "https://www.infoclimat.fr/",
+    "repo": null,
+    "description": "Observations et archives météo détaillées en France.",
+    "category": "maps-satellite",
+    "input_types": [
+      "coordinates",
+      "text"
+    ],
+    "kind": "web",
+    "pricing": "free",
+    "install": null,
+    "ctf_relevance": 2,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": "Ressource française.",
+    "sources": [
+      "agent-knowledge"
+    ]
+  },
+  {
+    "name": "Time and Date",
+    "url": "https://www.timeanddate.com/",
+    "repo": null,
+    "description": "Fuseaux horaires, lever/coucher du soleil, phases de lune, historique météo.",
+    "category": "misc",
+    "input_types": [
+      "coordinates",
+      "text"
+    ],
+    "kind": "web",
+    "pricing": "free",
+    "install": null,
+    "ctf_relevance": 2,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": null,
+    "sources": [
+      "github:the-osint-toolbox/geolocation-osint",
+      "haax-cheatsheet"
+    ]
+  },
+  {
+    "name": "DNSDumpster",
+    "url": "https://dnsdumpster.com/",
+    "repo": null,
+    "description": "Cartographie DNS passive : sous-domaines, MX, hôtes, carte réseau.",
+    "category": "domain-dns",
+    "input_types": [
+      "domain"
+    ],
+    "kind": "web",
+    "pricing": "freemium",
+    "install": null,
+    "ctf_relevance": 3,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": null,
+    "sources": [
+      "agent-knowledge"
+    ]
+  },
+  {
+    "name": "crt.sh",
+    "url": "https://crt.sh/",
+    "repo": null,
+    "description": "Recherche dans les logs Certificate Transparency : sous-domaines et historique des certificats.",
+    "category": "domain-dns",
+    "input_types": [
+      "domain"
+    ],
+    "kind": "web",
+    "pricing": "free",
+    "install": null,
+    "ctf_relevance": 3,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": "Requête %.domaine.tld pour lister tous les sous-domaines certifiés.",
+    "sources": [
+      "agent-knowledge"
+    ]
+  },
+  {
+    "name": "ViewDNS.info",
+    "url": "https://viewdns.info/",
+    "repo": null,
+    "description": "Couteau suisse DNS : reverse IP, reverse whois, historique IP, ports.",
+    "category": "domain-dns",
+    "input_types": [
+      "domain",
+      "ip"
+    ],
+    "kind": "web",
+    "pricing": "freemium",
+    "install": null,
+    "ctf_relevance": 3,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": null,
+    "sources": [
+      "agent-knowledge"
+    ]
+  },
+  {
+    "name": "SecurityTrails",
+    "url": "https://securitytrails.com/",
+    "repo": null,
+    "description": "Historique DNS et whois, sous-domaines, domaines associés.",
+    "category": "domain-dns",
+    "input_types": [
+      "domain",
+      "ip"
+    ],
+    "kind": "web",
+    "pricing": "freemium",
+    "install": null,
+    "ctf_relevance": 2,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": "L'historique DNS permet de retrouver une IP d'origine derrière Cloudflare.",
+    "sources": [
+      "agent-knowledge"
+    ]
+  },
+  {
+    "name": "Whoxy",
+    "url": "https://www.whoxy.com/",
+    "repo": null,
+    "description": "Whois et reverse whois (par nom, e-mail, société) avec historique.",
+    "category": "domain-dns",
+    "input_types": [
+      "domain",
+      "email",
+      "person-name"
+    ],
+    "kind": "web",
+    "pricing": "freemium",
+    "install": null,
+    "ctf_relevance": 2,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": null,
+    "sources": [
+      "bellingcat-toolkit"
+    ]
+  },
+  {
+    "name": "DomainTools Whois",
+    "url": "https://whois.domaintools.com/",
+    "repo": null,
+    "description": "Recherche whois avec informations d'hébergement.",
+    "category": "domain-dns",
+    "input_types": [
+      "domain"
+    ],
+    "kind": "web",
+    "pricing": "freemium",
+    "install": null,
+    "ctf_relevance": 2,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": null,
+    "sources": [
+      "bellingcat-toolkit"
+    ]
+  },
+  {
+    "name": "ICANN Lookup",
+    "url": "https://lookup.icann.org/",
+    "repo": null,
+    "description": "Whois/RDAP officiel de l'ICANN pour les gTLD.",
+    "category": "domain-dns",
+    "input_types": [
+      "domain"
+    ],
+    "kind": "web",
+    "pricing": "free",
+    "install": null,
+    "ctf_relevance": 2,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": null,
+    "sources": [
+      "bellingcat-toolkit"
+    ]
+  },
+  {
+    "name": "AFNIC Whois (.fr)",
+    "url": "https://www.afnic.fr/",
+    "repo": null,
+    "description": "Registre du .fr : recherche whois des domaines français.",
+    "category": "domain-dns",
+    "input_types": [
+      "domain"
+    ],
+    "kind": "web",
+    "pricing": "free",
+    "install": null,
+    "ctf_relevance": 1,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": "Les particuliers sont anonymisés par défaut.",
+    "sources": [
+      "agent-knowledge"
+    ]
+  },
+  {
+    "name": "BuiltWith",
+    "url": "https://builtwith.com/",
+    "repo": null,
+    "description": "Technologies d'un site et relations via IDs analytics/publicité partagés.",
+    "category": "domain-dns",
+    "input_types": [
+      "domain"
+    ],
+    "kind": "web",
+    "pricing": "freemium",
+    "install": null,
+    "ctf_relevance": 2,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": "L'onglet Relationship Profile relie des sites d'un même propriétaire.",
+    "sources": [
+      "agent-knowledge"
+    ]
+  },
+  {
+    "name": "PublicWWW",
+    "url": "https://publicwww.com/",
+    "repo": null,
+    "description": "Moteur de recherche dans le code source des sites web (IDs Analytics, scripts).",
+    "category": "domain-dns",
+    "input_types": [
+      "text",
+      "domain"
+    ],
+    "kind": "web",
+    "pricing": "freemium",
+    "install": null,
+    "ctf_relevance": 2,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": null,
+    "sources": [
+      "bellingcat-toolkit"
+    ]
+  },
+  {
+    "name": "Host.io",
+    "url": "https://host.io/",
+    "repo": null,
+    "description": "Données de domaine : backlinks, redirections, domaines partageant IP ou IDs.",
+    "category": "domain-dns",
+    "input_types": [
+      "domain"
+    ],
+    "kind": "web",
+    "pricing": "freemium",
+    "install": null,
+    "ctf_relevance": 2,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": null,
+    "sources": [
+      "agent-knowledge"
+    ]
+  },
+  {
+    "name": "What CMS",
+    "url": "https://whatcms.org/",
+    "repo": null,
+    "description": "Détecte le CMS et les technologies d'un site.",
+    "category": "domain-dns",
+    "input_types": [
+      "domain",
+      "url"
+    ],
+    "kind": "web",
+    "pricing": "free",
+    "install": null,
+    "ctf_relevance": 1,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": null,
+    "sources": [
+      "bellingcat-toolkit"
+    ]
+  },
+  {
+    "name": "urlscan.io",
+    "url": "https://urlscan.io/",
+    "repo": null,
+    "description": "Scanne une URL : captures d'écran, requêtes, IP, technologies, historique des scans.",
+    "category": "domain-dns",
+    "input_types": [
+      "url",
+      "domain",
+      "ip"
+    ],
+    "kind": "web",
+    "pricing": "freemium",
+    "install": null,
+    "ctf_relevance": 3,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": "La recherche dans les scans publics existants est souvent plus riche que le scan.",
+    "sources": [
+      "bellingcat-toolkit"
+    ]
+  },
+  {
+    "name": "VirusTotal",
+    "url": "https://www.virustotal.com/",
+    "repo": null,
+    "description": "Analyse de fichiers/URL et graphe de relations (DNS passif, sous-domaines, fichiers).",
+    "category": "domain-dns",
+    "input_types": [
+      "url",
+      "domain",
+      "ip",
+      "hash"
+    ],
+    "kind": "web",
+    "pricing": "freemium",
+    "install": null,
+    "ctf_relevance": 2,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": null,
+    "sources": [
+      "agent-knowledge"
+    ]
+  },
+  {
+    "name": "Subdomain Finder (c99.nl)",
+    "url": "https://subdomainfinder.c99.nl/",
+    "repo": null,
+    "description": "Énumération de sous-domaines en ligne.",
+    "category": "domain-dns",
+    "input_types": [
+      "domain"
+    ],
+    "kind": "web",
+    "pricing": "free",
+    "install": null,
+    "ctf_relevance": 2,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": null,
+    "sources": [
+      "agent-knowledge"
+    ]
+  },
+  {
+    "name": "Netcraft Site Report",
+    "url": "https://sitereport.netcraft.com/",
+    "repo": null,
+    "description": "Historique d'hébergement, technologies et infos réseau d'un site.",
+    "category": "domain-dns",
+    "input_types": [
+      "domain",
+      "url"
+    ],
+    "kind": "web",
+    "pricing": "free",
+    "install": null,
+    "ctf_relevance": 2,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": null,
+    "sources": [
+      "agent-knowledge"
+    ]
+  },
+  {
+    "name": "Robtex",
+    "url": "https://www.robtex.com/",
+    "repo": null,
+    "description": "Relations DNS, IP, AS et domaines voisins.",
+    "category": "domain-dns",
+    "input_types": [
+      "domain",
+      "ip"
+    ],
+    "kind": "web",
+    "pricing": "free",
+    "install": null,
+    "ctf_relevance": 1,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": null,
+    "sources": [
+      "agent-knowledge"
+    ]
+  },
+  {
+    "name": "DNSlytics",
+    "url": "https://dnslytics.com/",
+    "repo": null,
+    "description": "Reverse IP, reverse analytics et reverse adsense.",
+    "category": "domain-dns",
+    "input_types": [
+      "domain",
+      "ip",
+      "text"
+    ],
+    "kind": "web",
+    "pricing": "freemium",
+    "install": null,
+    "ctf_relevance": 1,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": null,
+    "sources": [
+      "agent-knowledge"
+    ]
+  },
+  {
+    "name": "Shodan",
+    "url": "https://www.shodan.io/",
+    "repo": null,
+    "description": "Moteur de recherche d'appareils et services exposés sur Internet.",
+    "category": "ip-network",
+    "input_types": [
+      "ip",
+      "domain",
+      "text"
+    ],
+    "kind": "web",
+    "pricing": "freemium",
+    "install": null,
+    "ctf_relevance": 2,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": "Filtres utiles : org:, hostname:, http.title:, ssl.cert.subject.cn:.",
+    "sources": [
+      "bellingcat-toolkit",
+      "haax-cheatsheet"
+    ]
+  },
+  {
+    "name": "Censys Search",
+    "url": "https://search.censys.io/",
+    "repo": null,
+    "description": "Recherche d'hôtes et certificats exposés sur Internet.",
+    "category": "ip-network",
+    "input_types": [
+      "ip",
+      "domain"
+    ],
+    "kind": "web",
+    "pricing": "freemium",
+    "install": null,
+    "ctf_relevance": 2,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": null,
+    "sources": [
+      "agent-knowledge"
+    ]
+  },
+  {
+    "name": "FOFA",
+    "url": "https://en.fofa.info/",
+    "repo": null,
+    "description": "Moteur de recherche d'actifs Internet (chinois), fort sur l'Asie.",
+    "category": "ip-network",
+    "input_types": [
+      "ip",
+      "domain",
+      "text"
+    ],
+    "kind": "web",
+    "pricing": "freemium",
+    "install": null,
+    "ctf_relevance": 1,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": null,
+    "sources": [
+      "agent-knowledge"
+    ]
+  },
+  {
+    "name": "Netlas",
+    "url": "https://app.netlas.io/",
+    "repo": null,
+    "description": "Recherche d'hôtes, domaines, whois et certificats Internet.",
+    "category": "ip-network",
+    "input_types": [
+      "ip",
+      "domain"
+    ],
+    "kind": "web",
+    "pricing": "freemium",
+    "install": null,
+    "ctf_relevance": 1,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": null,
+    "sources": [
+      "agent-knowledge"
+    ]
+  },
+  {
+    "name": "ZoomEye",
+    "url": "https://www.zoomeye.ai/",
+    "repo": null,
+    "description": "Moteur de recherche d'appareils connectés (Knownsec).",
+    "category": "ip-network",
+    "input_types": [
+      "ip",
+      "text"
+    ],
+    "kind": "web",
+    "pricing": "freemium",
+    "install": null,
+    "ctf_relevance": 1,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": null,
+    "sources": [
+      "agent-knowledge"
+    ]
+  },
+  {
+    "name": "IPinfo",
+    "url": "https://ipinfo.io/",
+    "repo": null,
+    "description": "Géolocalisation, ASN, opérateur et type d'une adresse IP.",
+    "category": "ip-network",
+    "input_types": [
+      "ip"
+    ],
+    "kind": "web",
+    "pricing": "freemium",
+    "install": null,
+    "ctf_relevance": 2,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": "La géoloc IP est approximative (ville au mieux).",
+    "sources": [
+      "agent-knowledge"
+    ]
+  },
+  {
+    "name": "Hurricane Electric BGP Toolkit",
+    "url": "https://bgp.he.net/",
+    "repo": null,
+    "description": "Infos ASN, préfixes, peers et DNS d'une IP ou organisation.",
+    "category": "ip-network",
+    "input_types": [
+      "ip",
+      "company"
+    ],
+    "kind": "web",
+    "pricing": "free",
+    "install": null,
+    "ctf_relevance": 2,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": null,
+    "sources": [
+      "agent-knowledge"
+    ]
+  },
+  {
+    "name": "RIPEstat",
+    "url": "https://stat.ripe.net/",
+    "repo": null,
+    "description": "Statistiques et historique de routage/allocation d'IP (RIPE NCC).",
+    "category": "ip-network",
+    "input_types": [
+      "ip"
+    ],
+    "kind": "web",
+    "pricing": "free",
+    "install": null,
+    "ctf_relevance": 1,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": null,
+    "sources": [
+      "agent-knowledge"
+    ]
+  },
+  {
+    "name": "AbuseIPDB",
+    "url": "https://www.abuseipdb.com/",
+    "repo": null,
+    "description": "Base collaborative de signalements d'IP malveillantes.",
+    "category": "ip-network",
+    "input_types": [
+      "ip"
+    ],
+    "kind": "web",
+    "pricing": "freemium",
+    "install": null,
+    "ctf_relevance": 1,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": null,
+    "sources": [
+      "agent-knowledge"
+    ]
+  },
+  {
+    "name": "GreyNoise Visualizer",
+    "url": "https://viz.greynoise.io/",
+    "repo": null,
+    "description": "Indique si une IP scanne Internet (bruit de fond) ou est un service connu.",
+    "category": "ip-network",
+    "input_types": [
+      "ip"
+    ],
+    "kind": "web",
+    "pricing": "freemium",
+    "install": null,
+    "ctf_relevance": 1,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": null,
+    "sources": [
+      "agent-knowledge"
+    ]
+  },
+  {
+    "name": "Wayback Machine",
+    "url": "https://web.archive.org/",
+    "repo": null,
+    "description": "Archive historique du web d'Internet Archive.",
+    "category": "web-archive",
+    "input_types": [
+      "url",
+      "domain"
+    ],
+    "kind": "web",
+    "pricing": "free",
+    "install": null,
+    "ctf_relevance": 3,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": "Utiliser url/* pour lister toutes les pages archivées d'un site.",
+    "sources": [
+      "bellingcat-toolkit"
+    ]
+  },
+  {
+    "name": "Wayback CDX API",
+    "url": "https://web.archive.org/cdx/search/cdx?url=example.com/*&output=json",
+    "repo": null,
+    "description": "API listant toutes les captures d'une URL ou d'un domaine (fichiers supprimés inclus).",
+    "category": "web-archive",
+    "input_types": [
+      "url",
+      "domain"
+    ],
+    "kind": "web",
+    "pricing": "free",
+    "install": null,
+    "ctf_relevance": 3,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": "Remplacer example.com ; ajouter &filter=mimetype:application/pdf pour cibler des documents.",
+    "sources": [
+      "agent-knowledge"
+    ]
+  },
+  {
+    "name": "archive.today",
+    "url": "https://archive.ph/",
+    "repo": null,
+    "description": "Archivage à la demande de pages web (y compris réseaux sociaux).",
+    "category": "web-archive",
+    "input_types": [
+      "url"
+    ],
+    "kind": "web",
+    "pricing": "free",
+    "install": null,
+    "ctf_relevance": 3,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": "Recherche par domaine possible : archive.ph/*.domaine.com.",
+    "sources": [
+      "bellingcat-toolkit"
+    ]
+  },
+  {
+    "name": "Memento Time Travel",
+    "url": "https://timetravel.mementoweb.org/",
+    "repo": null,
+    "description": "Recherche une URL dans de nombreuses archives web à la fois.",
+    "category": "web-archive",
+    "input_types": [
+      "url"
+    ],
+    "kind": "web",
+    "pricing": "free",
+    "install": null,
+    "ctf_relevance": 2,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": null,
+    "sources": [
+      "agent-knowledge"
+    ]
+  },
+  {
+    "name": "Ghostarchive",
+    "url": "https://ghostarchive.org/",
+    "repo": null,
+    "description": "Archivage de pages web et vidéos YouTube.",
+    "category": "web-archive",
+    "input_types": [
+      "url"
+    ],
+    "kind": "web",
+    "pricing": "free",
+    "install": null,
+    "ctf_relevance": 1,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": null,
+    "sources": [
+      "agent-knowledge"
+    ]
+  },
+  {
+    "name": "Arquivo.pt",
+    "url": "https://arquivo.pt/",
+    "repo": null,
+    "description": "Archive web portugaise avec recherche plein texte.",
+    "category": "web-archive",
+    "input_types": [
+      "url",
+      "text"
+    ],
+    "kind": "web",
+    "pricing": "free",
+    "install": null,
+    "ctf_relevance": 1,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": null,
+    "sources": [
+      "agent-knowledge"
+    ]
+  },
+  {
+    "name": "Common Crawl Index",
+    "url": "https://index.commoncrawl.org/",
+    "repo": null,
+    "description": "Index des crawls Common Crawl interrogeable par URL.",
+    "category": "web-archive",
+    "input_types": [
+      "url",
+      "domain"
+    ],
+    "kind": "dataset",
+    "pricing": "free",
+    "install": null,
+    "ctf_relevance": 1,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": null,
+    "sources": [
+      "agent-knowledge"
+    ]
+  },
+  {
+    "name": "Gallica (BnF)",
+    "url": "https://gallica.bnf.fr/",
+    "repo": null,
+    "description": "Bibliothèque numérique de la BnF : presse, livres, cartes et images anciennes.",
+    "category": "web-archive",
+    "input_types": [
+      "text"
+    ],
+    "kind": "web",
+    "pricing": "free",
+    "install": null,
+    "ctf_relevance": 1,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": "Ressource française ; utile pour des challenges historiques.",
+    "sources": [
+      "agent-knowledge"
+    ]
+  },
+  {
+    "name": "Jimpl",
+    "url": "https://jimpl.com/",
+    "repo": null,
+    "description": "Visionneuse EXIF en ligne avec carte GPS et suppression des métadonnées.",
+    "category": "metadata-documents",
+    "input_types": [
+      "image"
+    ],
+    "kind": "web",
+    "pricing": "free",
+    "install": null,
+    "ctf_relevance": 3,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": null,
+    "sources": [
+      "bellingcat-toolkit"
+    ]
+  },
+  {
+    "name": "ExifTool",
+    "url": "https://exiftool.org/",
+    "repo": null,
+    "description": "Lit et écrit les métadonnées de quasi tous les formats (images, PDF, Office, vidéo).",
+    "category": "metadata-documents",
+    "input_types": [
+      "image",
+      "video",
+      "document"
+    ],
+    "kind": "cli",
+    "pricing": "free",
+    "install": "sudo apt install libimage-exiftool-perl",
+    "ctf_relevance": 3,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": "Premier réflexe sur tout fichier fourni en CTF : exiftool -a -G1 fichier.",
+    "sources": [
+      "bellingcat-toolkit"
+    ]
+  },
+  {
+    "name": "Metadata2Go",
+    "url": "https://www.metadata2go.com/",
+    "repo": null,
+    "description": "Extraction de métadonnées en ligne pour images, vidéos, audio et documents.",
+    "category": "metadata-documents",
+    "input_types": [
+      "image",
+      "video",
+      "document"
+    ],
+    "kind": "web",
+    "pricing": "free",
+    "install": null,
+    "ctf_relevance": 2,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": null,
+    "sources": [
+      "agent-knowledge"
+    ]
+  },
+  {
+    "name": "Pic2Map",
+    "url": "https://www.pic2map.com/",
+    "repo": null,
+    "description": "Affiche les EXIF et positionne la photo sur une carte.",
+    "category": "metadata-documents",
+    "input_types": [
+      "image"
+    ],
+    "kind": "web",
+    "pricing": "free",
+    "install": null,
+    "ctf_relevance": 2,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": null,
+    "sources": [
+      "agent-knowledge"
+    ]
+  },
+  {
+    "name": "Forensically",
+    "url": "https://29a.ch/photo-forensics/",
+    "repo": null,
+    "description": "Analyse forensique d'image : ELA, clone detection, bruit, loupe, métadonnées.",
+    "category": "image-forensics",
+    "input_types": [
+      "image"
+    ],
+    "kind": "web",
+    "pricing": "free",
+    "install": null,
+    "ctf_relevance": 3,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": "La loupe + amélioration de contraste aide à lire un texte flou.",
+    "sources": [
+      "bellingcat-toolkit"
+    ]
+  },
+  {
+    "name": "FotoForensics",
+    "url": "https://fotoforensics.com/",
+    "repo": null,
+    "description": "Analyse ELA et métadonnées pour détecter les retouches.",
+    "category": "image-forensics",
+    "input_types": [
+      "image"
+    ],
+    "kind": "web",
+    "pricing": "free",
+    "install": null,
+    "ctf_relevance": 2,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": null,
+    "sources": [
+      "agent-knowledge"
+    ]
+  },
+  {
+    "name": "Aperi'Solve",
+    "url": "https://www.aperisolve.com/",
+    "repo": null,
+    "description": "Plateforme d'analyse stégano : zsteg, steghide, binwalk, plans de bits, EXIF.",
+    "category": "image-forensics",
+    "input_types": [
+      "image"
+    ],
+    "kind": "web",
+    "pricing": "free",
+    "install": null,
+    "ctf_relevance": 3,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": "Outil français, incontournable pour les challenges stégano/forensics en CTF.",
+    "sources": [
+      "agent-knowledge"
+    ]
+  },
+  {
+    "name": "StegOnline",
+    "url": "https://georgeom.net/StegOnline/",
+    "repo": null,
+    "description": "Outil web d'exploration stéganographique (plans de bits, LSB, palettes).",
+    "category": "image-forensics",
+    "input_types": [
+      "image"
+    ],
+    "kind": "web",
+    "pricing": "free",
+    "install": null,
+    "ctf_relevance": 2,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": null,
+    "sources": [
+      "agent-knowledge"
+    ]
+  },
+  {
+    "name": "DeepFake-O-Meter",
+    "url": "https://zinc.cse.buffalo.edu/ubmdfl/deep-o-meter/",
+    "repo": null,
+    "description": "Plateforme académique de détection de deepfakes (image, vidéo, audio).",
+    "category": "ai-osint",
+    "input_types": [
+      "image",
+      "video"
+    ],
+    "kind": "web",
+    "pricing": "free",
+    "install": null,
+    "ctf_relevance": 1,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": null,
+    "sources": [
+      "bellingcat-toolkit"
+    ]
+  },
+  {
+    "name": "Hive AI-Generated Content Detection",
+    "url": "https://hivemoderation.com/ai-generated-content-detection",
+    "repo": null,
+    "description": "Détecte si une image/texte est généré par IA.",
+    "category": "ai-osint",
+    "input_types": [
+      "image",
+      "text"
+    ],
+    "kind": "web",
+    "pricing": "freemium",
+    "install": null,
+    "ctf_relevance": 1,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": "Fiabilité variable : un indice, pas une preuve.",
+    "sources": [
+      "agent-knowledge"
+    ]
+  },
+  {
+    "name": "AI or Not",
+    "url": "https://www.aiornot.com/",
+    "repo": null,
+    "description": "Détection d'images et d'audio générés par IA.",
+    "category": "ai-osint",
+    "input_types": [
+      "image"
+    ],
+    "kind": "web",
+    "pricing": "freemium",
+    "install": null,
+    "ctf_relevance": 1,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": null,
+    "sources": [
+      "agent-knowledge"
+    ]
+  },
+  {
+    "name": "GeoSpy",
+    "url": "https://geospy.ai/",
+    "repo": null,
+    "description": "Estimation de la localisation d'une photo par IA (Graylark).",
+    "category": "ai-osint",
+    "input_types": [
+      "image"
+    ],
+    "kind": "web",
+    "pricing": "paid",
+    "install": null,
+    "ctf_relevance": 2,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": "Accès public restreint depuis 2025 ; toujours valider visuellement.",
+    "sources": [
+      "github:the-osint-toolbox/geolocation-osint"
+    ]
+  },
+  {
+    "name": "Picarta",
+    "url": "https://picarta.ai/",
+    "repo": null,
+    "description": "Prédit le lieu de prise de vue d'une photo par IA.",
+    "category": "ai-osint",
+    "input_types": [
+      "image"
+    ],
+    "kind": "web",
+    "pricing": "freemium",
+    "install": null,
+    "ctf_relevance": 2,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": "Donne une zone de départ, rarement le point exact.",
+    "sources": [
+      "github:the-osint-toolbox/geolocation-osint"
+    ]
+  },
+  {
+    "name": "Annuaire des Entreprises",
+    "url": "https://annuaire-entreprises.data.gouv.fr/",
+    "repo": null,
+    "description": "Annuaire officiel gratuit des entreprises françaises (SIREN, dirigeants, établissements).",
+    "category": "company",
+    "input_types": [
+      "company",
+      "person-name"
+    ],
+    "kind": "web",
+    "pricing": "free",
+    "install": null,
+    "ctf_relevance": 3,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": "Ressource française officielle ; recherche par nom de dirigeant possible.",
+    "sources": [
+      "agent-knowledge"
+    ]
+  },
+  {
+    "name": "Pappers",
+    "url": "https://www.pappers.fr/",
+    "repo": null,
+    "description": "Informations légales, dirigeants, bénéficiaires effectifs, comptes et actes des entreprises françaises.",
+    "category": "company",
+    "input_types": [
+      "company",
+      "person-name"
+    ],
+    "kind": "web",
+    "pricing": "freemium",
+    "install": null,
+    "ctf_relevance": 3,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": "Ressource française ; la recherche par dirigeant et la cartographie des liens sont très utiles.",
+    "sources": [
+      "agent-knowledge"
+    ]
+  },
+  {
+    "name": "Societe.com",
+    "url": "https://www.societe.com/",
+    "repo": null,
+    "description": "Fiches entreprises françaises : dirigeants, chiffres clés, annonces légales.",
+    "category": "company",
+    "input_types": [
+      "company",
+      "person-name"
+    ],
+    "kind": "web",
+    "pricing": "freemium",
+    "install": null,
+    "ctf_relevance": 2,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": "Ressource française.",
+    "sources": [
+      "agent-knowledge"
+    ]
+  },
+  {
+    "name": "Infogreffe",
+    "url": "https://www.infogreffe.fr/",
+    "repo": null,
+    "description": "Site des greffes des tribunaux de commerce : Kbis, actes, comptes.",
+    "category": "company",
+    "input_types": [
+      "company"
+    ],
+    "kind": "web",
+    "pricing": "freemium",
+    "install": null,
+    "ctf_relevance": 2,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": "Ressource française ; documents officiels payants.",
+    "sources": [
+      "agent-knowledge"
+    ]
+  },
+  {
+    "name": "BODACC",
+    "url": "https://www.bodacc.fr/",
+    "repo": null,
+    "description": "Bulletin officiel des annonces civiles et commerciales (créations, ventes, procédures).",
+    "category": "company",
+    "input_types": [
+      "company",
+      "person-name"
+    ],
+    "kind": "web",
+    "pricing": "free",
+    "install": null,
+    "ctf_relevance": 2,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": "Ressource française.",
+    "sources": [
+      "agent-knowledge"
+    ]
+  },
+  {
+    "name": "INPI Data",
+    "url": "https://data.inpi.fr/",
+    "repo": null,
+    "description": "Registre national des entreprises, marques, brevets et dessins français.",
+    "category": "company",
+    "input_types": [
+      "company",
+      "person-name"
+    ],
+    "kind": "web",
+    "pricing": "free",
+    "install": null,
+    "ctf_relevance": 2,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": "Ressource française.",
+    "sources": [
+      "agent-knowledge"
+    ]
+  },
+  {
+    "name": "Légifrance",
+    "url": "https://www.legifrance.gouv.fr/",
+    "repo": null,
+    "description": "Textes officiels français, Journal officiel et jurisprudence.",
+    "category": "company",
+    "input_types": [
+      "text",
+      "person-name"
+    ],
+    "kind": "web",
+    "pricing": "free",
+    "install": null,
+    "ctf_relevance": 1,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": "Ressource française.",
+    "sources": [
+      "agent-knowledge"
+    ]
+  },
+  {
+    "name": "OpenCorporates",
+    "url": "https://opencorporates.com/",
+    "repo": null,
+    "description": "Plus grande base ouverte d'entreprises au monde (140+ juridictions).",
+    "category": "company",
+    "input_types": [
+      "company",
+      "person-name"
+    ],
+    "kind": "web",
+    "pricing": "freemium",
+    "install": null,
+    "ctf_relevance": 2,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": null,
+    "sources": [
+      "bellingcat-toolkit"
+    ]
+  },
+  {
+    "name": "North Data",
+    "url": "https://www.northdata.com/",
+    "repo": null,
+    "description": "Données et graphes de réseaux d'entreprises européennes.",
+    "category": "company",
+    "input_types": [
+      "company",
+      "person-name"
+    ],
+    "kind": "web",
+    "pricing": "freemium",
+    "install": null,
+    "ctf_relevance": 2,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": null,
+    "sources": [
+      "bellingcat-toolkit"
+    ]
+  },
+  {
+    "name": "Companies House",
+    "url": "https://find-and-update.company-information.service.gov.uk/",
+    "repo": null,
+    "description": "Registre officiel gratuit des entreprises britanniques, dirigeants et historique.",
+    "category": "company",
+    "input_types": [
+      "company",
+      "person-name"
+    ],
+    "kind": "web",
+    "pricing": "free",
+    "install": null,
+    "ctf_relevance": 2,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": "Les dirigeants ont souvent mois/année de naissance et adresse de correspondance.",
+    "sources": [
+      "bellingcat-toolkit"
+    ]
+  },
+  {
+    "name": "SEC EDGAR",
+    "url": "https://www.sec.gov/edgar/search/",
+    "repo": null,
+    "description": "Recherche plein texte des déclarations des sociétés cotées aux USA.",
+    "category": "company",
+    "input_types": [
+      "company",
+      "person-name",
+      "text"
+    ],
+    "kind": "web",
+    "pricing": "free",
+    "install": null,
+    "ctf_relevance": 1,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": null,
+    "sources": [
+      "bellingcat-toolkit"
+    ]
+  },
+  {
+    "name": "OCCRP Aleph",
+    "url": "https://aleph.occrp.org/",
+    "repo": null,
+    "description": "Moteur de recherche de documents, fuites et registres pour enquêteurs.",
+    "category": "company",
+    "input_types": [
+      "company",
+      "person-name"
+    ],
+    "kind": "web",
+    "pricing": "free",
+    "install": null,
+    "ctf_relevance": 1,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": null,
+    "sources": [
+      "bellingcat-toolkit"
+    ]
+  },
+  {
+    "name": "ICIJ Offshore Leaks",
+    "url": "https://offshoreleaks.icij.org/",
+    "repo": null,
+    "description": "Base des entités offshore (Panama Papers, Pandora Papers...).",
+    "category": "company",
+    "input_types": [
+      "company",
+      "person-name"
+    ],
+    "kind": "web",
+    "pricing": "free",
+    "install": null,
+    "ctf_relevance": 1,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": null,
+    "sources": [
+      "bellingcat-toolkit"
+    ]
+  },
+  {
+    "name": "OpenSanctions",
+    "url": "https://www.opensanctions.org/",
+    "repo": null,
+    "description": "Base consolidée des personnes et entités sanctionnées et PEP.",
+    "category": "company",
+    "input_types": [
+      "company",
+      "person-name"
+    ],
+    "kind": "web",
+    "pricing": "freemium",
+    "install": null,
+    "ctf_relevance": 1,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": null,
+    "sources": [
+      "bellingcat-toolkit"
+    ]
+  },
+  {
+    "name": "LittleSis",
+    "url": "https://littlesis.org/",
+    "repo": null,
+    "description": "Base des liens entre élites, entreprises et gouvernements (US).",
+    "category": "company",
+    "input_types": [
+      "company",
+      "person-name"
+    ],
+    "kind": "web",
+    "pricing": "free",
+    "install": null,
+    "ctf_relevance": 1,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": null,
+    "sources": [
+      "bellingcat-toolkit"
+    ]
+  },
+  {
+    "name": "ImportYeti",
+    "url": "https://www.importyeti.com/",
+    "repo": null,
+    "description": "Données douanières maritimes US : fournisseurs et clients d'une entreprise.",
+    "category": "company",
+    "input_types": [
+      "company"
+    ],
+    "kind": "web",
+    "pricing": "free",
+    "install": null,
+    "ctf_relevance": 1,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": null,
+    "sources": [
+      "bellingcat-toolkit"
+    ]
+  },
+  {
+    "name": "European e-Justice – Registres du commerce",
+    "url": "https://e-justice.europa.eu/489/EN/business_registers",
+    "repo": null,
+    "description": "Accès aux registres du commerce des pays de l'UE (BRIS).",
+    "category": "company",
+    "input_types": [
+      "company"
+    ],
+    "kind": "web",
+    "pricing": "free",
+    "install": null,
+    "ctf_relevance": 1,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": null,
+    "sources": [
+      "bellingcat-toolkit"
+    ]
+  },
+  {
+    "name": "Crunchbase",
+    "url": "https://www.crunchbase.com/",
+    "repo": null,
+    "description": "Base d'entreprises tech, levées de fonds et dirigeants.",
+    "category": "company",
+    "input_types": [
+      "company",
+      "person-name"
+    ],
+    "kind": "web",
+    "pricing": "freemium",
+    "install": null,
+    "ctf_relevance": 1,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": null,
+    "sources": [
+      "agent-knowledge"
+    ]
+  },
+  {
+    "name": "WIPO Global Brand Database",
+    "url": "https://branddb.wipo.int/",
+    "repo": null,
+    "description": "Recherche mondiale de marques déposées.",
+    "category": "company",
+    "input_types": [
+      "company",
+      "text",
+      "image"
+    ],
+    "kind": "web",
+    "pricing": "free",
+    "install": null,
+    "ctf_relevance": 1,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": null,
+    "sources": [
+      "agent-knowledge"
+    ]
+  },
+  {
+    "name": "Google Patents",
+    "url": "https://patents.google.com/",
+    "repo": null,
+    "description": "Recherche plein texte dans les brevets du monde entier.",
+    "category": "company",
+    "input_types": [
+      "text",
+      "person-name",
+      "company"
+    ],
+    "kind": "web",
+    "pricing": "free",
+    "install": null,
+    "ctf_relevance": 1,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": null,
+    "sources": [
+      "agent-knowledge"
+    ]
+  },
+  {
+    "name": "Blockchair",
+    "url": "https://blockchair.com/",
+    "repo": null,
+    "description": "Explorateur multi-chaînes (BTC, ETH, LTC, DOGE...) avec recherche avancée.",
+    "category": "crypto-blockchain",
+    "input_types": [
+      "crypto-address",
+      "hash"
+    ],
+    "kind": "web",
+    "pricing": "freemium",
+    "install": null,
+    "ctf_relevance": 3,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": "Un seul outil pour la plupart des chaînes rencontrées en CTF.",
+    "sources": [
+      "agent-knowledge"
+    ]
+  },
+  {
+    "name": "Blockchain.com Explorer",
+    "url": "https://www.blockchain.com/explorer",
+    "repo": null,
+    "description": "Explorateur Bitcoin/Ethereum : transactions, adresses, blocs.",
+    "category": "crypto-blockchain",
+    "input_types": [
+      "crypto-address",
+      "hash"
+    ],
+    "kind": "web",
+    "pricing": "free",
+    "install": null,
+    "ctf_relevance": 2,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": null,
+    "sources": [
+      "agent-knowledge"
+    ]
+  },
+  {
+    "name": "mempool.space",
+    "url": "https://mempool.space/",
+    "repo": null,
+    "description": "Explorateur Bitcoin open source détaillé (transactions, frais, blocs).",
+    "category": "crypto-blockchain",
+    "input_types": [
+      "crypto-address",
+      "hash"
+    ],
+    "kind": "web",
+    "pricing": "free",
+    "install": null,
+    "ctf_relevance": 2,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": null,
+    "sources": [
+      "agent-knowledge"
+    ]
+  },
+  {
+    "name": "Etherscan",
+    "url": "https://etherscan.io/",
+    "repo": null,
+    "description": "Explorateur Ethereum : transactions, contrats, tokens, labels d'adresses.",
+    "category": "crypto-blockchain",
+    "input_types": [
+      "crypto-address",
+      "hash"
+    ],
+    "kind": "web",
+    "pricing": "free",
+    "install": null,
+    "ctf_relevance": 3,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": "Le code des smart contracts vérifiés et les 'Input Data' cachent souvent des flags.",
+    "sources": [
+      "bellingcat-toolkit"
+    ]
+  },
+  {
+    "name": "BscScan",
+    "url": "https://bscscan.com/",
+    "repo": null,
+    "description": "Explorateur de la BNB Smart Chain.",
+    "category": "crypto-blockchain",
+    "input_types": [
+      "crypto-address",
+      "hash"
+    ],
+    "kind": "web",
+    "pricing": "free",
+    "install": null,
+    "ctf_relevance": 2,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": null,
+    "sources": [
+      "agent-knowledge"
+    ]
+  },
+  {
+    "name": "Solscan",
+    "url": "https://solscan.io/",
+    "repo": null,
+    "description": "Explorateur de la blockchain Solana.",
+    "category": "crypto-blockchain",
+    "input_types": [
+      "crypto-address",
+      "hash"
+    ],
+    "kind": "web",
+    "pricing": "free",
+    "install": null,
+    "ctf_relevance": 1,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": null,
+    "sources": [
+      "agent-knowledge"
+    ]
+  },
+  {
+    "name": "Tronscan",
+    "url": "https://tronscan.org/",
+    "repo": null,
+    "description": "Explorateur de la blockchain TRON (USDT-TRC20).",
+    "category": "crypto-blockchain",
+    "input_types": [
+      "crypto-address",
+      "hash"
+    ],
+    "kind": "web",
+    "pricing": "free",
+    "install": null,
+    "ctf_relevance": 1,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": null,
+    "sources": [
+      "agent-knowledge"
+    ]
+  },
+  {
+    "name": "Breadcrumbs",
+    "url": "https://www.breadcrumbs.app/",
+    "repo": null,
+    "description": "Visualisation et traçage des flux de fonds entre adresses crypto.",
+    "category": "crypto-blockchain",
+    "input_types": [
+      "crypto-address"
+    ],
+    "kind": "web",
+    "pricing": "freemium",
+    "install": null,
+    "ctf_relevance": 2,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": null,
+    "sources": [
+      "agent-knowledge"
+    ]
+  },
+  {
+    "name": "Arkham Intelligence",
+    "url": "https://intel.arkm.com/",
+    "repo": null,
+    "description": "Plateforme de désanonymisation et traçage on-chain avec labels d'entités.",
+    "category": "crypto-blockchain",
+    "input_types": [
+      "crypto-address"
+    ],
+    "kind": "web",
+    "pricing": "freemium",
+    "install": null,
+    "ctf_relevance": 2,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": null,
+    "sources": [
+      "agent-knowledge"
+    ]
+  },
+  {
+    "name": "WalletExplorer",
+    "url": "https://www.walletexplorer.com/",
+    "repo": null,
+    "description": "Regroupe les adresses Bitcoin en portefeuilles et identifie certains services.",
+    "category": "crypto-blockchain",
+    "input_types": [
+      "crypto-address"
+    ],
+    "kind": "web",
+    "pricing": "free",
+    "install": null,
+    "ctf_relevance": 2,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": null,
+    "sources": [
+      "agent-knowledge"
+    ]
+  },
+  {
+    "name": "OXT",
+    "url": "https://oxt.me/",
+    "repo": null,
+    "description": "Explorateur Bitcoin avec analyse de graphes de transactions.",
+    "category": "crypto-blockchain",
+    "input_types": [
+      "crypto-address",
+      "hash"
+    ],
+    "kind": "web",
+    "pricing": "free",
+    "install": null,
+    "ctf_relevance": 1,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": null,
+    "sources": [
+      "agent-knowledge"
+    ]
+  },
+  {
+    "name": "Chainabuse",
+    "url": "https://www.chainabuse.com/",
+    "repo": null,
+    "description": "Base de signalements d'adresses crypto frauduleuses.",
+    "category": "crypto-blockchain",
+    "input_types": [
+      "crypto-address"
+    ],
+    "kind": "web",
+    "pricing": "free",
+    "install": null,
+    "ctf_relevance": 1,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": null,
+    "sources": [
+      "agent-knowledge"
+    ]
+  },
+  {
+    "name": "ENS App",
+    "url": "https://app.ens.domains/",
+    "repo": null,
+    "description": "Résolution des noms .eth (ENS) vers adresses et profils.",
+    "category": "crypto-blockchain",
+    "input_types": [
+      "crypto-address",
+      "text"
+    ],
+    "kind": "web",
+    "pricing": "free",
+    "install": null,
+    "ctf_relevance": 2,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": "Les enregistrements texte ENS (Twitter, e-mail) sont un bon pivot.",
+    "sources": [
+      "agent-knowledge"
+    ]
+  },
+  {
+    "name": "DeBank",
+    "url": "https://debank.com/",
+    "repo": null,
+    "description": "Vue d'ensemble d'un portefeuille EVM multi-chaînes (DeFi, NFT, activité).",
+    "category": "crypto-blockchain",
+    "input_types": [
+      "crypto-address"
+    ],
+    "kind": "web",
+    "pricing": "free",
+    "install": null,
+    "ctf_relevance": 1,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": null,
+    "sources": [
+      "agent-knowledge"
+    ]
+  },
+  {
+    "name": "Flightradar24",
+    "url": "https://www.flightradar24.com/",
+    "repo": null,
+    "description": "Suivi des vols en temps réel et historique (playback).",
+    "category": "transport-aviation",
+    "input_types": [
+      "aircraft"
+    ],
+    "kind": "web",
+    "pricing": "freemium",
+    "install": null,
+    "ctf_relevance": 3,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": "Historique limité à 7 jours en gratuit.",
+    "sources": [
+      "bellingcat-toolkit"
+    ]
+  },
+  {
+    "name": "ADS-B Exchange",
+    "url": "https://globe.adsbexchange.com/",
+    "repo": null,
+    "description": "Suivi ADS-B non filtré (avions militaires et privés inclus) avec historique.",
+    "category": "transport-aviation",
+    "input_types": [
+      "aircraft"
+    ],
+    "kind": "web",
+    "pricing": "free",
+    "install": null,
+    "ctf_relevance": 3,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": "Ne masque pas les appareils bloqués ailleurs ; historique via le replay.",
+    "sources": [
+      "bellingcat-toolkit"
+    ]
+  },
+  {
+    "name": "FlightAware",
+    "url": "https://www.flightaware.com/",
+    "repo": null,
+    "description": "Suivi de vols et historique par immatriculation.",
+    "category": "transport-aviation",
+    "input_types": [
+      "aircraft"
+    ],
+    "kind": "web",
+    "pricing": "freemium",
+    "install": null,
+    "ctf_relevance": 2,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": null,
+    "sources": [
+      "bellingcat-toolkit"
+    ]
+  },
+  {
+    "name": "OpenSky Network",
+    "url": "https://opensky-network.org/",
+    "repo": null,
+    "description": "Réseau de recherche ADS-B ouvert avec données historiques.",
+    "category": "transport-aviation",
+    "input_types": [
+      "aircraft"
+    ],
+    "kind": "web",
+    "pricing": "free",
+    "install": null,
+    "ctf_relevance": 2,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": null,
+    "sources": [
+      "agent-knowledge"
+    ]
+  },
+  {
+    "name": "airplanes.live",
+    "url": "https://globe.airplanes.live/",
+    "repo": null,
+    "description": "Suivi ADS-B communautaire non filtré.",
+    "category": "transport-aviation",
+    "input_types": [
+      "aircraft"
+    ],
+    "kind": "web",
+    "pricing": "free",
+    "install": null,
+    "ctf_relevance": 1,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": null,
+    "sources": [
+      "agent-knowledge"
+    ]
+  },
+  {
+    "name": "Planespotters.net",
+    "url": "https://www.planespotters.net/",
+    "repo": null,
+    "description": "Base de photos et historique des appareils par immatriculation et compagnie.",
+    "category": "transport-aviation",
+    "input_types": [
+      "aircraft",
+      "image"
+    ],
+    "kind": "web",
+    "pricing": "free",
+    "install": null,
+    "ctf_relevance": 3,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": "Identifier un avion via l'immatriculation lisible sur la photo.",
+    "sources": [
+      "agent-knowledge"
+    ]
+  },
+  {
+    "name": "JetPhotos",
+    "url": "https://www.jetphotos.com/",
+    "repo": null,
+    "description": "Banque de photos d'avions indexée par immatriculation, aéroport et date.",
+    "category": "transport-aviation",
+    "input_types": [
+      "aircraft",
+      "image"
+    ],
+    "kind": "web",
+    "pricing": "free",
+    "install": null,
+    "ctf_relevance": 2,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": null,
+    "sources": [
+      "agent-knowledge"
+    ]
+  },
+  {
+    "name": "Airfleets",
+    "url": "https://www.airfleets.net/",
+    "repo": null,
+    "description": "Historique des flottes et des appareils (numéro de série, livrées).",
+    "category": "transport-aviation",
+    "input_types": [
+      "aircraft"
+    ],
+    "kind": "web",
+    "pricing": "freemium",
+    "install": null,
+    "ctf_relevance": 1,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": null,
+    "sources": [
+      "agent-knowledge"
+    ]
+  },
+  {
+    "name": "FAA Aircraft Registry",
+    "url": "https://registry.faa.gov/aircraftinquiry/",
+    "repo": null,
+    "description": "Registre officiel des aéronefs immatriculés N- (USA) et propriétaires.",
+    "category": "transport-aviation",
+    "input_types": [
+      "aircraft"
+    ],
+    "kind": "web",
+    "pricing": "free",
+    "install": null,
+    "ctf_relevance": 2,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": null,
+    "sources": [
+      "agent-knowledge",
+      "haax-cheatsheet"
+    ]
+  },
+  {
+    "name": "Registre français d'immatriculation des aéronefs (DGAC)",
+    "url": "https://immat.aviation-civile.gouv.fr/immat/servlet/aeronef_liste.html",
+    "repo": null,
+    "description": "Registre officiel des aéronefs F- en France.",
+    "category": "transport-aviation",
+    "input_types": [
+      "aircraft"
+    ],
+    "kind": "web",
+    "pricing": "free",
+    "install": null,
+    "ctf_relevance": 1,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": "Ressource française.",
+    "sources": [
+      "agent-knowledge"
+    ]
+  },
+  {
+    "name": "RadarBox",
+    "url": "https://www.radarbox.com/",
+    "repo": null,
+    "description": "Suivi des vols en temps réel.",
+    "category": "transport-aviation",
+    "input_types": [
+      "aircraft"
+    ],
+    "kind": "web",
+    "pricing": "freemium",
+    "install": null,
+    "ctf_relevance": 1,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": null,
+    "sources": [
+      "agent-knowledge"
+    ]
+  },
+  {
+    "name": "LiveATC",
+    "url": "https://www.liveatc.net/",
+    "repo": null,
+    "description": "Écoute et archives des communications contrôle aérien.",
+    "category": "transport-aviation",
+    "input_types": [
+      "aircraft"
+    ],
+    "kind": "web",
+    "pricing": "free",
+    "install": null,
+    "ctf_relevance": 1,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": null,
+    "sources": [
+      "agent-knowledge"
+    ]
+  },
+  {
+    "name": "OurAirports",
+    "url": "https://ourairports.com/",
+    "repo": null,
+    "description": "Base ouverte des aéroports et aérodromes du monde.",
+    "category": "transport-aviation",
+    "input_types": [
+      "text",
+      "coordinates"
+    ],
+    "kind": "web",
+    "pricing": "free",
+    "install": null,
+    "ctf_relevance": 1,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": null,
+    "sources": [
+      "agent-knowledge"
+    ]
+  },
+  {
+    "name": "MarineTraffic",
+    "url": "https://www.marinetraffic.com/",
+    "repo": null,
+    "description": "Suivi AIS des navires en temps réel, photos et infos des bâtiments.",
+    "category": "transport-maritime",
+    "input_types": [
+      "vessel"
+    ],
+    "kind": "web",
+    "pricing": "freemium",
+    "install": null,
+    "ctf_relevance": 3,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": "Historique limité en gratuit.",
+    "sources": [
+      "bellingcat-toolkit"
+    ]
+  },
+  {
+    "name": "VesselFinder",
+    "url": "https://www.vesselfinder.com/",
+    "repo": null,
+    "description": "Suivi AIS des navires et base de données (IMO, MMSI).",
+    "category": "transport-maritime",
+    "input_types": [
+      "vessel"
+    ],
+    "kind": "web",
+    "pricing": "freemium",
+    "install": null,
+    "ctf_relevance": 3,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": null,
+    "sources": [
+      "bellingcat-toolkit"
+    ]
+  },
+  {
+    "name": "MyShipTracking",
+    "url": "https://www.myshiptracking.com/",
+    "repo": null,
+    "description": "Suivi gratuit des navires et ports.",
+    "category": "transport-maritime",
+    "input_types": [
+      "vessel"
+    ],
+    "kind": "web",
+    "pricing": "free",
+    "install": null,
+    "ctf_relevance": 2,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": null,
+    "sources": [
+      "agent-knowledge"
+    ]
+  },
+  {
+    "name": "ShipSpotting",
+    "url": "https://www.shipspotting.com/",
+    "repo": null,
+    "description": "Banque de photos de navires indexée par nom, IMO et lieu.",
+    "category": "transport-maritime",
+    "input_types": [
+      "vessel",
+      "image"
+    ],
+    "kind": "web",
+    "pricing": "free",
+    "install": null,
+    "ctf_relevance": 2,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": null,
+    "sources": [
+      "agent-knowledge"
+    ]
+  },
+  {
+    "name": "CruiseMapper",
+    "url": "https://www.cruisemapper.com/",
+    "repo": null,
+    "description": "Positions, itinéraires et plans des navires de croisière.",
+    "category": "transport-maritime",
+    "input_types": [
+      "vessel"
+    ],
+    "kind": "web",
+    "pricing": "free",
+    "install": null,
+    "ctf_relevance": 2,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": "Les photos prises en croisière se datent via l'itinéraire du navire.",
+    "sources": [
+      "agent-knowledge"
+    ]
+  },
+  {
+    "name": "Equasis",
+    "url": "https://www.equasis.org/",
+    "repo": null,
+    "description": "Base officielle de sécurité maritime : propriétaires, gestionnaires, inspections.",
+    "category": "transport-maritime",
+    "input_types": [
+      "vessel",
+      "company"
+    ],
+    "kind": "web",
+    "pricing": "free",
+    "install": null,
+    "ctf_relevance": 1,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": "Inscription gratuite requise.",
+    "sources": [
+      "bellingcat-toolkit"
+    ]
+  },
+  {
+    "name": "Global Fishing Watch",
+    "url": "https://globalfishingwatch.org/map",
+    "repo": null,
+    "description": "Carte de l'activité de pêche et des navires (AIS + satellite).",
+    "category": "transport-maritime",
+    "input_types": [
+      "vessel",
+      "coordinates"
+    ],
+    "kind": "web",
+    "pricing": "free",
+    "install": null,
+    "ctf_relevance": 1,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": null,
+    "sources": [
+      "bellingcat-toolkit"
+    ]
+  },
+  {
+    "name": "BalticShipping",
+    "url": "https://www.balticshipping.com/",
+    "repo": null,
+    "description": "Base de données de navires (historique de noms, propriétaires).",
+    "category": "transport-maritime",
+    "input_types": [
+      "vessel"
+    ],
+    "kind": "web",
+    "pricing": "free",
+    "install": null,
+    "ctf_relevance": 1,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": null,
+    "sources": [
+      "agent-knowledge"
+    ]
+  },
+  {
+    "name": "PlatesMania",
+    "url": "https://platesmania.com/",
+    "repo": null,
+    "description": "Base de photos de véhicules indexées par plaque, par pays.",
+    "category": "transport-vehicles",
+    "input_types": [
+      "plate",
+      "image"
+    ],
+    "kind": "web",
+    "pricing": "free",
+    "install": null,
+    "ctf_relevance": 3,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": "Chercher une plaque partielle peut donner une photo du véhicule et sa ville.",
+    "sources": [
+      "agent-knowledge"
+    ]
+  },
+  {
+    "name": "World License Plates",
+    "url": "http://www.worldlicenseplates.com/",
+    "repo": null,
+    "description": "Catalogue des modèles de plaques d'immatriculation actuels et anciens par pays.",
+    "category": "transport-vehicles",
+    "input_types": [
+      "plate",
+      "image"
+    ],
+    "kind": "guide",
+    "pricing": "free",
+    "install": null,
+    "ctf_relevance": 2,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": null,
+    "sources": [
+      "sans:geolocation-resources-blog",
+      "haax-cheatsheet"
+    ]
+  },
+  {
+    "name": "CarNet.ai",
+    "url": "https://carnet.ai/",
+    "repo": null,
+    "description": "Identifie marque, modèle et génération d'une voiture à partir d'une photo.",
+    "category": "transport-vehicles",
+    "input_types": [
+      "image"
+    ],
+    "kind": "web",
+    "pricing": "free",
+    "install": null,
+    "ctf_relevance": 2,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": null,
+    "sources": [
+      "sans:geolocation-resources-blog"
+    ]
+  },
+  {
+    "name": "NHTSA VIN Decoder",
+    "url": "https://vpic.nhtsa.dot.gov/decoder/",
+    "repo": null,
+    "description": "Décode un numéro VIN (constructeur, modèle, année, usine).",
+    "category": "transport-vehicles",
+    "input_types": [
+      "text"
+    ],
+    "kind": "web",
+    "pricing": "free",
+    "install": null,
+    "ctf_relevance": 1,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": null,
+    "sources": [
+      "agent-knowledge"
+    ]
+  },
+  {
+    "name": "Poctra",
+    "url": "https://poctra.com/",
+    "repo": null,
+    "description": "Archive de véhicules accidentés/vendus aux enchères avec photos (VIN).",
+    "category": "transport-vehicles",
+    "input_types": [
+      "text",
+      "plate"
+    ],
+    "kind": "web",
+    "pricing": "free",
+    "install": null,
+    "ctf_relevance": 1,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": null,
+    "sources": [
+      "sans:geolocation-resources-blog"
+    ]
+  },
+  {
+    "name": "Chronotrains",
+    "url": "https://www.chronotrains.com/",
+    "repo": null,
+    "description": "Carte des destinations atteignables en train en X heures en Europe.",
+    "category": "transport-vehicles",
+    "input_types": [
+      "coordinates"
+    ],
+    "kind": "web",
+    "pricing": "free",
+    "install": null,
+    "ctf_relevance": 1,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": null,
+    "sources": [
+      "bellingcat-toolkit"
+    ]
+  },
+  {
+    "name": "WiGLE",
+    "url": "https://wigle.net/",
+    "repo": null,
+    "description": "Base mondiale de réseaux Wi-Fi, Bluetooth et cellulaires géolocalisés.",
+    "category": "wifi-bssid",
+    "input_types": [
+      "wifi"
+    ],
+    "kind": "web",
+    "pricing": "free",
+    "install": null,
+    "ctf_relevance": 3,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": "Classique CTF : SSID/BSSID vers position. Compte gratuit requis pour la recherche avancée.",
+    "sources": [
+      "agent-knowledge"
+    ]
+  },
+  {
+    "name": "OpenCelliD",
+    "url": "https://opencellid.org/",
+    "repo": null,
+    "description": "Base ouverte de positions d'antennes cellulaires (MCC/MNC/LAC/CID).",
+    "category": "wifi-bssid",
+    "input_types": [
+      "text"
+    ],
+    "kind": "web",
+    "pricing": "free",
+    "install": null,
+    "ctf_relevance": 2,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": null,
+    "sources": [
+      "agent-knowledge"
+    ]
+  },
+  {
+    "name": "CellMapper",
+    "url": "https://www.cellmapper.net/",
+    "repo": null,
+    "description": "Carte participative des antennes et de la couverture mobile.",
+    "category": "wifi-bssid",
+    "input_types": [
+      "coordinates",
+      "text"
+    ],
+    "kind": "web",
+    "pricing": "free",
+    "install": null,
+    "ctf_relevance": 2,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": null,
+    "sources": [
+      "agent-knowledge"
+    ]
+  },
+  {
+    "name": "Mon Réseau Mobile (Arcep)",
+    "url": "https://monreseaumobile.arcep.fr/",
+    "repo": null,
+    "description": "Carte officielle des antennes et de la couverture mobile en France.",
+    "category": "wifi-bssid",
+    "input_types": [
+      "coordinates"
+    ],
+    "kind": "web",
+    "pricing": "free",
+    "install": null,
+    "ctf_relevance": 1,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": "Ressource française.",
+    "sources": [
+      "agent-knowledge"
+    ]
+  },
+  {
+    "name": "Have I Been Pwned",
+    "url": "https://haveibeenpwned.com/",
+    "repo": null,
+    "description": "Indique dans quelles fuites de données une adresse e-mail apparaît.",
+    "category": "leaks-breaches",
+    "input_types": [
+      "email",
+      "phone"
+    ],
+    "kind": "web",
+    "pricing": "free",
+    "install": null,
+    "ctf_relevance": 2,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": "La liste des fuites donne des pistes de services utilisés par la cible.",
+    "sources": [
+      "bellingcat-toolkit"
+    ]
+  },
+  {
+    "name": "Intelligence X",
+    "url": "https://intelx.io/",
+    "repo": null,
+    "description": "Moteur de recherche d'archives : pastes, darknet, fuites, documents historiques.",
+    "category": "leaks-breaches",
+    "input_types": [
+      "email",
+      "domain",
+      "ip",
+      "url",
+      "crypto-address"
+    ],
+    "kind": "web",
+    "pricing": "freemium",
+    "install": null,
+    "ctf_relevance": 2,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": "Usage éthique et légal uniquement.",
+    "sources": [
+      "bellingcat-toolkit"
+    ]
+  },
+  {
+    "name": "Google Advanced Search / Dorks",
+    "url": "https://www.google.com/advanced_search",
+    "repo": null,
+    "description": "Recherche avancée Google avec opérateurs site:, filetype:, intitle:, inurl:, before:/after:.",
+    "category": "search-engines",
+    "input_types": [
+      "text",
+      "domain"
+    ],
+    "kind": "web",
+    "pricing": "free",
+    "install": null,
+    "ctf_relevance": 3,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": "Base de tout challenge OSINT ; combiner guillemets et site:.",
+    "sources": [
+      "agent-knowledge"
+    ]
+  },
+  {
+    "name": "Google Hacking Database (Exploit-DB)",
+    "url": "https://www.exploit-db.com/google-hacking-database",
+    "repo": null,
+    "description": "Catalogue de Google dorks classés par catégorie.",
+    "category": "search-engines",
+    "input_types": [
+      "text"
+    ],
+    "kind": "guide",
+    "pricing": "free",
+    "install": null,
+    "ctf_relevance": 2,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": null,
+    "sources": [
+      "agent-knowledge"
+    ]
+  },
+  {
+    "name": "DorkSearch",
+    "url": "https://dorksearch.com/",
+    "repo": null,
+    "description": "Générateur et bibliothèque de Google dorks.",
+    "category": "search-engines",
+    "input_types": [
+      "text",
+      "domain"
+    ],
+    "kind": "web",
+    "pricing": "freemium",
+    "install": null,
+    "ctf_relevance": 2,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": null,
+    "sources": [
+      "agent-knowledge"
+    ]
+  },
+  {
+    "name": "Bing",
+    "url": "https://www.bing.com/",
+    "repo": null,
+    "description": "Moteur Microsoft, index différent de Google, opérateurs ip: et feed:.",
+    "category": "search-engines",
+    "input_types": [
+      "text",
+      "ip"
+    ],
+    "kind": "web",
+    "pricing": "free",
+    "install": null,
+    "ctf_relevance": 2,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": "L'opérateur ip: liste les sites hébergés sur une IP.",
+    "sources": [
+      "agent-knowledge"
+    ]
+  },
+  {
+    "name": "Yandex Search",
+    "url": "https://yandex.com/",
+    "repo": null,
+    "description": "Moteur russe, utile pour le contenu russophone et les recherches exactes.",
+    "category": "search-engines",
+    "input_types": [
+      "text"
+    ],
+    "kind": "web",
+    "pricing": "free",
+    "install": null,
+    "ctf_relevance": 2,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": null,
+    "sources": [
+      "agent-knowledge"
+    ]
+  },
+  {
+    "name": "Baidu",
+    "url": "https://www.baidu.com/",
+    "repo": null,
+    "description": "Moteur de recherche chinois.",
+    "category": "search-engines",
+    "input_types": [
+      "text"
+    ],
+    "kind": "web",
+    "pricing": "free",
+    "install": null,
+    "ctf_relevance": 1,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": null,
+    "sources": [
+      "agent-knowledge"
+    ]
+  },
+  {
+    "name": "DuckDuckGo",
+    "url": "https://duckduckgo.com/",
+    "repo": null,
+    "description": "Moteur respectueux de la vie privée avec bangs (!g, !w, !gh).",
+    "category": "search-engines",
+    "input_types": [
+      "text"
+    ],
+    "kind": "web",
+    "pricing": "free",
+    "install": null,
+    "ctf_relevance": 1,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": null,
+    "sources": [
+      "agent-knowledge"
+    ]
+  },
+  {
+    "name": "Carrot2",
+    "url": "https://search.carrot2.org/",
+    "repo": null,
+    "description": "Méta-moteur qui regroupe les résultats en clusters thématiques.",
+    "category": "search-engines",
+    "input_types": [
+      "text"
+    ],
+    "kind": "web",
+    "pricing": "free",
+    "install": null,
+    "ctf_relevance": 1,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": null,
+    "sources": [
+      "agent-knowledge"
+    ]
+  },
+  {
+    "name": "Search Engine Colossus",
+    "url": "https://www.searchenginecolossus.com/",
+    "repo": null,
+    "description": "Annuaire des moteurs de recherche nationaux du monde entier.",
+    "category": "search-engines",
+    "input_types": [
+      "text"
+    ],
+    "kind": "guide",
+    "pricing": "free",
+    "install": null,
+    "ctf_relevance": 1,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": "Penser aux moteurs locaux du pays de la cible.",
+    "sources": [
+      "agent-knowledge",
+      "tracelabs:tofm"
+    ]
+  },
+  {
+    "name": "GitHub Code Search",
+    "url": "https://github.com/search",
+    "repo": null,
+    "description": "Recherche dans le code, commits, issues et utilisateurs GitHub.",
+    "category": "code-git",
+    "input_types": [
+      "username",
+      "email",
+      "text"
+    ],
+    "kind": "web",
+    "pricing": "free",
+    "install": null,
+    "ctf_relevance": 3,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": "Ajouter .patch à l'URL d'un commit révèle l'e-mail de l'auteur.",
+    "sources": [
+      "agent-knowledge"
+    ]
+  },
+  {
+    "name": "grep.app",
+    "url": "https://grep.app/",
+    "repo": null,
+    "description": "Recherche rapide par regex dans le code de millions de dépôts GitHub.",
+    "category": "code-git",
+    "input_types": [
+      "text"
+    ],
+    "kind": "web",
+    "pricing": "free",
+    "install": null,
+    "ctf_relevance": 2,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": null,
+    "sources": [
+      "bellingcat-toolkit"
+    ]
+  },
+  {
+    "name": "searchcode",
+    "url": "https://searchcode.com/",
+    "repo": null,
+    "description": "Moteur de recherche de code source multi-plateformes.",
+    "category": "code-git",
+    "input_types": [
+      "text"
+    ],
+    "kind": "web",
+    "pricing": "free",
+    "install": null,
+    "ctf_relevance": 1,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": null,
+    "sources": [
+      "agent-knowledge"
+    ]
+  },
+  {
+    "name": "Ahmia",
+    "url": "https://ahmia.fi/",
+    "repo": null,
+    "description": "Moteur de recherche de services onion Tor (filtre les contenus abusifs).",
+    "category": "darkweb",
+    "input_types": [
+      "text"
+    ],
+    "kind": "web",
+    "pricing": "free",
+    "install": null,
+    "ctf_relevance": 2,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": null,
+    "sources": [
+      "agent-knowledge"
+    ]
+  },
+  {
+    "name": "Tor Browser",
+    "url": "https://www.torproject.org/download/",
+    "repo": null,
+    "description": "Navigateur pour accéder aux services .onion de façon anonyme.",
+    "category": "darkweb",
+    "input_types": [
+      "url"
+    ],
+    "kind": "toolkit",
+    "pricing": "free",
+    "install": null,
+    "ctf_relevance": 1,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": "Application desktop.",
+    "sources": [
+      "agent-knowledge"
+    ]
+  },
+  {
+    "name": "InVID-WeVerify Verification Plugin",
+    "url": "https://www.invid-project.eu/tools-and-services/invid-verification-plugin/",
+    "repo": null,
+    "description": "Extension de vérification vidéo/image : keyframes, recherche inversée, métadonnées, loupe, forensique.",
+    "category": "video",
+    "input_types": [
+      "video",
+      "image",
+      "url"
+    ],
+    "kind": "extension",
+    "pricing": "free",
+    "install": null,
+    "ctf_relevance": 3,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": "Extraire les keyframes puis les lancer en recherche inversée : réflexe vidéo n°1.",
+    "sources": [
+      "sans:geolocation-resources-blog",
+      "bellingcat-toolkit"
+    ]
+  },
+  {
+    "name": "Watch Frame by Frame",
+    "url": "http://www.watchframebyframe.com/",
+    "repo": null,
+    "description": "Lecture image par image de vidéos YouTube et Vimeo.",
+    "category": "video",
+    "input_types": [
+      "url"
+    ],
+    "kind": "web",
+    "pricing": "free",
+    "install": null,
+    "ctf_relevance": 2,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": null,
+    "sources": [
+      "agent-knowledge"
+    ]
+  },
+  {
+    "name": "yt-dlp",
+    "url": "https://github.com/yt-dlp/yt-dlp",
+    "repo": "yt-dlp/yt-dlp",
+    "description": "Télécharge vidéos et métadonnées depuis YouTube et des milliers de sites.",
+    "category": "video",
+    "input_types": [
+      "url"
+    ],
+    "kind": "cli",
+    "pricing": "free",
+    "install": "pipx install yt-dlp",
+    "ctf_relevance": 3,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": "--write-info-json donne toutes les métadonnées (date d'upload, description, chapitres).",
+    "sources": [
+      "agent-knowledge"
+    ]
+  },
+  {
+    "name": "FFmpeg",
+    "url": "https://ffmpeg.org/",
+    "repo": null,
+    "description": "Couteau suisse audio/vidéo : extraction d'images, métadonnées, conversion.",
+    "category": "video",
+    "input_types": [
+      "video"
+    ],
+    "kind": "cli",
+    "pricing": "free",
+    "install": "sudo apt install ffmpeg",
+    "ctf_relevance": 2,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": "ffmpeg -i v.mp4 -vf fps=1 out%03d.png pour extraire 1 image/seconde.",
+    "sources": [
+      "agent-knowledge"
+    ]
+  },
+  {
+    "name": "cobalt",
+    "url": "https://cobalt.tools/",
+    "repo": null,
+    "description": "Téléchargeur web sans pub de vidéos/audio (YouTube, TikTok, X, Instagram...).",
+    "category": "video",
+    "input_types": [
+      "url"
+    ],
+    "kind": "web",
+    "pricing": "free",
+    "install": null,
+    "ctf_relevance": 2,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": null,
+    "sources": [
+      "agent-knowledge"
+    ]
+  },
+  {
+    "name": "Twitter Video Downloader",
+    "url": "https://twittervideodownloader.com/",
+    "repo": null,
+    "description": "Télécharge les vidéos publiées sur X/Twitter.",
+    "category": "video",
+    "input_types": [
+      "url"
+    ],
+    "kind": "web",
+    "pricing": "free",
+    "install": null,
+    "ctf_relevance": 1,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": null,
+    "sources": [
+      "bellingcat-toolkit"
+    ]
+  },
+  {
+    "name": "Shazam",
+    "url": "https://www.shazam.com/",
+    "repo": null,
+    "description": "Identifie une musique à partir d'un extrait audio.",
+    "category": "video",
+    "input_types": [
+      "video"
+    ],
+    "kind": "web",
+    "pricing": "free",
+    "install": null,
+    "ctf_relevance": 1,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": "Une musique de fond peut aider à dater ou situer une vidéo.",
+    "sources": [
+      "agent-knowledge"
+    ]
+  },
+  {
+    "name": "RevEye Reverse Image Search",
+    "url": "https://chromewebstore.google.com/detail/reveye-reverse-image-sear/keaaclcjhehbbapnphnmpiklalfhelgf",
+    "repo": null,
+    "description": "Extension : clic droit sur une image pour lancer Google, Bing, Yandex, TinEye en même temps.",
+    "category": "browser-extension",
+    "input_types": [
+      "image"
+    ],
+    "kind": "extension",
+    "pricing": "free",
+    "install": null,
+    "ctf_relevance": 3,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": null,
+    "sources": [
+      "agent-knowledge"
+    ]
+  },
+  {
+    "name": "Search by Image",
+    "url": "https://github.com/dessant/search-by-image",
+    "repo": "dessant/search-by-image",
+    "description": "Extension de recherche inversée sur 30+ moteurs, avec sélection de zone.",
+    "category": "browser-extension",
+    "input_types": [
+      "image"
+    ],
+    "kind": "extension",
+    "pricing": "free",
+    "install": null,
+    "ctf_relevance": 3,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": "Permet de rechercher une zone recadrée d'une image ou d'une vidéo.",
+    "sources": [
+      "bellingcat-toolkit"
+    ]
+  },
+  {
+    "name": "Wayback Machine (extension)",
+    "url": "https://chromewebstore.google.com/detail/wayback-machine/fpnmgdkabkmnadcjpehmlllkndpkmiak",
+    "repo": null,
+    "description": "Extension officielle d'Internet Archive : archiver et voir les versions passées d'une page.",
+    "category": "browser-extension",
+    "input_types": [
+      "url"
+    ],
+    "kind": "extension",
+    "pricing": "free",
+    "install": null,
+    "ctf_relevance": 2,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": null,
+    "sources": [
+      "agent-knowledge"
+    ]
+  },
+  {
+    "name": "Instant Data Scraper",
+    "url": "https://chromewebstore.google.com/detail/instant-data-scraper/ofaokhiedipichpaobibbnahnkdoiiah",
+    "repo": null,
+    "description": "Extension d'extraction de tableaux/listes d'une page en CSV sans code.",
+    "category": "browser-extension",
+    "input_types": [
+      "url"
+    ],
+    "kind": "extension",
+    "pricing": "free",
+    "install": null,
+    "ctf_relevance": 1,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": null,
+    "sources": [
+      "agent-knowledge"
+    ]
+  },
+  {
+    "name": "Wappalyzer",
+    "url": "https://www.wappalyzer.com/",
+    "repo": null,
+    "description": "Extension identifiant les technologies d'un site (CMS, frameworks, analytics).",
+    "category": "browser-extension",
+    "input_types": [
+      "url",
+      "domain"
+    ],
+    "kind": "extension",
+    "pricing": "freemium",
+    "install": null,
+    "ctf_relevance": 2,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": null,
+    "sources": [
+      "agent-knowledge"
+    ]
+  },
+  {
+    "name": "xIFr",
+    "url": "https://addons.mozilla.org/firefox/addon/xif/",
+    "repo": null,
+    "description": "Extension Firefox affichant les métadonnées EXIF/IPTC/XMP d'une image du web.",
+    "category": "browser-extension",
+    "input_types": [
+      "image"
+    ],
+    "kind": "extension",
+    "pricing": "free",
+    "install": null,
+    "ctf_relevance": 2,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": "Attention : la plupart des réseaux sociaux suppriment les EXIF.",
+    "sources": [
+      "bellingcat-toolkit"
+    ]
+  },
+  {
+    "name": "MapSwitcher",
+    "url": "https://chromewebstore.google.com/detail/map-switcher/fanpjcbgdinjeknjikpfnldfpnnpkelb",
+    "repo": null,
+    "description": "Extension pour basculer d'un service de carte à un autre au même endroit.",
+    "category": "browser-extension",
+    "input_types": [
+      "coordinates"
+    ],
+    "kind": "extension",
+    "pricing": "free",
+    "install": null,
+    "ctf_relevance": 2,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": "Gain de temps énorme pour croiser Google/Bing/Yandex/OSM.",
+    "sources": [
+      "bellingcat-toolkit"
+    ]
+  },
+  {
+    "name": "Forensic OSINT",
+    "url": "https://www.forensicosint.com/",
+    "repo": null,
+    "description": "Extension de capture de preuves web (pages, posts) avec horodatage et hash.",
+    "category": "browser-extension",
+    "input_types": [
+      "url"
+    ],
+    "kind": "extension",
+    "pricing": "freemium",
+    "install": null,
+    "ctf_relevance": 1,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": null,
+    "sources": [
+      "agent-knowledge"
+    ]
+  },
+  {
+    "name": "Mitaka",
+    "url": "https://github.com/ninoseki/mitaka",
+    "repo": "ninoseki/mitaka",
+    "description": "Extension pour rechercher un IOC (IP, domaine, hash) sélectionné sur des dizaines de services.",
+    "category": "browser-extension",
+    "input_types": [
+      "ip",
+      "domain",
+      "hash",
+      "url",
+      "email"
+    ],
+    "kind": "extension",
+    "pricing": "free",
+    "install": null,
+    "ctf_relevance": 2,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": null,
+    "sources": [
+      "agent-knowledge"
+    ]
+  },
+  {
+    "name": "SingleFile",
+    "url": "https://github.com/gildas-lormeau/SingleFile",
+    "repo": "gildas-lormeau/SingleFile",
+    "description": "Extension qui sauvegarde une page web complète dans un seul fichier HTML.",
+    "category": "browser-extension",
+    "input_types": [
+      "url"
+    ],
+    "kind": "extension",
+    "pricing": "free",
+    "install": null,
+    "ctf_relevance": 1,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": "Développé par un Français ; idéal pour garder des preuves.",
+    "sources": [
+      "agent-knowledge"
+    ]
+  },
+  {
+    "name": "Firefox Multi-Account Containers",
+    "url": "https://addons.mozilla.org/firefox/addon/multi-account-containers/",
+    "repo": null,
+    "description": "Isole plusieurs identités (sock puppets) dans des onglets séparés.",
+    "category": "browser-extension",
+    "input_types": [
+      "any"
+    ],
+    "kind": "extension",
+    "pricing": "free",
+    "install": null,
+    "ctf_relevance": 1,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": null,
+    "sources": [
+      "agent-knowledge"
+    ]
+  },
+  {
+    "name": "Zeeschuimer",
+    "url": "https://github.com/digitalmethodsinitiative/zeeschuimer",
+    "repo": "digitalmethodsinitiative/zeeschuimer",
+    "description": "Extension Firefox capturant les données des réseaux sociaux (TikTok, Instagram, X) pendant la navigation.",
+    "category": "browser-extension",
+    "input_types": [
+      "social-account"
+    ],
+    "kind": "extension",
+    "pricing": "free",
+    "install": null,
+    "ctf_relevance": 1,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": null,
+    "sources": [
+      "bellingcat-toolkit"
+    ]
+  },
+  {
+    "name": "Reveddit Real-Time",
+    "url": "https://www.reveddit.com/add-ons/",
+    "repo": null,
+    "description": "Extension Reveddit notifiant la suppression de vos posts/commentaires Reddit.",
+    "category": "browser-extension",
+    "input_types": [
+      "username"
+    ],
+    "kind": "extension",
+    "pricing": "free",
+    "install": null,
+    "ctf_relevance": 1,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": null,
+    "sources": [
+      "osintme:reddit-osint-tools"
+    ]
+  },
+  {
+    "name": "OSINT Framework",
+    "url": "https://osintframework.com/",
+    "repo": null,
+    "description": "Arborescence interactive de centaines d'outils OSINT classés par type de donnée.",
+    "category": "framework-toolkit",
+    "input_types": [
+      "any"
+    ],
+    "kind": "toolkit",
+    "pricing": "free",
+    "install": null,
+    "ctf_relevance": 3,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": "Point d'entrée classique ; certains liens sont morts.",
+    "sources": [
+      "agent-knowledge"
+    ]
+  },
+  {
+    "name": "Bellingcat Online Investigations Toolkit",
+    "url": "https://bellingcat.gitbook.io/toolkit",
+    "repo": null,
+    "description": "Boîte à outils de Bellingcat : 200+ outils documentés avec fiches d'usage.",
+    "category": "framework-toolkit",
+    "input_types": [
+      "any"
+    ],
+    "kind": "toolkit",
+    "pricing": "free",
+    "install": null,
+    "ctf_relevance": 3,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": "Fiches détaillées (limites, coût, niveau) par outil.",
+    "sources": [
+      "bellingcat-toolkit"
+    ]
+  },
+  {
+    "name": "IntelTechniques Tools",
+    "url": "https://inteltechniques.com/tools/",
+    "repo": null,
+    "description": "Outils de recherche de Michael Bazzell (version hors-ligne liée au livre).",
+    "category": "framework-toolkit",
+    "input_types": [
+      "any"
+    ],
+    "kind": "toolkit",
+    "pricing": "freemium",
+    "install": null,
+    "ctf_relevance": 2,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": "Les formulaires en ligne ont été retirés ; version téléchargeable pour les lecteurs du livre.",
+    "sources": [
+      "tracelabs:tofm"
+    ]
+  },
+  {
+    "name": "Start.me OSINT",
+    "url": "https://start.me/osint",
+    "repo": null,
+    "description": "Hub de pages start.me OSINT de la communauté (Technisette, Nixintel, Bruno Mortier...).",
+    "category": "framework-toolkit",
+    "input_types": [
+      "any"
+    ],
+    "kind": "toolkit",
+    "pricing": "free",
+    "install": null,
+    "ctf_relevance": 2,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": null,
+    "sources": [
+      "agent-knowledge"
+    ]
+  },
+  {
+    "name": "OSINT Combine Free Tools",
+    "url": "https://www.osintcombine.com/free-osint-tools",
+    "repo": null,
+    "description": "Outils OSINT gratuits d'OSINT Combine (réseaux sociaux, géoloc, recherche).",
+    "category": "framework-toolkit",
+    "input_types": [
+      "any"
+    ],
+    "kind": "toolkit",
+    "pricing": "free",
+    "install": null,
+    "ctf_relevance": 2,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": "Certains outils ne sont plus maintenus.",
+    "sources": [
+      "osintme:reddit-osint-tools"
+    ]
+  },
+  {
+    "name": "MetaOSINT",
+    "url": "https://metaosint.github.io/",
+    "repo": null,
+    "description": "Catalogue de milliers de ressources OSINT agrégées depuis d'autres listes.",
+    "category": "framework-toolkit",
+    "input_types": [
+      "any"
+    ],
+    "kind": "toolkit",
+    "pricing": "free",
+    "install": null,
+    "ctf_relevance": 2,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": null,
+    "sources": [
+      "agent-knowledge"
+    ]
+  },
+  {
+    "name": "Cyber Detective OSINT Tools Collection",
+    "url": "https://github.com/cipher387/osint_stuff_tool_collection",
+    "repo": "cipher387/osint_stuff_tool_collection",
+    "description": "Énorme collection d'outils OSINT classée par thème, maintenue par Cyber Detective.",
+    "category": "framework-toolkit",
+    "input_types": [
+      "any"
+    ],
+    "kind": "toolkit",
+    "pricing": "free",
+    "install": null,
+    "ctf_relevance": 2,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": null,
+    "sources": [
+      "cyber-detective:t.me/citsecurity"
+    ]
+  },
+  {
+    "name": "My OSINT Training Bookmarklets",
+    "url": "https://tools.myosint.training/",
+    "repo": null,
+    "description": "Bookmarklets OSINT gratuits (extraction d'IDs, liens, médias depuis les réseaux).",
+    "category": "framework-toolkit",
+    "input_types": [
+      "url",
+      "social-account"
+    ],
+    "kind": "toolkit",
+    "pricing": "free",
+    "install": null,
+    "ctf_relevance": 2,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": null,
+    "sources": [
+      "indicator.media"
+    ]
+  },
+  {
+    "name": "OSINT.SH",
+    "url": "https://osint.sh/",
+    "repo": null,
+    "description": "Site regroupant des dizaines d'outils de reconnaissance (DNS, sous-domaines, whois, docs).",
+    "category": "framework-toolkit",
+    "input_types": [
+      "domain",
+      "ip"
+    ],
+    "kind": "toolkit",
+    "pricing": "free",
+    "install": null,
+    "ctf_relevance": 2,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": null,
+    "sources": [
+      "agent-knowledge"
+    ]
+  },
+  {
+    "name": "OSINT Tool Database (OSINT Navigator)",
+    "url": "https://huggingface.co/datasets/tomvaillant/osint-tool-database",
+    "repo": null,
+    "description": "Jeu de données de 12 000+ outils recensés dans 19 toolkits OSINT publics.",
+    "category": "framework-toolkit",
+    "input_types": [
+      "any"
+    ],
+    "kind": "dataset",
+    "pricing": "free",
+    "install": null,
+    "ctf_relevance": 1,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": "Utile pour enrichir automatiquement une toolbox.",
+    "sources": [
+      "indicator.media"
+    ]
+  },
+  {
+    "name": "Osintracker",
+    "url": "https://www.osintracker.com/",
+    "repo": null,
+    "description": "Application web gratuite pour cartographier et suivre une enquête OSINT (graphe d'entités).",
+    "category": "framework-toolkit",
+    "input_types": [
+      "any"
+    ],
+    "kind": "toolkit",
+    "pricing": "free",
+    "install": null,
+    "ctf_relevance": 2,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": "Données stockées localement dans le navigateur.",
+    "sources": [
+      "agent-knowledge"
+    ]
+  },
+  {
+    "name": "Hunchly",
+    "url": "https://www.hunch.ly/",
+    "repo": null,
+    "description": "Extension + application qui capture automatiquement toutes les pages visitées pendant une enquête.",
+    "category": "framework-toolkit",
+    "input_types": [
+      "url"
+    ],
+    "kind": "toolkit",
+    "pricing": "paid",
+    "install": null,
+    "ctf_relevance": 2,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": "Essai gratuit ; très apprécié en Trace Labs pour documenter les flags.",
+    "sources": [
+      "bellingcat-toolkit"
+    ]
+  },
+  {
+    "name": "Maltego",
+    "url": "https://www.maltego.com/",
+    "repo": null,
+    "description": "Logiciel d'analyse de liens et de pivots automatisés (transforms).",
+    "category": "framework-toolkit",
+    "input_types": [
+      "any"
+    ],
+    "kind": "toolkit",
+    "pricing": "freemium",
+    "install": null,
+    "ctf_relevance": 2,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": "Édition communautaire limitée ; utilisé par les équipes Trace Labs.",
+    "sources": [
+      "bellingcat-toolkit",
+      "osintme:tracelabs-noob-guide"
+    ]
+  },
+  {
+    "name": "SpiderFoot",
+    "url": "https://github.com/smicallef/spiderfoot",
+    "repo": "smicallef/spiderfoot",
+    "description": "Automatisation OSINT avec 200+ modules (domaines, IP, e-mails, noms).",
+    "category": "framework-toolkit",
+    "input_types": [
+      "domain",
+      "ip",
+      "email",
+      "person-name",
+      "username"
+    ],
+    "kind": "toolkit",
+    "pricing": "free",
+    "install": "pip install -r requirements.txt && python3 sf.py -l 127.0.0.1:5001",
+    "ctf_relevance": 2,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": "Interface web locale ; la version HX est devenue commerciale (Intel 471).",
+    "sources": [
+      "agent-knowledge"
+    ]
+  },
+  {
+    "name": "Trace Labs OSINT VM",
+    "url": "https://www.tracelabs.org/initiatives/osint-vm",
+    "repo": null,
+    "description": "Machine virtuelle basée sur Kali préconfigurée avec des outils OSINT.",
+    "category": "framework-toolkit",
+    "input_types": [
+      "any"
+    ],
+    "kind": "toolkit",
+    "pricing": "free",
+    "install": null,
+    "ctf_relevance": 2,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": null,
+    "sources": [
+      "tracelabs:tofm"
+    ]
+  },
+  {
+    "name": "CSI Linux",
+    "url": "https://csilinux.com/",
+    "repo": null,
+    "description": "Distribution Linux dédiée aux enquêtes OSINT et forensiques.",
+    "category": "framework-toolkit",
+    "input_types": [
+      "any"
+    ],
+    "kind": "toolkit",
+    "pricing": "free",
+    "install": null,
+    "ctf_relevance": 1,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": null,
+    "sources": [
+      "agent-knowledge"
+    ]
+  },
+  {
+    "name": "Obsidian",
+    "url": "https://obsidian.md/",
+    "repo": null,
+    "description": "Prise de notes en Markdown avec graphe de liens, pratique pour structurer une enquête.",
+    "category": "misc",
+    "input_types": [
+      "text"
+    ],
+    "kind": "toolkit",
+    "pricing": "free",
+    "install": null,
+    "ctf_relevance": 1,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": "Application desktop.",
+    "sources": [
+      "bellingcat-toolkit"
+    ]
+  },
+  {
+    "name": "Trace Labs Search Party CTF",
+    "url": "https://www.tracelabs.org/initiatives/search-party",
+    "repo": null,
+    "description": "CTF OSINT caritatif pour retrouver des personnes disparues (flags réels).",
+    "category": "ctf-training",
+    "input_types": [
+      "any"
+    ],
+    "kind": "training",
+    "pricing": "free",
+    "install": null,
+    "ctf_relevance": 3,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": "Lire les guides Contestant/Judge avant ; préparer comptes et VM.",
+    "sources": [
+      "tracelabs:tofm",
+      "osintme:tracelabs-noob-guide"
+    ]
+  },
+  {
+    "name": "sourcing.games",
+    "url": "https://sourcing.games/",
+    "repo": null,
+    "description": "Plateforme de challenges OSINT/sourcing ludiques.",
+    "category": "ctf-training",
+    "input_types": [
+      "any"
+    ],
+    "kind": "training",
+    "pricing": "free",
+    "install": null,
+    "ctf_relevance": 3,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": "Discutée sur r/OSINT ('CTF help').",
+    "sources": [
+      "reddit:r/OSINT"
+    ]
+  },
+  {
+    "name": "Quiztime",
+    "url": "https://medium.com/quiztime",
+    "repo": null,
+    "description": "Défis quotidiens de géolocalisation et vérification (photo → lieu).",
+    "category": "ctf-training",
+    "input_types": [
+      "image"
+    ],
+    "kind": "training",
+    "pricing": "free",
+    "install": null,
+    "ctf_relevance": 3,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": "Excellent entraînement de géoloc type CTF, avec solutions.",
+    "sources": [
+      "sans:geolocation-resources-blog"
+    ]
+  },
+  {
+    "name": "Gralhix OSINT Exercises",
+    "url": "https://gralhix.com/list-of-osint-exercises/",
+    "repo": null,
+    "description": "Exercices OSINT progressifs de Sofia Santos avec corrigés détaillés.",
+    "category": "ctf-training",
+    "input_types": [
+      "any"
+    ],
+    "kind": "training",
+    "pricing": "free",
+    "install": null,
+    "ctf_relevance": 3,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": null,
+    "sources": [
+      "agent-knowledge"
+    ]
+  },
+  {
+    "name": "OSINT Dojo",
+    "url": "https://www.osintdojo.com/",
+    "repo": null,
+    "description": "Parcours de formation OSINT gratuit et ressources.",
+    "category": "ctf-training",
+    "input_types": [
+      "any"
+    ],
+    "kind": "training",
+    "pricing": "free",
+    "install": null,
+    "ctf_relevance": 2,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": null,
+    "sources": [
+      "agent-knowledge"
+    ]
+  },
+  {
+    "name": "TryHackMe (salles OSINT)",
+    "url": "https://tryhackme.com/",
+    "repo": null,
+    "description": "Salles d'entraînement OSINT guidées (OhSINT, Sakura, Searchlight).",
+    "category": "ctf-training",
+    "input_types": [
+      "any"
+    ],
+    "kind": "training",
+    "pricing": "freemium",
+    "install": null,
+    "ctf_relevance": 2,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": null,
+    "sources": [
+      "agent-knowledge"
+    ]
+  },
+  {
+    "name": "Hacktoria",
+    "url": "https://hacktoria.com/",
+    "repo": null,
+    "description": "Contrats et CTF OSINT scénarisés gratuits.",
+    "category": "ctf-training",
+    "input_types": [
+      "any"
+    ],
+    "kind": "training",
+    "pricing": "free",
+    "install": null,
+    "ctf_relevance": 2,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": null,
+    "sources": [
+      "agent-knowledge"
+    ]
+  },
+  {
+    "name": "CTFtime",
+    "url": "https://ctftime.org/",
+    "repo": null,
+    "description": "Calendrier des CTF et archive des write-ups.",
+    "category": "ctf-training",
+    "input_types": [
+      "text"
+    ],
+    "kind": "training",
+    "pricing": "free",
+    "install": null,
+    "ctf_relevance": 2,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": "Lire les write-ups OSINT des CTF passés est la meilleure préparation.",
+    "sources": [
+      "agent-knowledge"
+    ]
+  },
+  {
+    "name": "Kase Scenarios",
+    "url": "https://kasescenarios.com/",
+    "repo": null,
+    "description": "Scénarios d'enquête OSINT interactifs.",
+    "category": "ctf-training",
+    "input_types": [
+      "any"
+    ],
+    "kind": "training",
+    "pricing": "freemium",
+    "install": null,
+    "ctf_relevance": 1,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": null,
+    "sources": [
+      "agent-knowledge"
+    ]
+  },
+  {
+    "name": "Bellingcat Guides",
+    "url": "https://www.bellingcat.com/category/resources/how-tos/",
+    "repo": null,
+    "description": "Guides méthodologiques de Bellingcat (géolocalisation, chronolocalisation, vérification).",
+    "category": "methodology-guide",
+    "input_types": [
+      "any"
+    ],
+    "kind": "guide",
+    "pricing": "free",
+    "install": null,
+    "ctf_relevance": 2,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": null,
+    "sources": [
+      "bellingcat-toolkit"
+    ]
+  },
+  {
+    "name": "Haax Cheatsheet – OSINT",
+    "url": "https://cheatsheet.haax.fr/open-source-intelligence-osint/",
+    "repo": null,
+    "description": "Cheatsheet française OSINT/GEOINT : géoloc, aviation, maritime, astuces.",
+    "category": "methodology-guide",
+    "input_types": [
+      "any"
+    ],
+    "kind": "guide",
+    "pricing": "free",
+    "install": null,
+    "ctf_relevance": 2,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": "Ressource française.",
+    "sources": [
+      "cyber-detective:t.me/citsecurity",
+      "haax-cheatsheet"
+    ]
+  },
+  {
+    "name": "Trace Labs OSINT Field Manual (TOFM)",
+    "url": "https://github.com/tracelabs/tofm",
+    "repo": "tracelabs/tofm",
+    "description": "Manuel de terrain Trace Labs : méthodologie, outils et catégories de flags.",
+    "category": "methodology-guide",
+    "input_types": [
+      "any"
+    ],
+    "kind": "guide",
+    "pricing": "free",
+    "install": null,
+    "ctf_relevance": 2,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": null,
+    "sources": [
+      "tracelabs:tofm"
+    ]
+  },
+  {
+    "name": "Sector035 – Week in OSINT",
+    "url": "https://sector035.nl/",
+    "repo": null,
+    "description": "Newsletter hebdomadaire de nouveaux outils et astuces OSINT.",
+    "category": "methodology-guide",
+    "input_types": [
+      "any"
+    ],
+    "kind": "guide",
+    "pricing": "free",
+    "install": null,
+    "ctf_relevance": 2,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": null,
+    "sources": [
+      "agent-knowledge"
+    ]
+  },
+  {
+    "name": "OSINT-FR",
+    "url": "https://osintfr.com/",
+    "repo": null,
+    "description": "Communauté francophone OSINT : Discord, événements, CTF et ressources.",
+    "category": "methodology-guide",
+    "input_types": [
+      "any"
+    ],
+    "kind": "guide",
+    "pricing": "free",
+    "install": null,
+    "ctf_relevance": 2,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": "Ressource française ; organise des CTF OSINT francophones.",
+    "sources": [
+      "agent-knowledge"
+    ]
+  },
+  {
+    "name": "OpenFacto",
+    "url": "https://openfacto.fr/",
+    "repo": null,
+    "description": "Association française de formation et de ressources en OSINT.",
+    "category": "methodology-guide",
+    "input_types": [
+      "any"
+    ],
+    "kind": "guide",
+    "pricing": "freemium",
+    "install": null,
+    "ctf_relevance": 2,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": "Ressource française.",
+    "sources": [
+      "agent-knowledge"
+    ]
+  },
+  {
+    "name": "GIJN – Guide pour enquêter en ligne",
+    "url": "https://gijn.org/fr/ressource/guide-pour-enqueter-en-ligne/",
+    "repo": null,
+    "description": "Guide en français de techniques d'enquête en ligne pour journalistes.",
+    "category": "methodology-guide",
+    "input_types": [
+      "any"
+    ],
+    "kind": "guide",
+    "pricing": "free",
+    "install": null,
+    "ctf_relevance": 1,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": "Ressource en français.",
+    "sources": [
+      "agent-knowledge"
+    ]
+  },
+  {
+    "name": "Google Earth Shadow / Chronolocation (Bellingcat guide)",
+    "url": "https://www.bellingcat.com/resources/2023/09/07/measuring-up-how-to-calculate-the-size-of-objects-in-open-source-material/",
+    "repo": null,
+    "description": "Guide Bellingcat pour mesurer la taille d'objets dans une image en sources ouvertes.",
+    "category": "methodology-guide",
+    "input_types": [
+      "image"
+    ],
+    "kind": "guide",
+    "pricing": "free",
+    "install": null,
+    "ctf_relevance": 1,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": null,
+    "sources": [
+      "github:the-osint-toolbox/geolocation-osint"
+    ]
+  },
+  {
+    "name": "CyberChef",
+    "url": "https://gchq.github.io/CyberChef/",
+    "repo": "gchq/CyberChef",
+    "description": "Le 'couteau suisse cyber' : encodages, décodages, hash, conversions, extraction.",
+    "category": "misc",
+    "input_types": [
+      "text",
+      "any"
+    ],
+    "kind": "web",
+    "pricing": "free",
+    "install": null,
+    "ctf_relevance": 3,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": "Fonction 'Magic' pour détecter automatiquement un encodage.",
+    "sources": [
+      "agent-knowledge"
+    ]
+  },
+  {
+    "name": "dCode",
+    "url": "https://www.dcode.fr/",
+    "repo": null,
+    "description": "Site français de décodage : chiffres classiques, coordonnées GPS, codes, langues.",
+    "category": "misc",
+    "input_types": [
+      "text",
+      "coordinates"
+    ],
+    "kind": "web",
+    "pricing": "free",
+    "install": null,
+    "ctf_relevance": 3,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": "Ressource française ; l'identificateur de chiffre est très utile en CTF.",
+    "sources": [
+      "agent-knowledge"
+    ]
+  },
+  {
+    "name": "Unfurl",
+    "url": "https://dfir.blog/unfurl/",
+    "repo": "obsidianforensics/unfurl",
+    "description": "Décompose une URL et décode les timestamps/IDs cachés (Discord, TikTok, X, Google).",
+    "category": "misc",
+    "input_types": [
+      "url"
+    ],
+    "kind": "web",
+    "pricing": "free",
+    "install": null,
+    "ctf_relevance": 3,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": "Révèle des dates de création à partir d'IDs.",
+    "sources": [
+      "agent-knowledge"
+    ]
+  },
+  {
+    "name": "Epoch Converter",
+    "url": "https://www.epochconverter.com/",
+    "repo": null,
+    "description": "Convertit les timestamps Unix en dates lisibles et inversement.",
+    "category": "misc",
+    "input_types": [
+      "text"
+    ],
+    "kind": "web",
+    "pricing": "free",
+    "install": null,
+    "ctf_relevance": 2,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": null,
+    "sources": [
+      "agent-knowledge"
+    ]
+  },
+  {
+    "name": "ZXing Decoder Online",
+    "url": "https://zxing.org/w/decode.jspx",
+    "repo": null,
+    "description": "Décode QR codes et codes-barres depuis une image.",
+    "category": "misc",
+    "input_types": [
+      "image"
+    ],
+    "kind": "web",
+    "pricing": "free",
+    "install": null,
+    "ctf_relevance": 2,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": null,
+    "sources": [
+      "agent-knowledge"
+    ]
+  },
+  {
+    "name": "Google Translate",
+    "url": "https://translate.google.com/",
+    "repo": null,
+    "description": "Traduction de texte et d'images (OCR) dans 100+ langues.",
+    "category": "misc",
+    "input_types": [
+      "text",
+      "image"
+    ],
+    "kind": "web",
+    "pricing": "free",
+    "install": null,
+    "ctf_relevance": 2,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": "Le mode caméra/image traduit les panneaux d'une photo.",
+    "sources": [
+      "agent-knowledge"
+    ]
+  },
+  {
+    "name": "Yandex Translate",
+    "url": "https://translate.yandex.com/",
+    "repo": null,
+    "description": "Traduction avec OCR d'image, forte sur le cyrillique.",
+    "category": "misc",
+    "input_types": [
+      "text",
+      "image"
+    ],
+    "kind": "web",
+    "pricing": "free",
+    "install": null,
+    "ctf_relevance": 2,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": null,
+    "sources": [
+      "agent-knowledge"
+    ]
+  },
+  {
+    "name": "WhatFontIs",
+    "url": "https://www.whatfontis.com/",
+    "repo": null,
+    "description": "Identifie une police d'écriture à partir d'une image.",
+    "category": "misc",
+    "input_types": [
+      "image"
+    ],
+    "kind": "web",
+    "pricing": "freemium",
+    "install": null,
+    "ctf_relevance": 1,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": "Une police de panneau peut indiquer un pays.",
+    "sources": [
+      "agent-knowledge"
+    ]
+  },
+  {
+    "name": "OCR.space",
+    "url": "https://ocr.space/",
+    "repo": null,
+    "description": "OCR en ligne gratuit multi-langues.",
+    "category": "misc",
+    "input_types": [
+      "image",
+      "document"
+    ],
+    "kind": "web",
+    "pricing": "free",
+    "install": null,
+    "ctf_relevance": 1,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": null,
+    "sources": [
+      "agent-knowledge"
+    ]
+  },
+  {
+    "name": "This Person Does Not Exist",
+    "url": "https://thispersondoesnotexist.com/",
+    "repo": null,
+    "description": "Génère des visages artificiels (photos de sock puppets).",
+    "category": "misc",
+    "input_types": [
+      "any"
+    ],
+    "kind": "web",
+    "pricing": "free",
+    "install": null,
+    "ctf_relevance": 1,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": "Pour créer des comptes d'enquête, jamais pour usurper.",
+    "sources": [
+      "agent-knowledge"
+    ]
+  },
+  {
+    "name": "Fake Name Generator",
+    "url": "https://www.fakenamegenerator.com/",
+    "repo": null,
+    "description": "Génère des identités fictives cohérentes pour des comptes d'enquête.",
+    "category": "misc",
+    "input_types": [
+      "any"
+    ],
+    "kind": "web",
+    "pricing": "free",
+    "install": null,
+    "ctf_relevance": 1,
+    "stars": null,
+    "last_commit": null,
+    "archived": null,
+    "notes": null,
+    "sources": [
+      "agent-knowledge"
+    ]
+  }
+]

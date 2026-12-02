@@ -1,0 +1,6292 @@
+[
+ {
+  "name": "The OSINT Newsletter",
+  "url": "https://osintnewsletter.com",
+  "repo": null,
+  "description": "Newsletter hebdo OSINT (Jake Creps) : actus, outils, tutos « OSINT Tool Tuesday », podcast et challenges CTF.",
+  "category": "methodology-guide",
+  "input_types": [
+   "any"
+  ],
+  "kind": "guide",
+  "pricing": "freemium",
+  "install": null,
+  "ctf_relevance": 3,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": "Partie gratuite déjà riche ; deep dives payants. Abonnement premium gratuit pour les forces de l'ordre. Chaque numéro propose un mini-CTF.",
+  "sources": [
+   "newsletter:OSINT Newsletter 2026-02-05"
+  ]
+ },
+ {
+  "name": "ICANN Lookup (WHOIS/RDAP)",
+  "url": "https://lookup.icann.org",
+  "repo": null,
+  "description": "Recherche WHOIS/RDAP officielle : registrar, dates de création/expiration et contacts d'un domaine.",
+  "category": "domain-dns",
+  "input_types": [
+   "domain"
+  ],
+  "kind": "web",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 3,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": "La newsletter cite le WHOIS lookup générique (lien de tracking non résolu) ; ICANN Lookup = alternative officielle. Comparer la date de création au récit du site.",
+  "sources": [
+   "newsletter:OSINT Newsletter 2026-02-05"
+  ]
+ },
+ {
+  "name": "DNSDumpster",
+  "url": "https://dnsdumpster.com",
+  "repo": null,
+  "description": "Cartographie DNS passive : sous-domaines, MX, NS, hôtes partageant la même IP.",
+  "category": "domain-dns",
+  "input_types": [
+   "domain"
+  ],
+  "kind": "web",
+  "pricing": "freemium",
+  "install": null,
+  "ctf_relevance": 3,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": null,
+  "sources": [
+   "newsletter:OSINT Newsletter 2026-02-05"
+  ]
+ },
+ {
+  "name": "SecurityTrails",
+  "url": "https://securitytrails.com",
+  "repo": null,
+  "description": "Historique DNS, sous-domaines et infrastructures associées à un domaine ou une IP.",
+  "category": "domain-dns",
+  "input_types": [
+   "domain",
+   "ip"
+  ],
+  "kind": "web",
+  "pricing": "freemium",
+  "install": null,
+  "ctf_relevance": 3,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": "L'historique DNS permet de retrouver d'anciens hébergeurs / IP d'origine.",
+  "sources": [
+   "newsletter:OSINT Newsletter 2026-02-05"
+  ]
+ },
+ {
+  "name": "ViewDNS.info Reverse IP",
+  "url": "https://viewdns.info/reverseip/",
+  "repo": null,
+  "description": "Reverse IP : liste les autres domaines hébergés sur le même serveur que la cible.",
+  "category": "ip-network",
+  "input_types": [
+   "ip",
+   "domain"
+  ],
+  "kind": "web",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 3,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": "La newsletter recommande le « reverse IP search » (lien non résolu) ; ViewDNS est l'outil gratuit classique pour ça. Utile pour repérer des clones/scams sur le même VPS.",
+  "sources": [
+   "newsletter:OSINT Newsletter 2026-02-05"
+  ]
+ },
+ {
+  "name": "Wayback Machine",
+  "url": "https://web.archive.org",
+  "repo": null,
+  "description": "Archive historique des pages web de l'Internet Archive pour voir les anciennes versions d'un site.",
+  "category": "web-archive",
+  "input_types": [
+   "url",
+   "domain"
+  ],
+  "kind": "web",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 3,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": "Astuce CTF de la newsletter : coller une URL .onion dans la Wayback Machine permet parfois de voir un forum du dark web archivé à une date précise (et dater un post via « il y a 10 min » + heure de crawl).",
+  "sources": [
+   "newsletter:OSINT Newsletter 2026-02-05"
+  ]
+ },
+ {
+  "name": "OSINT of Qatar (Unishka Research Service)",
+  "url": "https://unishka.substack.com/p/osint-of-qatar",
+  "repo": null,
+  "description": "Guide/compilation de ressources pour enquêter sur des personnes et entités au Qatar.",
+  "category": "methodology-guide",
+  "input_types": [
+   "person-name",
+   "company"
+  ],
+  "kind": "guide",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 1,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": null,
+  "sources": [
+   "newsletter:OSINT Newsletter 2026-02-12"
+  ]
+ },
+ {
+  "name": "Dorkwright",
+  "url": "https://github.com/search?q=dorkwright&type=repositories",
+  "repo": null,
+  "description": "Outil GitHub pour monter son propre « SERP » maison (scraping de résultats de recherche/dorks) sans payer d'API SERP.",
+  "category": "search-engines",
+  "input_types": [
+   "text"
+  ],
+  "kind": "cli",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 2,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": "Lien GitHub masqué par le tracking Substack (auteur cité : San-Tus) ; URL = recherche GitHub, à confirmer.",
+  "sources": [
+   "newsletter:OSINT Newsletter 2026-02-12"
+  ]
+ },
+ {
+  "name": "Pic Detective",
+  "url": "https://picdetective.com",
+  "repo": null,
+  "description": "Moteur de recherche d'image inversée en ligne, complément de Google/Yandex.",
+  "category": "image-forensics",
+  "input_types": [
+   "image"
+  ],
+  "kind": "web",
+  "pricing": "freemium",
+  "install": null,
+  "ctf_relevance": 2,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": "URL déduite (lien de tracking). Pas un outil « tout-en-un » : à combiner avec Google Lens, Yandex, etc.",
+  "sources": [
+   "newsletter:OSINT Newsletter 2026-02-12"
+  ]
+ },
+ {
+  "name": "Think-Pol",
+  "url": "https://think-pol.com",
+  "repo": null,
+  "description": "Web app d'analyse de comptes Reddit (successeur de R00M101), malgré les restrictions d'API de Reddit.",
+  "category": "social-media",
+  "input_types": [
+   "username",
+   "social-account"
+  ],
+  "kind": "web",
+  "pricing": "paid",
+  "install": null,
+  "ctf_relevance": 2,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": "URL déduite (lien de tracking). Licences à vie proposées : prudence, Reddit restreint les applis tierces.",
+  "sources": [
+   "newsletter:OSINT Newsletter 2026-02-12"
+  ]
+ },
+ {
+  "name": "PimEyes",
+  "url": "https://pimeyes.com",
+  "repo": null,
+  "description": "Moteur de reconnaissance faciale inversée sur le web.",
+  "category": "image-forensics",
+  "input_types": [
+   "image"
+  ],
+  "kind": "web",
+  "pricing": "paid",
+  "install": null,
+  "ctf_relevance": 2,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": "Cité comme complément de recherche d'image inversée ; usage éthiquement sensible.",
+  "sources": [
+   "newsletter:OSINT Newsletter 2026-02-12"
+  ]
+ },
+ {
+  "name": "FaceCheck.ID",
+  "url": "https://facecheck.id",
+  "repo": null,
+  "description": "Recherche faciale inversée pour retrouver des profils à partir d'une photo de visage.",
+  "category": "image-forensics",
+  "input_types": [
+   "image"
+  ],
+  "kind": "web",
+  "pricing": "freemium",
+  "install": null,
+  "ctf_relevance": 2,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": null,
+  "sources": [
+   "newsletter:OSINT Newsletter 2026-02-12"
+  ]
+ },
+ {
+  "name": "Google Earth",
+  "url": "https://earth.google.com",
+  "repo": null,
+  "description": "Imagerie satellite 3D et historique, base de la géolocalisation (relief, bâtiments, routes).",
+  "category": "maps-satellite",
+  "input_types": [
+   "coordinates",
+   "image"
+  ],
+  "kind": "web",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 3,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": "La version Pro/desktop donne l imagerie historique. Write-up CTF « SATELLITE INTEL » : reverse image du stade puis Google Earth pour trouver l université ; nouvel outil « Detect change » (2026).",
+  "sources": [
+   "newsletter:OSINT Newsletter 2026-02-19"
+  ]
+ },
+ {
+  "name": "Google Maps",
+  "url": "https://maps.google.com",
+  "repo": null,
+  "description": "Cartographie, fiches d'établissements et avis liés aux profils Google pour vérifier adresses et déplacements.",
+  "category": "maps-satellite",
+  "input_types": [
+   "coordinates",
+   "text",
+   "company"
+  ],
+  "kind": "web",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 3,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": null,
+  "sources": [
+   "newsletter:OSINT Newsletter 2026-02-19"
+  ]
+ },
+ {
+  "name": "Google Street View",
+  "url": "https://www.google.com/streetview/",
+  "repo": null,
+  "description": "Vues au niveau de la rue, avec imagerie historique, pour vérifier une géolocalisation sur le terrain.",
+  "category": "maps-satellite",
+  "input_types": [
+   "coordinates"
+  ],
+  "kind": "web",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 3,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": null,
+  "sources": [
+   "newsletter:OSINT Newsletter 2026-02-19"
+  ]
+ },
+ {
+  "name": "Yandex Maps",
+  "url": "https://yandex.com/maps",
+  "repo": null,
+  "description": "Cartes et panoramas (street view) particulièrement utiles en Europe de l'Est et Asie centrale.",
+  "category": "maps-satellite",
+  "input_types": [
+   "coordinates"
+  ],
+  "kind": "web",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 3,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": null,
+  "sources": [
+   "newsletter:OSINT Newsletter 2026-02-19"
+  ]
+ },
+ {
+  "name": "Bing Maps",
+  "url": "https://www.bing.com/maps",
+  "repo": null,
+  "description": "Cartes et vues de rue alternatives là où Google n'a pas de couverture.",
+  "category": "maps-satellite",
+  "input_types": [
+   "coordinates"
+  ],
+  "kind": "web",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 2,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": null,
+  "sources": [
+   "newsletter:OSINT Newsletter 2026-02-19"
+  ]
+ },
+ {
+  "name": "Google Lens",
+  "url": "https://lens.google.com",
+  "repo": null,
+  "description": "Recherche d'image inversée de Google (objets, lieux, textes, produits).",
+  "category": "image-forensics",
+  "input_types": [
+   "image"
+  ],
+  "kind": "web",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 3,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": null,
+  "sources": [
+   "newsletter:OSINT Newsletter 2026-02-19"
+  ]
+ },
+ {
+  "name": "TinEye",
+  "url": "https://tineye.com",
+  "repo": null,
+  "description": "Recherche d'image inversée pour trouver les premières occurrences et versions haute résolution d'une image.",
+  "category": "image-forensics",
+  "input_types": [
+   "image"
+  ],
+  "kind": "web",
+  "pricing": "freemium",
+  "install": null,
+  "ctf_relevance": 3,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": "Tri par date pratique pour trouver la première publication.",
+  "sources": [
+   "newsletter:OSINT Newsletter 2026-02-19"
+  ]
+ },
+ {
+  "name": "Yandex Images",
+  "url": "https://yandex.com/images/",
+  "repo": null,
+  "description": "Recherche d'image inversée très efficace sur les visages et les lieux (surtout Europe de l'Est).",
+  "category": "image-forensics",
+  "input_types": [
+   "image"
+  ],
+  "kind": "web",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 3,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": null,
+  "sources": [
+   "newsletter:OSINT Newsletter 2026-02-19"
+  ]
+ },
+ {
+  "name": "GeoSpy",
+  "url": "https://geospy.ai",
+  "repo": null,
+  "description": "Géolocalisation d'images assistée par IA à partir des repères visuels.",
+  "category": "ai-osint",
+  "input_types": [
+   "image"
+  ],
+  "kind": "web",
+  "pricing": "freemium",
+  "install": null,
+  "ctf_relevance": 3,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": "L'IA peut halluciner (confond des côtes similaires) : toujours vérifier en Street View.",
+  "sources": [
+   "newsletter:OSINT Newsletter 2026-02-19"
+  ]
+ },
+ {
+  "name": "Picarta",
+  "url": "https://picarta.ai",
+  "repo": null,
+  "description": "IA qui estime le lieu de prise de vue d'une photo (géolocalisation automatique).",
+  "category": "ai-osint",
+  "input_types": [
+   "image"
+  ],
+  "kind": "web",
+  "pricing": "freemium",
+  "install": null,
+  "ctf_relevance": 3,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": "Résultats à recouper : hallucinations possibles.",
+  "sources": [
+   "newsletter:OSINT Newsletter 2026-02-19"
+  ]
+ },
+ {
+  "name": "EarthKit",
+  "url": "https://earthkit.app",
+  "repo": null,
+  "description": "Outil de géolocalisation d'images assistée par IA (« AI geoguesser »).",
+  "category": "ai-osint",
+  "input_types": [
+   "image"
+  ],
+  "kind": "web",
+  "pricing": "freemium",
+  "install": null,
+  "ctf_relevance": 2,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": "URL déduite (lien de tracking Substack).",
+  "sources": [
+   "newsletter:OSINT Newsletter 2026-02-19"
+  ]
+ },
+ {
+  "name": "exif.tools",
+  "url": "https://exif.tools",
+  "repo": null,
+  "description": "Visualiseur EXIF en ligne : GPS, appareil, horodatage, altitude et orientation d'une photo.",
+  "category": "metadata-documents",
+  "input_types": [
+   "image",
+   "document"
+  ],
+  "kind": "web",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 3,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": "Les réseaux sociaux suppriment souvent les métadonnées : privilégier le fichier original.",
+  "sources": [
+   "newsletter:OSINT Newsletter 2026-02-19"
+  ]
+ },
+ {
+  "name": "SunCalc",
+  "url": "https://www.suncalc.org",
+  "repo": null,
+  "description": "Calcul de la position du soleil et des ombres pour estimer l'heure/le lieu d'une photo.",
+  "category": "image-geoloc",
+  "input_types": [
+   "coordinates",
+   "image"
+  ],
+  "kind": "web",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 3,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": "La newsletter parle de « sun position calculators » (lien non résolu) ; SunCalc est la référence.",
+  "sources": [
+   "newsletter:OSINT Newsletter 2026-02-19"
+  ]
+ },
+ {
+  "name": "Digital Digging (Craig Silverman)",
+  "url": "https://www.digitaldigging.org",
+  "repo": null,
+  "description": "Newsletter sur la recherche en ligne et l'impact de l'IA sur les techniques de recherche (YouTube, moteurs).",
+  "category": "methodology-guide",
+  "input_types": [
+   "any"
+  ],
+  "kind": "guide",
+  "pricing": "freemium",
+  "install": null,
+  "ctf_relevance": 1,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": "URL déduite.",
+  "sources": [
+   "newsletter:OSINT Newsletter 2026-02-26"
+  ]
+ },
+ {
+  "name": "Bellingcat – identification d'armes « less-lethal »",
+  "url": "https://www.bellingcat.com",
+  "repo": null,
+  "description": "Guide Bellingcat (Trevor Ball) pour identifier visuellement les armes « non létales » sur photos/vidéos.",
+  "category": "methodology-guide",
+  "input_types": [
+   "image",
+   "video"
+  ],
+  "kind": "guide",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 1,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": "Lien d'article masqué ; chercher « less-lethal DHS » sur bellingcat.com.",
+  "sources": [
+   "newsletter:OSINT Newsletter 2026-02-26"
+  ]
+ },
+ {
+  "name": "OSINT Entity Extractor",
+  "url": "https://github.com/thomasjjj",
+  "repo": null,
+  "description": "Plugin Obsidian qui extrait entités et points clés d'un contenu web via l'API OpenAI et les visualise.",
+  "category": "ai-osint",
+  "input_types": [
+   "text",
+   "url"
+  ],
+  "kind": "extension",
+  "pricing": "freemium",
+  "install": null,
+  "ctf_relevance": 1,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": "Auteur : thomasjjj ; lien vers le dépôt exact non résolu. Nécessite une clé API OpenAI.",
+  "sources": [
+   "newsletter:OSINT Newsletter 2026-02-26"
+  ]
+ },
+ {
+  "name": "p3Wifi",
+  "url": "https://p3wifi.com",
+  "repo": null,
+  "description": "Base de données de réseaux Wi-Fi (BSSID/SSID) géolocalisés, alternative moderne à WiGLE.",
+  "category": "wifi-bssid",
+  "input_types": [
+   "wifi"
+  ],
+  "kind": "web",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 3,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": "URL déduite (lien de tracking).",
+  "sources": [
+   "newsletter:OSINT Newsletter 2026-02-26"
+  ]
+ },
+ {
+  "name": "WiGLE",
+  "url": "https://wigle.net",
+  "repo": null,
+  "description": "Base mondiale participative de réseaux Wi-Fi/Bluetooth/antennes géolocalisés (recherche par SSID/BSSID).",
+  "category": "wifi-bssid",
+  "input_types": [
+   "wifi",
+   "coordinates"
+  ],
+  "kind": "web",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 3,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": "Compte gratuit requis pour les recherches avancées.",
+  "sources": [
+   "newsletter:OSINT Newsletter 2026-02-26"
+  ]
+ },
+ {
+  "name": "Thunderbit",
+  "url": "https://thunderbit.com",
+  "repo": null,
+  "description": "Extension Chrome de scraping web assisté par IA (alternative à Instant Data Scraper).",
+  "category": "browser-extension",
+  "input_types": [
+   "url"
+  ],
+  "kind": "extension",
+  "pricing": "freemium",
+  "install": null,
+  "ctf_relevance": 1,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": null,
+  "sources": [
+   "newsletter:OSINT Newsletter 2026-02-26"
+  ]
+ },
+ {
+  "name": "Instant Data Scraper",
+  "url": "https://chromewebstore.google.com/search/Instant%20Data%20Scraper",
+  "repo": null,
+  "description": "Extension Chrome qui détecte et exporte automatiquement les tableaux/listes d'une page en CSV.",
+  "category": "browser-extension",
+  "input_types": [
+   "url"
+  ],
+  "kind": "extension",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 1,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": "⚠️ Alerte (newsletter d Alicja, mai 2026) : après un changement de propriétaire, l extension exfiltre l historique de navigation (chaque URL visitée) vers un serveur distant. À NE PAS installer ; préférer Thunderbit ou une alternative auditée.",
+  "sources": [
+   "newsletter:OSINT Newsletter 2026-02-26",
+   "mail:Alicja Pawlowska 2026-05-31"
+  ]
+ },
+ {
+  "name": "SockPuppet.io",
+  "url": "https://sockpuppet.io",
+  "repo": null,
+  "description": "Environnements isolés pour sock puppets : bureaux/téléphones virtuels, SMS opérateur pour OTP, IP résidentielles.",
+  "category": "framework-toolkit",
+  "input_types": [
+   "any"
+  ],
+  "kind": "web",
+  "pricing": "paid",
+  "install": null,
+  "ctf_relevance": 1,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": "Sponsor de la newsletter.",
+  "sources": [
+   "newsletter:OSINT Newsletter 2026-02-26"
+  ]
+ },
+ {
+  "name": "Maltego",
+  "url": "https://www.maltego.com",
+  "repo": null,
+  "description": "Plateforme de graphes de liens pour pivoter entre domaines, IP, personnes, emails via des « transforms ».",
+  "category": "framework-toolkit",
+  "input_types": [
+   "domain",
+   "ip",
+   "email",
+   "person-name",
+   "any"
+  ],
+  "kind": "toolkit",
+  "pricing": "freemium",
+  "install": null,
+  "ctf_relevance": 2,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": "Cité pour le reverse IP / passive DNS. Des serveurs MCP Maltego existent aussi pour l'IA agentique.",
+  "sources": [
+   "newsletter:OSINT Newsletter 2026-03-05"
+  ]
+ },
+ {
+  "name": "Tor Browser",
+  "url": "https://www.torproject.org",
+  "repo": null,
+  "description": "Navigateur anonymisant via le réseau Tor, accès aux services .onion.",
+  "category": "darkweb",
+  "input_types": [
+   "url"
+  ],
+  "kind": "cli",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 2,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": "Côté enquête IP : une IP de nœud de sortie Tor indique seulement une volonté d'anonymat, pas l'origine.",
+  "sources": [
+   "newsletter:OSINT Newsletter 2026-03-05"
+  ]
+ },
+ {
+  "name": "Méthode : enquête sur une adresse IP (OSINT Newsletter #97)",
+  "url": "https://osintnewsletter.com/p/97",
+  "repo": null,
+  "description": "Méthodo en 5 étapes : WHOIS/propriétaire, comportement (VPN/Tor), géolocalisation croisée, reverse IP, contexte temporel.",
+  "category": "methodology-guide",
+  "input_types": [
+   "ip"
+  ],
+  "kind": "guide",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 3,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": "Rappel : IP dynamiques = attribution fragile ; géoloc IP = ville au mieux, à recouper avec plusieurs services.",
+  "sources": [
+   "newsletter:OSINT Newsletter 2026-03-05"
+  ]
+ },
+ {
+  "name": "The OSINT Insider (cyb_detective)",
+  "url": "https://cybdetective.substack.com",
+  "repo": null,
+  "description": "Newsletter de cyb_detective : nouveaux outils, datasets et astuces OSINT.",
+  "category": "methodology-guide",
+  "input_types": [
+   "any"
+  ],
+  "kind": "guide",
+  "pricing": "freemium",
+  "install": null,
+  "ctf_relevance": 2,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": "URL déduite.",
+  "sources": [
+   "newsletter:OSINT Newsletter 2026-03-12"
+  ]
+ },
+ {
+  "name": "The Secure Circuit – OSINT agent skill « digital tattoo »",
+  "url": "https://www.google.com/search?q=%22The+Secure+Circuit%22+OSINT+agent+skill+digital+tattoo",
+  "repo": null,
+  "description": "Article présentant un skill d'agent IA OSINT pour auditer son empreinte numérique (et celle des autres).",
+  "category": "ai-osint",
+  "input_types": [
+   "person-name",
+   "username"
+  ],
+  "kind": "guide",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 1,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": "Auteur : David Kyazze ; lien non résolu (tracking Substack).",
+  "sources": [
+   "newsletter:OSINT Newsletter 2026-03-12"
+  ]
+ },
+ {
+  "name": "Dark Light Viewer",
+  "url": "https://github.com/search?q=%22dark+light+viewer%22&type=repositories",
+  "repo": null,
+  "description": "Compare l'intensité lumineuse nocturne (images satellite) d'un lieu sur une période d'un mois à dix ans.",
+  "category": "maps-satellite",
+  "input_types": [
+   "coordinates"
+  ],
+  "kind": "web",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 2,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": "Repéré via Benjamin Strick ; lien GitHub non résolu. Utile pour détecter coupures de courant, destructions, nouvelles constructions.",
+  "sources": [
+   "newsletter:OSINT Newsletter 2026-03-12"
+  ]
+ },
+ {
+  "name": "Twitter Viewer",
+  "url": "https://twitterviewer.net",
+  "repo": null,
+  "description": "Consulter un profil X/Twitter, ses posts et médias sans se connecter ni laisser de trace.",
+  "category": "social-media",
+  "input_types": [
+   "username",
+   "social-account"
+  ],
+  "kind": "web",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 3,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": "URL déduite (lien de tracking). Write-up CTF : lire les posts sans compte ; la fonction X « About this account » (pays du compte) nécessite un compte sock puppet. Attention : en sept. 2026 Alicja signale que les miroirs publics (nitter.net, twitterwebviewer.com, aguea.net) ne fonctionnent plus.",
+  "sources": [
+   "newsletter:OSINT Newsletter 2026-03-12"
+  ]
+ },
+ {
+  "name": "GeoSentinel",
+  "url": "https://github.com/h9zdev/GeoSentinel",
+  "repo": "h9zdev/GeoSentinel",
+  "description": "Suivi géospatial temps réel des mouvements mondiaux (maritime, aérien) dans une interface cartographique.",
+  "category": "transport-aviation",
+  "input_types": [
+   "vessel",
+   "aircraft",
+   "coordinates"
+  ],
+  "kind": "toolkit",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 2,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": "Dépôt déduit (H/T : H9) – à confirmer.",
+  "sources": [
+   "newsletter:OSINT Newsletter 2026-03-12"
+  ]
+ },
+ {
+  "name": "Méthode : OSINT local à distance (OSINT Newsletter #99)",
+  "url": "https://osintnewsletter.com/p/99",
+  "repo": null,
+  "description": "Se faire passer pour un local (VPN, localisation du navigateur) pour obtenir résultats de recherche et sources locales ; analyser l'activité d'un lieu via « Popular Times » de Google Maps.",
+  "category": "methodology-guide",
+  "input_types": [
+   "coordinates",
+   "text"
+  ],
+  "kind": "guide",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 2,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": null,
+  "sources": [
+   "newsletter:OSINT Newsletter 2026-03-12"
+  ]
+ },
+ {
+  "name": "grep",
+  "url": "https://www.gnu.org/software/grep/",
+  "repo": null,
+  "description": "Recherche de motifs/regex ligne par ligne dans de très gros fichiers texte (dumps, exports).",
+  "category": "misc",
+  "input_types": [
+   "text",
+   "document"
+  ],
+  "kind": "cli",
+  "pricing": "free",
+  "install": "préinstallé (Linux/macOS)",
+  "ctf_relevance": 3,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": "Ne charge pas le fichier en mémoire : idéal pour fouiller un dump de plusieurs Go.",
+  "sources": [
+   "newsletter:OSINT Newsletter 2026-03-19"
+  ]
+ },
+ {
+  "name": "csvkit",
+  "url": "https://github.com/wireservice/csvkit",
+  "repo": "wireservice/csvkit",
+  "description": "Suite CLI pour inspecter, filtrer, extraire des colonnes et convertir de gros CSV sans les ouvrir.",
+  "category": "misc",
+  "input_types": [
+   "document"
+  ],
+  "kind": "cli",
+  "pricing": "free",
+  "install": "pipx install csvkit",
+  "ctf_relevance": 2,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": null,
+  "sources": [
+   "newsletter:OSINT Newsletter 2026-03-19"
+  ]
+ },
+ {
+  "name": "ripgrep",
+  "url": "https://github.com/BurntSushi/ripgrep",
+  "repo": "BurntSushi/ripgrep",
+  "description": "grep ultra-rapide et récursif qui ignore automatiquement les binaires ; parfait pour un dossier de datasets.",
+  "category": "misc",
+  "input_types": [
+   "text",
+   "document"
+  ],
+  "kind": "cli",
+  "pricing": "free",
+  "install": "apt install ripgrep",
+  "ctf_relevance": 3,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": null,
+  "sources": [
+   "newsletter:OSINT Newsletter 2026-03-19"
+  ]
+ },
+ {
+  "name": "awk",
+  "url": "https://www.gnu.org/software/gawk/",
+  "repo": null,
+  "description": "Filtre/langage CLI pour traiter des données structurées (comptages, extraction de champs).",
+  "category": "misc",
+  "input_types": [
+   "text",
+   "document"
+  ],
+  "kind": "cli",
+  "pricing": "free",
+  "install": "préinstallé (Linux/macOS)",
+  "ctf_relevance": 2,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": null,
+  "sources": [
+   "newsletter:OSINT Newsletter 2026-03-19"
+  ]
+ },
+ {
+  "name": "jq",
+  "url": "https://jqlang.github.io/jq/",
+  "repo": "jqlang/jq",
+  "description": "« sed pour JSON » : requêter et extraire des champs de gros fichiers JSON.",
+  "category": "misc",
+  "input_types": [
+   "document"
+  ],
+  "kind": "cli",
+  "pricing": "free",
+  "install": "apt install jq",
+  "ctf_relevance": 3,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": null,
+  "sources": [
+   "newsletter:OSINT Newsletter 2026-03-19"
+  ]
+ },
+ {
+  "name": "SQLite",
+  "url": "https://sqlite.org",
+  "repo": null,
+  "description": "Base de données légère pour importer et requêter en SQL des datasets trop gros pour un tableur.",
+  "category": "misc",
+  "input_types": [
+   "document"
+  ],
+  "kind": "cli",
+  "pricing": "free",
+  "install": "apt install sqlite3",
+  "ctf_relevance": 2,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": null,
+  "sources": [
+   "newsletter:OSINT Newsletter 2026-03-19"
+  ]
+ },
+ {
+  "name": "IPLocation.net",
+  "url": "https://www.iplocation.net",
+  "repo": null,
+  "description": "Géolocalisation IP croisant plusieurs bases (villes, FAI) pour une même adresse.",
+  "category": "ip-network",
+  "input_types": [
+   "ip"
+  ],
+  "kind": "web",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 3,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": "Outil utilisé dans la solution du CTF « Trace The IP » (page « IP Lookup ») ; URL déduite. Comparer plusieurs fournisseurs de géoloc.",
+  "sources": [
+   "newsletter:OSINT Newsletter 2026-03-19"
+  ]
+ },
+ {
+  "name": "Open Journalism (Scott Klein)",
+  "url": "https://www.google.com/search?q=%22Open+Journalism%22+Scott+Klein+newsletter",
+  "repo": null,
+  "description": "Veille bimensuelle des dépôts GitHub open source publiés par les rédactions (outils, datasets).",
+  "category": "code-git",
+  "input_types": [
+   "any"
+  ],
+  "kind": "guide",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 1,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": "Lien non résolu (tracking Substack).",
+  "sources": [
+   "newsletter:OSINT Newsletter 2026-03-26"
+  ]
+ },
+ {
+  "name": "WireTapper",
+  "url": "https://github.com/h9zdev/WireTapper",
+  "repo": "h9zdev/WireTapper",
+  "description": "Agrège des données techniques géolocalisées passives (WiGLE, WPA-sec, OpenCellID, Shodan) autour d'un lieu.",
+  "category": "wifi-bssid",
+  "input_types": [
+   "coordinates",
+   "wifi"
+  ],
+  "kind": "cli",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 2,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": "Nécessite des clés API ; outil « gris » selon la newsletter. Dépôt déduit (H/T h9zdev).",
+  "sources": [
+   "newsletter:OSINT Newsletter 2026-03-26"
+  ]
+ },
+ {
+  "name": "Deaddrop",
+  "url": "https://deaddrop.theosintconsultants.com/",
+  "repo": null,
+  "description": "Moteur de recherche dans une archive Telegram scrapée, pour du contenu non indexé par les moteurs classiques.",
+  "category": "telegram-discord-messaging",
+  "input_types": [
+   "text",
+   "username"
+  ],
+  "kind": "web",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 2,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": "Par The OSINT Consultants (URL confirmée dans un write-up CTF de la newsletter). Recherche exacte entre guillemets + filtre de date pour retrouver le message d origine. Garder plusieurs moteurs Telegram en redondance.",
+  "sources": [
+   "newsletter:OSINT Newsletter 2026-03-26"
+  ]
+ },
+ {
+  "name": "LootBin",
+  "url": "https://github.com/search?q=lootbin&type=repositories",
+  "repo": null,
+  "description": "Collecte d'informations depuis Termbin (pastebin en ligne de commande), source non indexée par les moteurs.",
+  "category": "leaks-breaches",
+  "input_types": [
+   "text"
+  ],
+  "kind": "cli",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 2,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": "Auteur : gustqvo432 ; lien GitHub non résolu.",
+  "sources": [
+   "newsletter:OSINT Newsletter 2026-03-26"
+  ]
+ },
+ {
+  "name": "Termbin",
+  "url": "https://termbin.com",
+  "repo": null,
+  "description": "Pastebin accessible via netcat depuis le terminal ; pastes publics non indexés.",
+  "category": "leaks-breaches",
+  "input_types": [
+   "text"
+  ],
+  "kind": "web",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 2,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": null,
+  "sources": [
+   "newsletter:OSINT Newsletter 2026-03-26"
+  ]
+ },
+ {
+  "name": "OpenCellID",
+  "url": "https://opencellid.org",
+  "repo": null,
+  "description": "Base ouverte mondiale de positions d'antennes relais (cell towers).",
+  "category": "wifi-bssid",
+  "input_types": [
+   "coordinates"
+  ],
+  "kind": "dataset",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 2,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": null,
+  "sources": [
+   "newsletter:OSINT Newsletter 2026-03-26"
+  ]
+ },
+ {
+  "name": "WPA-sec",
+  "url": "https://wpa-sec.stanev.org",
+  "repo": null,
+  "description": "Base communautaire de handshakes Wi-Fi craqués (SSID/BSSID), utilisée comme source passive.",
+  "category": "wifi-bssid",
+  "input_types": [
+   "wifi"
+  ],
+  "kind": "dataset",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 1,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": "Source grise : utiliser uniquement en lecture passive.",
+  "sources": [
+   "newsletter:OSINT Newsletter 2026-03-26"
+  ]
+ },
+ {
+  "name": "Shodan",
+  "url": "https://www.shodan.io",
+  "repo": null,
+  "description": "Moteur de recherche d'appareils et services exposés sur Internet (ports, bannières, certificats).",
+  "category": "ip-network",
+  "input_types": [
+   "ip",
+   "domain"
+  ],
+  "kind": "web",
+  "pricing": "freemium",
+  "install": null,
+  "ctf_relevance": 3,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": null,
+  "sources": [
+   "newsletter:OSINT Newsletter 2026-03-26"
+  ]
+ },
+ {
+  "name": "Google Programmable Search Engine",
+  "url": "https://programmablesearchengine.google.com",
+  "repo": null,
+  "description": "Moteurs de recherche personnalisés Google (CSE) sur lesquels reposent beaucoup d'outils OSINT.",
+  "category": "search-engines",
+  "input_types": [
+   "text"
+  ],
+  "kind": "web",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 2,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": "Changement 2026 : plus de recherche « tout le web » dans les CSE ; diversifier ses outils.",
+  "sources": [
+   "newsletter:OSINT Newsletter 2026-03-26"
+  ]
+ },
+ {
+  "name": "TheBigBrother",
+  "url": "https://github.com/chadi0x/TheBigBrother",
+  "repo": "chadi0x/TheBigBrother",
+  "description": "Framework OSINT (CLI + interface web) : pseudo sur ~400 sites, reverse image des avatars, scan réseau, fuites, crypto, SSL, EXIF, dorks, GEOINT, suivi aérien.",
+  "category": "framework-toolkit",
+  "input_types": [
+   "username",
+   "email",
+   "phone",
+   "domain",
+   "image",
+   "crypto-address"
+  ],
+  "kind": "toolkit",
+  "pricing": "free",
+  "install": "git clone https://github.com/chadi0x/TheBigBrother && docker-compose up --build",
+  "ctf_relevance": 3,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": "Interface web sur http://localhost:8000. Point fort : corrélation d'avatars par recherche d'image inversée automatique. Idéal en début d'enquête.",
+  "sources": [
+   "newsletter:OSINT Newsletter 2026-04-02"
+  ]
+ },
+ {
+  "name": "Méthode : vérifier une revendication virale en temps de guerre (Kirby Plessas)",
+  "url": "https://www.youtube.com/results?search_query=Kirby+Plessas+verify+viral+claims+wartime",
+  "repo": null,
+  "description": "Vidéo : repérer les signaux de manipulation, analyser les comptes, comparer les résultats de recherche et recouper avec sources officielles, fact-checkers et plusieurs IA.",
+  "category": "methodology-guide",
+  "input_types": [
+   "text",
+   "social-account"
+  ],
+  "kind": "guide",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 1,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": "Lien YouTube non résolu.",
+  "sources": [
+   "newsletter:OSINT Newsletter 2026-04-09"
+  ]
+ },
+ {
+  "name": "Bellingcat – langage codé du trafic d'animaux sur Facebook",
+  "url": "https://www.bellingcat.com",
+  "repo": null,
+  "description": "Guide (Foeke Postma) pour repérer le vocabulaire codé de vente d'espèces protégées sur Facebook Marketplace.",
+  "category": "methodology-guide",
+  "input_types": [
+   "text"
+  ],
+  "kind": "guide",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 1,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": "Lien d'article non résolu ; chercher « wildlife traffickers coded language » sur bellingcat.com.",
+  "sources": [
+   "newsletter:OSINT Newsletter 2026-04-09"
+  ]
+ },
+ {
+  "name": "Benjamin Strick – géolocalisation des Talibans dans le désert afghan",
+  "url": "https://www.youtube.com/results?search_query=Benjamin+Strick+Taliban+Afghan+desert+geolocation",
+  "repo": null,
+  "description": "Étude de cas : identifier une base, suivre un vol, localiser un point de dépose et une frappe dans les dunes.",
+  "category": "methodology-guide",
+  "input_types": [
+   "image",
+   "video",
+   "coordinates"
+  ],
+  "kind": "guide",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 2,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": "Lien non résolu (LinkedIn + YouTube).",
+  "sources": [
+   "newsletter:OSINT Newsletter 2026-04-09"
+  ]
+ },
+ {
+  "name": "OSINTRack",
+  "url": "https://osintrack.com",
+  "repo": null,
+  "description": "Annuaire d'outils OSINT classés par cas d'usage, plus articles, cours, livres et événements.",
+  "category": "framework-toolkit",
+  "input_types": [
+   "any"
+  ],
+  "kind": "web",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 2,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": "Par Mario Santella ; URL déduite.",
+  "sources": [
+   "newsletter:OSINT Newsletter 2026-04-09"
+  ]
+ },
+ {
+  "name": "Tor Node Archive",
+  "url": "https://www.google.com/search?q=%22Tor+Node+Archive%22",
+  "repo": null,
+  "description": "Moteur de recherche, dataset téléchargeable et historique des nœuds Tor.",
+  "category": "darkweb",
+  "input_types": [
+   "ip"
+  ],
+  "kind": "dataset",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 2,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": "URL non résolue. Alternative officielle : Tor Metrics ExoneraTor (metrics.torproject.org/exonerator.html) pour vérifier si une IP était un relais à une date donnée.",
+  "sources": [
+   "newsletter:OSINT Newsletter 2026-04-09"
+  ]
+ },
+ {
+  "name": "CrowdCounter",
+  "url": "https://www.google.com/search?q=CrowdCounter+Henk+van+Ess",
+  "repo": null,
+  "description": "Web app qui estime automatiquement le nombre de personnes sur une photo de foule.",
+  "category": "image-forensics",
+  "input_types": [
+   "image"
+  ],
+  "kind": "web",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 1,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": "Par Henk van Ess ; URL non résolue, pas d'API.",
+  "sources": [
+   "newsletter:OSINT Newsletter 2026-04-09"
+  ]
+ },
+ {
+  "name": "youtube-transcript-api",
+  "url": "https://github.com/jdepoix/youtube-transcript-api",
+  "repo": "jdepoix/youtube-transcript-api",
+  "description": "Librairie Python pour récupérer les transcriptions/sous-titres de vidéos YouTube, y compris en masse.",
+  "category": "video",
+  "input_types": [
+   "video",
+   "url"
+  ],
+  "kind": "library",
+  "pricing": "free",
+  "install": "pip install youtube-transcript-api",
+  "ctf_relevance": 2,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": "Transcrire puis chercher par mot-clé (grep/Obsidian/LLM) pour fouiller des heures de vidéo.",
+  "sources": [
+   "newsletter:OSINT Newsletter 2026-04-10"
+  ]
+ },
+ {
+  "name": "TokScript",
+  "url": "https://tokscript.com",
+  "repo": null,
+  "description": "Extraction de transcriptions de vidéos TikTok.",
+  "category": "video",
+  "input_types": [
+   "video",
+   "url"
+  ],
+  "kind": "web",
+  "pricing": "freemium",
+  "install": null,
+  "ctf_relevance": 2,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": "URL déduite.",
+  "sources": [
+   "newsletter:OSINT Newsletter 2026-04-10"
+  ]
+ },
+ {
+  "name": "Obsidian",
+  "url": "https://obsidian.md",
+  "repo": null,
+  "description": "Prise de notes Markdown locale avec graphes de liens, utilisée pour organiser les enquêtes et éviter les doublons.",
+  "category": "misc",
+  "input_types": [
+   "text"
+  ],
+  "kind": "cli",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 1,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": "La newsletter le combine avec plugins IA (OSINT Entity Extractor) et LLM locaux (Qwen) pour des archives cherchables.",
+  "sources": [
+   "newsletter:OSINT Newsletter 2026-02-26",
+   "newsletter:OSINT Newsletter 2026-04-10"
+  ]
+ },
+ {
+  "name": "Méthode : archiver et rechercher des vidéos par mot-clé (OSINT Newsletter #102)",
+  "url": "https://osintnewsletter.com/p/102",
+  "repo": null,
+  "description": "Transcrire YouTube/TikTok à l'échelle puis indexer le texte (recherche locale, Obsidian, LLM) pour retrouver un passage précis.",
+  "category": "methodology-guide",
+  "input_types": [
+   "video"
+  ],
+  "kind": "guide",
+  "pricing": "freemium",
+  "install": null,
+  "ctf_relevance": 2,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": null,
+  "sources": [
+   "newsletter:OSINT Newsletter 2026-04-10"
+  ]
+ },
+ {
+  "name": "Pastebin",
+  "url": "https://pastebin.com",
+  "repo": null,
+  "description": "Site de « paste » public, souvent utilisé pour diffuser fuites, identifiants et code malveillant.",
+  "category": "leaks-breaches",
+  "input_types": [
+   "text"
+  ],
+  "kind": "web",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 2,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": null,
+  "sources": [
+   "newsletter:OSINT Newsletter 2026-04-23"
+  ]
+ },
+ {
+  "name": "Méthode : introduction au DARKINT (OSINT Newsletter #103-105)",
+  "url": "https://osintnewsletter.com/p/103",
+  "repo": null,
+  "description": "Bases du dark web pour l'OSINT : surface/deep/dark web, services cachés .onion, dumps, forums, paste sites, conformité.",
+  "category": "methodology-guide",
+  "input_types": [
+   "any"
+  ],
+  "kind": "guide",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 2,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": "Partie 2 (#105) : remonter des identifiants (email, pseudo, téléphone) depuis les fuites vers le web de surface, en se méfiant des faux positifs et datasets manipulés.",
+  "sources": [
+   "newsletter:OSINT Newsletter 2026-04-23"
+  ]
+ },
+ {
+  "name": "Bellingcat – enquêter sur Xiaohongshu (« Little Red Book »)",
+  "url": "https://www.bellingcat.com",
+  "repo": null,
+  "description": "Guide (Chu Yang) pour exploiter Xiaohongshu : diaspora, schémas de censure, recherche en chinois et préservation du contenu.",
+  "category": "methodology-guide",
+  "input_types": [
+   "text",
+   "social-account"
+  ],
+  "kind": "guide",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 2,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": "Lien d'article non résolu ; chercher « Little Red Book » sur bellingcat.com.",
+  "sources": [
+   "newsletter:OSINT Newsletter 2026-04-30"
+  ]
+ },
+ {
+  "name": "Méthode : 3 techniques d'analyse simples (carte, chronologie, thèmes)",
+  "url": "https://www.linkedin.com/search/results/content/?keywords=Paul%20Prouse%20overlooked%20intelligence%20analysis%20techniques",
+  "repo": null,
+  "description": "Placer les données sur une carte, une frise chronologique ou par thème pour révéler schémas et lacunes sans nouvelle collecte.",
+  "category": "methodology-guide",
+  "input_types": [
+   "any"
+  ],
+  "kind": "guide",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 1,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": "Post LinkedIn de Paul Prouse ; lien non résolu.",
+  "sources": [
+   "newsletter:OSINT Newsletter 2026-04-30"
+  ]
+ },
+ {
+  "name": "coJournalist",
+  "url": "https://www.cojournalist.ai",
+  "repo": null,
+  "description": "Déploie des « scouts » IA qui surveillent pages, comptes sociaux et registres publics et livrent des pistes structurées et sourcées.",
+  "category": "ai-osint",
+  "input_types": [
+   "url",
+   "social-account"
+  ],
+  "kind": "web",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 1,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": "Par Tom Vaillant. Peut surveiller des profils sociaux (embeddings Gemini) et détecter les posts supprimés ; authentification via MuckRock Foundation.",
+  "sources": [
+   "newsletter:OSINT Newsletter 2026-04-30"
+  ]
+ },
+ {
+  "name": "Snapchat Bitmoji History",
+  "url": "https://www.google.com/search?q=Snapchat+Bitmoji+History+bookmarklet+Micah+Hoffman",
+  "repo": null,
+  "description": "Bookmarklet qui affiche les anciennes versions du Bitmoji d'un profil Snapchat.",
+  "category": "social-media",
+  "input_types": [
+   "username",
+   "social-account"
+  ],
+  "kind": "extension",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 2,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": "Par Micah Hoffman ; lien non résolu. L'évolution de l'avatar peut révéler changements d'apparence/période.",
+  "sources": [
+   "newsletter:OSINT Newsletter 2026-04-30"
+  ]
+ },
+ {
+  "name": "ImageWhisperer",
+  "url": "https://imagewhisperer.org",
+  "repo": null,
+  "description": "Analyse un média pour détecter génération IA et manipulations, avec un verdict unique basé sur plusieurs modèles.",
+  "category": "image-forensics",
+  "input_types": [
+   "image"
+  ],
+  "kind": "web",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 2,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": "Par Henk van Ess (URL confirmée par la newsletter d Alicja). Mise à jour OCR : détecte aussi les documents générés par IA via des « tells » cachés dans le texte.",
+  "sources": [
+   "newsletter:OSINT Newsletter 2026-04-30"
+  ]
+ },
+ {
+  "name": "Waze Live Map",
+  "url": "https://www.waze.com/live-map",
+  "repo": null,
+  "description": "Carte trafic temps réel participative (incidents, police, bouchons) pour la surveillance d'une zone.",
+  "category": "transport-vehicles",
+  "input_types": [
+   "coordinates"
+  ],
+  "kind": "web",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 2,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": "Une API Waze non officielle permet d'automatiser la collecte.",
+  "sources": [
+   "newsletter:OSINT Newsletter 2026-05-01"
+  ]
+ },
+ {
+  "name": "MapQuest Traffic API",
+  "url": "https://developer.mapquest.com",
+  "repo": null,
+  "description": "API de données trafic (incidents, flux) pour suivre une zone d'intérêt.",
+  "category": "transport-vehicles",
+  "input_types": [
+   "coordinates"
+  ],
+  "kind": "web",
+  "pricing": "freemium",
+  "install": null,
+  "ctf_relevance": 1,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": null,
+  "sources": [
+   "newsletter:OSINT Newsletter 2026-05-01"
+  ]
+ },
+ {
+  "name": "Road511 / sites 511 des DOT",
+  "url": "https://www.google.com/search?q=Road511+traffic+cameras",
+  "repo": null,
+  "description": "Agrégation des caméras routières en direct publiées par les départements des transports (511).",
+  "category": "transport-vehicles",
+  "input_types": [
+   "coordinates"
+  ],
+  "kind": "web",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 2,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": "URL non résolue ; sinon passer par les sites 511 de chaque État (ex. 511ny.org).",
+  "sources": [
+   "newsletter:OSINT Newsletter 2026-05-01"
+  ]
+ },
+ {
+  "name": "Vizzion",
+  "url": "https://www.vizzion.com",
+  "repo": null,
+  "description": "Fournisseur/agrégateur de flux de caméras de trafic en direct.",
+  "category": "transport-vehicles",
+  "input_types": [
+   "coordinates"
+  ],
+  "kind": "web",
+  "pricing": "paid",
+  "install": null,
+  "ctf_relevance": 1,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": null,
+  "sources": [
+   "newsletter:OSINT Newsletter 2026-05-01"
+  ]
+ },
+ {
+  "name": "Méthode : OSINT à partir du trafic en direct et des caméras (OSINT Newsletter #104)",
+  "url": "https://osintnewsletter.com/p/104",
+  "repo": null,
+  "description": "Utiliser datasets de trafic (Google Maps, Waze, MapQuest) et caméras routières pour une conscience situationnelle en temps réel.",
+  "category": "methodology-guide",
+  "input_types": [
+   "coordinates"
+  ],
+  "kind": "guide",
+  "pricing": "freemium",
+  "install": null,
+  "ctf_relevance": 2,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": null,
+  "sources": [
+   "newsletter:OSINT Newsletter 2026-04-30"
+  ]
+ },
+ {
+  "name": "DutchOSINTGuy (Nico Dekens)",
+  "url": "https://dutchosintguy.com",
+  "repo": null,
+  "description": "Blog/newsletter OSINT de Nico Dekens, notamment sur les risques du « vibe coding » d'outils OSINT avec l'IA.",
+  "category": "methodology-guide",
+  "input_types": [
+   "any"
+  ],
+  "kind": "guide",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 1,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": "URL déduite.",
+  "sources": [
+   "newsletter:OSINT Newsletter 2026-05-14"
+  ]
+ },
+ {
+  "name": "BamQam",
+  "url": "https://www.google.com/search?q=BamQam+OSINT+dashboard",
+  "repo": null,
+  "description": "Tableau de bord cartographique agrégeant des données géopolitiques et militaires en direct.",
+  "category": "maps-satellite",
+  "input_types": [
+   "coordinates"
+  ],
+  "kind": "web",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 1,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": "Provenance et fiabilité des données jugées floues par la newsletter ; URL non résolue.",
+  "sources": [
+   "newsletter:OSINT Newsletter 2026-05-14"
+  ]
+ },
+ {
+  "name": "DrishX",
+  "url": "https://github.com/sparkyniner/DRISH-X-Satellite-powered-freight-intelligence-",
+  "repo": "sparkyniner/DRISH-X-Satellite-powered-freight-intelligence-",
+  "description": "Détecte, compte et suit le trafic de camions sur n importe quelle autoroute avec la seule imagerie gratuite Sentinel-2, dans le navigateur.",
+  "category": "maps-satellite",
+  "input_types": [
+   "coordinates"
+  ],
+  "kind": "cli",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 1,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": "Par Sairaj Balaji (sparkyniner). URL confirmée via la newsletter d Alicja.",
+  "sources": [
+   "newsletter:OSINT Newsletter 2026-05-14",
+   "mail:Alicja Pawlowska 2026-05-31"
+  ]
+ },
+ {
+  "name": "claude-osint",
+  "url": "https://github.com/search?q=claude-osint&type=repositories",
+  "repo": null,
+  "description": "Framework d'automatisation OSINT basé sur Claude qui structure les workflows d'enquête.",
+  "category": "ai-osint",
+  "input_types": [
+   "any"
+  ],
+  "kind": "toolkit",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 2,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": "Par Sachin Sharma ; lien GitHub non résolu.",
+  "sources": [
+   "newsletter:OSINT Newsletter 2026-05-14"
+  ]
+ },
+ {
+  "name": "Méthode : créer des Claude Skills pour l'OSINT (OSINT Newsletter #106)",
+  "url": "https://osintnewsletter.com/p/106",
+  "repo": null,
+  "description": "Transformer un workflow OSINT répétable en Skill Claude réutilisable, qui pivote sur ses résultats et cherche de nouveaux outils.",
+  "category": "ai-osint",
+  "input_types": [
+   "any"
+  ],
+  "kind": "guide",
+  "pricing": "freemium",
+  "install": null,
+  "ctf_relevance": 2,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": null,
+  "sources": [
+   "newsletter:OSINT Newsletter 2026-05-14"
+  ]
+ },
+ {
+  "name": "Méthode : OSINT sur un numéro de téléphone (OSINT Newsletter #107)",
+  "url": "https://osintnewsletter.com/p/107",
+  "repo": null,
+  "description": "Workflow en 5 étapes : format international, indicatif/opérateur, comptes messageries, recherche de réutilisation, pivot vers pseudos/emails.",
+  "category": "phone",
+  "input_types": [
+   "phone"
+  ],
+  "kind": "guide",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 3,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": "Astuce : enregistrer le numéro en contact sur un appareil dédié puis vérifier WhatsApp/Telegram/Signal (photo, pseudo). Un numéro « vide » peut être un burner/VoIP volontaire.",
+  "sources": [
+   "newsletter:OSINT Newsletter 2026-05-21"
+  ]
+ },
+ {
+  "name": "Sync.ME",
+  "url": "https://sync.me",
+  "repo": null,
+  "description": "Identification d'appelant / annuaire inversé basé sur données publiques et contributions utilisateurs.",
+  "category": "phone",
+  "input_types": [
+   "phone"
+  ],
+  "kind": "web",
+  "pricing": "freemium",
+  "install": null,
+  "ctf_relevance": 2,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": null,
+  "sources": [
+   "newsletter:OSINT Newsletter 2026-05-21"
+  ]
+ },
+ {
+  "name": "NumLookup",
+  "url": "https://www.numlookup.com",
+  "repo": null,
+  "description": "Recherche inversée de numéro de téléphone (nom, opérateur) principalement aux États-Unis.",
+  "category": "phone",
+  "input_types": [
+   "phone"
+  ],
+  "kind": "web",
+  "pricing": "freemium",
+  "install": null,
+  "ctf_relevance": 2,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": null,
+  "sources": [
+   "newsletter:OSINT Newsletter 2026-05-21"
+  ]
+ },
+ {
+  "name": "That's Them",
+  "url": "https://thatsthem.com",
+  "repo": null,
+  "description": "Moteur de recherche de personnes US (numéro, adresse, email) basé sur données publiques.",
+  "category": "person",
+  "input_types": [
+   "phone",
+   "email",
+   "person-name"
+  ],
+  "kind": "web",
+  "pricing": "freemium",
+  "install": null,
+  "ctf_relevance": 1,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": "Couverture surtout US.",
+  "sources": [
+   "newsletter:OSINT Newsletter 2026-05-21"
+  ]
+ },
+ {
+  "name": "Truecaller",
+  "url": "https://www.truecaller.com",
+  "repo": null,
+  "description": "Annuaire crowdsourcé d'identification d'appelants : nom associé à un numéro.",
+  "category": "phone",
+  "input_types": [
+   "phone"
+  ],
+  "kind": "web",
+  "pricing": "freemium",
+  "install": null,
+  "ctf_relevance": 3,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": "Croiser avec Hiya/CallApp : données participatives parfois fausses.",
+  "sources": [
+   "newsletter:OSINT Newsletter 2026-05-21"
+  ]
+ },
+ {
+  "name": "Hiya",
+  "url": "https://www.hiya.com",
+  "repo": null,
+  "description": "Identification d'appels et détection de spam, données crowdsourcées.",
+  "category": "phone",
+  "input_types": [
+   "phone"
+  ],
+  "kind": "web",
+  "pricing": "freemium",
+  "install": null,
+  "ctf_relevance": 1,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": null,
+  "sources": [
+   "newsletter:OSINT Newsletter 2026-05-21"
+  ]
+ },
+ {
+  "name": "CallApp",
+  "url": "https://www.callapp.com",
+  "repo": null,
+  "description": "Appli d'identification d'appelant crowdsourcée (nom, photo associés au numéro).",
+  "category": "phone",
+  "input_types": [
+   "phone"
+  ],
+  "kind": "web",
+  "pricing": "freemium",
+  "install": null,
+  "ctf_relevance": 2,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": null,
+  "sources": [
+   "newsletter:OSINT Newsletter 2026-05-21"
+  ]
+ },
+ {
+  "name": "Numverify",
+  "url": "https://numverify.com",
+  "repo": null,
+  "description": "API de validation de numéro : format, pays, opérateur, type de ligne.",
+  "category": "phone",
+  "input_types": [
+   "phone"
+  ],
+  "kind": "web",
+  "pricing": "freemium",
+  "install": null,
+  "ctf_relevance": 2,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": null,
+  "sources": [
+   "newsletter:OSINT Newsletter 2026-05-21"
+  ]
+ },
+ {
+  "name": "Twilio Lookup",
+  "url": "https://www.twilio.com/docs/lookup",
+  "repo": null,
+  "description": "API de lookup de numéro : opérateur, type de ligne (mobile/VoIP), portabilité.",
+  "category": "phone",
+  "input_types": [
+   "phone"
+  ],
+  "kind": "web",
+  "pricing": "paid",
+  "install": null,
+  "ctf_relevance": 2,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": "Permet de repérer les numéros VoIP/burners.",
+  "sources": [
+   "newsletter:OSINT Newsletter 2026-05-21"
+  ]
+ },
+ {
+  "name": "Have I Been Pwned",
+  "url": "https://haveibeenpwned.com",
+  "repo": null,
+  "description": "Vérifie si un email ou un numéro apparaît dans des fuites de données connues.",
+  "category": "leaks-breaches",
+  "input_types": [
+   "email",
+   "phone"
+  ],
+  "kind": "web",
+  "pricing": "freemium",
+  "install": null,
+  "ctf_relevance": 3,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": null,
+  "sources": [
+   "newsletter:OSINT Newsletter 2026-05-21"
+  ]
+ },
+ {
+  "name": "breach.vip",
+  "url": "https://breach.vip",
+  "repo": null,
+  "description": "Moteur de recherche dans des fuites de données par pseudo/email, utilisé dans un write-up CTF pour relier un pseudo à un compte forum et un email.",
+  "category": "leaks-breaches",
+  "input_types": [
+   "username",
+   "email"
+  ],
+  "kind": "web",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 3,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": "Source grise (données volées) : usage strictement passif et légal, attention conformité/RGPD.",
+  "sources": [
+   "newsletter:OSINT Newsletter 2026-05-21"
+  ]
+ },
+ {
+  "name": "How To Investigate A Person Of Interest In 2026 (Precious Vincent)",
+  "url": "https://medium.com/search?q=How%20To%20Investigate%20A%20Person%20Of%20Interest%20In%202026",
+  "repo": null,
+  "description": "Guide avancé de recherche de personne en 2026 (outils, tactiques, méthodes), réutilisable comme base d'un skill IA.",
+  "category": "methodology-guide",
+  "input_types": [
+   "person-name"
+  ],
+  "kind": "guide",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 2,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": "Article Medium ; lien non résolu.",
+  "sources": [
+   "newsletter:OSINT Newsletter 2026-05-28"
+  ]
+ },
+ {
+  "name": "Inside Modern OSINT – détection de désinformation (Impact Grid)",
+  "url": "https://www.google.com/search?q=%22Inside+Modern+OSINT%22+Detecting+Disinformation+Impact+Grid",
+  "repo": null,
+  "description": "Guide sur le suivi de désinformation coordonnée (timing, comportement des comptes, signaux multi-plateformes) et l'éthique.",
+  "category": "methodology-guide",
+  "input_types": [
+   "social-account",
+   "text"
+  ],
+  "kind": "guide",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 1,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": "Par Zoya Baig ; lien non résolu.",
+  "sources": [
+   "newsletter:OSINT Newsletter 2026-05-28"
+  ]
+ },
+ {
+  "name": "OpenOSINT",
+  "url": "https://github.com/search?q=OpenOSINT&type=repositories",
+  "repo": null,
+  "description": "Framework OSINT open source modulaire pour collecter, organiser et analyser des données publiques (recon, automatisation).",
+  "category": "framework-toolkit",
+  "input_types": [
+   "any"
+  ],
+  "kind": "toolkit",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 2,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": "Par Tommaso Bertocchi ; lien GitHub non résolu.",
+  "sources": [
+   "newsletter:OSINT Newsletter 2026-05-28"
+  ]
+ },
+ {
+  "name": "Open Graph Intel (OGI)",
+  "url": "https://github.com/search?q=open+graph+intel+khashashin&type=repositories",
+  "repo": null,
+  "description": "Outil de visualisation de graphes de liens entre entités, sources et signaux (alternative légère à Maltego).",
+  "category": "framework-toolkit",
+  "input_types": [
+   "any"
+  ],
+  "kind": "web",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 2,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": "Par khashashin ; lien non résolu.",
+  "sources": [
+   "newsletter:OSINT Newsletter 2026-05-28"
+  ]
+ },
+ {
+  "name": "Anthropic Academy",
+  "url": "https://www.anthropic.com/learn",
+  "repo": null,
+  "description": "Cours structurés sur l'usage de Claude, des workflows IA et du développement, avec quiz et certificats.",
+  "category": "ai-osint",
+  "input_types": [
+   "any"
+  ],
+  "kind": "training",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 1,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": "URL déduite.",
+  "sources": [
+   "newsletter:OSINT Newsletter 2026-05-28"
+  ]
+ },
+ {
+  "name": "TheFork",
+  "url": "https://www.thefork.com",
+  "repo": null,
+  "description": "Plateforme de réservation de restaurants ; photos/menus utiles pour identifier un restaurant via recherche d'image.",
+  "category": "misc",
+  "input_types": [
+   "image",
+   "company"
+  ],
+  "kind": "web",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 2,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": "Write-up CTF : reverse image d'une image CCTV → fiche TheFork → adresse et menu.",
+  "sources": [
+   "newsletter:OSINT Newsletter 2026-05-28"
+  ]
+ },
+ {
+  "name": "Méthode : codifier la méthodologie OSINT avec l'IA (OSINT Newsletter #108)",
+  "url": "https://osintnewsletter.com/p/108",
+  "repo": null,
+  "description": "Trouver des méthodes (Google dork), les transformer en fichiers markdown/skills locaux et les enchaîner (/username via Sherlock → /person-search).",
+  "category": "ai-osint",
+  "input_types": [
+   "username",
+   "person-name"
+  ],
+  "kind": "guide",
+  "pricing": "freemium",
+  "install": null,
+  "ctf_relevance": 2,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": null,
+  "sources": [
+   "newsletter:OSINT Newsletter 2026-05-28"
+  ]
+ },
+ {
+  "name": "Sherlock",
+  "url": "https://github.com/sherlock-project/sherlock",
+  "repo": "sherlock-project/sherlock",
+  "description": "Recherche un pseudo sur des centaines de réseaux sociaux.",
+  "category": "username",
+  "input_types": [
+   "username"
+  ],
+  "kind": "cli",
+  "pricing": "free",
+  "install": "pipx install sherlock-project",
+  "ctf_relevance": 3,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": "Faux positifs fréquents, vérifier à la main.",
+  "sources": [
+   "newsletter:OSINT Newsletter 2026-05-29"
+  ]
+ },
+ {
+  "name": "Méthode : registres publics et bases gouvernementales (OSINT Newsletter #109)",
+  "url": "https://osintnewsletter.com/p/109",
+  "repo": null,
+  "description": "Exploiter cadastre/propriété, décisions de justice, registres d'entreprises et licences : identifier la juridiction, chercher, recouper.",
+  "category": "methodology-guide",
+  "input_types": [
+   "person-name",
+   "company"
+  ],
+  "kind": "guide",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 2,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": "Portails open data gouvernementaux et outils de recherche des comtés/États = points d'entrée.",
+  "sources": [
+   "newsletter:OSINT Newsletter 2026-06-04"
+  ]
+ },
+ {
+  "name": "US National Archives – archive des tweets présidentiels",
+  "url": "https://www.archives.gov",
+  "repo": null,
+  "description": "Les Archives nationales US conservent en base consultable les tweets présidentiels (archives publiques).",
+  "category": "web-archive",
+  "input_types": [
+   "social-account",
+   "text"
+  ],
+  "kind": "dataset",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 1,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": "Lien précis non résolu.",
+  "sources": [
+   "newsletter:OSINT Newsletter 2026-06-04"
+  ]
+ },
+ {
+  "name": "eMobileTracker",
+  "url": "https://www.emobiletracker.com/trace-process.php",
+  "repo": null,
+  "description": "Identifie l'opérateur et la région d'un numéro (notamment indien) à partir du préfixe.",
+  "category": "phone",
+  "input_types": [
+   "phone"
+  ],
+  "kind": "web",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 2,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": "Utilisé dans le write-up CTF « The Scammer » (+91 → Reliance Jio).",
+  "sources": [
+   "newsletter:OSINT Newsletter 2026-06-04"
+  ]
+ },
+ {
+  "name": "OSINT Newsletter CTF",
+  "url": "https://ctf.osintnewsletter.com/",
+  "repo": null,
+  "description": "Plateforme de challenges CTF OSINT hebdomadaires (géoloc, domaines, IP, Telegram, dark web…) avec write-ups dans la newsletter.",
+  "category": "ctf-training",
+  "input_types": [
+   "any"
+  ],
+  "kind": "training",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 3,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": "Les solutions sont publiées la semaine suivante dans la newsletter : excellent entraînement progressif.",
+  "sources": [
+   "newsletter:OSINT Newsletter 2026-06-19"
+  ]
+ },
+ {
+  "name": "OSINT Field Notes (Benjamin Strick)",
+  "url": "https://osintfieldnotes.substack.com",
+  "repo": null,
+  "description": "Newsletter de Benjamin Strick : études de cas d'utilisation des données publiques et métadonnées (conflits, propagande, surveillance).",
+  "category": "methodology-guide",
+  "input_types": [
+   "any"
+  ],
+  "kind": "guide",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 2,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": null,
+  "sources": [
+   "newsletter:OSINT Newsletter 2026-06-18"
+  ]
+ },
+ {
+  "name": "Bellingcat – suivi de contrebande de grain (AIS + satellite)",
+  "url": "https://www.bellingcat.com",
+  "repo": null,
+  "description": "Enquête combinant imagerie satellite et données AIS pour suivre un navire transportant du grain ukrainien volé malgré le GPS spoofing.",
+  "category": "transport-maritime",
+  "input_types": [
+   "vessel",
+   "coordinates"
+  ],
+  "kind": "guide",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 2,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": "Lien d'article non résolu ; chercher « Heading Off grain Libya » sur bellingcat.com.",
+  "sources": [
+   "newsletter:OSINT Newsletter 2026-06-18"
+  ]
+ },
+ {
+  "name": "Threat Actor Username Search (CTI Updates)",
+  "url": "https://threatactorusernames.com",
+  "repo": null,
+  "description": "Vérifie (vrai/faux) si un pseudo est associé à un acteur malveillant connu ; API disponible.",
+  "category": "username",
+  "input_types": [
+   "username"
+  ],
+  "kind": "web",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 2,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": "Par CTI__Updates ; URL confirmée par la newsletter d Alicja. Remonte aussi les comptes de forums actifs liés au pseudo.",
+  "sources": [
+   "newsletter:OSINT Newsletter 2026-06-18",
+   "mail:Alicja Pawlowska 2026-06-15"
+  ]
+ },
+ {
+  "name": "Venmo OSINT Tool",
+  "url": "https://github.com/search?q=venmo+osint&type=repositories",
+  "repo": null,
+  "description": "Recherche de profils et transactions Venmo publics avec lookup, recherche et export.",
+  "category": "social-media",
+  "input_types": [
+   "username",
+   "person-name"
+  ],
+  "kind": "cli",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 2,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": "Par Dennis Keefe ; lien GitHub non résolu. Les transactions Venmo publiques révèlent souvent le cercle social.",
+  "sources": [
+   "newsletter:OSINT Newsletter 2026-06-18"
+  ]
+ },
+ {
+  "name": "User Scanner",
+  "url": "https://github.com/kaifcodec/user-scanner",
+  "repo": "kaifcodec/user-scanner",
+  "description": "Scanner pseudo + email sur 240+ plateformes : inscriptions, données de profil, export, scan en masse, rotation de proxy, intégration fuites.",
+  "category": "username",
+  "input_types": [
+   "username",
+   "email"
+  ],
+  "kind": "cli",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 3,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": "Dépôt déduit (H/T kaifcodec).",
+  "sources": [
+   "newsletter:OSINT Newsletter 2026-06-18"
+  ]
+ },
+ {
+  "name": "Méthode : sock puppets et IA générative (OSINT Newsletter #110)",
+  "url": "https://osintnewsletter.com/p/110",
+  "repo": null,
+  "description": "Créer et détecter des personas factices avec l'IA générative : deux approches, images volontairement dégradées, cohérence de la « voix ».",
+  "category": "methodology-guide",
+  "input_types": [
+   "image",
+   "social-account"
+  ],
+  "kind": "guide",
+  "pricing": "paid",
+  "install": null,
+  "ctf_relevance": 1,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": null,
+  "sources": [
+   "newsletter:OSINT Newsletter 2026-06-18"
+  ]
+ },
+ {
+  "name": "Companies House",
+  "url": "https://find-and-update.company-information.service.gov.uk",
+  "repo": null,
+  "description": "Registre officiel des sociétés britanniques : dirigeants, actionnaires, adresses, dépôts.",
+  "category": "company",
+  "input_types": [
+   "company",
+   "person-name"
+  ],
+  "kind": "web",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 3,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": null,
+  "sources": [
+   "newsletter:OSINT Newsletter 2026-06-25"
+  ]
+ },
+ {
+  "name": "SEC EDGAR",
+  "url": "https://www.sec.gov/edgar/search/",
+  "repo": null,
+  "description": "Base des dépôts réglementaires des sociétés US (rapports, dirigeants, filiales).",
+  "category": "company",
+  "input_types": [
+   "company",
+   "person-name"
+  ],
+  "kind": "web",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 2,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": null,
+  "sources": [
+   "newsletter:OSINT Newsletter 2026-06-25"
+  ]
+ },
+ {
+  "name": "OpenCorporates",
+  "url": "https://opencorporates.com",
+  "repo": null,
+  "description": "Plus grande base ouverte de sociétés agrégeant les registres de nombreux pays.",
+  "category": "company",
+  "input_types": [
+   "company",
+   "person-name"
+  ],
+  "kind": "web",
+  "pricing": "freemium",
+  "install": null,
+  "ctf_relevance": 3,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": null,
+  "sources": [
+   "newsletter:OSINT Newsletter 2026-06-25"
+  ]
+ },
+ {
+  "name": "Sayari",
+  "url": "https://sayari.com",
+  "repo": null,
+  "description": "Plateforme d'intelligence d'entreprise multi-juridictions (propriété, réseaux, sanctions).",
+  "category": "company",
+  "input_types": [
+   "company",
+   "person-name"
+  ],
+  "kind": "web",
+  "pricing": "paid",
+  "install": null,
+  "ctf_relevance": 1,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": null,
+  "sources": [
+   "newsletter:OSINT Newsletter 2026-06-25"
+  ]
+ },
+ {
+  "name": "Pappers",
+  "url": "https://www.pappers.fr",
+  "repo": null,
+  "description": "Registre des entreprises françaises enrichi : dirigeants, dates d'immatriculation, comptes, bénéficiaires.",
+  "category": "company",
+  "input_types": [
+   "company",
+   "person-name"
+  ],
+  "kind": "web",
+  "pricing": "freemium",
+  "install": null,
+  "ctf_relevance": 3,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": "Write-up CTF « Red Notice » : recherche par nom complet → sociétés et dates d'immatriculation du dirigeant.",
+  "sources": [
+   "newsletter:OSINT Newsletter 2026-06-25"
+  ]
+ },
+ {
+  "name": "Méthode : intelligence d'entreprise (OSINT Newsletter #111)",
+  "url": "https://osintnewsletter.com/p/111",
+  "repo": null,
+  "description": "Workflow : identifier l'entité légale exacte, cartographier les dirigeants, remonter filiales/maisons mères, recouper les dépôts ; pivots dirigeants, adresses, partenaires.",
+  "category": "company",
+  "input_types": [
+   "company"
+  ],
+  "kind": "guide",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 2,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": "Les adresses partagées révèlent souvent des grappes de sociétés écrans.",
+  "sources": [
+   "newsletter:OSINT Newsletter 2026-06-25"
+  ]
+ },
+ {
+  "name": "EyeDex",
+  "url": "https://www.eyedex.org",
+  "repo": null,
+  "description": "Moteur de recherche d'« open directories » : fichiers, archives, docs, médias et datasets exposés publiquement sur des serveurs ouverts.",
+  "category": "search-engines",
+  "input_types": [
+   "text",
+   "domain"
+  ],
+  "kind": "web",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 3,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": "URL déduite (lien de tracking). Recherche par extension (sql, bak, log), filtres par groupe de fichiers, tri par date, pivot sur un serveur entier. Ne jamais exécuter un fichier téléchargé : sandbox.",
+  "sources": [
+   "newsletter:OSINT Newsletter 2026-06-30"
+  ]
+ },
+ {
+  "name": "Guide : AI second brain avec Claude et Obsidian",
+  "url": "https://x.com/search?q=AI%20Second%20Brain%20Claude%20Obsidian",
+  "repo": null,
+  "description": "Connecter Claude à Obsidian pour lire, organiser et mémoriser ses notes d'enquête entre sessions.",
+  "category": "ai-osint",
+  "input_types": [
+   "text"
+  ],
+  "kind": "guide",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 1,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": "Thread X (H/T Yarchi) ; lien non résolu.",
+  "sources": [
+   "newsletter:OSINT Newsletter 2026-07-09"
+  ]
+ },
+ {
+  "name": "Benjamin Strick – suivre les navires dans le détroit d'Ormuz",
+  "url": "https://www.youtube.com/results?search_query=Benjamin+Strick+track+ships+Strait+of+Hormuz",
+  "repo": null,
+  "description": "Tutoriel vidéo débutant : identifier et suivre des navires avec MarineTraffic, VesselFinder, Equasis et l'imagerie Copernicus.",
+  "category": "transport-maritime",
+  "input_types": [
+   "vessel"
+  ],
+  "kind": "guide",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 2,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": "Lien YouTube non résolu.",
+  "sources": [
+   "newsletter:OSINT Newsletter 2026-07-09"
+  ]
+ },
+ {
+  "name": "MarineTraffic",
+  "url": "https://www.marinetraffic.com",
+  "repo": null,
+  "description": "Suivi AIS des navires en temps réel, historique des positions et escales.",
+  "category": "transport-maritime",
+  "input_types": [
+   "vessel"
+  ],
+  "kind": "web",
+  "pricing": "freemium",
+  "install": null,
+  "ctf_relevance": 3,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": "La couverture AIS a des trous (zones sans récepteurs, transpondeurs coupés, spoofing) : recouper avec le satellite.",
+  "sources": [
+   "newsletter:OSINT Newsletter 2026-07-09"
+  ]
+ },
+ {
+  "name": "VesselFinder",
+  "url": "https://www.vesselfinder.com",
+  "repo": null,
+  "description": "Suivi AIS gratuit des navires, fiches navires (IMO, MMSI, pavillon).",
+  "category": "transport-maritime",
+  "input_types": [
+   "vessel"
+  ],
+  "kind": "web",
+  "pricing": "freemium",
+  "install": null,
+  "ctf_relevance": 3,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": "Write-ups CTF « THE VESSEL » / « OIL EXPORT » : requête par numéro IMO → historique des noms (ex. nom d origine en 2000), indicatif d appel, pavillon.",
+  "sources": [
+   "newsletter:OSINT Newsletter 2026-07-09"
+  ]
+ },
+ {
+  "name": "Equasis",
+  "url": "https://www.equasis.org",
+  "repo": null,
+  "description": "Base officielle gratuite sur les navires : propriétaire, gestionnaire, anciens noms, inspections, pavillons.",
+  "category": "transport-maritime",
+  "input_types": [
+   "vessel"
+  ],
+  "kind": "web",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 3,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": "Inscription gratuite requise. Idéal pour l'historique de noms/propriétaires.",
+  "sources": [
+   "newsletter:OSINT Newsletter 2026-07-09"
+  ]
+ },
+ {
+  "name": "Copernicus Browser (Sentinel)",
+  "url": "https://browser.dataspace.copernicus.eu",
+  "repo": null,
+  "description": "Imagerie satellite Sentinel gratuite et récente (tous les quelques jours) pour vérifier navires, sites, incendies.",
+  "category": "maps-satellite",
+  "input_types": [
+   "coordinates"
+  ],
+  "kind": "web",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 2,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": "La newsletter cite « Copernicus satellite imagery » ; URL = navigateur officiel.",
+  "sources": [
+   "newsletter:OSINT Newsletter 2026-07-09"
+  ]
+ },
+ {
+  "name": "Bellingcat – IA pour trouver les atteintes aux civils",
+  "url": "https://www.bellingcat.com",
+  "repo": null,
+  "description": "Modèle de machine learning qui classe les posts Telegram selon la probabilité de montrer des victimes civiles, pour prioriser la vérification.",
+  "category": "ai-osint",
+  "input_types": [
+   "text"
+  ],
+  "kind": "guide",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 1,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": "Lien d'article non résolu.",
+  "sources": [
+   "newsletter:OSINT Newsletter 2026-07-09"
+  ]
+ },
+ {
+  "name": "DiscordUtils",
+  "url": "https://www.google.com/search?q=DiscordUtils+OSINT",
+  "repo": null,
+  "description": "Série d'outils web pour interroger serveurs et utilisateurs Discord (IDs, invitations, métadonnées).",
+  "category": "telegram-discord-messaging",
+  "input_types": [
+   "username",
+   "url"
+  ],
+  "kind": "web",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 2,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": "URL non résolue.",
+  "sources": [
+   "newsletter:OSINT Newsletter 2026-07-09"
+  ]
+ },
+ {
+  "name": "Email Crawl",
+  "url": "https://github.com/search?q=email+crawl+osint&type=repositories",
+  "repo": null,
+  "description": "Extraction d'emails à grande échelle depuis le web avec validation et extraction de pseudos.",
+  "category": "email",
+  "input_types": [
+   "domain",
+   "url"
+  ],
+  "kind": "cli",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 2,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": "Par D4rk_Intel ; lien GitHub non résolu.",
+  "sources": [
+   "newsletter:OSINT Newsletter 2026-07-09"
+  ]
+ },
+ {
+  "name": "XResolver",
+  "url": "https://xresolver.com",
+  "repo": null,
+  "description": "Outils pour enquêter sur des joueurs Xbox Live / PlayStation Network (gamertags, activité).",
+  "category": "username",
+  "input_types": [
+   "username"
+  ],
+  "kind": "web",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 1,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": "Certains outils sont hors ligne ; ouvre des pistes de données (gamertags). Service historiquement lié au « resolving » d'IP de joueurs : rester sur les données publiques. URL déduite.",
+  "sources": [
+   "newsletter:OSINT Newsletter 2026-07-09"
+  ]
+ },
+ {
+  "name": "Méthode : archive OSINT de médias physiques avec IA (Obsidian + Qwen)",
+  "url": "https://osintnewsletter.com/p/113",
+  "repo": null,
+  "description": "Numériser livres/médias physiques et les rendre interrogeables via Obsidian et un LLM local (Qwen).",
+  "category": "ai-osint",
+  "input_types": [
+   "document"
+  ],
+  "kind": "guide",
+  "pricing": "paid",
+  "install": null,
+  "ctf_relevance": 1,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": null,
+  "sources": [
+   "newsletter:OSINT Newsletter 2026-07-09"
+  ]
+ },
+ {
+  "name": "Méthode : OSINT sur forums et communautés (OSINT Newsletter #114)",
+  "url": "https://osintnewsletter.com/p/114",
+  "repo": null,
+  "description": "Exploiter l'historique de posts longs (Reddit, forums de niche, sections commentaires) : chercher pseudo/sujet, suivre l'historique, repérer les schémas, recouper.",
+  "category": "social-media",
+  "input_types": [
+   "username",
+   "text"
+  ],
+  "kind": "guide",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 2,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": "Les vieux forums peu modérés sont les plus riches ; la réutilisation de pseudo facilite les pivots.",
+  "sources": [
+   "newsletter:OSINT Newsletter 2026-07-16"
+  ]
+ },
+ {
+  "name": "Leaker",
+  "url": "https://github.com/vflame6/leaker",
+  "repo": "vflame6/leaker",
+  "description": "CLI d'énumération passive de fuites : interroge 12 sources de breach en une commande (email, pseudo, domaine, téléphone, mot-clé).",
+  "category": "leaks-breaches",
+  "input_types": [
+   "email",
+   "username",
+   "domain",
+   "phone",
+   "text"
+  ],
+  "kind": "cli",
+  "pricing": "free",
+  "install": "go install -v github.com/vflame6/leaker@latest",
+  "ctf_relevance": 2,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": "N'a pas de données propres : nécessite des clés API des fournisseurs (config ~/.config/leaker/provider-config.yaml). Sortie JSONL (-j), listes en entrée, --list-sources. Ne jamais tenter d'accéder aux comptes trouvés.",
+  "sources": [
+   "newsletter:OSINT Newsletter 2026-07-21"
+  ]
+ },
+ {
+  "name": "Holehe",
+  "url": "https://github.com/megadose/holehe",
+  "repo": "megadose/holehe",
+  "description": "Vérifie sur quels sites un email est inscrit via les fonctions de récupération de mot de passe.",
+  "category": "email",
+  "input_types": [
+   "email"
+  ],
+  "kind": "cli",
+  "pricing": "free",
+  "install": "pipx install holehe",
+  "ctf_relevance": 3,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": null,
+  "sources": [
+   "newsletter:OSINT Newsletter 2026-07-21"
+  ]
+ },
+ {
+  "name": "Instagram (recherche de lieux)",
+  "url": "https://www.instagram.com",
+  "repo": null,
+  "description": "Les posts géotagués et leurs légendes permettent d'identifier un lieu trouvé par recherche d'image inversée.",
+  "category": "social-media",
+  "input_types": [
+   "image",
+   "coordinates"
+  ],
+  "kind": "web",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 2,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": "Write-up CTF « Port Recon » : reverse image → post Instagram géotagué (Corfou) listant les navires du port.",
+  "sources": [
+   "newsletter:OSINT Newsletter 2026-07-21"
+  ]
+ },
+ {
+  "name": "Digital Digging – chats IA « privés » rendus publics (Henk van Ess)",
+  "url": "https://www.digitaldigging.org",
+  "repo": null,
+  "description": "Article montrant que ~96 000 conversations IA partagées « en privé » sont en fait publiques et indexables, avec données personnelles.",
+  "category": "ai-osint",
+  "input_types": [
+   "text"
+  ],
+  "kind": "guide",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 1,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": "Piste OSINT : les liens de partage de chats IA peuvent être retrouvés via moteurs de recherche. Lien d'article non résolu.",
+  "sources": [
+   "newsletter:OSINT Newsletter 2026-07-30"
+  ]
+ },
+ {
+  "name": "OSINT Mapping Tool",
+  "url": "https://github.com/search?q=%22OSINT+Mapping+Tool%22&type=repositories",
+  "repo": null,
+  "description": "Web app locale pour créer des nœuds (pseudos, téléphones…), les épingler sur Google Maps et les relier ; aucune donnée envoyée.",
+  "category": "framework-toolkit",
+  "input_types": [
+   "any"
+  ],
+  "kind": "web",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 2,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": "Par anonymousRAID ; lien GitHub non résolu.",
+  "sources": [
+   "newsletter:OSINT Newsletter 2026-07-30"
+  ]
+ },
+ {
+  "name": "Mail Access",
+  "url": "https://github.com/KatrielMoses",
+  "repo": null,
+  "description": "Outil auto-hébergé d'enquête sur adresse email : fuites, réseaux sociaux, DNS, web, score d'exposition, export PDF/CSV/JSON/STIX/Maltego.",
+  "category": "email",
+  "input_types": [
+   "email"
+  ],
+  "kind": "toolkit",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 2,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": "Par Katriel Moses (auteur aussi de VoidAccess, github.com/KatrielMoses) ; dépôt exact non résolu. Write-up CTF « The Breach » : donne la première et la dernière apparition d un email dans des fuites.",
+  "sources": [
+   "newsletter:OSINT Newsletter 2026-07-30"
+  ]
+ },
+ {
+  "name": "Search Phone",
+  "url": "https://github.com/search?q=%22search+phone%22+osint&type=repositories",
+  "repo": null,
+  "description": "CLI Python d'informations sur un numéro de téléphone via plusieurs API.",
+  "category": "phone",
+  "input_types": [
+   "phone"
+  ],
+  "kind": "cli",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 2,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": "Par Hack Underway ; lien GitHub non résolu.",
+  "sources": [
+   "newsletter:OSINT Newsletter 2026-07-30"
+  ]
+ },
+ {
+  "name": "Méthode : outil OSINT qui s'améliore en continu (OSINT Newsletter #116)",
+  "url": "https://osintnewsletter.com/p/116",
+  "repo": null,
+  "description": "Pipeline de veille (API GitHub, API SERP/dorks, code source d'extensions via CRX viewer) + IA agentique pour intégrer de nouvelles capacités à son outil.",
+  "category": "ai-osint",
+  "input_types": [
+   "any"
+  ],
+  "kind": "guide",
+  "pricing": "paid",
+  "install": null,
+  "ctf_relevance": 1,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": null,
+  "sources": [
+   "newsletter:OSINT Newsletter 2026-07-30"
+  ]
+ },
+ {
+  "name": "Méthode : OSINT sur e-commerce et marketplaces (OSINT Newsletter #117)",
+  "url": "https://osintnewsletter.com/p/117",
+  "repo": null,
+  "description": "Exploiter annonces eBay, Etsy, Facebook Marketplace, Craigslist : comportement du vendeur, localisation, photos, formulations réutilisées, schémas d'expédition, signaux d'arnaque.",
+  "category": "social-media",
+  "input_types": [
+   "username",
+   "image",
+   "text"
+  ],
+  "kind": "guide",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 2,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": "Textes/photos copiés-collés = meilleur moyen de relier plusieurs comptes ; photos de stock et prix anormaux = red flags.",
+  "sources": [
+   "newsletter:OSINT Newsletter 2026-08-06"
+  ]
+ },
+ {
+  "name": "GHunt",
+  "url": "https://github.com/mxrch/GHunt",
+  "repo": "mxrch/GHunt",
+  "description": "Enquête sur un compte Google à partir d'un email : GAIA ID, avis Google Maps, photos, services utilisés.",
+  "category": "email",
+  "input_types": [
+   "email"
+  ],
+  "kind": "cli",
+  "pricing": "free",
+  "install": "pipx install ghunt",
+  "ctf_relevance": 3,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": "Write-up CTF « The Fugitive » : email → avis Google Maps → cabinet fréquenté. Faisable aussi à la main en extrayant le GAIA ID.",
+  "sources": [
+   "newsletter:OSINT Newsletter 2026-08-06"
+  ]
+ },
+ {
+  "name": "OSINT Industries",
+  "url": "https://www.osint.industries",
+  "repo": null,
+  "description": "Plateforme commerciale de recherche d'email/téléphone sur des centaines de services (comptes, avis Google, etc.).",
+  "category": "email",
+  "input_types": [
+   "email",
+   "phone",
+   "username"
+  ],
+  "kind": "web",
+  "pricing": "paid",
+  "install": null,
+  "ctf_relevance": 2,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": "Nouvelle app de recherche faciale « Midsummer » (bêta, app.osint.industries/midsummer) signalée par Alicja en août 2026.",
+  "sources": [
+   "newsletter:OSINT Newsletter 2026-08-06",
+   "mail:Alicja Pawlowska 2026-08-12"
+  ]
+ },
+ {
+  "name": "Library of Leaks",
+  "url": "https://search.libraryofleaks.org/",
+  "repo": null,
+  "description": "Moteur gratuit (DDoSecrets) indexant des centaines de jeux de fuites publics : email, pseudo, domaine, téléphone, mots-clés, sans compte.",
+  "category": "leaks-breaches",
+  "input_types": [
+   "email",
+   "username",
+   "domain",
+   "phone",
+   "text",
+   "company"
+  ],
+  "kind": "web",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 3,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": "Filtres par date, type d'entité, pays, langue. Présence dans une fuite ≠ preuve ; noter le dataset d'origine pour le rapport.",
+  "sources": [
+   "newsletter:OSINT Newsletter 2026-08-11"
+  ]
+ },
+ {
+  "name": "Intelligence X",
+  "url": "https://intelx.io",
+  "repo": null,
+  "description": "Moteur de recherche et archive (fuites, pastes, darknet, documents) par email, domaine, IP, URL.",
+  "category": "leaks-breaches",
+  "input_types": [
+   "email",
+   "domain",
+   "ip",
+   "url"
+  ],
+  "kind": "web",
+  "pricing": "freemium",
+  "install": null,
+  "ctf_relevance": 2,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": null,
+  "sources": [
+   "newsletter:OSINT Newsletter 2026-08-11"
+  ]
+ },
+ {
+  "name": "Iran Monitor",
+  "url": "https://www.iranmonitor.org/",
+  "repo": null,
+  "description": "Agrégateur de sources ouvertes sur l'Iran pour suivre l'environnement informationnel du conflit.",
+  "category": "misc",
+  "input_types": [
+   "text"
+  ],
+  "kind": "web",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 1,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": null,
+  "sources": [
+   "mail:Alicja Pawlowska 2026-03-15"
+  ]
+ },
+ {
+  "name": "World Monitor",
+  "url": "https://github.com/koala73/worldmonitor",
+  "repo": "koala73/worldmonitor",
+  "description": "Tableau de bord de veille mondiale agrégeant des flux open source (actualités, conflits, géopolitique).",
+  "category": "framework-toolkit",
+  "input_types": [
+   "text"
+  ],
+  "kind": "toolkit",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 1,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": null,
+  "sources": [
+   "mail:Alicja Pawlowska 2026-03-15"
+  ]
+ },
+ {
+  "name": "Global Conflict Awareness",
+  "url": "https://globalconflictawareness.com/",
+  "repo": null,
+  "description": "Dashboard de suivi des conflits en temps réel.",
+  "category": "maps-satellite",
+  "input_types": [
+   "coordinates"
+  ],
+  "kind": "web",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 1,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": null,
+  "sources": [
+   "mail:Alicja Pawlowska 2026-03-15"
+  ]
+ },
+ {
+  "name": "Guide : monitorer des chaînes Telegram en farsi (OSINTPH)",
+  "url": "https://osintph.medium.com/how-i-built-a-farsi-telegram-channel-monitor-for-osint-during-the-iran-conflict-94a969d1259f",
+  "repo": null,
+  "description": "Tutoriel pas à pas pour construire un moniteur de chaînes Telegram en langue farsi.",
+  "category": "telegram-discord-messaging",
+  "input_types": [
+   "text"
+  ],
+  "kind": "guide",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 1,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": null,
+  "sources": [
+   "mail:Alicja Pawlowska 2026-03-15"
+  ]
+ },
+ {
+  "name": "Special Eurasia – 4 outils OSINT Moyen-Orient & Iran",
+  "url": "https://www.specialeurasia.com/2026/03/03/4-osint-tools-middle-east-iran/",
+  "repo": null,
+  "description": "Sélection commentée d'outils de veille OSINT pour le Moyen-Orient et l'Iran.",
+  "category": "methodology-guide",
+  "input_types": [
+   "any"
+  ],
+  "kind": "guide",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 1,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": null,
+  "sources": [
+   "mail:Alicja Pawlowska 2026-03-15"
+  ]
+ },
+ {
+  "name": "EBU Spotlight – vérifier les frappes en Iran",
+  "url": "https://spotlight.ebu.ch/p/verifying-iran-war-strikes-fact-check",
+  "repo": null,
+  "description": "Guide de fact-checking pour vérifier vidéos et affirmations liées à des frappes militaires.",
+  "category": "methodology-guide",
+  "input_types": [
+   "video",
+   "image"
+  ],
+  "kind": "guide",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 1,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": null,
+  "sources": [
+   "mail:Alicja Pawlowska 2026-03-15"
+  ]
+ },
+ {
+  "name": "Technique : détecter une image satellite altérée par IA",
+  "url": "https://www.ft.com/content/0badb6c5-bce2-4948-9d3b-164bdb55ecf4",
+  "repo": null,
+  "description": "Cas FT : comparer « avant/après » avec une image satellite d'archive (voitures figées au même endroit, toits différents, bâtiments inexistants) pour démasquer un faux.",
+  "category": "image-forensics",
+  "input_types": [
+   "image"
+  ],
+  "kind": "guide",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 2,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": "Article payant (FT).",
+  "sources": [
+   "mail:Alicja Pawlowska 2026-03-15"
+  ]
+ },
+ {
+  "name": "Google Circle to Search",
+  "url": "https://blog.google/products/search/circle-to-search-updates/",
+  "repo": null,
+  "description": "Recherche visuelle Android (entourer une zone de l'écran) désormais capable d'analyser une image entière.",
+  "category": "image-forensics",
+  "input_types": [
+   "image"
+  ],
+  "kind": "web",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 2,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": null,
+  "sources": [
+   "mail:Alicja Pawlowska 2026-03-15"
+  ]
+ },
+ {
+  "name": "Hackropole",
+  "url": "https://hackropole.fr/fr/",
+  "repo": null,
+  "description": "Plateforme française (ANSSI) rejouant les épreuves du FCSC : bibliothèque croissante de challenges CTF.",
+  "category": "ctf-training",
+  "input_types": [
+   "any"
+  ],
+  "kind": "training",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 3,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": null,
+  "sources": [
+   "mail:Alicja Pawlowska 2026-03-15"
+  ]
+ },
+ {
+  "name": "HashClue",
+  "url": "https://hashclue.com/what-is-hashclue",
+  "repo": null,
+  "description": "Plateforme de challenges de cassage de hash.",
+  "category": "ctf-training",
+  "input_types": [
+   "hash"
+  ],
+  "kind": "training",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 2,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": null,
+  "sources": [
+   "mail:Alicja Pawlowska 2026-03-15"
+  ]
+ },
+ {
+  "name": "From Data to Decisions – guide pratique OSINT (African Youth Security Network)",
+  "url": "https://lnkd.in/dwVvaHg9",
+  "repo": null,
+  "description": "Session vidéo à la demande sur le cycle du renseignement et les techniques de collecte OSINT.",
+  "category": "methodology-guide",
+  "input_types": [
+   "any"
+  ],
+  "kind": "training",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 1,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": "Lien court LinkedIn vers YouTube.",
+  "sources": [
+   "mail:Alicja Pawlowska 2026-03-15"
+  ]
+ },
+ {
+  "name": "SANS Intelligence Analyst's Playbook",
+  "url": "https://www.sans.org/posters/intelligence-analysts-playbook",
+  "repo": null,
+  "description": "Poster de référence SANS : workflows d'analyse, techniques analytiques structurées, évaluation des sources.",
+  "category": "methodology-guide",
+  "input_types": [
+   "any"
+  ],
+  "kind": "guide",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 1,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": null,
+  "sources": [
+   "mail:Alicja Pawlowska 2026-03-22"
+  ]
+ },
+ {
+  "name": "Username Scanner (Streamlit)",
+  "url": "https://usernamescanner.streamlit.app",
+  "repo": null,
+  "description": "Web app Streamlit d'énumération d'un pseudo sur de multiples plateformes.",
+  "category": "username",
+  "input_types": [
+   "username"
+  ],
+  "kind": "web",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 2,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": null,
+  "sources": [
+   "mail:Alicja Pawlowska 2026-03-22"
+  ]
+ },
+ {
+  "name": "Flexport Atlas",
+  "url": "https://atlas.flexport.com",
+  "repo": null,
+  "description": "Visualisation en temps réel du trafic de conteneurs et de la congestion des ports mondiaux (ex. Ningbo).",
+  "category": "transport-maritime",
+  "input_types": [
+   "vessel",
+   "coordinates"
+  ],
+  "kind": "web",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 1,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": "Utile pour l'OSINT maritime et la supply chain.",
+  "sources": [
+   "mail:Alicja Pawlowska 2026-03-22"
+  ]
+ },
+ {
+  "name": "Technique : rires écrits selon la langue (555, 233, www, kkk, rsrs, mdr, wkwk, ㅋㅋ)",
+  "url": "https://www.alicjapawlowska.com/p/vn-040",
+  "repo": null,
+  "description": "Les onomatopées de rire trahissent la langue/le pays de l'auteur : 555 (thaï), 233 (chinois), www (japonais), kkk (portugais BR), rsrs (BR), mdr/ptdr (français), wkwk (indonésien), ㅋㅋ (coréen).",
+  "category": "methodology-guide",
+  "input_types": [
+   "text"
+  ],
+  "kind": "guide",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 3,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": "URL déduite de l'archive de la newsletter (VN#040). Indice d'attribution linguistique très pratique en CTF.",
+  "sources": [
+   "mail:Alicja Pawlowska 2026-04-06"
+  ]
+ },
+ {
+  "name": "Netryx Astra V2",
+  "url": "https://github.com/sparkyniner/Netryx-Astra-V2-Geolocation-Tool",
+  "repo": "sparkyniner/Netryx-Astra-V2-Geolocation-Tool",
+  "description": "Moteur open source qui retrouve les coordonnées GPS d'une photo par vision par ordinateur (architecture, textures) comparée à l'imagerie street-level, sans métadonnées ni LLM.",
+  "category": "image-geoloc",
+  "input_types": [
+   "image"
+  ],
+  "kind": "cli",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 3,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": "Par Sairaj Balaji (également auteur de DrishX).",
+  "sources": [
+   "mail:Alicja Pawlowska 2026-04-06"
+  ]
+ },
+ {
+  "name": "OSINT Switzerland",
+  "url": "https://osintswitzerland.ch",
+  "repo": null,
+  "description": "Communauté OSINT suisse organisant des « playdates » et CTF pratiques (ex. traquer un acteur via ses réseaux sociaux).",
+  "category": "ctf-training",
+  "input_types": [
+   "any"
+  ],
+  "kind": "training",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 2,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": null,
+  "sources": [
+   "mail:Alicja Pawlowska 2026-04-06"
+  ]
+ },
+ {
+  "name": "Technique : horodatage exact d'un avis Google Maps",
+  "url": "https://www.alicjapawlowska.com/p/vn-041",
+  "repo": null,
+  "description": "DevTools → Réseau → XHR/Fetch, requête commençant par « pc », chercher un nombre à 16 chiffres (microsecondes) puis le convertir ; un 2e timestamp différent = avis modifié.",
+  "category": "maps-satellite",
+  "input_types": [
+   "url"
+  ],
+  "kind": "guide",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 3,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": "Astuce de Yoni (Central OSINT Agency) relayée par Alicja. Google Maps n'affiche que « il y a X mois » : cette méthode donne la date précise. URL déduite (archive VN#041).",
+  "sources": [
+   "mail:Alicja Pawlowska 2026-04-19"
+  ]
+ },
+ {
+  "name": "Epoch Converter",
+  "url": "https://www.epochconverter.com",
+  "repo": null,
+  "description": "Convertit des timestamps Unix (secondes, millisecondes, microsecondes) en dates lisibles et inversement.",
+  "category": "misc",
+  "input_types": [
+   "text"
+  ],
+  "kind": "web",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 3,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": null,
+  "sources": [
+   "mail:Alicja Pawlowska 2026-04-19"
+  ]
+ },
+ {
+  "name": "CTFtime",
+  "url": "https://ctftime.org",
+  "repo": null,
+  "description": "Calendrier et classement mondial des compétitions CTF (dont OSINT : DIVER OSINT CTF, etc.).",
+  "category": "ctf-training",
+  "input_types": [
+   "any"
+  ],
+  "kind": "training",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 3,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": null,
+  "sources": [
+   "mail:Alicja Pawlowska 2026-04-19"
+  ]
+ },
+ {
+  "name": "Annuaire de certifications gratuites (start.me, Syberseeker)",
+  "url": "https://start.me/p/xb2ReR/free-certification-courses-by-syberseeker",
+  "repo": null,
+  "description": "Page start.me recensant un grand nombre de cours et certifications gratuits (cyber, OSINT…).",
+  "category": "ctf-training",
+  "input_types": [
+   "any"
+  ],
+  "kind": "guide",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 1,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": null,
+  "sources": [
+   "mail:Alicja Pawlowska 2026-04-19"
+  ]
+ },
+ {
+  "name": "VoidAccess",
+  "url": "https://github.com/KatrielMoses/voidaccess",
+  "repo": "KatrielMoses/voidaccess",
+  "description": "Plateforme auto-hébergée d'OSINT dark web : pipeline automatisé en 13 étapes jusqu'au graphe, export STIX 2.1/MISP/Sigma, déploiement air-gapped via Ollama.",
+  "category": "darkweb",
+  "input_types": [
+   "text",
+   "email",
+   "username"
+  ],
+  "kind": "toolkit",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 2,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": "Alternative gratuite à Recorded Future/DarkOwl/Flare. Même auteur que Mail Access.",
+  "sources": [
+   "mail:Alicja Pawlowska 2026-05-17",
+   "newsletter:OSINT Newsletter 2026-10-08"
+  ]
+ },
+ {
+  "name": "OSINTRadar",
+  "url": "https://osintradar.com/",
+  "repo": null,
+  "description": "Annuaire communautaire de ~340 outils OSINT en 21 catégories avec workflows (pseudo, email, domaine, image, géoloc, wallet).",
+  "category": "framework-toolkit",
+  "input_types": [
+   "any"
+  ],
+  "kind": "web",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 2,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": null,
+  "sources": [
+   "mail:Alicja Pawlowska 2026-05-17"
+  ]
+ },
+ {
+  "name": "NASK OSINT CTF",
+  "url": "https://www.google.com/search?q=NASK+OSINT+CTF",
+  "repo": null,
+  "description": "CTF OSINT polonais organisé par NASK (2e édition annoncée pour l'automne 2026).",
+  "category": "ctf-training",
+  "input_types": [
+   "any"
+  ],
+  "kind": "training",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 2,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": "Pas d'URL fournie dans le mail ; surveiller les canaux de NASK.",
+  "sources": [
+   "mail:Alicja Pawlowska 2026-05-17"
+  ]
+ },
+ {
+  "name": "ghostddit",
+  "url": "https://ghostddit.pages.dev",
+  "repo": null,
+  "description": "Affiche des posts de profils Reddit « privés » via l'API publique de Reddit.",
+  "category": "social-media",
+  "input_types": [
+   "username"
+  ],
+  "kind": "web",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 3,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": "Le réglage « profil privé » de Reddit ne masque pas les posts côté API.",
+  "sources": [
+   "mail:Alicja Pawlowska 2026-05-31"
+  ]
+ },
+ {
+  "name": "PullPush (archive Reddit)",
+  "url": "https://pullpush.io",
+  "repo": null,
+  "description": "Archive/API de posts et commentaires Reddit, conservant le contenu même après suppression (successeur de Pushshift).",
+  "category": "social-media",
+  "input_types": [
+   "username",
+   "text"
+  ],
+  "kind": "web",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 3,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": "Cité avec Pushshift et Arctic Shift comme archives retenant les contenus supprimés. URL déduite.",
+  "sources": [
+   "mail:Alicja Pawlowska 2026-05-31"
+  ]
+ },
+ {
+  "name": "Arctic Shift (archive Reddit)",
+  "url": "https://arctic-shift.photon-reddit.com",
+  "repo": null,
+  "description": "Archive et outil de recherche de données Reddit (posts/commentaires, y compris supprimés).",
+  "category": "social-media",
+  "input_types": [
+   "username",
+   "text"
+  ],
+  "kind": "web",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 3,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": "URL déduite.",
+  "sources": [
+   "mail:Alicja Pawlowska 2026-05-31"
+  ]
+ },
+ {
+  "name": "NetAskari – « Sharp Eyes » (surveillance des étrangers en Chine)",
+  "url": "https://netaskari.substack.com/p/sharp-eyes-how-to-track-a-foreigner",
+  "repo": null,
+  "description": "Enquête sur un dashboard policier chinois exposé publiquement et méthode de vérification de son authenticité (partie 2).",
+  "category": "methodology-guide",
+  "input_types": [
+   "url"
+  ],
+  "kind": "guide",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 1,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": "Partie 2 : https://netaskari.substack.com/p/sharp-eyes-mass-surveillance-of-foreigners",
+  "sources": [
+   "mail:Alicja Pawlowska 2026-05-31",
+   "mail:Alicja Pawlowska 2026-06-15"
+  ]
+ },
+ {
+  "name": "OSINT Challenge « The Missing Pieces » (D4rk_Intel)",
+  "url": "https://preciousvincentct.medium.com/osint-challenge-the-missing-pieces-aa6250e46678",
+  "repo": null,
+  "description": "Challenge OSINT pratique type threat intel (qui est derrière un bot Telegram), avec solution publiée.",
+  "category": "ctf-training",
+  "input_types": [
+   "any"
+  ],
+  "kind": "training",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 3,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": "Walkthrough complet : https://preciousvincentct.medium.com/osint-challenge-the-missing-pieces-complete-walkthrough-1a2777a7b534",
+  "sources": [
+   "mail:Alicja Pawlowska 2026-05-31",
+   "mail:Alicja Pawlowska 2026-06-15"
+  ]
+ },
+ {
+  "name": "North Data",
+  "url": "https://www.northdata.com",
+  "repo": null,
+  "description": "Données d'entreprises européennes (dirigeants, réseaux, historiques) ; module « Ownership and Flags » listant les participations d'une personne/entité.",
+  "category": "company",
+  "input_types": [
+   "company",
+   "person-name"
+  ],
+  "kind": "web",
+  "pricing": "freemium",
+  "install": null,
+  "ctf_relevance": 2,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": null,
+  "sources": [
+   "mail:Alicja Pawlowska 2026-05-31"
+  ]
+ },
+ {
+  "name": "PastPage",
+  "url": "https://github.com/nabertronic/pastpage",
+  "repo": "nabertronic/pastpage",
+  "description": "Extension navigateur open source pour récupérer et préserver la source d'une page web (capture de preuves).",
+  "category": "web-archive",
+  "input_types": [
+   "url"
+  ],
+  "kind": "extension",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 2,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": null,
+  "sources": [
+   "mail:Alicja Pawlowska 2026-05-31"
+  ]
+ },
+ {
+  "name": "Trace Labs OSINT VM",
+  "url": "https://github.com/tracelabs/tlosint-vm",
+  "repo": "tracelabs/tlosint-vm",
+  "description": "VM OSINT prête à l'emploi (Debian 13 depuis 2026.05) avec Obsidian + templates Trace Labs et script d'outils.",
+  "category": "framework-toolkit",
+  "input_types": [
+   "any"
+  ],
+  "kind": "toolkit",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 3,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": "Builds VirtualBox/VMware avec checksums ; release trimestrielle.",
+  "sources": [
+   "mail:Alicja Pawlowska 2026-06-15"
+  ]
+ },
+ {
+  "name": "Owlculus",
+  "url": "https://github.com/search?q=owlculus&type=repositories",
+  "repo": null,
+  "description": "Outil de gestion d'enquêtes OSINT ajouté au script d'outillage de la Trace Labs VM.",
+  "category": "framework-toolkit",
+  "input_types": [
+   "any"
+  ],
+  "kind": "toolkit",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 1,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": "Lien non fourni dans le mail.",
+  "sources": [
+   "mail:Alicja Pawlowska 2026-06-15"
+  ]
+ },
+ {
+  "name": "Building Height Calculator (Fabian Hinz)",
+  "url": "https://x.com/fab_hinz/status/2063191596460355749",
+  "repo": null,
+  "description": "Estime la hauteur d'un bâtiment sur image satellite à partir de la longueur d'ombre, du lieu et de la date, même sans heure de capture.",
+  "category": "image-geoloc",
+  "input_types": [
+   "image",
+   "coordinates"
+  ],
+  "kind": "web",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 2,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": "Lien = post X de présentation.",
+  "sources": [
+   "mail:Alicja Pawlowska 2026-06-15"
+  ]
+ },
+ {
+  "name": "Gralhix – OSINT challenges (Sofia Santos)",
+  "url": "https://gralhix.com/bonus-osint-challenges/osint-olympics-2026/",
+  "repo": null,
+  "description": "Exercices OSINT de Sofia Santos, dont « OSINT Olympics 2026 », challenge public très difficile et gratuit.",
+  "category": "ctf-training",
+  "input_types": [
+   "image",
+   "any"
+  ],
+  "kind": "training",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 3,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": null,
+  "sources": [
+   "mail:Alicja Pawlowska 2026-06-15"
+  ]
+ },
+ {
+  "name": "Technique : email d'auteur d'un commit GitHub (.patch)",
+  "url": "https://x.com/0x6rss/status/2070498601977950266",
+  "repo": null,
+  "description": "Ajouter « .patch » à l'URL d'un commit (ou API /repos/{owner}/{repo}/commits → commit.author.email) révèle l'email de l'auteur si l'option « email privé » est désactivée.",
+  "category": "code-git",
+  "input_types": [
+   "url",
+   "username"
+  ],
+  "kind": "guide",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 3,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": "Astuce de @0x6rss : erreur d'OPSEC classique d'acteurs malveillants qui uploadent via l'interface web.",
+  "sources": [
+   "mail:Alicja Pawlowska 2026-07-13"
+  ]
+ },
+ {
+  "name": "Technique : pivot par hash de favicon (Shodan)",
+  "url": "https://medium.com/@bvebhav8/threat-hunting-c2-infrastructure-using-osint-f63089c79a14",
+  "repo": null,
+  "description": "Hasher la favicon d'un site de phishing/C2 puis chercher http.favicon.hash: sur Shodan pour trouver toute l'infrastructure qui la réutilise.",
+  "category": "ip-network",
+  "input_types": [
+   "url",
+   "domain"
+  ],
+  "kind": "guide",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 3,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": "Valider avec certificats SSL, en-têtes et titres : certains CMS ont des favicons par défaut.",
+  "sources": [
+   "mail:Alicja Pawlowska 2026-07-13"
+  ]
+ },
+ {
+  "name": "OpenCheck",
+  "url": "http://opencheck.world",
+  "repo": null,
+  "description": "Due diligence gratuite sur entités dotées d'un LEI (dont 4 000+ sociétés néo-zélandaises) : personnes liées, historiques, signaux, via le Beneficial Ownership Data Standard.",
+  "category": "company",
+  "input_types": [
+   "company"
+  ],
+  "kind": "web",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 1,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": null,
+  "sources": [
+   "mail:Alicja Pawlowska 2026-07-13"
+  ]
+ },
+ {
+  "name": "ThreatWhere",
+  "url": "http://threatwhere.com",
+  "repo": null,
+  "description": "Outil de threat intelligence géolocalisée.",
+  "category": "misc",
+  "input_types": [
+   "coordinates"
+  ],
+  "kind": "web",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 1,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": "Description très succincte dans la source.",
+  "sources": [
+   "mail:Alicja Pawlowska 2026-07-13"
+  ]
+ },
+ {
+  "name": "Seerist",
+  "url": "https://seerist.com/",
+  "repo": null,
+  "description": "Plateforme d'intelligence menaces et risques géopolitiques (accès restreint/payant).",
+  "category": "misc",
+  "input_types": [
+   "coordinates",
+   "text"
+  ],
+  "kind": "web",
+  "pricing": "paid",
+  "install": null,
+  "ctf_relevance": 1,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": null,
+  "sources": [
+   "mail:Alicja Pawlowska 2026-07-13"
+  ]
+ },
+ {
+  "name": "DIVER OSINT CTF",
+  "url": "https://ctftime.org/event/3268/",
+  "repo": null,
+  "description": "CTF OSINT annuel en ligne (anglais/japonais) aux challenges réalistes et géographiquement neutres.",
+  "category": "ctf-training",
+  "input_types": [
+   "any"
+  ],
+  "kind": "training",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 3,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": "Édition 2026 : 25-26 juillet.",
+  "sources": [
+   "mail:Alicja Pawlowska 2026-07-13"
+  ]
+ },
+ {
+  "name": "ATHENA CTF",
+  "url": "https://ctf.athena-ctf.com/",
+  "repo": null,
+  "description": "CTF Jeopardy de 24 h en ligne, solo ou assisté par IA.",
+  "category": "ctf-training",
+  "input_types": [
+   "any"
+  ],
+  "kind": "training",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 2,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": null,
+  "sources": [
+   "mail:Alicja Pawlowska 2026-07-13"
+  ]
+ },
+ {
+  "name": "CTI CON",
+  "url": "https://www.cticon.in",
+  "repo": null,
+  "description": "Communauté sur invitation de praticiens CTI : une session mensuelle sous Chatham House Rule, sans vendeurs.",
+  "category": "misc",
+  "input_types": [
+   "any"
+  ],
+  "kind": "training",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 1,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": null,
+  "sources": [
+   "mail:Alicja Pawlowska 2026-07-13"
+  ]
+ },
+ {
+  "name": "Guide : knowledge graph OSINT « human-in-the-loop » avec Neo4j",
+  "url": "https://secbr.medium.com/building-a-human-in-the-loop-knowledge-graph-for-osint-investigations-with-neo4j-ed6a321c0d98",
+  "repo": null,
+  "description": "Modéliser ses trouvailles OSINT dans une base graphe Neo4j avec validation par l'analyste.",
+  "category": "framework-toolkit",
+  "input_types": [
+   "any"
+  ],
+  "kind": "guide",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 1,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": null,
+  "sources": [
+   "mail:Alicja Pawlowska 2026-07-26"
+  ]
+ },
+ {
+  "name": "Story-Based Inquiry (manuel CIJ)",
+  "url": "https://tcij.org/handbooks/story-based-inquiry/",
+  "repo": null,
+  "description": "Manuel gratuit du Centre for Investigative Journalism pour structurer une enquête autour d'une hypothèse, de l'idée à la publication.",
+  "category": "methodology-guide",
+  "input_types": [
+   "any"
+  ],
+  "kind": "guide",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 1,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": null,
+  "sources": [
+   "mail:Alicja Pawlowska 2026-07-26"
+  ]
+ },
+ {
+  "name": "Chinese OSINT Search Dorks (Argelius Labs)",
+  "url": "https://github.com/ArgeliusLabs/chinese_osint_search_dorks/blob/main/guide.md",
+  "repo": "ArgeliusLabs/chinese_osint_search_dorks",
+  "description": "Guide d'opérateurs et dorks pour chercher dans les sources chinoises (Baidu, Weibo, web chinois).",
+  "category": "search-engines",
+  "input_types": [
+   "text"
+  ],
+  "kind": "guide",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 2,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": null,
+  "sources": [
+   "mail:Alicja Pawlowska 2026-07-26"
+  ]
+ },
+ {
+  "name": "Overpass Turbo",
+  "url": "https://overpass-turbo.eu/",
+  "repo": null,
+  "description": "Requêtes directes sur OpenStreetMap : afficher tous les objets d'un tag (stations-service, châteaux d'eau, enseignes…) dans une zone pour réduire les candidats de géolocalisation.",
+  "category": "image-geoloc",
+  "input_types": [
+   "coordinates",
+   "text"
+  ],
+  "kind": "web",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 3,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": "Arme clé en CTF de géoloc (cité pour DIVER OSINT CTF). Doc : wiki.openstreetmap.org/wiki/Overpass_API.",
+  "sources": [
+   "mail:Alicja Pawlowska 2026-08-12"
+  ]
+ },
+ {
+  "name": "SearXNG",
+  "url": "https://github.com/searxng/searxng",
+  "repo": "searxng/searxng",
+  "description": "Métamoteur auto-hébergeable sans pistage agrégeant ~280 sources, utilisable via Tor.",
+  "category": "search-engines",
+  "input_types": [
+   "text"
+  ],
+  "kind": "toolkit",
+  "pricing": "free",
+  "install": "docker (voir searxng-docker)",
+  "ctf_relevance": 2,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": null,
+  "sources": [
+   "mail:Alicja Pawlowska 2026-08-12"
+  ]
+ },
+ {
+  "name": "Beeper",
+  "url": "https://www.beeper.com/",
+  "repo": null,
+  "description": "Agrégateur gratuit de messageries (desktop/mobile) réunissant toutes ses conversations dans une seule interface.",
+  "category": "telegram-discord-messaging",
+  "input_types": [
+   "social-account"
+  ],
+  "kind": "web",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 1,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": "Pratique pour gérer plusieurs comptes de sock puppets.",
+  "sources": [
+   "mail:Alicja Pawlowska 2026-08-12"
+  ]
+ },
+ {
+  "name": "fakemy.run",
+  "url": "https://fakemy.run",
+  "repo": null,
+  "description": "Génère une fausse course GPS importable sur Strava pour crédibiliser un compte sans exposer de vrais trajets.",
+  "category": "misc",
+  "input_types": [
+   "coordinates"
+  ],
+  "kind": "web",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 1,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": "Outil OPSEC pour sock puppets.",
+  "sources": [
+   "mail:Alicja Pawlowska 2026-08-26"
+  ]
+ },
+ {
+  "name": "what3words",
+  "url": "https://what3words.com/",
+  "repo": null,
+  "description": "Convertit chaque carré de 3×3 m sur Terre en trois mots (et inversement).",
+  "category": "maps-satellite",
+  "input_types": [
+   "coordinates",
+   "text"
+  ],
+  "kind": "web",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 3,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": "Fréquent en CTF : trois mots → position exacte.",
+  "sources": [
+   "mail:Alicja Pawlowska 2026-08-26"
+  ]
+ },
+ {
+  "name": "GCVE database (CIRCL)",
+  "url": "https://db.gcve.eu/",
+  "repo": null,
+  "description": "Système européen décentralisé de numérotation et de recherche de vulnérabilités, complément du flux CVE.",
+  "category": "misc",
+  "input_types": [
+   "text"
+  ],
+  "kind": "web",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 1,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": "Utile pour profiler un éditeur logiciel.",
+  "sources": [
+   "mail:Alicja Pawlowska 2026-08-26"
+  ]
+ },
+ {
+  "name": "Maltego Community CTF",
+  "url": "https://www.maltego.com/community-ctf/",
+  "repo": null,
+  "description": "CTF OSINT en ligne de 60 challenges du débutant à l'avancé.",
+  "category": "ctf-training",
+  "input_types": [
+   "any"
+  ],
+  "kind": "training",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 3,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": "Édition 2026 : 12 septembre.",
+  "sources": [
+   "mail:Alicja Pawlowska 2026-08-26"
+  ]
+ },
+ {
+  "name": "European Cybersecurity Challenge (ENISA)",
+  "url": "https://ecsc.eu/",
+  "repo": null,
+  "description": "CTF européen phare pour jeunes talents cyber (équipes nationales).",
+  "category": "ctf-training",
+  "input_types": [
+   "any"
+  ],
+  "kind": "training",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 2,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": null,
+  "sources": [
+   "mail:Alicja Pawlowska 2026-08-26"
+  ]
+ },
+ {
+  "name": "Trace Labs – 30 Days of OSINT",
+  "url": "https://www.tracelabs.org",
+  "repo": null,
+  "description": "Un challenge OSINT pratique par jour pendant 30 jours (inscription ~7 CAD), par l'organisation Trace Labs.",
+  "category": "ctf-training",
+  "input_types": [
+   "any"
+  ],
+  "kind": "training",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 3,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": "Édition à partir du 1er septembre 2026 (inscription via Zeffy).",
+  "sources": [
+   "mail:Alicja Pawlowska 2026-08-26"
+  ]
+ },
+ {
+  "name": "Urban Journalism – propriétés du président azerbaïdjanais",
+  "url": "https://urbanjournalism.org/uncovering-the-luxurious-estates-of-azerbaijans-president/",
+  "repo": null,
+  "description": "Enquête OSINT cartographiant les propriétés liées à une famille via registres ouverts et imagerie.",
+  "category": "methodology-guide",
+  "input_types": [
+   "person-name",
+   "coordinates"
+  ],
+  "kind": "guide",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 1,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": null,
+  "sources": [
+   "mail:Alicja Pawlowska 2026-09-09"
+  ]
+ },
+ {
+  "name": "OSINT Webpage Capture Lite",
+  "url": "https://lnkd.in/e9bmg5wy",
+  "repo": null,
+  "description": "Extension Chrome/Firefox locale pour capturer des pages web en PNG/JPG/PDF, sans cloud ni pistage.",
+  "category": "browser-extension",
+  "input_types": [
+   "url"
+  ],
+  "kind": "extension",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 2,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": "Par Engelbert van Essen ; lien court LinkedIn.",
+  "sources": [
+   "mail:Alicja Pawlowska 2026-09-09"
+  ]
+ },
+ {
+  "name": "fingerprint.to",
+  "url": "https://fingerprint.to",
+  "repo": null,
+  "description": "Testeur/explication de l'empreinte de navigateur : ce que votre configuration expose.",
+  "category": "misc",
+  "input_types": [
+   "any"
+  ],
+  "kind": "web",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 1,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": "Vérifier l'OPSEC de son navigateur d'enquête.",
+  "sources": [
+   "mail:Alicja Pawlowska 2026-09-09"
+  ]
+ },
+ {
+  "name": "OMERTÀ (The OSINT Vault)",
+  "url": "https://theosintvault.io/",
+  "repo": null,
+  "description": "Moteur de recherche corrélant noms, pseudos, téléphones, emails et domaines sur sources ouvertes, sans compte ni clé API.",
+  "category": "person",
+  "input_types": [
+   "person-name",
+   "username",
+   "phone",
+   "email",
+   "domain"
+  ],
+  "kind": "web",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 2,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": "Par Nicole Hurey.",
+  "sources": [
+   "mail:Alicja Pawlowska 2026-09-09"
+  ]
+ },
+ {
+  "name": "CultOfTheRabbit CTF",
+  "url": "https://cultoftherabbit.de/",
+  "repo": null,
+  "description": "CTF très orienté OSINT (~124 challenges : géoloc, analyse d'image, recherche web, archives) avec OSINT Switzerland et Compass Security.",
+  "category": "ctf-training",
+  "input_types": [
+   "any"
+  ],
+  "kind": "training",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 3,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": null,
+  "sources": [
+   "mail:Alicja Pawlowska 2026-09-09"
+  ]
+ },
+ {
+  "name": "Arkham Intelligence",
+  "url": "https://intel.arkm.com",
+  "repo": null,
+  "description": "Plateforme d'intelligence blockchain pour suivre l'activité on-chain et attribuer des wallets ; propose des « Sleuthing Tests ».",
+  "category": "crypto-blockchain",
+  "input_types": [
+   "crypto-address"
+  ],
+  "kind": "web",
+  "pricing": "freemium",
+  "install": null,
+  "ctf_relevance": 2,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": "Sleuthing Test #3 : retrouver un TXID Bitcoin à partir d'indices (≈67 BTC tracés jusqu'à un vault THORChain).",
+  "sources": [
+   "mail:Alicja Pawlowska 2026-09-09"
+  ]
+ },
+ {
+  "name": "SCAN (Chainalysis × DAsset)",
+  "url": "https://scan.sx",
+  "repo": null,
+  "description": "Compétition de forensique blockchain : analyse on-chain, traçage de transactions, attribution de wallets.",
+  "category": "ctf-training",
+  "input_types": [
+   "crypto-address"
+  ],
+  "kind": "training",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 2,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": null,
+  "sources": [
+   "mail:Alicja Pawlowska 2026-08-12"
+  ]
+ },
+ {
+  "name": "Rae Baker – Getting Started with OSINT",
+  "url": "https://www.raebaker.net",
+  "repo": null,
+  "description": "Guide débutant : définir un objectif clair, utiliser Shodan et Google Dorks, vérifier par sources multiples, documenter et rester éthique.",
+  "category": "methodology-guide",
+  "input_types": [
+   "any"
+  ],
+  "kind": "guide",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 2,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": "Article de blog de Rae Baker ; URL du blog déduite.",
+  "sources": [
+   "newsletter:OSINT Newsletter 2026-08-20"
+  ]
+ },
+ {
+  "name": "Project OSINT – vérifier une info défense avant de la repartager",
+  "url": "https://www.google.com/search?q=%22Project+OSINT%22+Cyber+Command+suicide+cluster+verify",
+  "repo": null,
+  "description": "Méthode pour remonter une information défense jusqu'aux sources primaires (≈1 h) face à la perte de précision au fil des reposts.",
+  "category": "methodology-guide",
+  "input_types": [
+   "text"
+  ],
+  "kind": "guide",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 1,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": "Lien non résolu.",
+  "sources": [
+   "newsletter:OSINT Newsletter 2026-08-20"
+  ]
+ },
+ {
+  "name": "WayTrace",
+  "url": "https://github.com/search?q=waytrace&type=repositories",
+  "repo": null,
+  "description": "Extrait tout l'historique Wayback Machine d'un domaine et 43 catégories de renseignements (emails, clés API, sous-domaines, stack, personnes) avec dates d'apparition/disparition, en passif.",
+  "category": "web-archive",
+  "input_types": [
+   "domain"
+  ],
+  "kind": "web",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 3,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": "Par Thomas Housset ; web app + GitHub, liens non résolus.",
+  "sources": [
+   "newsletter:OSINT Newsletter 2026-08-20"
+  ]
+ },
+ {
+  "name": "ShadowBroker",
+  "url": "https://github.com/search?q=shadowbroker+osint&type=repositories",
+  "repo": null,
+  "description": "Carte temps réel auto-hébergée de 60+ flux OSINT (avions, navires, satellites, zones de conflit, scanners police, appareils connectés), 35+ calques, sans télémétrie.",
+  "category": "maps-satellite",
+  "input_types": [
+   "coordinates",
+   "aircraft",
+   "vessel"
+  ],
+  "kind": "toolkit",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 2,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": "Lien GitHub non résolu.",
+  "sources": [
+   "newsletter:OSINT Newsletter 2026-08-20"
+  ]
+ },
+ {
+  "name": "HaveIBeenFlocked?",
+  "url": "https://haveibeenflocked.com",
+  "repo": null,
+  "description": "Recherche dans les logs d'audit des lecteurs de plaques Flock (ALPR) pour savoir si la police a consulté une plaque et pourquoi (4M+ enregistrements publics, US).",
+  "category": "transport-vehicles",
+  "input_types": [
+   "plate"
+  ],
+  "kind": "web",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 1,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": "URL déduite.",
+  "sources": [
+   "newsletter:OSINT Newsletter 2026-08-20"
+  ]
+ },
+ {
+  "name": "Méthode : moteur de reconnaissance faciale sans stocker de visages (OSINT Newsletter #119)",
+  "url": "https://osintnewsletter.com/p/119",
+  "repo": null,
+  "description": "Approche avancée pour construire une recherche faciale éthique sans base de visages (vs PimEyes, Clearview).",
+  "category": "image-forensics",
+  "input_types": [
+   "image"
+  ],
+  "kind": "guide",
+  "pricing": "paid",
+  "install": null,
+  "ctf_relevance": 1,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": null,
+  "sources": [
+   "newsletter:OSINT Newsletter 2026-08-20"
+  ]
+ },
+ {
+  "name": "Méthode : OPSEC de l'enquêteur (OSINT Newsletter #120)",
+  "url": "https://osintnewsletter.com/p/120",
+  "repo": null,
+  "description": "Empreinte numérique, séparation stricte identité perso/enquête (sock puppets), navigation privée, VPN, rester déconnecté, ne jamais interagir.",
+  "category": "methodology-guide",
+  "input_types": [
+   "any"
+  ],
+  "kind": "guide",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 2,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": "Une seule connexion croisée suffit à lier définitivement deux identités.",
+  "sources": [
+   "newsletter:OSINT Newsletter 2026-08-27"
+  ]
+ },
+ {
+  "name": "Waybien",
+  "url": "https://waybien.com",
+  "repo": null,
+  "description": "Moteur de découverte de groupes et canaux publics (Telegram, WhatsApp, Facebook, Discord, Slack) par mot-clé, catégorie, langue, lieu et taille.",
+  "category": "telegram-discord-messaging",
+  "input_types": [
+   "text"
+  ],
+  "kind": "web",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 2,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": "URL déduite (lien de tracking). Indexation incomplète : un résultat négatif ne prouve rien. Être membre ≠ être impliqué.",
+  "sources": [
+   "newsletter:OSINT Newsletter 2026-09-08"
+  ]
+ },
+ {
+  "name": "John Hammond – « GitHub Hacker exposed by his cat »",
+  "url": "https://www.youtube.com/@_JohnHammond",
+  "repo": null,
+  "description": "Vidéo : traquer un alias unique à travers plateformes, identifiants et infrastructure pour démasquer l'opérateur d'attaques supply chain (trahi par une photo de son chat).",
+  "category": "methodology-guide",
+  "input_types": [
+   "username",
+   "image"
+  ],
+  "kind": "guide",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 2,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": "Lien vidéo non résolu ; chaîne YouTube de John Hammond.",
+  "sources": [
+   "newsletter:OSINT Newsletter 2026-09-17"
+  ]
+ },
+ {
+  "name": "Vinosinted",
+  "url": "https://github.com/search?q=vinosinted&type=repositories",
+  "repo": null,
+  "description": "Outil Python qui récupère les données publiques d'un profil Vinted (recon sur un compte cible).",
+  "category": "social-media",
+  "input_types": [
+   "username",
+   "url"
+  ],
+  "kind": "cli",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 2,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": "Par osintarmenia ; lien GitHub non résolu. Voir aussi le deep dive Vinted (OSINT Newsletter #122) : inscription, profils publics, API de recherche.",
+  "sources": [
+   "newsletter:OSINT Newsletter 2026-09-17"
+  ]
+ },
+ {
+  "name": "EmailOSINT",
+  "url": "https://www.google.com/search?q=EmailOSINT+reverse+email+lookup",
+  "repo": null,
+  "description": "Web app de recherche inversée d'adresse email pour une recon rapide.",
+  "category": "email",
+  "input_types": [
+   "email"
+  ],
+  "kind": "web",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 2,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": "URL non résolue.",
+  "sources": [
+   "newsletter:OSINT Newsletter 2026-09-17"
+  ]
+ },
+ {
+  "name": "OSIRIS",
+  "url": "https://github.com/search?q=osiris+intelligence+dashboard&type=repositories",
+  "repo": null,
+  "description": "Dashboard de renseignement temps réel (aérien, maritime, CCTV, sismique, conflits, crypto) sur carte GPU + boîte à outils (scan de ports, DNS/WHOIS, sanctions).",
+  "category": "framework-toolkit",
+  "input_types": [
+   "coordinates",
+   "domain",
+   "ip",
+   "crypto-address"
+  ],
+  "kind": "toolkit",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 2,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": "Par simplifaisoul ; lien GitHub non résolu.",
+  "sources": [
+   "newsletter:OSINT Newsletter 2026-09-17"
+  ]
+ },
+ {
+  "name": "Méthode : Vinted pour l'OSINT (OSINT Newsletter #122)",
+  "url": "https://osintnewsletter.com/p/122",
+  "repo": null,
+  "description": "Ce que révèlent le parcours d'inscription, les profils publics et l'API de recherche de Vinted sur les vendeurs.",
+  "category": "social-media",
+  "input_types": [
+   "username"
+  ],
+  "kind": "guide",
+  "pricing": "paid",
+  "install": null,
+  "ctf_relevance": 2,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": null,
+  "sources": [
+   "newsletter:OSINT Newsletter 2026-09-17"
+  ]
+ },
+ {
+  "name": "Telegago",
+  "url": "https://cse.google.com/cse?cx=006368593537057042503:efxu7xprihg",
+  "repo": null,
+  "description": "Moteur Google personnalisé (CSE) cherchant le contenu Telegram public indexé (canaux, posts), sans compte Telegram.",
+  "category": "telegram-discord-messaging",
+  "input_types": [
+   "text",
+   "username"
+  ],
+  "kind": "web",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 3,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": "URL CSE déduite (lien de tracking). Recherche de phrase exacte pour retrouver l'origine d'une capture virale ; opérateurs Google (-, before:, after:, inurl:). Limité à l'index Google.",
+  "sources": [
+   "newsletter:OSINT Newsletter 2026-09-22"
+  ]
+ },
+ {
+  "name": "Méthode : recherche d'entreprise derrière le marketing (OSINT Newsletter #124)",
+  "url": "https://osintnewsletter.com/p/124",
+  "repo": null,
+  "description": "3 phases : crédibilité (entité légale via mentions légales, registres, régulateurs, tribunaux), finances (levées, cap table, trafic, recrutements), sentiment (avis salariés, croissance sociale, âge du domaine).",
+  "category": "company",
+  "input_types": [
+   "company",
+   "domain"
+  ],
+  "kind": "guide",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 2,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": "Astuce : le nom légal se trouve souvent dans la Privacy Policy / CGU, pas sous le nom du produit.",
+  "sources": [
+   "newsletter:OSINT Newsletter 2026-10-01"
+  ]
+ },
+ {
+  "name": "Dorks agrégateurs de financement de startups",
+  "url": "https://osintnewsletter.com/p/124",
+  "repo": null,
+  "description": "Série de requêtes site: (tracxn.com, crunchbase.com, zoominfo.com, northdata.com, getlatka.com, cbinsights.com, craft.co, bouncewatch.com, owler.com, govtribe.com) + nom de l'entreprise pour reconstituer levées et cap table.",
+  "category": "company",
+  "input_types": [
+   "company"
+  ],
+  "kind": "guide",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 2,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": "Compléter par les sources primaires (interviews, posts Instagram/LinkedIn) : les bases commerciales ratent des tours.",
+  "sources": [
+   "newsletter:OSINT Newsletter 2026-10-01"
+  ]
+ },
+ {
+  "name": "FCA Financial Services Register",
+  "url": "https://register.fca.org.uk",
+  "repo": null,
+  "description": "Registre britannique des entreprises autorisées par la Financial Conduct Authority (fintech, crypto, finance).",
+  "category": "company",
+  "input_types": [
+   "company"
+  ],
+  "kind": "web",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 1,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": null,
+  "sources": [
+   "newsletter:OSINT Newsletter 2026-10-01"
+  ]
+ },
+ {
+  "name": "Pipl",
+  "url": "https://pipl.com",
+  "repo": null,
+  "description": "Agrégateur d'identités (profils, emails, téléphones) pour vérifier le parcours de personnes.",
+  "category": "person",
+  "input_types": [
+   "person-name",
+   "email",
+   "phone",
+   "username"
+  ],
+  "kind": "web",
+  "pricing": "paid",
+  "install": null,
+  "ctf_relevance": 1,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": null,
+  "sources": [
+   "newsletter:OSINT Newsletter 2026-10-01"
+  ]
+ },
+ {
+  "name": "YC World",
+  "url": "https://www.google.com/search?q=%22YC+World%22+company+data+Eastern+Europe",
+  "repo": null,
+  "description": "Plateforme régionale de données entreprises/personnes pour l'Europe de l'Est.",
+  "category": "company",
+  "input_types": [
+   "company",
+   "person-name"
+  ],
+  "kind": "web",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 1,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": "URL non résolue.",
+  "sources": [
+   "newsletter:OSINT Newsletter 2026-10-01"
+  ]
+ },
+ {
+  "name": "PACER",
+  "url": "https://pacer.uscourts.gov",
+  "repo": null,
+  "description": "Accès aux dossiers des tribunaux fédéraux américains (procès, faillites).",
+  "category": "person",
+  "input_types": [
+   "person-name",
+   "company"
+  ],
+  "kind": "web",
+  "pricing": "paid",
+  "install": null,
+  "ctf_relevance": 1,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": "Payant à la page (plafonné).",
+  "sources": [
+   "newsletter:OSINT Newsletter 2026-10-01"
+  ]
+ },
+ {
+  "name": "BAILII",
+  "url": "https://www.bailii.org",
+  "repo": null,
+  "description": "Base gratuite de jurisprudence britannique et irlandaise.",
+  "category": "person",
+  "input_types": [
+   "person-name",
+   "company"
+  ],
+  "kind": "web",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 1,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": null,
+  "sources": [
+   "newsletter:OSINT Newsletter 2026-10-01"
+  ]
+ },
+ {
+  "name": "Crunchbase",
+  "url": "https://www.crunchbase.com",
+  "repo": null,
+  "description": "Base de données startups : levées de fonds, investisseurs, dirigeants, acquisitions.",
+  "category": "company",
+  "input_types": [
+   "company",
+   "person-name"
+  ],
+  "kind": "web",
+  "pricing": "freemium",
+  "install": null,
+  "ctf_relevance": 1,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": null,
+  "sources": [
+   "newsletter:OSINT Newsletter 2026-10-01"
+  ]
+ },
+ {
+  "name": "Similarweb",
+  "url": "https://www.similarweb.com",
+  "repo": null,
+  "description": "Estimation du trafic d'un site, sources d'audience et concurrents.",
+  "category": "domain-dns",
+  "input_types": [
+   "domain"
+  ],
+  "kind": "web",
+  "pricing": "freemium",
+  "install": null,
+  "ctf_relevance": 1,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": "Croissance revendiquée vs trafic organique plat = incohérence à creuser.",
+  "sources": [
+   "newsletter:OSINT Newsletter 2026-10-01"
+  ]
+ },
+ {
+  "name": "Semrush",
+  "url": "https://www.semrush.com",
+  "repo": null,
+  "description": "Analyse SEO/trafic et dépenses publicitaires d'un domaine.",
+  "category": "domain-dns",
+  "input_types": [
+   "domain"
+  ],
+  "kind": "web",
+  "pricing": "freemium",
+  "install": null,
+  "ctf_relevance": 1,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": null,
+  "sources": [
+   "newsletter:OSINT Newsletter 2026-10-01"
+  ]
+ },
+ {
+  "name": "Ahrefs",
+  "url": "https://ahrefs.com",
+  "repo": null,
+  "description": "Analyse de backlinks, trafic organique et mots-clés d'un site.",
+  "category": "domain-dns",
+  "input_types": [
+   "domain"
+  ],
+  "kind": "web",
+  "pricing": "freemium",
+  "install": null,
+  "ctf_relevance": 1,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": "Les backlinks peuvent révéler des sites liés à une même entité.",
+  "sources": [
+   "newsletter:OSINT Newsletter 2026-10-01"
+  ]
+ },
+ {
+  "name": "Social Blade",
+  "url": "https://socialblade.com",
+  "repo": null,
+  "description": "Statistiques et historique de croissance des comptes YouTube, Instagram, TikTok, X, Twitch.",
+  "category": "social-media",
+  "input_types": [
+   "username",
+   "social-account"
+  ],
+  "kind": "web",
+  "pricing": "freemium",
+  "install": null,
+  "ctf_relevance": 2,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": "Pics de croissance anormaux = achat d'abonnés probable.",
+  "sources": [
+   "newsletter:OSINT Newsletter 2026-10-01"
+  ]
+ },
+ {
+  "name": "Glassdoor",
+  "url": "https://www.glassdoor.com",
+  "repo": null,
+  "description": "Avis d'employés, salaires et culture d'entreprise.",
+  "category": "company",
+  "input_types": [
+   "company"
+  ],
+  "kind": "web",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 1,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": null,
+  "sources": [
+   "newsletter:OSINT Newsletter 2026-10-01"
+  ]
+ },
+ {
+  "name": "Blind",
+  "url": "https://www.teamblind.com",
+  "repo": null,
+  "description": "Réseau anonyme d'employés vérifiés : discussions internes sur entreprises, management, licenciements.",
+  "category": "company",
+  "input_types": [
+   "company"
+  ],
+  "kind": "web",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 1,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": null,
+  "sources": [
+   "newsletter:OSINT Newsletter 2026-10-01"
+  ]
+ },
+ {
+  "name": "LinkedIn Sales Navigator",
+  "url": "https://business.linkedin.com/sales-solutions/sales-navigator",
+  "repo": null,
+  "description": "Recherche avancée LinkedIn : évolution des effectifs et des recrutements d'une entreprise sur 6-12 mois.",
+  "category": "company",
+  "input_types": [
+   "company",
+   "person-name"
+  ],
+  "kind": "web",
+  "pricing": "paid",
+  "install": null,
+  "ctf_relevance": 1,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": null,
+  "sources": [
+   "newsletter:OSINT Newsletter 2026-10-01"
+  ]
+ },
+ {
+  "name": "OSINT Me – comparatif des navigateurs pour enquêteurs",
+  "url": "https://www.osintme.com",
+  "repo": null,
+  "description": "Comparatif de navigateurs isolés et outils associés selon attribution, sécurité, capture de preuves et coût (Maciej Makowski).",
+  "category": "methodology-guide",
+  "input_types": [
+   "any"
+  ],
+  "kind": "guide",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 1,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": "Lien d'article non résolu ; blog OSINT Me.",
+  "sources": [
+   "newsletter:OSINT Newsletter 2026-10-08"
+  ]
+ },
+ {
+  "name": "Google Earth « Detect change »",
+  "url": "https://earth.google.com",
+  "repo": null,
+  "description": "Outil Google Earth qui surligne les changements d'une zone dessinée entre deux années (jaune intense = gros changement).",
+  "category": "maps-satellite",
+  "input_types": [
+   "coordinates"
+  ],
+  "kind": "web",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 2,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": null,
+  "sources": [
+   "newsletter:OSINT Newsletter 2026-10-08"
+  ]
+ },
+ {
+  "name": "Project OSINT",
+  "url": "https://www.google.com/search?q=%22Project+OSINT%22+newsletter",
+  "repo": null,
+  "description": "Newsletter hebdomadaire sur l'OSINT et l'IA (nouvelles preuves générées par IA, vérification).",
+  "category": "methodology-guide",
+  "input_types": [
+   "any"
+  ],
+  "kind": "guide",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 1,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": "URL non résolue.",
+  "sources": [
+   "newsletter:OSINT Newsletter 2026-03-12",
+   "newsletter:OSINT Newsletter 2026-10-08"
+  ]
+ },
+ {
+  "name": "NarcoScope",
+  "url": "https://narcoscope.com",
+  "repo": null,
+  "description": "Outil open source transformant les données officielles sur le trafic de drogue en graphiques, cartes et explications (prix, routes, saisies).",
+  "category": "misc",
+  "input_types": [
+   "text",
+   "coordinates"
+  ],
+  "kind": "web",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 1,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": null,
+  "sources": [
+   "newsletter:OSINT Newsletter 2026-10-08"
+  ]
+ },
+ {
+  "name": "BirdBrain",
+  "url": "https://github.com/search?q=birdbrain+evidence+capture&type=repositories",
+  "repo": null,
+  "description": "App desktop + extension Chrome open source capturant des pages web comme preuves infalsifiables et extrayant emails, domaines, wallets crypto.",
+  "category": "web-archive",
+  "input_types": [
+   "url"
+  ],
+  "kind": "extension",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 2,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": "Par Matt Donovan ; lien GitHub non résolu.",
+  "sources": [
+   "newsletter:OSINT Newsletter 2026-10-08"
+  ]
+ },
+ {
+  "name": "Méthode : apps OSINT persistantes avec Claude Artifacts (OSINT Newsletter #125)",
+  "url": "https://osintnewsletter.com/p/125",
+  "repo": null,
+  "description": "Créer des outils OSINT locaux mais fonctionnels via des Claude Artifacts avec stockage persistant.",
+  "category": "ai-osint",
+  "input_types": [
+   "any"
+  ],
+  "kind": "guide",
+  "pricing": "paid",
+  "install": null,
+  "ctf_relevance": 1,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": null,
+  "sources": [
+   "newsletter:OSINT Newsletter 2026-10-08"
+  ]
+ },
+ {
+  "name": "FOFA",
+  "url": "https://en.fofa.info",
+  "repo": null,
+  "description": "Moteur de recherche du cyberespace (« Shodan chinois ») : IP, domaines, ports, titres, certificats, en-têtes, bannières, JARM, ASN.",
+  "category": "ip-network",
+  "input_types": [
+   "ip",
+   "domain",
+   "text"
+  ],
+  "kind": "web",
+  "pricing": "freemium",
+  "install": null,
+  "ctf_relevance": 3,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": "Pivot type : domaine → hôte → IP → certificat → hôtes liés. Par défaut l'API cherche sur 1 an (option full pour tout l'historique). Un titre (ex. title=\"Outlook\") n'est pas une empreinte unique : attention à l'attribution.",
+  "sources": [
+   "newsletter:OSINT Newsletter 2026-10-13"
+  ]
+ },
+ {
+  "name": "Flightradar24",
+  "url": "https://www.flightradar24.com",
+  "repo": null,
+  "description": "Suivi des vols en temps réel et historique (route, horaires, immatriculation de l'appareil).",
+  "category": "transport-aviation",
+  "input_types": [
+   "aircraft",
+   "text"
+  ],
+  "kind": "web",
+  "pricing": "freemium",
+  "install": null,
+  "ctf_relevance": 3,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": "Historique limité en gratuit ; noter numéro de vol, immatriculation, date et source.",
+  "sources": [
+   "newsletter:OSINT Newsletter 2026-10-22"
+  ]
+ },
+ {
+  "name": "FlightAware",
+  "url": "https://www.flightaware.com",
+  "repo": null,
+  "description": "Suivi de vols et historique des trajets par numéro de vol ou immatriculation.",
+  "category": "transport-aviation",
+  "input_types": [
+   "aircraft",
+   "text"
+  ],
+  "kind": "web",
+  "pricing": "freemium",
+  "install": null,
+  "ctf_relevance": 3,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": null,
+  "sources": [
+   "newsletter:OSINT Newsletter 2026-10-22"
+  ]
+ },
+ {
+  "name": "ADS-B Exchange",
+  "url": "https://globe.adsbexchange.com",
+  "repo": null,
+  "description": "Tracker ADS-B communautaire non filtré (inclut souvent avions militaires/privés masqués ailleurs).",
+  "category": "transport-aviation",
+  "input_types": [
+   "aircraft"
+  ],
+  "kind": "web",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 3,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": "Aucun tracker public n'est complet : un trou dans la trace ≠ avion au sol.",
+  "sources": [
+   "newsletter:OSINT Newsletter 2026-10-22"
+  ]
+ },
+ {
+  "name": "FAA Aircraft Registry",
+  "url": "https://registry.faa.gov/aircraftinquiry/",
+  "repo": null,
+  "description": "Registre des aéronefs immatriculés aux États-Unis (N-number) : constructeur, modèle, propriétaire déclaré, statut.",
+  "category": "transport-aviation",
+  "input_types": [
+   "aircraft"
+  ],
+  "kind": "web",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 3,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": "Propriétaire enregistré ≠ opérateur/utilisateur réel (trusts, leasing).",
+  "sources": [
+   "newsletter:OSINT Newsletter 2026-10-22"
+  ]
+ },
+ {
+  "name": "Codes aéroports IATA / ICAO",
+  "url": "https://www.iata.org/en/publications/directories/code-search/",
+  "repo": null,
+  "description": "Recherche des codes aéroport IATA (3 lettres, ex. LHR) et ICAO (4 lettres, ex. EGLL).",
+  "category": "transport-aviation",
+  "input_types": [
+   "text"
+  ],
+  "kind": "web",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 2,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": "Noter les deux codes : les bases de données n'utilisent pas toutes le même.",
+  "sources": [
+   "newsletter:OSINT Newsletter 2026-10-22"
+  ]
+ },
+ {
+  "name": "Méthode : OSINT aviation (OSINT Newsletter #127)",
+  "url": "https://osintnewsletter.com/p/127",
+  "repo": null,
+  "description": "Identifier vol/appareil, décoder les codes, étudier l'historique et comparer horaires publiés vs vols observés, recouper trackers et registres, classer conclusions en Confirmé/Suggéré/Inconnu.",
+  "category": "transport-aviation",
+  "input_types": [
+   "aircraft"
+  ],
+  "kind": "guide",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 2,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": null,
+  "sources": [
+   "newsletter:OSINT Newsletter 2026-10-22"
+  ]
+ },
+ {
+  "name": "FastPeopleSearch",
+  "url": "https://www.fastpeoplesearch.com/",
+  "repo": null,
+  "description": "Moteur gratuit de recherche de personnes aux États-Unis (adresses, téléphones, emails, proches) issu de registres publics.",
+  "category": "person",
+  "input_types": [
+   "person-name",
+   "phone",
+   "email"
+  ],
+  "kind": "web",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 2,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": "Couverture US uniquement ; data broker : usage éthique et proportionné. Utilisé dans un write-up CTF (filtrage par État).",
+  "sources": [
+   "newsletter:OSINT Newsletter 2026-10-22"
+  ]
+ },
+ {
+  "name": "Unfurl",
+  "url": "https://github.com/obsidianforensics/unfurl",
+  "repo": "obsidianforensics/unfurl",
+  "description": "Décompose une URL et décode ses composants (timestamps, IDs) : fbclid Facebook (heure du clic, appli source), IDs de conversation ChatGPT (UUIDv8 horodaté), etc.",
+  "category": "metadata-documents",
+  "input_types": [
+   "url"
+  ],
+  "kind": "cli",
+  "pricing": "free",
+  "install": "pip install dfir-unfurl",
+  "ctf_relevance": 3,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": "Par Ryan Benson (Hindsight Foundry). Version web confirmée : https://hindsig.ht/unfurl/ . Décode le fbclid Facebook (date/heure du clic — write-up CTF « URL INSPECTION ») et les IDs ChatGPT (UUIDv8 horodatés depuis fin août 2024).",
+  "sources": [
+   "newsletter:OSINT Newsletter 2026-10-29",
+   "newsletter:OSINT Newsletter 2026-11-19"
+  ]
+ },
+ {
+  "name": "Technique : Google Analytics révèle des emails alternatifs",
+  "url": "https://www.linkedin.com/search/results/content/?keywords=Google%20Analytics%20alternative%20email%20addresses%20OSINT",
+  "repo": null,
+  "description": "Taper un email pro dans l'écran « ajouter un utilisateur » de Google Analytics peut faire apparaître d'autres adresses liées (ex. Gmail perso).",
+  "category": "email",
+  "input_types": [
+   "email"
+  ],
+  "kind": "guide",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 2,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": "Décocher « Notify new users by email » sinon la personne est alertée. Astuce de Yoni (LinkedIn).",
+  "sources": [
+   "newsletter:OSINT Newsletter 2026-10-29"
+  ]
+ },
+ {
+  "name": "Reverse Image Search Anywhere",
+  "url": "https://www.google.com/search?q=%22Reverse+Image+Search+Anywhere%22+extension",
+  "repo": null,
+  "description": "Extension Chrome/Edge/Firefox : clic droit sur une image pour lancer Google Lens, Yandex, Bing et TinEye en même temps, même sur Instagram/Pinterest.",
+  "category": "browser-extension",
+  "input_types": [
+   "image"
+  ],
+  "kind": "extension",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 3,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": "Lien non résolu.",
+  "sources": [
+   "newsletter:OSINT Newsletter 2026-10-29"
+  ]
+ },
+ {
+  "name": "GoSearch",
+  "url": "https://github.com/ibnaleem/gosearch",
+  "repo": "ibnaleem/gosearch",
+  "description": "Outil Go rapide qui cherche un pseudo sur 300+ sites et dans des bases d'identifiants fuités (Hudson Rock, ProxyNova, BreachDirectory).",
+  "category": "username",
+  "input_types": [
+   "username"
+  ],
+  "kind": "cli",
+  "pricing": "free",
+  "install": "go install github.com/ibnaleem/gosearch@latest",
+  "ctf_relevance": 3,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": "Dépôt déduit.",
+  "sources": [
+   "newsletter:OSINT Newsletter 2026-10-29"
+  ]
+ },
+ {
+  "name": "OpenTor",
+  "url": "https://github.com/search?q=opentor&type=repositories",
+  "repo": null,
+  "description": "Skill pour agents IA (Claude Code…) : recherche sur 12 moteurs dark web, crawl de sites .onion, extraction d'emails et adresses crypto via Tor.",
+  "category": "darkweb",
+  "input_types": [
+   "text"
+  ],
+  "kind": "toolkit",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 2,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": "Lien GitHub non résolu.",
+  "sources": [
+   "newsletter:OSINT Newsletter 2026-10-29"
+  ]
+ },
+ {
+  "name": "UDisc",
+  "url": "https://udisc.com",
+  "repo": null,
+  "description": "Appli de disc golf : activité des parcours, avis, historiques d'événements et joueurs = contexte géospatial et humain.",
+  "category": "social-media",
+  "input_types": [
+   "person-name",
+   "coordinates"
+  ],
+  "kind": "web",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 1,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": "Sujet du deep dive payant #128 « Collecting OSINT from Disc Golf Apps ».",
+  "sources": [
+   "newsletter:OSINT Newsletter 2026-10-29",
+   "newsletter:OSINT Newsletter 2026-10-30"
+  ]
+ },
+ {
+  "name": "Méthode : OSINT crowdfunding (OSINT Newsletter #132)",
+  "url": "https://osintnewsletter.com/p/132",
+  "repo": null,
+  "description": "Enquêter sur GoFundMe, Kickstarter, Indiegogo, Patreon, Ko-fi : organisateur vs bénéficiaire, donateurs et commentaires, historique des mises à jour, récits/photos réutilisés.",
+  "category": "methodology-guide",
+  "input_types": [
+   "url",
+   "person-name"
+  ],
+  "kind": "guide",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 2,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": "Rechercher une phrase distinctive de la campagne entre guillemets et faire une recherche d'image inversée des photos pour trouver des campagnes clones. Les listes de donateurs révèlent le cercle social.",
+  "sources": [
+   "newsletter:OSINT Newsletter 2026-11-26"
+  ]
+ },
+ {
+  "name": "GoFundMe",
+  "url": "https://www.gofundme.com",
+  "repo": null,
+  "description": "Plateforme de cagnottes (médical, urgences, causes) : organisateur, bénéficiaire, donateurs et commentaires souvent publics.",
+  "category": "social-media",
+  "input_types": [
+   "person-name",
+   "url"
+  ],
+  "kind": "web",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 2,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": null,
+  "sources": [
+   "newsletter:OSINT Newsletter 2026-11-26"
+  ]
+ },
+ {
+  "name": "Kickstarter",
+  "url": "https://www.kickstarter.com",
+  "repo": null,
+  "description": "Crowdfunding de projets créatifs/produits : créateurs, contributeurs, historique de mises à jour.",
+  "category": "company",
+  "input_types": [
+   "person-name",
+   "company"
+  ],
+  "kind": "web",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 1,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": null,
+  "sources": [
+   "newsletter:OSINT Newsletter 2026-11-26"
+  ]
+ },
+ {
+  "name": "Indiegogo",
+  "url": "https://www.indiegogo.com",
+  "repo": null,
+  "description": "Crowdfunding de produits et inventions ; pages campagnes et créateurs publics.",
+  "category": "company",
+  "input_types": [
+   "person-name",
+   "company"
+  ],
+  "kind": "web",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 1,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": null,
+  "sources": [
+   "newsletter:OSINT Newsletter 2026-11-26"
+  ]
+ },
+ {
+  "name": "Patreon",
+  "url": "https://www.patreon.com",
+  "repo": null,
+  "description": "Financement par abonnement de créateurs ; profils et communautés publiques.",
+  "category": "social-media",
+  "input_types": [
+   "username"
+  ],
+  "kind": "web",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 1,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": null,
+  "sources": [
+   "newsletter:OSINT Newsletter 2026-11-26"
+  ]
+ },
+ {
+  "name": "Ko-fi",
+  "url": "https://ko-fi.com",
+  "repo": null,
+  "description": "Pages de dons/pourboires de créateurs, avec messages de soutien parfois publics.",
+  "category": "social-media",
+  "input_types": [
+   "username"
+  ],
+  "kind": "web",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 1,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": null,
+  "sources": [
+   "newsletter:OSINT Newsletter 2026-11-26"
+  ]
+ },
+ {
+  "name": "Méthode : OSINT maritime et suivi de navires (OSINT Newsletter #129)",
+  "url": "https://osintnewsletter.com/p/129",
+  "repo": null,
+  "description": "Identifier le navire (IMO plutôt que nom), suivre l'historique AIS, vérifier propriétaire/pavillon/anciens noms (Equasis), repérer routes et escales récurrentes, recouper et classer Confirmé/Possible/Ouvert.",
+  "category": "transport-maritime",
+  "input_types": [
+   "vessel"
+  ],
+  "kind": "guide",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 3,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": "Destination déclarée ≠ destination réelle ; un trou AIS n'est pas une preuve. Exemple Reuters : AIS + imagerie satellite pour suivre une cargaison de grain.",
+  "sources": [
+   "newsletter:OSINT Newsletter 2026-11-05",
+   "newsletter:OSINT Newsletter 2026-11-27"
+  ]
+ },
+ {
+  "name": "MW Geofind (YouTube Geofind)",
+  "url": "https://mattw.io/youtube-geofind/",
+  "repo": null,
+  "description": "Recherche de vidéos YouTube géotaguées par lieu/coordonnées (rayon jusqu'à 1 000 km), sujet ou chaîne, avec résultats sur carte et filtres de date.",
+  "category": "video",
+  "input_types": [
+   "coordinates",
+   "text",
+   "social-account"
+  ],
+  "kind": "web",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 3,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": "Par Matthew Wright (mattw.io) ; URL déduite. Bizarrerie : des coordonnées identiques peuvent être associées à des lieux différents. Commencer large puis affiner par mots-clés/dates.",
+  "sources": [
+   "newsletter:OSINT Newsletter 2026-11-10"
+  ]
+ },
+ {
+  "name": "Technique : géolocaliser un enregistrement audio via le bruit des avions (Doppler + ADS-B)",
+  "url": "https://www.youtube.com/results?search_query=sound+that+leaks+your+exact+location+aircraft+doppler",
+  "repo": null,
+  "description": "Des sons d'avions quasi inaudibles en fond d'enregistrement permettent de localiser le lieu à ~100 m en comparant la courbe Doppler aux données ADS-B, parfois avec moins d'une minute d'audio.",
+  "category": "video",
+  "input_types": [
+   "video",
+   "text"
+  ],
+  "kind": "guide",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 2,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": "Vidéo YouTube (H/T Colsto) ; lien non résolu. À combiner avec ADS-B Exchange.",
+  "sources": [
+   "newsletter:OSINT Newsletter 2026-11-19"
+  ]
+ },
+ {
+  "name": "AI Overreach Tracker",
+  "url": "https://www.google.com/search?q=%22AI+Overreach+Tracker%22",
+  "repo": null,
+  "description": "Site de recherche recensant 73 cas publics d'IA ayant dépassé ses limites autorisées, filtrables par type, contexte et développeur.",
+  "category": "ai-osint",
+  "input_types": [
+   "text"
+  ],
+  "kind": "dataset",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 1,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": "H/T Benjamin Strick ; URL non résolue.",
+  "sources": [
+   "newsletter:OSINT Newsletter 2026-11-19"
+  ]
+ },
+ {
+  "name": "Violations Watch",
+  "url": "https://www.google.com/search?q=%22Violations+Watch%22+humanitarian+law+log",
+  "repo": null,
+  "description": "Journal ouvert, mis à jour quotidiennement, de violations signalées du droit humanitaire et des droits humains (pistes non vérifiées).",
+  "category": "misc",
+  "input_types": [
+   "text",
+   "coordinates"
+  ],
+  "kind": "dataset",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 1,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": "URL non résolue. À traiter comme des pistes, pas des faits.",
+  "sources": [
+   "newsletter:OSINT Newsletter 2026-11-19"
+  ]
+ },
+ {
+  "name": "Helix",
+  "url": "https://github.com/search?q=helix+osint+identity+graph&type=repositories",
+  "repo": null,
+  "description": "Outil Python open source qui relie les identités en ligne d'une personne en suivant les liens de bio et en comparant les photos de profil, rendu en graphe interactif.",
+  "category": "username",
+  "input_types": [
+   "username",
+   "social-account"
+  ],
+  "kind": "cli",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 2,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": "Par Thalha Ahmed ; lien GitHub non résolu.",
+  "sources": [
+   "newsletter:OSINT Newsletter 2026-11-19"
+  ]
+ },
+ {
+  "name": "Méthode : nouvelles méthodes OSINT via applis mobiles (OSINT Newsletter #131)",
+  "url": "https://osintnewsletter.com/p/131",
+  "repo": null,
+  "description": "Trouver des applis mobiles qui exposent encore des infos sur le titulaire d'un email/numéro : synchro de contacts sur appareil burner, interception du trafic (Burp Suite, Frida) pour rejouer les lookups sur desktop.",
+  "category": "phone",
+  "input_types": [
+   "phone",
+   "email"
+  ],
+  "kind": "guide",
+  "pricing": "paid",
+  "install": null,
+  "ctf_relevance": 2,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": null,
+  "sources": [
+   "newsletter:OSINT Newsletter 2026-11-19",
+   "newsletter:OSINT Newsletter 2026-11-30"
+  ]
+ },
+ {
+  "name": "Burp Suite",
+  "url": "https://portswigger.net/burp",
+  "repo": null,
+  "description": "Proxy d'interception HTTP(S) pour analyser le trafic d'applis web/mobiles et rejouer des requêtes.",
+  "category": "misc",
+  "input_types": [
+   "url"
+  ],
+  "kind": "cli",
+  "pricing": "freemium",
+  "install": null,
+  "ctf_relevance": 2,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": "Cité pour intercepter les requêtes d'applis mobiles de lookup (avec Frida pour contourner le SSL pinning).",
+  "sources": [
+   "newsletter:OSINT Newsletter 2026-11-30"
+  ]
+ },
+ {
+  "name": "Frida",
+  "url": "https://frida.re",
+  "repo": null,
+  "description": "Toolkit d'instrumentation dynamique (hooking) d'applis mobiles/desktop, utile pour contourner le SSL pinning.",
+  "category": "misc",
+  "input_types": [
+   "any"
+  ],
+  "kind": "cli",
+  "pricing": "free",
+  "install": "pip install frida-tools",
+  "ctf_relevance": 1,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": null,
+  "sources": [
+   "newsletter:OSINT Newsletter 2026-11-30"
+  ]
+ },
+ {
+  "name": "Anna's Archive",
+  "url": "https://annas-archive.org",
+  "repo": null,
+  "description": "Métamoteur de « bibliothèque fantôme » agrégeant LibGen, Z-Library, Sci-Hub… ; utile pour ses métadonnées (ISBN, DOI, éditions, titres alternatifs, auteurs).",
+  "category": "search-engines",
+  "input_types": [
+   "text",
+   "person-name"
+  ],
+  "kind": "web",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 1,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": "Plateforme controversée (litiges copyright, jugement de 19,5 M$ en mai 2026) : utiliser uniquement les métadonnées, pas les copies. Recouper avec Open Library, WorldCat, Google Books, Crossref, Google Scholar. Domaine changeant.",
+  "sources": [
+   "newsletter:OSINT Newsletter 2026-12-01"
+  ]
+ },
+ {
+  "name": "Open Library",
+  "url": "https://openlibrary.org",
+  "repo": null,
+  "description": "Catalogue ouvert de livres (Internet Archive) : éditions, ISBN, auteurs.",
+  "category": "search-engines",
+  "input_types": [
+   "text",
+   "person-name"
+  ],
+  "kind": "web",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 1,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": null,
+  "sources": [
+   "newsletter:OSINT Newsletter 2026-12-01"
+  ]
+ },
+ {
+  "name": "WorldCat",
+  "url": "https://search.worldcat.org",
+  "repo": null,
+  "description": "Catalogue mondial des bibliothèques : notices, éditions, ISBN et exemplaires détenus.",
+  "category": "search-engines",
+  "input_types": [
+   "text",
+   "person-name"
+  ],
+  "kind": "web",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 1,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": null,
+  "sources": [
+   "newsletter:OSINT Newsletter 2026-12-01"
+  ]
+ },
+ {
+  "name": "Crossref",
+  "url": "https://search.crossref.org",
+  "repo": null,
+  "description": "Registre DOI des publications académiques : métadonnées, auteurs, citations.",
+  "category": "search-engines",
+  "input_types": [
+   "text",
+   "person-name"
+  ],
+  "kind": "web",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 1,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": null,
+  "sources": [
+   "newsletter:OSINT Newsletter 2026-12-01"
+  ]
+ },
+ {
+  "name": "Google Scholar",
+  "url": "https://scholar.google.com",
+  "repo": null,
+  "description": "Moteur de publications académiques : auteurs, citations, coauteurs, affiliations.",
+  "category": "search-engines",
+  "input_types": [
+   "person-name",
+   "text"
+  ],
+  "kind": "web",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 2,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": null,
+  "sources": [
+   "newsletter:OSINT Newsletter 2026-12-01"
+  ]
+ },
+ {
+  "name": "Google Books",
+  "url": "https://books.google.com",
+  "repo": null,
+  "description": "Recherche plein texte dans des livres numérisés et métadonnées d'éditeur.",
+  "category": "search-engines",
+  "input_types": [
+   "text"
+  ],
+  "kind": "web",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 1,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": null,
+  "sources": [
+   "newsletter:OSINT Newsletter 2026-12-01"
+  ]
+ },
+ {
+  "name": "TikTok Account Age Checker (andadownloader)",
+  "url": "https://andadownloader.com/tiktok-account-age",
+  "repo": null,
+  "description": "Donne la date de création d'un compte TikTok à partir du pseudo.",
+  "category": "social-media",
+  "input_types": [
+   "username"
+  ],
+  "kind": "web",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 3,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": "Write-up CTF « FLYDUBAI CO-PILOT ». Alternative : socialagechecker.net/age-checker/tiktok. Principe : l'ID TikTok encode un timestamp.",
+  "sources": [
+   "newsletter:OSINT Newsletter 2026-10-13"
+  ]
+ },
+ {
+  "name": "Social Age Checker (TikTok)",
+  "url": "https://socialagechecker.net/age-checker/tiktok",
+  "repo": null,
+  "description": "Estime la date de création d'un compte TikTok depuis son pseudo.",
+  "category": "social-media",
+  "input_types": [
+   "username"
+  ],
+  "kind": "web",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 3,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": null,
+  "sources": [
+   "newsletter:OSINT Newsletter 2026-10-13"
+  ]
+ },
+ {
+  "name": "Robin",
+  "url": "https://github.com/apurvsinghgautam/robin",
+  "repo": "apurvsinghgautam/robin",
+  "description": "Outil open source d'OSINT dark web assisté par LLM : affine les requêtes et résume les résultats des moteurs .onion via Tor.",
+  "category": "darkweb",
+  "input_types": [
+   "text"
+  ],
+  "kind": "cli",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 2,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": null,
+  "sources": [
+   "mail:Alicja Pawlowska 2026-04-19"
+  ]
+ },
+ {
+  "name": "Trail of Bits – AI agent skills",
+  "url": "https://github.com/trailofbits/skills",
+  "repo": "trailofbits/skills",
+  "description": "Collection gratuite de skills/plugins et workflows pour agents IA, utile aussi comme lecture pour structurer sa méthodologie.",
+  "category": "ai-osint",
+  "input_types": [
+   "any"
+  ],
+  "kind": "toolkit",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 1,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": null,
+  "sources": [
+   "mail:Alicja Pawlowska 2026-04-06"
+  ]
+ },
+ {
+  "name": "MCP Market",
+  "url": "https://mcpmarket.com/",
+  "repo": null,
+  "description": "Annuaire de serveurs MCP pour assistants IA (bases de données, stockage, automatisation navigateur…).",
+  "category": "ai-osint",
+  "input_types": [
+   "any"
+  ],
+  "kind": "web",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 1,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": null,
+  "sources": [
+   "mail:Alicja Pawlowska 2026-04-19"
+  ]
+ },
+ {
+  "name": "Epieos",
+  "url": "https://epieos.com",
+  "repo": null,
+  "description": "Outil de recherche OSINT sur email et téléphone (comptes Google, services associés).",
+  "category": "email",
+  "input_types": [
+   "email",
+   "phone"
+  ],
+  "kind": "web",
+  "pricing": "freemium",
+  "install": null,
+  "ctf_relevance": 3,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": "Seulement cité (son fondateur Sylvain Hajri intervenait à l'OSINT Day du Forum InCyber, Lille).",
+  "sources": [
+   "mail:Alicja Pawlowska 2026-03-22"
+  ]
+ },
+ {
+  "name": "Bellingcat Online Investigation Toolkit",
+  "url": "https://bellingcat.gitbook.io/toolkit",
+  "repo": null,
+  "description": "Boîte à outils de Bellingcat : outils classés par fonction avec mode d'emploi et limites.",
+  "category": "framework-toolkit",
+  "input_types": [
+   "any"
+  ],
+  "kind": "toolkit",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 3,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": "Cité comme « starter toolbox » (avec celles de Rae Baker et Bruno Mortier) dans un start.me partagé par Alicja.",
+  "sources": [
+   "mail:Alicja Pawlowska 2026-03-15"
+  ]
+ },
+ {
+  "name": "start.me OSINT dashboard (Robert Prus)",
+  "url": "https://start.me/p/qbrARb/robert-prus-security-resume",
+  "repo": null,
+  "description": "Page start.me regroupant OPSEC, mind maps et boîtes à outils OSINT (Rae Baker, Bellingcat, Bruno Mortier) classées par fonction.",
+  "category": "framework-toolkit",
+  "input_types": [
+   "any"
+  ],
+  "kind": "web",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 2,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": null,
+  "sources": [
+   "mail:Alicja Pawlowska 2026-03-15"
+  ]
+ },
+ {
+  "name": "OSINT For Ukraine",
+  "url": "https://osintforukraine.com/",
+  "repo": null,
+  "description": "Organisation proposant formations/ateliers (analyse géospatiale pour les droits humains, imagerie satellite).",
+  "category": "ctf-training",
+  "input_types": [
+   "any"
+  ],
+  "kind": "training",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 1,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": null,
+  "sources": [
+   "mail:Alicja Pawlowska 2026-03-15"
+  ]
+ },
+ {
+  "name": "TweetFeed",
+  "url": "https://tweetfeed.live/",
+  "repo": null,
+  "description": "Flux gratuit temps réel d'indicateurs de compromission (IoC) partagés par les chercheurs sur X.",
+  "category": "ip-network",
+  "input_types": [
+   "ip",
+   "domain",
+   "url",
+   "hash"
+  ],
+  "kind": "web",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 1,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": null,
+  "sources": [
+   "mail:Alicja Pawlowska 2026-08-12"
+  ]
+ },
+ {
+  "name": "CertMap",
+  "url": "https://certmap.de/",
+  "repo": null,
+  "description": "Carte interactive des autorités de certification TLS mondiales et de leurs parts de marché.",
+  "category": "domain-dns",
+  "input_types": [
+   "domain"
+  ],
+  "kind": "web",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 1,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": null,
+  "sources": [
+   "mail:Alicja Pawlowska 2026-04-06"
+  ]
+ },
+ {
+  "name": "KYCnot.me",
+  "url": "https://kycnot.me",
+  "repo": null,
+  "description": "Annuaire de services crypto et d'hébergement sans vérification d'identité, utile comme liste de surveillance à risque.",
+  "category": "crypto-blockchain",
+  "input_types": [
+   "domain"
+  ],
+  "kind": "web",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 1,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": "Côté OSINT : identifier les hébergeurs/échanges « no-KYC » utilisés par une cible.",
+  "sources": [
+   "mail:Alicja Pawlowska 2026-04-06"
+  ]
+ },
+ {
+  "name": "SOS Intelligence – dé-anonymiser des services cachés Tor",
+  "url": "https://sosintel.co.uk/de-anonymising-tor-hidden-services-how-misconfigurations-expose-the-dark-web/",
+  "repo": null,
+  "description": "Comment des sites .onion se trahissent : mod_status Apache exposé, pages phpinfo(), certificats SSL dans Certificate Transparency, métadonnées EXIF.",
+  "category": "darkweb",
+  "input_types": [
+   "url",
+   "domain"
+  ],
+  "kind": "guide",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 3,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": null,
+  "sources": [
+   "mail:Alicja Pawlowska 2026-07-26"
+  ]
+ }
+]

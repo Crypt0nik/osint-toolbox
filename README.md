@@ -1,0 +1,64 @@
+# OSINT Toolbox — CTF
+
+Boîte à outils OSINT pour les CTF : une base d'outils triés par utilité en CTF, des fiches méthode par type d'entrée, une app web pour retrouver le bon outil en quelques secondes, et un serveur MCP pour qu'un assistant IA s'appuie sur la base.
+
+**Principe : on part de ce que le challenge nous donne** (une image, un pseudo, un e-mail, une adresse crypto…). L'app ouvre la fiche méthode correspondante et liste les outils, du plus utile au moins utile.
+
+## Contenu
+
+| Dossier | Rôle |
+|---|---|
+| `data/tools.json` | **La base** (source de vérité) : outils dédoublonnés, catégorisés, avec install, notes et sources |
+| `playbooks/*.md` | Fiches méthode par type d'entrée + `00-methode-generale.md` (pièges, formats de flag, checklist « bloqué ») |
+| `app/index.html` | L'app web (une seule page, sans dépendance) |
+| `docs/` | Site généré pour GitHub Pages (ne pas éditer à la main) |
+| `mcp-server/server.py` | Serveur MCP : expose la base et les fiches à Claude / un client MCP |
+| `raw/` | Collectes brutes (GitHub, web/Reddit, writeups, newsletters) + `methodology.md` |
+| `scripts/merge.py` | Fusionne `raw/` → `data/tools.json` (dédoublonnage, métadonnées GitHub, vérification des liens) |
+| `scripts/build.py` | Génère `docs/` |
+
+## Utiliser l'app
+
+- En ligne : GitHub Pages (Settings → Pages → Branch `main`, dossier `/docs`).
+- En local : `cd docs && python3 -m http.server 8000` puis http://localhost:8000
+- Raccourci : `/` pour chercher. Les favoris restent dans le navigateur. L'URL `#image`, `#username`… ouvre directement une fiche.
+- Le badge « lien à vérifier » signale un lien qui n'a pas pu être confirmé automatiquement.
+
+## Brancher l'assistant IA (serveur MCP)
+
+Prérequis : [uv](https://docs.astral.sh/uv/) (`brew install uv`).
+
+**Claude Desktop** : Réglages → Développeur → Modifier la config, puis ajouter :
+
+```json
+{
+  "mcpServers": {
+    "osint-toolbox": {
+      "command": "uv",
+      "args": ["run", "--with", "mcp", "python", "/CHEMIN/VERS/osint-toolbox/mcp-server/server.py"]
+    }
+  }
+}
+```
+
+Redémarrer Claude Desktop. **Claude Code** : `claude mcp add osint-toolbox -- uv run --with mcp python /CHEMIN/VERS/osint-toolbox/mcp-server/server.py`
+
+Outils exposés : `search_tools`, `tools_for_input`, `list_categories`, `list_playbooks`, `get_playbook`.
+
+Exemple de prompt en CTF : *« Voici l'énoncé et l'image. Lis d'abord la fiche méthode adaptée via osint-toolbox, puis propose-moi les pistes dans l'ordre. »*
+
+### Option hors ligne (Ollama)
+Sur un Mac M2 16 Go, un modèle 7-8B quantifié tourne correctement (ex. `ollama pull qwen2.5:7b`). Il réutilise le même serveur MCP via un client compatible (Open WebUI, LM Studio…). Il raisonne nettement moins bien que Claude, surtout sur la géolocalisation d'images : à garder comme dépannage sans connexion.
+
+⚠️ Certains CTF interdisent l'IA : vérifier le règlement. L'app et les fiches suffisent alors.
+
+## Mettre à jour la base
+
+1. Ajouter des entrées dans un fichier de `raw/` (format : `raw/SCHEMA.md`), par exemple `raw/manual.json` à déclarer dans `PRIORITY` de `scripts/merge.py`.
+2. `python3 scripts/merge.py --refs <dossier de listes de référence>` puis `python3 scripts/build.py`.
+3. Commit + push : GitHub Pages se met à jour.
+
+## Règles
+- Pas de marketplaces de données volées, pas de stalkerware, pas de services payants de doxxing.
+- Outils de reconnaissance faciale signalés : usage limité aux personas fictifs de CTF.
+- En CTF : ne jamais interagir avec les cibles (pas de DM, pas de reset de mot de passe).

@@ -1,0 +1,6543 @@
+[
+ {
+  "name": "Sherlock",
+  "url": "https://github.com/sherlock-project/sherlock",
+  "repo": "sherlock-project/sherlock",
+  "description": "Recherche un pseudo sur 400+ réseaux sociaux et sites.",
+  "category": "username",
+  "input_types": [
+   "username"
+  ],
+  "kind": "cli",
+  "pricing": "free",
+  "install": "pipx install sherlock-project",
+  "ctf_relevance": 3,
+  "stars": 120204,
+  "last_commit": "2026-12-02",
+  "archived": false,
+  "notes": "Faux positifs fréquents : vérifier chaque hit à la main ; option --site pour cibler.",
+  "sources": [
+   "github-search",
+   "github:Astrosp/Awesome-OSINT-For-Everything",
+   "github:cipher387/osint_stuff_tool_collection",
+   "github:jivoi/awesome-osint",
+   "github:tracelabs/awesome-osint"
+  ]
+ },
+ {
+  "name": "Maigret",
+  "url": "https://github.com/soxoj/maigret",
+  "repo": "soxoj/maigret",
+  "description": "Cherche un pseudo sur des milliers de sites et extrait les infos des profils trouvés (IDs, liens, autres pseudos).",
+  "category": "username",
+  "input_types": [
+   "username"
+  ],
+  "kind": "cli",
+  "pricing": "free",
+  "install": "pipx install maigret",
+  "ctf_relevance": 3,
+  "stars": 41506,
+  "last_commit": "2026-12-02",
+  "archived": false,
+  "notes": "Plus complet que Sherlock ; génère un rapport HTML/PDF et pivote récursivement sur les identifiants découverts.",
+  "sources": [
+   "github-search",
+   "github:jivoi/awesome-osint"
+  ]
+ },
+ {
+  "name": "Blackbird",
+  "url": "https://github.com/antoniaci/blackbird",
+  "repo": "antoniaci/blackbird",
+  "description": "Recherche de comptes par pseudo ou email sur 600+ sites via la base WhatsMyName.",
+  "category": "username",
+  "input_types": [
+   "username",
+   "email"
+  ],
+  "kind": "cli",
+  "pricing": "free",
+  "install": "git clone https://github.com/antoniaci/blackbird && cd blackbird && pip install -r requirements.txt",
+  "ctf_relevance": 3,
+  "stars": 10381,
+  "last_commit": "2026-11-03",
+  "archived": false,
+  "notes": "Option --email très pratique ; export PDF/CSV.",
+  "sources": [
+   "github-search"
+  ]
+ },
+ {
+  "name": "WhatsMyName",
+  "url": "https://github.com/WebBreacher/WhatsMyName",
+  "repo": "WebBreacher/WhatsMyName",
+  "description": "Base de données JSON de détection de pseudos (utilisée par la plupart des outils) + interface web whatsmyname.app.",
+  "category": "username",
+  "input_types": [
+   "username"
+  ],
+  "kind": "dataset",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 3,
+  "stars": 3066,
+  "last_commit": "2026-11-09",
+  "archived": true,
+  "notes": "Dépôt archivé en nov. 2026 (dataset final de ~690 sites) mais toujours la base de Blackbird et cie ; check rapide sur https://whatsmyname.app.",
+  "sources": [
+   "github-search"
+  ]
+ },
+ {
+  "name": "user-scanner",
+  "url": "https://github.com/kaifcodec/user-scanner",
+  "repo": "kaifcodec/user-scanner",
+  "description": "Suite 2-en-1 de vérification de pseudos et d'emails sur de nombreuses plateformes.",
+  "category": "username",
+  "input_types": [
+   "username",
+   "email"
+  ],
+  "kind": "cli",
+  "pricing": "free",
+  "install": "pipx install user-scanner",
+  "ctf_relevance": 2,
+  "stars": 5824,
+  "last_commit": "2026-11-25",
+  "archived": false,
+  "notes": "Projet récent et très actif ; complète Sherlock/Maigret.",
+  "sources": [
+   "github-search",
+   "github:Astrosp/Awesome-OSINT-For-Everything",
+   "github:jivoi/awesome-osint"
+  ]
+ },
+ {
+  "name": "nexfil",
+  "url": "https://github.com/thewhiteh4t/nexfil",
+  "repo": "thewhiteh4t/nexfil",
+  "description": "Recherche rapide d'un pseudo sur 350+ sites avec requêtes asynchrones.",
+  "category": "username",
+  "input_types": [
+   "username"
+  ],
+  "kind": "cli",
+  "pricing": "free",
+  "install": "pipx install nexfil",
+  "ctf_relevance": 2,
+  "stars": 2653,
+  "last_commit": "2023-09-30",
+  "archived": false,
+  "notes": null,
+  "sources": [
+   "github-search",
+   "github:Astrosp/Awesome-OSINT-For-Everything",
+   "github:cipher387/osint_stuff_tool_collection",
+   "github:jivoi/awesome-osint"
+  ]
+ },
+ {
+  "name": "Snoop",
+  "url": "https://github.com/snooppr/snoop",
+  "repo": "snooppr/snoop",
+  "description": "Outil russe de recherche de pseudos avec une très grosse couverture de sites RU/CEI.",
+  "category": "username",
+  "input_types": [
+   "username"
+  ],
+  "kind": "cli",
+  "pricing": "free",
+  "install": "git clone https://github.com/snooppr/snoop && cd snoop && pip install -r requirements.txt",
+  "ctf_relevance": 2,
+  "stars": 4079,
+  "last_commit": "2026-11-22",
+  "archived": false,
+  "notes": "Indispensable si la cible est russophone (VK, OK, forums RU).",
+  "sources": [
+   "github-search",
+   "github:Astrosp/Awesome-OSINT-For-Everything",
+   "github:cipher387/osint_stuff_tool_collection",
+   "github:jivoi/awesome-osint"
+  ]
+ },
+ {
+  "name": "Social Analyzer",
+  "url": "https://github.com/qeeqbox/social-analyzer",
+  "repo": "qeeqbox/social-analyzer",
+  "description": "Analyse un pseudo sur 1000+ sites avec score de confiance et interface web optionnelle.",
+  "category": "username",
+  "input_types": [
+   "username"
+  ],
+  "kind": "cli",
+  "pricing": "free",
+  "install": "pipx install social-analyzer",
+  "ctf_relevance": 2,
+  "stars": 24653,
+  "last_commit": "2026-11-08",
+  "archived": false,
+  "notes": null,
+  "sources": [
+   "github-search",
+   "github:cipher387/osint_stuff_tool_collection",
+   "github:jivoi/awesome-osint"
+  ]
+ },
+ {
+  "name": "socid-extractor",
+  "url": "https://github.com/soxoj/socid-extractor",
+  "repo": "soxoj/socid-extractor",
+  "description": "Extrait les identifiants internes (UID, emails, liens) des pages de profils de dizaines de plateformes.",
+  "category": "username",
+  "input_types": [
+   "url",
+   "social-account"
+  ],
+  "kind": "library",
+  "pricing": "free",
+  "install": "pipx install socid-extractor",
+  "ctf_relevance": 2,
+  "stars": 1145,
+  "last_commit": "2026-11-20",
+  "archived": false,
+  "notes": "Utile pour pivoter d'un profil vers un ID stable (ex : ID Google, UID VK).",
+  "sources": [
+   "github-search",
+   "github:Astrosp/Awesome-OSINT-For-Everything"
+  ]
+ },
+ {
+  "name": "Marple",
+  "url": "https://github.com/soxoj/marple",
+  "repo": "soxoj/marple",
+  "description": "Cherche un pseudo via les moteurs de recherche (Google, DDG, Yandex…) plutôt que via les sites.",
+  "category": "username",
+  "input_types": [
+   "username"
+  ],
+  "kind": "cli",
+  "pricing": "free",
+  "install": "git clone https://github.com/soxoj/marple && cd marple && pip install -r requirements.txt",
+  "ctf_relevance": 2,
+  "stars": 333,
+  "last_commit": "2026-11-25",
+  "archived": false,
+  "notes": "Trouve des mentions sur forums/pages que les checkers de profils ratent.",
+  "sources": [
+   "github-search",
+   "github:cipher387/osint_stuff_tool_collection"
+  ]
+ },
+ {
+  "name": "Profil3r",
+  "url": "https://github.com/Greyjedix/Profil3r",
+  "repo": "Greyjedix/Profil3r",
+  "description": "Génère des permutations de pseudos/emails à partir d'un nom et cherche les comptes associés.",
+  "category": "username",
+  "input_types": [
+   "username",
+   "person-name"
+  ],
+  "kind": "cli",
+  "pricing": "free",
+  "install": "git clone https://github.com/Greyjedix/Profil3r && cd Profil3r && python3 setup.py install",
+  "ctf_relevance": 1,
+  "stars": 675,
+  "last_commit": "2024-04-11",
+  "archived": false,
+  "notes": null,
+  "sources": [
+   "github-search",
+   "github:Astrosp/Awesome-OSINT-For-Everything"
+  ]
+ },
+ {
+  "name": "Tookie-OSINT",
+  "url": "https://github.com/Alfredredbird/tookie-osint",
+  "repo": "Alfredredbird/tookie-osint",
+  "description": "Scanner de pseudos multi-sites avec interface web optionnelle.",
+  "category": "username",
+  "input_types": [
+   "username"
+  ],
+  "kind": "cli",
+  "pricing": "free",
+  "install": "git clone https://github.com/alfredredbird/tookie-osint && cd tookie-osint && pip install -r requirements.txt",
+  "ctf_relevance": 1,
+  "stars": 3242,
+  "last_commit": "2026-11-10",
+  "archived": false,
+  "notes": null,
+  "sources": [
+   "github-search",
+   "github:Astrosp/Awesome-OSINT-For-Everything"
+  ]
+ },
+ {
+  "name": "Investigo",
+  "url": "https://github.com/tdh8316/Investigo",
+  "repo": "tdh8316/Investigo",
+  "description": "Clone de Sherlock en Go, rapide et sans dépendances.",
+  "category": "username",
+  "input_types": [
+   "username"
+  ],
+  "kind": "cli",
+  "pricing": "free",
+  "install": "go install github.com/tdh8316/Investigo@latest",
+  "ctf_relevance": 1,
+  "stars": 287,
+  "last_commit": "2026-07-03",
+  "archived": false,
+  "notes": null,
+  "sources": [
+   "github-search",
+   "github:cipher387/osint_stuff_tool_collection"
+  ]
+ },
+ {
+  "name": "Mailfoguess",
+  "url": "https://github.com/WildSiphon/Mailfoguess",
+  "repo": "WildSiphon/Mailfoguess",
+  "description": "Génère les adresses email probables d'une personne à partir de son nom et les vérifie.",
+  "category": "email",
+  "input_types": [
+   "person-name"
+  ],
+  "kind": "cli",
+  "pricing": "free",
+  "install": "git clone https://github.com/WildSiphon/Mailfoguess && cd Mailfoguess && pip install -r requirements.txt",
+  "ctf_relevance": 2,
+  "stars": 77,
+  "last_commit": "2024-01-28",
+  "archived": false,
+  "notes": "Combiner avec holehe pour valider les adresses générées.",
+  "sources": [
+   "github-search",
+   "github:cipher387/osint_stuff_tool_collection"
+  ]
+ },
+ {
+  "name": "name-variant-search",
+  "url": "https://github.com/bellingcat/name-variant-search",
+  "repo": "bellingcat/name-variant-search",
+  "description": "Génère les variantes courantes d'un nom (diminutifs, translitérations) pour la recherche.",
+  "category": "person",
+  "input_types": [
+   "person-name"
+  ],
+  "kind": "web",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 2,
+  "stars": 55,
+  "last_commit": "2026-06-25",
+  "archived": false,
+  "notes": "Pratique pour noms étrangers translitérés différemment selon les sources.",
+  "sources": [
+   "github-search"
+  ]
+ },
+ {
+  "name": "holehe",
+  "url": "https://github.com/megadose/holehe",
+  "repo": "megadose/holehe",
+  "description": "Vérifie si un email est inscrit sur 120+ sites via les fonctions 'mot de passe oublié', sans alerter la cible.",
+  "category": "email",
+  "input_types": [
+   "email"
+  ],
+  "kind": "cli",
+  "pricing": "free",
+  "install": "pipx install holehe",
+  "ctf_relevance": 3,
+  "stars": 15831,
+  "last_commit": "2024-09-10",
+  "archived": false,
+  "notes": "Certains modules affichent un email/téléphone partiellement masqué : précieux pour pivoter.",
+  "sources": [
+   "github-search",
+   "github:cipher387/osint_stuff_tool_collection",
+   "github:jivoi/awesome-osint"
+  ]
+ },
+ {
+  "name": "GHunt",
+  "url": "https://github.com/mxrch/GHunt",
+  "repo": "mxrch/GHunt",
+  "description": "Investigation de comptes Google à partir d'un email/Gaia ID : nom, photo, avis Maps, agendas publics, services utilisés.",
+  "category": "email",
+  "input_types": [
+   "email"
+  ],
+  "kind": "cli",
+  "pricing": "free",
+  "install": "pipx install ghunt",
+  "ctf_relevance": 3,
+  "stars": 19936,
+  "last_commit": "2026-04-10",
+  "archived": false,
+  "notes": "Nécessite des cookies Google (ghunt login). Les avis Google Maps de la cible donnent souvent sa localisation.",
+  "sources": [
+   "github-search",
+   "github:Astrosp/Awesome-OSINT-For-Everything",
+   "github:cipher387/osint_stuff_tool_collection",
+   "github:jivoi/awesome-osint"
+  ]
+ },
+ {
+  "name": "Mosint",
+  "url": "https://github.com/alpkeskin/mosint",
+  "repo": "alpkeskin/mosint",
+  "description": "Outil OSINT email automatisé : vérification, fuites, réseaux sociaux, DNS et pastes.",
+  "category": "email",
+  "input_types": [
+   "email"
+  ],
+  "kind": "cli",
+  "pricing": "free",
+  "install": "go install -v github.com/alpkeskin/mosint/v3/cmd/mosint@latest",
+  "ctf_relevance": 2,
+  "stars": 6106,
+  "last_commit": "2024-02-02",
+  "archived": false,
+  "notes": "Beaucoup de modules nécessitent des clés API (gratuites pour la plupart).",
+  "sources": [
+   "github-search",
+   "github:Astrosp/Awesome-OSINT-For-Everything"
+  ]
+ },
+ {
+  "name": "mailcat",
+  "url": "https://github.com/sharsil/mailcat",
+  "repo": "sharsil/mailcat",
+  "description": "Trouve les adresses email existantes d'un pseudo chez 20+ fournisseurs (Gmail, Proton, Yandex, Tutanota…).",
+  "category": "email",
+  "input_types": [
+   "username"
+  ],
+  "kind": "cli",
+  "pricing": "free",
+  "install": "git clone https://github.com/sharsil/mailcat && cd mailcat && pip install -r requirements.txt",
+  "ctf_relevance": 3,
+  "stars": 971,
+  "last_commit": "2026-09-05",
+  "archived": false,
+  "notes": "Pépite : pseudo → email valide, sans envoyer de mail. Pivot idéal vers holehe/GHunt.",
+  "sources": [
+   "github-search",
+   "github:Astrosp/Awesome-OSINT-For-Everything",
+   "github:cipher387/osint_stuff_tool_collection"
+  ]
+ },
+ {
+  "name": "Zehef",
+  "url": "https://github.com/N0rz3/Zehef",
+  "repo": "N0rz3/Zehef",
+  "description": "Outil OSINT email : pastes, fuites, réseaux sociaux associés et génération de variantes.",
+  "category": "email",
+  "input_types": [
+   "email"
+  ],
+  "kind": "cli",
+  "pricing": "free",
+  "install": "git clone https://github.com/N0rz3/Zehef && cd Zehef && pip install -r requirements.txt",
+  "ctf_relevance": 2,
+  "stars": 1104,
+  "last_commit": "2024-11-13",
+  "archived": false,
+  "notes": null,
+  "sources": [
+   "github-search",
+   "github:cipher387/osint_stuff_tool_collection"
+  ]
+ },
+ {
+  "name": "EmailAnalyzer",
+  "url": "https://github.com/keraattin/EmailAnalyzer",
+  "repo": "keraattin/EmailAnalyzer",
+  "description": "Analyse un fichier .eml : en-têtes, liens, pièces jointes et hashs.",
+  "category": "email",
+  "input_types": [
+   "document"
+  ],
+  "kind": "cli",
+  "pricing": "free",
+  "install": "git clone https://github.com/keraattin/EmailAnalyzer && cd EmailAnalyzer && pip install -r requirements.txt",
+  "ctf_relevance": 2,
+  "stars": 319,
+  "last_commit": "2026-04-24",
+  "archived": false,
+  "notes": "Les en-têtes Received/X-Originating-IP révèlent souvent l'IP ou le fuseau de l'expéditeur dans les challenges.",
+  "sources": [
+   "github-search",
+   "github:cipher387/osint_stuff_tool_collection"
+  ]
+ },
+ {
+  "name": "EmailFinder",
+  "url": "https://github.com/Josue87/EmailFinder",
+  "repo": "Josue87/EmailFinder",
+  "description": "Recherche les emails d'un domaine via les moteurs de recherche (Google, Bing, Baidu…).",
+  "category": "email",
+  "input_types": [
+   "domain"
+  ],
+  "kind": "cli",
+  "pricing": "free",
+  "install": "pipx install emailfinder",
+  "ctf_relevance": 1,
+  "stars": 429,
+  "last_commit": "2023-03-09",
+  "archived": true,
+  "notes": "Dépôt archivé.",
+  "sources": [
+   "github-search",
+   "github:cipher387/osint_stuff_tool_collection"
+  ]
+ },
+ {
+  "name": "Prot1ntelligence",
+  "url": "https://github.com/C3n7ral051nt4g3ncy/Prot1ntelligence",
+  "repo": "C3n7ral051nt4g3ncy/Prot1ntelligence",
+  "description": "OSINT sur les comptes ProtonMail : validité, date de création de la clé PGP, VPN Proton.",
+  "category": "email",
+  "input_types": [
+   "email"
+  ],
+  "kind": "cli",
+  "pricing": "free",
+  "install": "git clone https://github.com/C3n7ral051nt4g3ncy/Prot1ntelligence && cd Prot1ntelligence && pip install -r requirements.txt",
+  "ctf_relevance": 2,
+  "stars": 195,
+  "last_commit": "2026-11-03",
+  "archived": false,
+  "notes": "La date de création de la clé PGP Proton donne la date de création du compte.",
+  "sources": [
+   "github-search",
+   "github:cipher387/osint_stuff_tool_collection"
+  ]
+ },
+ {
+  "name": "geeMailUserFinder",
+  "url": "https://github.com/dievus/geeMailUserFinder",
+  "repo": "dievus/geeMailUserFinder",
+  "description": "Vérifie la validité d'adresses Gmail/Google Workspace en masse.",
+  "category": "email",
+  "input_types": [
+   "email"
+  ],
+  "kind": "cli",
+  "pricing": "free",
+  "install": "git clone https://github.com/dievus/geeMailUserFinder && cd geeMailUserFinder && pip install -r requirements.txt",
+  "ctf_relevance": 1,
+  "stars": 24,
+  "last_commit": "2025-07-13",
+  "archived": false,
+  "notes": null,
+  "sources": [
+   "github-search",
+   "github:cipher387/osint_stuff_tool_collection"
+  ]
+ },
+ {
+  "name": "email2phonenumber",
+  "url": "https://github.com/martinvigo/email2phonenumber",
+  "repo": "martinvigo/email2phonenumber",
+  "description": "Reconstruit un numéro de téléphone à partir des chiffres masqués révélés par les pages de réinitialisation de mot de passe.",
+  "category": "phone",
+  "input_types": [
+   "email"
+  ],
+  "kind": "cli",
+  "pricing": "free",
+  "install": "git clone https://github.com/martinvigo/email2phonenumber && cd email2phonenumber && pip install -r requirements.txt",
+  "ctf_relevance": 1,
+  "stars": 2844,
+  "last_commit": "2024-07-26",
+  "archived": false,
+  "notes": "Principalement centré sur les numéros US ; technique intéressante à comprendre.",
+  "sources": [
+   "github-search",
+   "github:Astrosp/Awesome-OSINT-For-Everything"
+  ]
+ },
+ {
+  "name": "GitFive",
+  "url": "https://github.com/mxrch/GitFive",
+  "repo": "mxrch/GitFive",
+  "description": "Investigation de comptes GitHub : emails cachés, noms, comptes liés, clés SSH/GPG, email → compte GitHub.",
+  "category": "code-git",
+  "input_types": [
+   "username",
+   "email"
+  ],
+  "kind": "cli",
+  "pricing": "free",
+  "install": "pipx install gitfive",
+  "ctf_relevance": 3,
+  "stars": 1041,
+  "last_commit": "2025-10-04",
+  "archived": false,
+  "notes": "Nécessite un compte GitHub jetable. Le module email→username est redoutable.",
+  "sources": [
+   "github-search"
+  ]
+ },
+ {
+  "name": "PhoneInfoga",
+  "url": "https://github.com/sundowndev/phoneinfoga",
+  "repo": "sundowndev/phoneinfoga",
+  "description": "Collecte d'informations sur un numéro : pays, opérateur, type de ligne, recherches Google dorks associées.",
+  "category": "phone",
+  "input_types": [
+   "phone"
+  ],
+  "kind": "cli",
+  "pricing": "free",
+  "install": "docker pull sundowndev/phoneinfoga:latest",
+  "ctf_relevance": 3,
+  "stars": 18729,
+  "last_commit": "2026-08-25",
+  "archived": false,
+  "notes": "Interface web avec 'phoneinfoga serve'. Le projet n'est plus très actif mais reste la référence.",
+  "sources": [
+   "github-search",
+   "github:jivoi/awesome-osint",
+   "github:tracelabs/awesome-osint"
+  ]
+ },
+ {
+  "name": "ignorant",
+  "url": "https://github.com/megadose/ignorant",
+  "repo": "megadose/ignorant",
+  "description": "Vérifie si un numéro est utilisé sur Snapchat, Instagram, Amazon… sans alerter la cible.",
+  "category": "phone",
+  "input_types": [
+   "phone"
+  ],
+  "kind": "cli",
+  "pricing": "free",
+  "install": "pipx install ignorant",
+  "ctf_relevance": 2,
+  "stars": 2190,
+  "last_commit": "2024-07-27",
+  "archived": false,
+  "notes": null,
+  "sources": [
+   "github-search"
+  ]
+ },
+ {
+  "name": "Phunter",
+  "url": "https://github.com/N0rz3/Phunter",
+  "repo": "N0rz3/Phunter",
+  "description": "Recherche d'infos sur un numéro : opérateur, localisation, réputation, comptes associés.",
+  "category": "phone",
+  "input_types": [
+   "phone"
+  ],
+  "kind": "cli",
+  "pricing": "free",
+  "install": "git clone https://github.com/N0rz3/Phunter && cd Phunter && pip install -r requirements.txt",
+  "ctf_relevance": 2,
+  "stars": 1264,
+  "last_commit": "2024-04-06",
+  "archived": false,
+  "notes": null,
+  "sources": [
+   "github-search",
+   "github:cipher387/osint_stuff_tool_collection"
+  ]
+ },
+ {
+  "name": "Telegram Phone Number Checker",
+  "url": "https://github.com/bellingcat/telegram-phone-number-checker",
+  "repo": "bellingcat/telegram-phone-number-checker",
+  "description": "Vérifie si des numéros de téléphone sont liés à un compte Telegram et récupère pseudo/ID.",
+  "category": "telegram-discord-messaging",
+  "input_types": [
+   "phone"
+  ],
+  "kind": "cli",
+  "pricing": "free",
+  "install": "pipx install telegram-phone-number-checker",
+  "ctf_relevance": 2,
+  "stars": 1941,
+  "last_commit": "2026-08-17",
+  "archived": false,
+  "notes": "Nécessite un compte Telegram (API ID/hash) ; ne fonctionne pas si la cible a restreint la découverte par numéro.",
+  "sources": [
+   "github-search",
+   "github:cipher387/osint_stuff_tool_collection"
+  ]
+ },
+ {
+  "name": "Telephone-OSINT (The OSINT Toolbox)",
+  "url": "https://github.com/The-Osint-Toolbox/Telephone-OSINT",
+  "repo": "The-Osint-Toolbox/Telephone-OSINT",
+  "description": "Liste de ressources et outils de recherche de numéros de téléphone par pays.",
+  "category": "phone",
+  "input_types": [
+   "phone"
+  ],
+  "kind": "guide",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 1,
+  "stars": 712,
+  "last_commit": "2025-10-05",
+  "archived": false,
+  "notes": null,
+  "sources": [
+   "github-search"
+  ]
+ },
+ {
+  "name": "Osintgram",
+  "url": "https://github.com/Datalux/Osintgram",
+  "repo": "Datalux/Osintgram",
+  "description": "Shell interactif d'analyse de comptes Instagram : followers, adresses des posts, hashtags, légendes, photos.",
+  "category": "social-media",
+  "input_types": [
+   "username",
+   "social-account"
+  ],
+  "kind": "cli",
+  "pricing": "free",
+  "install": "git clone https://github.com/Datalux/Osintgram && cd Osintgram && pip install -r requirements.txt",
+  "ctf_relevance": 2,
+  "stars": 16001,
+  "last_commit": "2026-10-30",
+  "archived": false,
+  "notes": "Nécessite un compte Instagram jetable ; risque de blocage, utiliser avec parcimonie.",
+  "sources": [
+   "github-search",
+   "github:Astrosp/Awesome-OSINT-For-Everything",
+   "github:jivoi/awesome-osint"
+  ]
+ },
+ {
+  "name": "Instaloader",
+  "url": "https://github.com/instaloader/instaloader",
+  "repo": "instaloader/instaloader",
+  "description": "Télécharge photos, vidéos, stories, légendes, géotags et métadonnées de comptes Instagram.",
+  "category": "social-media",
+  "input_types": [
+   "username",
+   "social-account"
+  ],
+  "kind": "cli",
+  "pricing": "free",
+  "install": "pipx install instaloader",
+  "ctf_relevance": 3,
+  "stars": 14043,
+  "last_commit": "2026-12-01",
+  "archived": false,
+  "notes": "Les posts téléchargés gardent les dates exactes et la localisation : parfait pour la chronolocation.",
+  "sources": [
+   "github-search",
+   "github:cipher387/osint_stuff_tool_collection"
+  ]
+ },
+ {
+  "name": "Toutatis",
+  "url": "https://github.com/megadose/toutatis",
+  "repo": "megadose/toutatis",
+  "description": "Extrait d'un compte Instagram les infos cachées : email/téléphone masqués, ID, statut pro.",
+  "category": "social-media",
+  "input_types": [
+   "username"
+  ],
+  "kind": "cli",
+  "pricing": "free",
+  "install": "pipx install toutatis",
+  "ctf_relevance": 2,
+  "stars": 4493,
+  "last_commit": "2024-12-05",
+  "archived": false,
+  "notes": "Nécessite un sessionid Instagram.",
+  "sources": [
+   "github-search",
+   "github:Astrosp/Awesome-OSINT-For-Everything",
+   "github:jivoi/awesome-osint"
+  ]
+ },
+ {
+  "name": "yesitsme",
+  "url": "https://github.com/0x0be/yesitsme",
+  "repo": "0x0be/yesitsme",
+  "description": "Retrouve des profils Instagram à partir d'un nom et d'un email/téléphone partiel.",
+  "category": "social-media",
+  "input_types": [
+   "person-name",
+   "email",
+   "phone"
+  ],
+  "kind": "cli",
+  "pricing": "free",
+  "install": "git clone https://github.com/0x0be/yesitsme && cd yesitsme && pip install -r requirements.txt",
+  "ctf_relevance": 2,
+  "stars": 3203,
+  "last_commit": "2024-08-17",
+  "archived": false,
+  "notes": null,
+  "sources": [
+   "github-search"
+  ]
+ },
+ {
+  "name": "instagram-location-search",
+  "url": "https://github.com/bellingcat/instagram-location-search",
+  "repo": "bellingcat/instagram-location-search",
+  "description": "Trouve les ID de lieux Instagram autour de coordonnées GPS pour lister les posts géolocalisés.",
+  "category": "social-media",
+  "input_types": [
+   "coordinates"
+  ],
+  "kind": "cli",
+  "pricing": "free",
+  "install": "git clone https://github.com/bellingcat/instagram-location-search && cd instagram-location-search && pip install .",
+  "ctf_relevance": 2,
+  "stars": 748,
+  "last_commit": "2024-04-09",
+  "archived": false,
+  "notes": "Nécessite un cookie de session Instagram.",
+  "sources": [
+   "github-search",
+   "github:cipher387/osint_stuff_tool_collection"
+  ]
+ },
+ {
+  "name": "SnapIntel",
+  "url": "https://github.com/Kr0wZ/SnapIntel",
+  "repo": "Kr0wZ/SnapIntel",
+  "description": "Investigation de comptes Snapchat : infos publiques, stories, spotlights, lieux.",
+  "category": "social-media",
+  "input_types": [
+   "username"
+  ],
+  "kind": "cli",
+  "pricing": "free",
+  "install": "git clone https://github.com/Kr0wZ/SnapIntel && cd SnapIntel && pip install -r requirements.txt",
+  "ctf_relevance": 2,
+  "stars": 372,
+  "last_commit": "2026-03-24",
+  "archived": false,
+  "notes": null,
+  "sources": [
+   "github-search"
+  ]
+ },
+ {
+  "name": "snapmap-archiver",
+  "url": "https://github.com/king-millez/snapmap-archiver",
+  "repo": "king-millez/snapmap-archiver",
+  "description": "Télécharge tout le contenu Snap Map publié autour d'une position donnée.",
+  "category": "social-media",
+  "input_types": [
+   "coordinates"
+  ],
+  "kind": "cli",
+  "pricing": "free",
+  "install": "pipx install snapmap-archiver",
+  "ctf_relevance": 2,
+  "stars": 114,
+  "last_commit": "2025-10-31",
+  "archived": true,
+  "notes": "Archivé mais encore utile pour récupérer les stories publiques d'une zone (événement, lieu de CTF).",
+  "sources": [
+   "github-search"
+  ]
+ },
+ {
+  "name": "khoji",
+  "url": "https://github.com/asharbinkhalil/khoji",
+  "repo": "asharbinkhalil/khoji",
+  "description": "Télécharge l'historique des Bitmojis d'un utilisateur Snapchat.",
+  "category": "social-media",
+  "input_types": [
+   "username"
+  ],
+  "kind": "cli",
+  "pricing": "free",
+  "install": "git clone https://github.com/asharbinkhalil/khoji && cd khoji && pip install -r requirements.txt",
+  "ctf_relevance": 1,
+  "stars": 49,
+  "last_commit": "2024-10-03",
+  "archived": false,
+  "notes": "Niche : les anciens avatars peuvent révéler l'apparence passée de la cible.",
+  "sources": [
+   "github-search"
+  ]
+ },
+ {
+  "name": "snscrape",
+  "url": "https://github.com/JustAnotherArchivist/snscrape",
+  "repo": "JustAnotherArchivist/snscrape",
+  "description": "Scraper multi-réseaux (Reddit, Mastodon, Telegram, VK, Weibo…) sans API.",
+  "category": "social-media",
+  "input_types": [
+   "username",
+   "text"
+  ],
+  "kind": "cli",
+  "pricing": "free",
+  "install": "pipx install snscrape",
+  "ctf_relevance": 2,
+  "stars": 5473,
+  "last_commit": "2023-11-15",
+  "archived": false,
+  "notes": "Le module Twitter/X est cassé ; les autres modules restent utiles.",
+  "sources": [
+   "github-search",
+   "github:cipher387/osint_stuff_tool_collection"
+  ]
+ },
+ {
+  "name": "x-tweet-fetcher",
+  "url": "https://github.com/ythx-101/x-tweet-fetcher",
+  "repo": "ythx-101/x-tweet-fetcher",
+  "description": "Récupère tweets, réponses, timelines et recherches X/Twitter sans login ni clé API.",
+  "category": "social-media",
+  "input_types": [
+   "username",
+   "url"
+  ],
+  "kind": "cli",
+  "pricing": "free",
+  "install": "git clone https://github.com/ythx-101/x-tweet-fetcher && cd x-tweet-fetcher && pip install -r requirements.txt",
+  "ctf_relevance": 2,
+  "stars": 1021,
+  "last_commit": "2026-11-12",
+  "archived": false,
+  "notes": "Projet récent : vérifier qu'il fonctionne encore (X casse régulièrement les scrapers).",
+  "sources": [
+   "github-search"
+  ]
+ },
+ {
+  "name": "tweet-machine",
+  "url": "https://github.com/0xcyberpj/tweet-machine",
+  "repo": "0xcyberpj/tweet-machine",
+  "description": "Récupère les tweets supprimés et réponses d'un compte, même suspendu, via les archives.",
+  "category": "social-media",
+  "input_types": [
+   "username"
+  ],
+  "kind": "cli",
+  "pricing": "free",
+  "install": "git clone https://github.com/0xcyberpj/tweet-machine && cd tweet-machine && pip install -r requirements.txt",
+  "ctf_relevance": 2,
+  "stars": 275,
+  "last_commit": "2024-02-21",
+  "archived": false,
+  "notes": "Classique en CTF : tweet supprimé contenant le flag ou un indice.",
+  "sources": [
+   "github-search",
+   "github:cipher387/osint_stuff_tool_collection"
+  ]
+ },
+ {
+  "name": "twitter-archive-parser",
+  "url": "https://github.com/timhutton/twitter-archive-parser",
+  "repo": "timhutton/twitter-archive-parser",
+  "description": "Convertit une archive Twitter exportée en Markdown/HTML lisible avec médias.",
+  "category": "social-media",
+  "input_types": [
+   "document"
+  ],
+  "kind": "cli",
+  "pricing": "free",
+  "install": "git clone https://github.com/timhutton/twitter-archive-parser && cd twitter-archive-parser",
+  "ctf_relevance": 1,
+  "stars": 2433,
+  "last_commit": "2022-11-29",
+  "archived": false,
+  "notes": null,
+  "sources": [
+   "github-search",
+   "github:cipher387/osint_stuff_tool_collection"
+  ]
+ },
+ {
+  "name": "Nitter",
+  "url": "https://github.com/zedeus/nitter",
+  "repo": "zedeus/nitter",
+  "description": "Front-end alternatif et léger pour X/Twitter, sans JS ni tracking.",
+  "category": "social-media",
+  "input_types": [
+   "username"
+  ],
+  "kind": "web",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 1,
+  "stars": 14455,
+  "last_commit": "2026-10-09",
+  "archived": true,
+  "notes": "Dépôt archivé ; instances publiques souvent mortes, utile surtout en auto-hébergé.",
+  "sources": [
+   "github-search",
+   "github:Astrosp/Awesome-OSINT-For-Everything"
+  ]
+ },
+ {
+  "name": "Masto",
+  "url": "https://github.com/C3n7ral051nt4g3ncy/Masto",
+  "repo": "C3n7ral051nt4g3ncy/Masto",
+  "description": "OSINT sur les utilisateurs et instances Mastodon : recherche d'un compte sur toutes les instances.",
+  "category": "social-media",
+  "input_types": [
+   "username"
+  ],
+  "kind": "cli",
+  "pricing": "free",
+  "install": "git clone https://github.com/C3n7ral051nt4g3ncy/Masto && cd Masto && pip install -r requirements.txt",
+  "ctf_relevance": 2,
+  "stars": 274,
+  "last_commit": "2025-04-21",
+  "archived": false,
+  "notes": null,
+  "sources": [
+   "github-search",
+   "github:cipher387/osint_stuff_tool_collection"
+  ]
+ },
+ {
+  "name": "blueskynet",
+  "url": "https://github.com/jakecreps/blueskynet",
+  "repo": "jakecreps/blueskynet",
+  "description": "Cartographie le réseau de followers/follows d'un compte Bluesky.",
+  "category": "social-media",
+  "input_types": [
+   "username"
+  ],
+  "kind": "cli",
+  "pricing": "free",
+  "install": "git clone https://github.com/jakecreps/blueskynet && cd blueskynet && pip install -r requirements.txt",
+  "ctf_relevance": 1,
+  "stars": 16,
+  "last_commit": "2024-12-10",
+  "archived": false,
+  "notes": null,
+  "sources": [
+   "github-search"
+  ]
+ },
+ {
+  "name": "Arctic Shift",
+  "url": "https://github.com/ArthurHeitmann/arctic_shift",
+  "repo": "ArthurHeitmann/arctic_shift",
+  "description": "Archive complète de Reddit (remplaçant de Pushshift) : recherche de posts/commentaires, y compris supprimés.",
+  "category": "social-media",
+  "input_types": [
+   "username",
+   "text"
+  ],
+  "kind": "dataset",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 3,
+  "stars": 1963,
+  "last_commit": "2026-11-14",
+  "archived": false,
+  "notes": "Pépite pour retrouver des posts Reddit supprimés ; interface web de recherche par auteur/subreddit.",
+  "sources": [
+   "github-search",
+   "github:jivoi/awesome-osint"
+  ]
+ },
+ {
+  "name": "Rosint",
+  "url": "https://github.com/zuxu4n/Rosint",
+  "repo": "zuxu4n/Rosint",
+  "description": "Analyse d'un utilisateur Reddit : posts, commentaires (y compris supprimés), horaires d'activité.",
+  "category": "social-media",
+  "input_types": [
+   "username"
+  ],
+  "kind": "cli",
+  "pricing": "free",
+  "install": "git clone https://github.com/zuxu4n/Rosint && cd Rosint && pip install -r requirements.txt",
+  "ctf_relevance": 2,
+  "stars": 295,
+  "last_commit": "2026-11-11",
+  "archived": false,
+  "notes": "Les horaires d'activité permettent d'estimer le fuseau horaire de la cible.",
+  "sources": [
+   "github-search"
+  ]
+ },
+ {
+  "name": "tiktok-timestamp",
+  "url": "https://github.com/bellingcat/tiktok-timestamp",
+  "repo": "bellingcat/tiktok-timestamp",
+  "description": "Extrait la date/heure exacte de publication d'une vidéo TikTok à partir de son ID.",
+  "category": "social-media",
+  "input_types": [
+   "url"
+  ],
+  "kind": "web",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 2,
+  "stars": 58,
+  "last_commit": "2023-07-08",
+  "archived": false,
+  "notes": "L'ID TikTok encode le timestamp : marche aussi pour les commentaires.",
+  "sources": [
+   "github-search"
+  ]
+ },
+ {
+  "name": "TikTok-Api",
+  "url": "https://github.com/davidteather/TikTok-Api",
+  "repo": "davidteather/TikTok-Api",
+  "description": "Wrapper Python non officiel de TikTok : profils, vidéos, hashtags, sons.",
+  "category": "social-media",
+  "input_types": [
+   "username",
+   "url"
+  ],
+  "kind": "library",
+  "pricing": "free",
+  "install": "pip install TikTokApi",
+  "ctf_relevance": 1,
+  "stars": 6775,
+  "last_commit": "2026-11-28",
+  "archived": false,
+  "notes": null,
+  "sources": [
+   "github-search",
+   "github:cipher387/API-s-for-OSINT"
+  ]
+ },
+ {
+  "name": "tiktok-hashtag-analysis",
+  "url": "https://github.com/bellingcat/tiktok-hashtag-analysis",
+  "repo": "bellingcat/tiktok-hashtag-analysis",
+  "description": "Collecte et analyse les posts TikTok associés à des hashtags.",
+  "category": "social-media",
+  "input_types": [
+   "text"
+  ],
+  "kind": "cli",
+  "pricing": "free",
+  "install": "pipx install tiktok-hashtag-analysis",
+  "ctf_relevance": 1,
+  "stars": 380,
+  "last_commit": "2024-06-23",
+  "archived": false,
+  "notes": null,
+  "sources": [
+   "github-search"
+  ]
+ },
+ {
+  "name": "vk-url-scraper",
+  "url": "https://github.com/bellingcat/vk-url-scraper",
+  "repo": "bellingcat/vk-url-scraper",
+  "description": "Récupère infos et médias à partir d'URLs VK (posts, profils, vidéos).",
+  "category": "social-media",
+  "input_types": [
+   "url"
+  ],
+  "kind": "cli",
+  "pricing": "free",
+  "install": "pipx install vk-url-scraper",
+  "ctf_relevance": 1,
+  "stars": 54,
+  "last_commit": "2025-05-05",
+  "archived": false,
+  "notes": null,
+  "sources": [
+   "github-search"
+  ]
+ },
+ {
+  "name": "duolingOSINT",
+  "url": "https://github.com/ajuelosemmanuel/duolingOSINT",
+  "repo": "ajuelosemmanuel/duolingOSINT",
+  "description": "Récupère les infos d'un utilisateur Duolingo : nom, langues apprises, date de création, réseaux liés.",
+  "category": "social-media",
+  "input_types": [
+   "username",
+   "email"
+  ],
+  "kind": "cli",
+  "pricing": "free",
+  "install": "git clone https://github.com/ajuelosemmanuel/duolingOSINT && cd duolingOSINT && pip install -r requirements.txt",
+  "ctf_relevance": 2,
+  "stars": 88,
+  "last_commit": "2023-08-15",
+  "archived": false,
+  "notes": "Pépite niche : l'API Duolingo accepte une recherche par email.",
+  "sources": [
+   "github-search",
+   "github:cipher387/osint_stuff_tool_collection"
+  ]
+ },
+ {
+  "name": "steam-osint",
+  "url": "https://github.com/matiash26/steam-osint",
+  "repo": "matiash26/steam-osint",
+  "description": "Trouve des amis en commun et analyse le graphe social d'un compte Steam.",
+  "category": "social-media",
+  "input_types": [
+   "username",
+   "social-account"
+  ],
+  "kind": "cli",
+  "pricing": "free",
+  "install": "git clone https://github.com/matiash26/steam-osint && cd steam-osint && pip install -r requirements.txt",
+  "ctf_relevance": 1,
+  "stars": 110,
+  "last_commit": "2026-09-01",
+  "archived": false,
+  "notes": null,
+  "sources": [
+   "github-search",
+   "github:jivoi/awesome-osint"
+  ]
+ },
+ {
+  "name": "SteamReveal",
+  "url": "https://github.com/Berchez/SteamReveal",
+  "repo": "Berchez/SteamReveal",
+  "description": "Estime la localisation probable et les proches d'un joueur Steam via son graphe d'amis.",
+  "category": "social-media",
+  "input_types": [
+   "social-account"
+  ],
+  "kind": "cli",
+  "pricing": "free",
+  "install": "git clone https://github.com/Berchez/SteamReveal && cd SteamReveal && pip install -r requirements.txt",
+  "ctf_relevance": 1,
+  "stars": 30,
+  "last_commit": "2026-10-28",
+  "archived": false,
+  "notes": null,
+  "sources": [
+   "github-search"
+  ]
+ },
+ {
+  "name": "WhatsApp-OSINT",
+  "url": "https://github.com/kinghacker0/WhatsApp-OSINT",
+  "repo": "kinghacker0/WhatsApp-OSINT",
+  "description": "Récupère photo de profil, statut et infos Business d'un numéro WhatsApp via une API tierce.",
+  "category": "social-media",
+  "input_types": [
+   "phone"
+  ],
+  "kind": "cli",
+  "pricing": "freemium",
+  "install": "git clone https://github.com/kinghacker0/WhatsApp-OSINT && cd WhatsApp-OSINT && pip install -r requirements.txt",
+  "ctf_relevance": 1,
+  "stars": 1342,
+  "last_commit": "2025-10-16",
+  "archived": false,
+  "notes": "Nécessite une clé RapidAPI (offre gratuite limitée).",
+  "sources": [
+   "github-search"
+  ]
+ },
+ {
+  "name": "Social-Media-OSINT (The OSINT Toolbox)",
+  "url": "https://github.com/The-Osint-Toolbox/Social-Media-OSINT",
+  "repo": "The-Osint-Toolbox/Social-Media-OSINT",
+  "description": "Collection d'outils et techniques OSINT par réseau social, régulièrement mise à jour.",
+  "category": "social-media",
+  "input_types": [
+   "social-account"
+  ],
+  "kind": "guide",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 2,
+  "stars": 1102,
+  "last_commit": "2026-11-22",
+  "archived": false,
+  "notes": null,
+  "sources": [
+   "github-search"
+  ]
+ },
+ {
+  "name": "uniform-timezone",
+  "url": "https://github.com/bellingcat/uniform-timezone",
+  "repo": "bellingcat/uniform-timezone",
+  "description": "Extension qui convertit toutes les dates des réseaux sociaux dans un même fuseau horaire.",
+  "category": "browser-extension",
+  "input_types": [
+   "url"
+  ],
+  "kind": "extension",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 2,
+  "stars": 33,
+  "last_commit": "2026-03-02",
+  "archived": false,
+  "notes": "Évite les erreurs de chronologie entre plateformes affichant l'heure locale vs UTC.",
+  "sources": [
+   "github-search"
+  ]
+ },
+ {
+  "name": "ShadowFinder",
+  "url": "https://github.com/bellingcat/ShadowFinder",
+  "repo": "bellingcat/ShadowFinder",
+  "description": "Calcule les zones du globe compatibles avec la longueur d'une ombre à une date/heure donnée.",
+  "category": "image-geoloc",
+  "input_types": [
+   "image",
+   "coordinates"
+  ],
+  "kind": "cli",
+  "pricing": "free",
+  "install": "pipx install shadowfinder",
+  "ctf_relevance": 3,
+  "stars": 633,
+  "last_commit": "2026-09-03",
+  "archived": false,
+  "notes": "Mesurer hauteur d'objet + longueur d'ombre sur la photo ; donne une bande de latitudes candidates.",
+  "sources": [
+   "github-search"
+  ]
+ },
+ {
+  "name": "Bellingcat OSM Search",
+  "url": "https://github.com/bellingcat/osm-search",
+  "repo": "bellingcat/osm-search",
+  "description": "Recherche dans OpenStreetMap des lieux où plusieurs éléments (pharmacie, église, voie ferrée…) sont proches les uns des autres.",
+  "category": "image-geoloc",
+  "input_types": [
+   "coordinates",
+   "text"
+  ],
+  "kind": "web",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 3,
+  "stars": 222,
+  "last_commit": "2026-07-07",
+  "archived": false,
+  "notes": "Arme n°1 pour 'je vois une école à côté d'un pont et d'une station-service' : pas besoin d'écrire de requête Overpass.",
+  "sources": [
+   "github-search"
+  ]
+ },
+ {
+  "name": "overpass turbo",
+  "url": "https://github.com/tyrasd/overpass-turbo",
+  "repo": "tyrasd/overpass-turbo",
+  "description": "Interface web pour requêter OpenStreetMap via l'API Overpass et afficher les résultats sur carte.",
+  "category": "maps-satellite",
+  "input_types": [
+   "coordinates",
+   "text"
+  ],
+  "kind": "web",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 3,
+  "stars": 1273,
+  "last_commit": "2026-12-01",
+  "archived": false,
+  "notes": "Utiliser l'assistant (wizard) ou ChatGPT pour écrire les requêtes ; voir cipher387/awesome-overpass-turbo.",
+  "sources": [
+   "github-search"
+  ]
+ },
+ {
+  "name": "awesome-overpass-turbo",
+  "url": "https://github.com/cipher387/awesome-overpass-turbo",
+  "repo": "cipher387/awesome-overpass-turbo",
+  "description": "Tutoriels, exemples de requêtes et outils pour exploiter Overpass turbo en géolocalisation.",
+  "category": "methodology-guide",
+  "input_types": [
+   "coordinates"
+  ],
+  "kind": "guide",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 2,
+  "stars": 39,
+  "last_commit": "2024-02-26",
+  "archived": false,
+  "notes": null,
+  "sources": [
+   "github-search"
+  ]
+ },
+ {
+  "name": "geo-sleuth",
+  "url": "https://github.com/Oldcircle/geo-sleuth",
+  "repo": "Oldcircle/geo-sleuth",
+  "description": "Skill d'agent IA qui géolocalise une photo en combinant géométrie OpenStreetMap, lignes d'horizon, imagerie satellite et ombres.",
+  "category": "ai-osint",
+  "input_types": [
+   "image"
+  ],
+  "kind": "toolkit",
+  "pricing": "free",
+  "install": "git clone https://github.com/Oldcircle/geo-sleuth && cd geo-sleuth",
+  "ctf_relevance": 2,
+  "stars": 8064,
+  "last_commit": "2026-11-29",
+  "archived": false,
+  "notes": "Très populaire en 2026 ; s'utilise avec Claude Code/agents. Toujours vérifier les propositions sur Street View.",
+  "sources": [
+   "github-search",
+   "github:Astrosp/Awesome-OSINT-For-Everything"
+  ]
+ },
+ {
+  "name": "GeoIntel",
+  "url": "https://github.com/atiilla/GeoIntel",
+  "repo": "atiilla/GeoIntel",
+  "description": "Géolocalise une photo via l'API Gemini avec raisonnement détaillé sur les indices visuels.",
+  "category": "ai-osint",
+  "input_types": [
+   "image"
+  ],
+  "kind": "cli",
+  "pricing": "freemium",
+  "install": "git clone https://github.com/atiilla/GeoIntel && cd GeoIntel && pip install -r requirements.txt",
+  "ctf_relevance": 2,
+  "stars": 1171,
+  "last_commit": "2026-03-09",
+  "archived": false,
+  "notes": "Clé API Gemini nécessaire (offre gratuite).",
+  "sources": [
+   "github-search"
+  ]
+ },
+ {
+  "name": "GeoCLIP",
+  "url": "https://github.com/VicenteVivan/geo-clip",
+  "repo": "VicenteVivan/geo-clip",
+  "description": "Modèle open source (NeurIPS 2023) qui prédit les coordonnées GPS d'une photo, utilisable hors ligne.",
+  "category": "image-geoloc",
+  "input_types": [
+   "image"
+  ],
+  "kind": "library",
+  "pricing": "free",
+  "install": "pip install geoclip",
+  "ctf_relevance": 2,
+  "stars": 422,
+  "last_commit": "2026-11-17",
+  "archived": false,
+  "notes": "Donne des top-k coordonnées avec probabilités : bon point de départ pour réduire la zone.",
+  "sources": [
+   "github-search"
+  ]
+ },
+ {
+  "name": "PIGEON",
+  "url": "https://github.com/LukasHaas/PIGEON",
+  "repo": "LukasHaas/PIGEON",
+  "description": "Code de recherche du modèle PIGEON (Stanford) de géolocalisation d'images type GeoGuessr.",
+  "category": "image-geoloc",
+  "input_types": [
+   "image"
+  ],
+  "kind": "library",
+  "pricing": "free",
+  "install": "git clone https://github.com/LukasHaas/PIGEON && cd PIGEON && pip install -r requirements.txt",
+  "ctf_relevance": 1,
+  "stars": 290,
+  "last_commit": "2024-07-21",
+  "archived": false,
+  "notes": "Surtout pour la recherche ; lourd à mettre en place.",
+  "sources": [
+   "github-search"
+  ]
+ },
+ {
+  "name": "DOPPLERGEIST",
+  "url": "https://github.com/1337isnot1337/DOPPLERGEIST",
+  "repo": "1337isnot1337/DOPPLERGEIST",
+  "description": "Géolocalise un enregistrement audio/vidéo à partir de l'effet Doppler d'un avion qui passe, croisé avec l'historique ADS-B.",
+  "category": "image-geoloc",
+  "input_types": [
+   "video"
+  ],
+  "kind": "cli",
+  "pricing": "free",
+  "install": "git clone https://github.com/1337isnot1337/DOPPLERGEIST && cd DOPPLERGEIST && pip install -r requirements.txt",
+  "ctf_relevance": 2,
+  "stars": 811,
+  "last_commit": "2026-11-22",
+  "archived": false,
+  "notes": "Pépite très niche : marche si un avion est audible et la date approximative connue.",
+  "sources": [
+   "github-search"
+  ]
+ },
+ {
+  "name": "franken_doppler_finder",
+  "url": "https://github.com/Dicklesworthstone/franken_doppler_finder",
+  "repo": "Dicklesworthstone/franken_doppler_finder",
+  "description": "Localise un enregistrement à partir des courbes Doppler d'avions à hélice comparées aux archives ADS-B.",
+  "category": "image-geoloc",
+  "input_types": [
+   "video"
+  ],
+  "kind": "cli",
+  "pricing": "free",
+  "install": "git clone https://github.com/Dicklesworthstone/franken_doppler_finder && cd franken_doppler_finder",
+  "ctf_relevance": 1,
+  "stars": 46,
+  "last_commit": "2026-12-02",
+  "archived": false,
+  "notes": "Alternative récente à DOPPLERGEIST.",
+  "sources": [
+   "github-search"
+  ]
+ },
+ {
+  "name": "streetview (python)",
+  "url": "https://github.com/robolyst/streetview",
+  "repo": "robolyst/streetview",
+  "description": "Récupère les panoramas Google Street View, y compris les anciennes dates de capture, autour d'une coordonnée.",
+  "category": "maps-satellite",
+  "input_types": [
+   "coordinates"
+  ],
+  "kind": "library",
+  "pricing": "free",
+  "install": "pip install streetview",
+  "ctf_relevance": 2,
+  "stars": 553,
+  "last_commit": "2026-04-15",
+  "archived": false,
+  "notes": "Permet d'accéder aux panoramas historiques pour comparer une photo datée.",
+  "sources": [
+   "github-search",
+   "github:cipher387/osint_stuff_tool_collection"
+  ]
+ },
+ {
+  "name": "SunCalc",
+  "url": "https://github.com/mourner/suncalc",
+  "repo": "mourner/suncalc",
+  "description": "Bibliothèque JS qui calcule position du soleil, azimut et heures de lever/coucher pour un lieu et une date.",
+  "category": "image-geoloc",
+  "input_types": [
+   "coordinates"
+  ],
+  "kind": "library",
+  "pricing": "free",
+  "install": "npm install suncalc",
+  "ctf_relevance": 2,
+  "stars": 3519,
+  "last_commit": "2026-11-10",
+  "archived": false,
+  "notes": "Base des calculs de chronolocation ; version web : suncalc.org.",
+  "sources": [
+   "github-search"
+  ]
+ },
+ {
+  "name": "geoclustering",
+  "url": "https://github.com/bellingcat/geoclustering",
+  "repo": "bellingcat/geoclustering",
+  "description": "Regroupe des listes de coordonnées en clusters pour repérer les zones récurrentes.",
+  "category": "maps-satellite",
+  "input_types": [
+   "coordinates"
+  ],
+  "kind": "cli",
+  "pricing": "free",
+  "install": "pipx install geoclustering",
+  "ctf_relevance": 1,
+  "stars": 46,
+  "last_commit": "2026-07-07",
+  "archived": false,
+  "notes": null,
+  "sources": [
+   "github-search"
+  ]
+ },
+ {
+  "name": "geowifi",
+  "url": "https://github.com/GONZOsint/geowifi",
+  "repo": "GONZOsint/geowifi",
+  "description": "Géolocalise un BSSID/SSID WiFi en interrogeant plusieurs bases publiques (WiGLE, Apple, Google, Combain…).",
+  "category": "wifi-bssid",
+  "input_types": [
+   "wifi"
+  ],
+  "kind": "cli",
+  "pricing": "free",
+  "install": "git clone https://github.com/GONZOsint/geowifi && cd geowifi && pip install -r requirements.txt",
+  "ctf_relevance": 3,
+  "stars": 1526,
+  "last_commit": "2026-09-09",
+  "archived": false,
+  "notes": "Classique CTF : un BSSID visible dans une capture ou une photo d'écran → position du routeur.",
+  "sources": [
+   "github-search",
+   "github:cipher387/osint_stuff_tool_collection"
+  ]
+ },
+ {
+  "name": "apple_bssid_locator",
+  "url": "https://github.com/darkosancanin/apple_bssid_locator",
+  "repo": "darkosancanin/apple_bssid_locator",
+  "description": "Localise un point d'accès WiFi via les services de localisation Apple, sans clé API.",
+  "category": "wifi-bssid",
+  "input_types": [
+   "wifi"
+  ],
+  "kind": "cli",
+  "pricing": "free",
+  "install": "git clone https://github.com/darkosancanin/apple_bssid_locator && cd apple_bssid_locator && pip install -r requirements.txt",
+  "ctf_relevance": 2,
+  "stars": 118,
+  "last_commit": "2025-06-19",
+  "archived": false,
+  "notes": "Pas de clé requise contrairement à WiGLE ; couverture mondiale très bonne.",
+  "sources": [
+   "github-search"
+  ]
+ },
+ {
+  "name": "WiGLE WiFi Wardriving",
+  "url": "https://github.com/wiglenet/wigle-wifi-wardriving",
+  "repo": "wiglenet/wigle-wifi-wardriving",
+  "description": "Application Android officielle de WiGLE pour collecter et cartographier réseaux WiFi/BT/cellulaires.",
+  "category": "wifi-bssid",
+  "input_types": [
+   "wifi"
+  ],
+  "kind": "cli",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 1,
+  "stars": 999,
+  "last_commit": "2026-12-01",
+  "archived": false,
+  "notes": "Pour la recherche, utiliser wigle.net (compte gratuit) ; l'app sert surtout à contribuer.",
+  "sources": [
+   "github-search"
+  ]
+ },
+ {
+  "name": "wifi_db",
+  "url": "https://github.com/r4ulcl/wifi_db",
+  "repo": "r4ulcl/wifi_db",
+  "description": "Parse des captures airodump/Kismet en base SQLite : clients, probes, handshakes, SSID.",
+  "category": "wifi-bssid",
+  "input_types": [
+   "wifi",
+   "document"
+  ],
+  "kind": "cli",
+  "pricing": "free",
+  "install": "git clone https://github.com/r4ulcl/wifi_db && cd wifi_db && pip install -r requirements.txt",
+  "ctf_relevance": 1,
+  "stars": 147,
+  "last_commit": "2026-11-02",
+  "archived": false,
+  "notes": "Les probe requests d'une capture révèlent les réseaux connus (domicile, travail) de l'appareil.",
+  "sources": [
+   "github-search"
+  ]
+ },
+ {
+  "name": "RS4OSINT",
+  "url": "https://github.com/bellingcat/RS4OSINT",
+  "repo": "bellingcat/RS4OSINT",
+  "description": "Guide complet de télédétection (imagerie satellite) appliquée à l'OSINT, avec Google Earth Engine.",
+  "category": "maps-satellite",
+  "input_types": [
+   "coordinates"
+  ],
+  "kind": "guide",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 2,
+  "stars": 49,
+  "last_commit": "2026-01-07",
+  "archived": false,
+  "notes": null,
+  "sources": [
+   "github-search"
+  ]
+ },
+ {
+  "name": "cloud-free-subregion",
+  "url": "https://github.com/bellingcat/cloud-free-subregion",
+  "repo": "bellingcat/cloud-free-subregion",
+  "description": "App Google Earth Engine qui trouve les images Sentinel-2 sans nuages sur une zone.",
+  "category": "maps-satellite",
+  "input_types": [
+   "coordinates"
+  ],
+  "kind": "web",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 1,
+  "stars": 61,
+  "last_commit": "2021-06-24",
+  "archived": false,
+  "notes": null,
+  "sources": [
+   "github-search"
+  ]
+ },
+ {
+  "name": "sentinelhub-py",
+  "url": "https://github.com/sentinel-hub/sentinelhub-py",
+  "repo": "sentinel-hub/sentinelhub-py",
+  "description": "Client Python pour télécharger et traiter l'imagerie Sentinel/Landsat.",
+  "category": "maps-satellite",
+  "input_types": [
+   "coordinates"
+  ],
+  "kind": "library",
+  "pricing": "freemium",
+  "install": "pip install sentinelhub",
+  "ctf_relevance": 1,
+  "stars": 916,
+  "last_commit": "2026-11-06",
+  "archived": false,
+  "notes": "Utile pour dater un changement visible (construction, incendie) sur une zone.",
+  "sources": [
+   "github-search"
+  ]
+ },
+ {
+  "name": "SatIntel",
+  "url": "https://github.com/ANG13T/SatIntel",
+  "repo": "ANG13T/SatIntel",
+  "description": "OSINT sur les satellites : TLE, prédictions de passage, positions orbitales.",
+  "category": "maps-satellite",
+  "input_types": [
+   "text"
+  ],
+  "kind": "cli",
+  "pricing": "free",
+  "install": "git clone https://github.com/ANG13T/SatIntel && cd SatIntel && go build",
+  "ctf_relevance": 1,
+  "stars": 904,
+  "last_commit": "2024-03-15",
+  "archived": false,
+  "notes": "Utile pour challenges sur satellites/traînées dans le ciel.",
+  "sources": [
+   "github-search",
+   "github:jivoi/awesome-osint"
+  ]
+ },
+ {
+  "name": "google-maps-scraper",
+  "url": "https://github.com/gosom/google-maps-scraper",
+  "repo": "gosom/google-maps-scraper",
+  "description": "Scraper Google Maps : fiches lieux, téléphones, sites, notes et avis.",
+  "category": "maps-satellite",
+  "input_types": [
+   "text",
+   "coordinates"
+  ],
+  "kind": "cli",
+  "pricing": "free",
+  "install": "docker pull gosom/google-maps-scraper",
+  "ctf_relevance": 1,
+  "stars": 8569,
+  "last_commit": "2026-11-28",
+  "archived": false,
+  "notes": null,
+  "sources": [
+   "github-search"
+  ]
+ },
+ {
+  "name": "googlemaps-scraper",
+  "url": "https://github.com/gaspa93/googlemaps-scraper",
+  "repo": "gaspa93/googlemaps-scraper",
+  "description": "Récupère les avis Google Maps d'un lieu avec auteurs et dates.",
+  "category": "maps-satellite",
+  "input_types": [
+   "url"
+  ],
+  "kind": "cli",
+  "pricing": "free",
+  "install": "git clone https://github.com/gaspa93/googlemaps-scraper && cd googlemaps-scraper && pip install -r requirements.txt",
+  "ctf_relevance": 1,
+  "stars": 538,
+  "last_commit": "2026-11-02",
+  "archived": false,
+  "notes": "Les avis contiennent l'ID de contributeur → profil Maps de l'auteur.",
+  "sources": [
+   "github-search"
+  ]
+ },
+ {
+  "name": "Mapillary Python SDK",
+  "url": "https://github.com/mapillary/mapillary-python-sdk",
+  "repo": "mapillary/mapillary-python-sdk",
+  "description": "SDK pour interroger l'imagerie de rue collaborative Mapillary (alternative à Street View).",
+  "category": "maps-satellite",
+  "input_types": [
+   "coordinates"
+  ],
+  "kind": "library",
+  "pricing": "free",
+  "install": "pip install mapillary",
+  "ctf_relevance": 1,
+  "stars": 66,
+  "last_commit": "2026-12-02",
+  "archived": false,
+  "notes": "Couvre des zones sans Street View (chemins, pays peu couverts).",
+  "sources": [
+   "github-search"
+  ]
+ },
+ {
+  "name": "gpxpy",
+  "url": "https://github.com/tkrajina/gpxpy",
+  "repo": "tkrajina/gpxpy",
+  "description": "Parse et analyse les fichiers GPX (traces GPS de Strava, montres…).",
+  "category": "maps-satellite",
+  "input_types": [
+   "document"
+  ],
+  "kind": "library",
+  "pricing": "free",
+  "install": "pip install gpxpy",
+  "ctf_relevance": 2,
+  "stars": 1107,
+  "last_commit": "2026-11-27",
+  "archived": false,
+  "notes": "Challenges avec fichier GPX/trace sportive : extraire départ, heure et vitesse.",
+  "sources": [
+   "github-search"
+  ]
+ },
+ {
+  "name": "Fitness-Leisure-OSINT",
+  "url": "https://github.com/The-Osint-Toolbox/Fitness-Leisure-OSINT",
+  "repo": "The-Osint-Toolbox/Fitness-Leisure-OSINT",
+  "description": "Ressources OSINT sur les apps fitness (Strava, Garmin, Komoot…).",
+  "category": "methodology-guide",
+  "input_types": [
+   "username"
+  ],
+  "kind": "guide",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 1,
+  "stars": 16,
+  "last_commit": "2023-07-21",
+  "archived": false,
+  "notes": null,
+  "sources": [
+   "github-search"
+  ]
+ },
+ {
+  "name": "Geolocation-OSINT (The OSINT Toolbox)",
+  "url": "https://github.com/The-Osint-Toolbox/Geolocation-OSINT",
+  "repo": "The-Osint-Toolbox/Geolocation-OSINT",
+  "description": "Liste de ressources pour progresser en géolocalisation : outils, méthodes, entraînements.",
+  "category": "methodology-guide",
+  "input_types": [
+   "image"
+  ],
+  "kind": "guide",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 3,
+  "stars": 369,
+  "last_commit": "2026-11-14",
+  "archived": false,
+  "notes": null,
+  "sources": [
+   "github-search"
+  ]
+ },
+ {
+  "name": "osintmap",
+  "url": "https://github.com/cipher387/osintmap",
+  "repo": "cipher387/osintmap",
+  "description": "Carte mondiale de 600+ outils OSINT par pays (cadastres, registres, transports, webcams).",
+  "category": "methodology-guide",
+  "input_types": [
+   "coordinates"
+  ],
+  "kind": "guide",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 1,
+  "stars": 243,
+  "last_commit": "2026-10-20",
+  "archived": false,
+  "notes": "Pratique pour trouver le cadastre ou le registre d'un pays précis.",
+  "sources": [
+   "github-search"
+  ]
+ },
+ {
+  "name": "Search by Image",
+  "url": "https://github.com/dessant/search-by-image",
+  "repo": "dessant/search-by-image",
+  "description": "Extension de recherche d'image inversée sur 30+ moteurs (Google Lens, Yandex, Bing, TinEye…).",
+  "category": "browser-extension",
+  "input_types": [
+   "image"
+  ],
+  "kind": "extension",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 3,
+  "stars": 3847,
+  "last_commit": "2026-06-27",
+  "archived": false,
+  "notes": "Clic droit → tous les moteurs d'un coup ; Yandex reste le meilleur pour les bâtiments/visages.",
+  "sources": [
+   "github-search",
+   "github:cipher387/osint_stuff_tool_collection"
+  ]
+ },
+ {
+  "name": "SmartImage",
+  "url": "https://github.com/Decimation/SmartImage",
+  "repo": "Decimation/SmartImage",
+  "description": "Recherche d'image inversée multi-moteurs (SauceNao, IQDB, Ascii2D, Yandex…) en un clic.",
+  "category": "image-geoloc",
+  "input_types": [
+   "image"
+  ],
+  "kind": "cli",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 2,
+  "stars": 1395,
+  "last_commit": "2026-11-30",
+  "archived": false,
+  "notes": "Binaire Windows à télécharger depuis les releases.",
+  "sources": [
+   "github-search"
+  ]
+ },
+ {
+  "name": "PicImageSearch",
+  "url": "https://github.com/kitUIN/PicImageSearch",
+  "repo": "kitUIN/PicImageSearch",
+  "description": "Bibliothèque Python agrégeant plusieurs moteurs de recherche d'image inversée.",
+  "category": "image-geoloc",
+  "input_types": [
+   "image"
+  ],
+  "kind": "library",
+  "pricing": "free",
+  "install": "pip install PicImageSearch",
+  "ctf_relevance": 1,
+  "stars": 742,
+  "last_commit": "2026-11-30",
+  "archived": false,
+  "notes": null,
+  "sources": [
+   "github-search",
+   "github:cipher387/API-s-for-OSINT"
+  ]
+ },
+ {
+  "name": "goris",
+  "url": "https://github.com/tanaikech/goris",
+  "repo": "tanaikech/goris",
+  "description": "Recherche d'image inversée Google en ligne de commande.",
+  "category": "image-geoloc",
+  "input_types": [
+   "image",
+   "url"
+  ],
+  "kind": "cli",
+  "pricing": "free",
+  "install": "go install github.com/tanaikech/goris@latest",
+  "ctf_relevance": 1,
+  "stars": 126,
+  "last_commit": "2026-07-07",
+  "archived": false,
+  "notes": null,
+  "sources": [
+   "github-search",
+   "github:cipher387/osint_stuff_tool_collection"
+  ]
+ },
+ {
+  "name": "Image-Research-OSINT (The OSINT Toolbox)",
+  "url": "https://github.com/The-Osint-Toolbox/Image-Research-OSINT",
+  "repo": "The-Osint-Toolbox/Image-Research-OSINT",
+  "description": "Outils et méthodes de recherche et d'analyse d'images.",
+  "category": "methodology-guide",
+  "input_types": [
+   "image"
+  ],
+  "kind": "guide",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 2,
+  "stars": 586,
+  "last_commit": "2026-11-22",
+  "archived": false,
+  "notes": null,
+  "sources": [
+   "github-search"
+  ]
+ },
+ {
+  "name": "Aperi'Solve",
+  "url": "https://github.com/Zeecka/AperiSolve",
+  "repo": "Zeecka/AperiSolve",
+  "description": "Plateforme d'analyse stégano : couches de bits, zsteg, steghide, binwalk, exiftool en un upload.",
+  "category": "image-forensics",
+  "input_types": [
+   "image"
+  ],
+  "kind": "web",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 3,
+  "stars": 878,
+  "last_commit": "2026-12-01",
+  "archived": false,
+  "notes": "Réflexe en CTF dès qu'une image est fournie ; version en ligne aperisolve.com.",
+  "sources": [
+   "github-search"
+  ]
+ },
+ {
+  "name": "Sherloq",
+  "url": "https://github.com/GuidoBartoli/sherloq",
+  "repo": "GuidoBartoli/sherloq",
+  "description": "Suite de forensique d'image : ELA, bruit, clonage, métadonnées, miniatures.",
+  "category": "image-forensics",
+  "input_types": [
+   "image"
+  ],
+  "kind": "cli",
+  "pricing": "free",
+  "install": "git clone https://github.com/GuidoBartoli/sherloq && cd sherloq && pip install -r requirements.txt",
+  "ctf_relevance": 2,
+  "stars": 3275,
+  "last_commit": "2026-07-16",
+  "archived": false,
+  "notes": null,
+  "sources": [
+   "github-search",
+   "github:cipher387/osint_stuff_tool_collection"
+  ]
+ },
+ {
+  "name": "stego-toolkit",
+  "url": "https://github.com/DominicBreuker/stego-toolkit",
+  "repo": "DominicBreuker/stego-toolkit",
+  "description": "Image Docker regroupant les outils de stéganographie pour CTF.",
+  "category": "image-forensics",
+  "input_types": [
+   "image"
+  ],
+  "kind": "toolkit",
+  "pricing": "free",
+  "install": "docker pull dominicbreuker/stego-toolkit",
+  "ctf_relevance": 2,
+  "stars": 2704,
+  "last_commit": "2022-11-27",
+  "archived": false,
+  "notes": null,
+  "sources": [
+   "github-search"
+  ]
+ },
+ {
+  "name": "stegseek",
+  "url": "https://github.com/RickdeJager/stegseek",
+  "repo": "RickdeJager/stegseek",
+  "description": "Craqueur steghide ultra-rapide (rockyou en quelques secondes).",
+  "category": "image-forensics",
+  "input_types": [
+   "image"
+  ],
+  "kind": "cli",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 2,
+  "stars": 1360,
+  "last_commit": "2023-10-10",
+  "archived": false,
+  "notes": "Paquet .deb dans les releases.",
+  "sources": [
+   "github-search"
+  ]
+ },
+ {
+  "name": "zsteg",
+  "url": "https://github.com/zed-0xff/zsteg",
+  "repo": "zed-0xff/zsteg",
+  "description": "Détecte les données cachées dans les PNG/BMP (LSB, zlib…).",
+  "category": "image-forensics",
+  "input_types": [
+   "image"
+  ],
+  "kind": "cli",
+  "pricing": "free",
+  "install": "gem install zsteg",
+  "ctf_relevance": 2,
+  "stars": 1634,
+  "last_commit": "2026-01-28",
+  "archived": false,
+  "notes": null,
+  "sources": [
+   "github-search"
+  ]
+ },
+ {
+  "name": "Depix",
+  "url": "https://github.com/spipm/Depixelization_poc",
+  "repo": "spipm/Depixelization_poc",
+  "description": "Récupère du texte pixelisé (floutage par mosaïque) dans des captures d'écran.",
+  "category": "image-forensics",
+  "input_types": [
+   "image"
+  ],
+  "kind": "cli",
+  "pricing": "free",
+  "install": "git clone https://github.com/spipm/Depixelization_poc && cd Depixelization_poc && pip install -r requirements.txt",
+  "ctf_relevance": 2,
+  "stars": 4532,
+  "last_commit": "2026-04-14",
+  "archived": true,
+  "notes": "Dépôt archivé (PoC) mais fonctionnel ; marche si la police et la taille de pixelisation sont reproductibles.",
+  "sources": [
+   "github-search"
+  ]
+ },
+ {
+  "name": "Unredacter",
+  "url": "https://github.com/BishopFox/unredacter",
+  "repo": "BishopFox/unredacter",
+  "description": "Retrouve du texte pixelisé par recherche par force brute (démonstration que la pixelisation n'est pas sûre).",
+  "category": "image-forensics",
+  "input_types": [
+   "image"
+  ],
+  "kind": "cli",
+  "pricing": "free",
+  "install": "git clone https://github.com/BishopFox/unredacter && cd unredacter && npm install",
+  "ctf_relevance": 2,
+  "stars": 8423,
+  "last_commit": "2024-03-15",
+  "archived": false,
+  "notes": null,
+  "sources": [
+   "github-search"
+  ]
+ },
+ {
+  "name": "Real-ESRGAN",
+  "url": "https://github.com/xinntao/Real-ESRGAN",
+  "repo": "xinntao/Real-ESRGAN",
+  "description": "Upscaling IA d'images basse résolution.",
+  "category": "image-forensics",
+  "input_types": [
+   "image"
+  ],
+  "kind": "cli",
+  "pricing": "free",
+  "install": "pip install realesrgan",
+  "ctf_relevance": 1,
+  "stars": 37840,
+  "last_commit": "2024-08-06",
+  "archived": false,
+  "notes": "Aide à lire un panneau ou une plaque flous… mais peut halluciner des détails : ne pas s'y fier seul.",
+  "sources": [
+   "github-search"
+  ]
+ },
+ {
+  "name": "face_recognition",
+  "url": "https://github.com/ageitgey/face_recognition",
+  "repo": "ageitgey/face_recognition",
+  "description": "Détection et comparaison de visages en Python (dlib).",
+  "category": "image-forensics",
+  "input_types": [
+   "image"
+  ],
+  "kind": "library",
+  "pricing": "free",
+  "install": "pip install face_recognition",
+  "ctf_relevance": 1,
+  "stars": 56925,
+  "last_commit": "2026-06-25",
+  "archived": false,
+  "notes": "Utile pour vérifier si deux photos montrent la même personne.",
+  "sources": [
+   "github-search",
+   "github:cipher387/osint_stuff_tool_collection"
+  ]
+ },
+ {
+  "name": "c2patool (C2PA)",
+  "url": "https://github.com/contentauth/c2pa-rs",
+  "repo": "contentauth/c2pa-rs",
+  "description": "Lit et vérifie les Content Credentials (C2PA) intégrés aux images/vidéos (provenance, édition IA).",
+  "category": "image-forensics",
+  "input_types": [
+   "image",
+   "video"
+  ],
+  "kind": "cli",
+  "pricing": "free",
+  "install": "cargo install c2patool",
+  "ctf_relevance": 1,
+  "stars": 462,
+  "last_commit": "2026-12-01",
+  "archived": false,
+  "notes": null,
+  "sources": [
+   "github-search"
+  ]
+ },
+ {
+  "name": "ExifTool",
+  "url": "https://github.com/exiftool/exiftool",
+  "repo": "exiftool/exiftool",
+  "description": "Référence pour lire/écrire les métadonnées de quasiment tous les formats (EXIF, GPS, XMP, PDF, Office).",
+  "category": "metadata-documents",
+  "input_types": [
+   "image",
+   "document",
+   "video"
+  ],
+  "kind": "cli",
+  "pricing": "free",
+  "install": "sudo apt install libimage-exiftool-perl",
+  "ctf_relevance": 3,
+  "stars": 5343,
+  "last_commit": "2026-11-16",
+  "archived": false,
+  "notes": "exiftool -a -u -g1 fichier pour tout voir ; penser aux miniatures (-b -ThumbnailImage).",
+  "sources": [
+   "github-search"
+  ]
+ },
+ {
+  "name": "exiftool-web",
+  "url": "https://github.com/lucasgelfond/exiftool-web",
+  "repo": "lucasgelfond/exiftool-web",
+  "description": "ExifTool dans le navigateur via WebAssembly, sans upload sur un serveur.",
+  "category": "metadata-documents",
+  "input_types": [
+   "image",
+   "document"
+  ],
+  "kind": "web",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 2,
+  "stars": 163,
+  "last_commit": "2026-01-10",
+  "archived": false,
+  "notes": null,
+  "sources": [
+   "github-search"
+  ]
+ },
+ {
+  "name": "MetaDetective",
+  "url": "https://github.com/franckferman/MetaDetective",
+  "repo": "franckferman/MetaDetective",
+  "description": "Extraction et analyse de métadonnées de documents (local ou scraping web), successeur de Metagoofil.",
+  "category": "metadata-documents",
+  "input_types": [
+   "document",
+   "url"
+  ],
+  "kind": "cli",
+  "pricing": "free",
+  "install": "pipx install MetaDetective",
+  "ctf_relevance": 2,
+  "stars": 514,
+  "last_commit": "2026-10-27",
+  "archived": false,
+  "notes": "Agrège auteurs, logiciels, dates : idéal pour trouver noms d'utilisateurs internes.",
+  "sources": [
+   "github-search",
+   "github:cipher387/osint_stuff_tool_collection"
+  ]
+ },
+ {
+  "name": "hachoir",
+  "url": "https://github.com/vstinner/hachoir",
+  "repo": "vstinner/hachoir",
+  "description": "Parse binaire et extraction de métadonnées pour de nombreux formats (hachoir-metadata).",
+  "category": "metadata-documents",
+  "input_types": [
+   "document",
+   "image",
+   "video"
+  ],
+  "kind": "cli",
+  "pricing": "free",
+  "install": "pipx install hachoir",
+  "ctf_relevance": 2,
+  "stars": 672,
+  "last_commit": "2026-11-16",
+  "archived": false,
+  "notes": "Récupère parfois des champs qu'exiftool n'affiche pas.",
+  "sources": [
+   "github-search",
+   "github:cipher387/osint_stuff_tool_collection"
+  ]
+ },
+ {
+  "name": "pdfx",
+  "url": "https://github.com/metachris/pdfx",
+  "repo": "metachris/pdfx",
+  "description": "Extrait métadonnées, liens et références d'un PDF et peut télécharger les PDF référencés.",
+  "category": "metadata-documents",
+  "input_types": [
+   "document"
+  ],
+  "kind": "cli",
+  "pricing": "free",
+  "install": "pipx install pdfx",
+  "ctf_relevance": 2,
+  "stars": 1075,
+  "last_commit": "2023-06-15",
+  "archived": true,
+  "notes": "Dépôt archivé mais le paquet fonctionne toujours.",
+  "sources": [
+   "github-search",
+   "github:cipher387/osint_stuff_tool_collection"
+  ]
+ },
+ {
+  "name": "Metagoofil",
+  "url": "https://github.com/laramies/metagoofil",
+  "repo": "laramies/metagoofil",
+  "description": "Cherche et télécharge les documents publics d'un domaine pour en extraire les métadonnées.",
+  "category": "metadata-documents",
+  "input_types": [
+   "domain"
+  ],
+  "kind": "cli",
+  "pricing": "free",
+  "install": "git clone https://github.com/laramies/metagoofil && cd metagoofil && pip install -r requirements.txt",
+  "ctf_relevance": 1,
+  "stars": 1380,
+  "last_commit": "2024-03-21",
+  "archived": false,
+  "notes": null,
+  "sources": [
+   "github-search",
+   "github:Astrosp/Awesome-OSINT-For-Everything",
+   "github:cipher387/osint_stuff_tool_collection"
+  ]
+ },
+ {
+  "name": "FOCA",
+  "url": "https://github.com/ElevenPaths/FOCA",
+  "repo": "ElevenPaths/FOCA",
+  "description": "Outil Windows d'extraction de métadonnées de documents d'un domaine.",
+  "category": "metadata-documents",
+  "input_types": [
+   "domain",
+   "document"
+  ],
+  "kind": "cli",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 1,
+  "stars": 3684,
+  "last_commit": "2022-12-08",
+  "archived": false,
+  "notes": "Windows uniquement ; MetaDetective est une alternative multiplateforme.",
+  "sources": [
+   "github-search",
+   "github:Astrosp/Awesome-OSINT-For-Everything",
+   "github:jivoi/awesome-osint"
+  ]
+ },
+ {
+  "name": "pymeta",
+  "url": "https://github.com/m8sec/pymeta",
+  "repo": "m8sec/pymeta",
+  "description": "Dork Google/Bing pour télécharger les documents d'un domaine et extraire les métadonnées.",
+  "category": "metadata-documents",
+  "input_types": [
+   "domain"
+  ],
+  "kind": "cli",
+  "pricing": "free",
+  "install": "pipx install pymetasec",
+  "ctf_relevance": 1,
+  "stars": 533,
+  "last_commit": "2024-06-19",
+  "archived": false,
+  "notes": null,
+  "sources": [
+   "github-search",
+   "github:cipher387/osint_stuff_tool_collection"
+  ]
+ },
+ {
+  "name": "MetaFinder",
+  "url": "https://github.com/Josue87/MetaFinder",
+  "repo": "Josue87/MetaFinder",
+  "description": "Recherche de documents d'un domaine et extraction de leurs métadonnées.",
+  "category": "metadata-documents",
+  "input_types": [
+   "domain"
+  ],
+  "kind": "cli",
+  "pricing": "free",
+  "install": "pipx install metafinder",
+  "ctf_relevance": 1,
+  "stars": 222,
+  "last_commit": "2024-01-19",
+  "archived": true,
+  "notes": "Dépôt archivé.",
+  "sources": [
+   "github-search",
+   "github:cipher387/osint_stuff_tool_collection"
+  ]
+ },
+ {
+  "name": "oletools",
+  "url": "https://github.com/decalage2/oletools",
+  "repo": "decalage2/oletools",
+  "description": "Analyse les fichiers Office (OLE/OOXML) : métadonnées, macros VBA, objets cachés.",
+  "category": "metadata-documents",
+  "input_types": [
+   "document"
+  ],
+  "kind": "cli",
+  "pricing": "free",
+  "install": "pipx install oletools",
+  "ctf_relevance": 2,
+  "stars": 3463,
+  "last_commit": "2026-02-14",
+  "archived": false,
+  "notes": "olemeta pour l'auteur/dates, olevba pour les macros.",
+  "sources": [
+   "github-search"
+  ]
+ },
+ {
+  "name": "Didier Stevens Suite (pdfid, pdf-parser)",
+  "url": "https://github.com/DidierStevens/DidierStevensSuite",
+  "repo": "DidierStevens/DidierStevensSuite",
+  "description": "Scripts d'analyse de PDF et documents : objets, JavaScript, flux, métadonnées.",
+  "category": "metadata-documents",
+  "input_types": [
+   "document"
+  ],
+  "kind": "cli",
+  "pricing": "free",
+  "install": "git clone https://github.com/DidierStevens/DidierStevensSuite && cd DidierStevensSuite",
+  "ctf_relevance": 2,
+  "stars": 2587,
+  "last_commit": "2026-10-13",
+  "archived": false,
+  "notes": null,
+  "sources": [
+   "github-search"
+  ]
+ },
+ {
+  "name": "x-ray",
+  "url": "https://github.com/freelawproject/x-ray",
+  "repo": "freelawproject/x-ray",
+  "description": "Détecte les mauvaises caviardages (texte sous des rectangles noirs) dans les PDF.",
+  "category": "metadata-documents",
+  "input_types": [
+   "document"
+  ],
+  "kind": "library",
+  "pricing": "free",
+  "install": "pip install x-ray",
+  "ctf_relevance": 2,
+  "stars": 838,
+  "last_commit": "2026-11-20",
+  "archived": false,
+  "notes": "Pépite : le texte 'caché' sous un rectangle noir est souvent encore extractible.",
+  "sources": [
+   "github-search"
+  ]
+ },
+ {
+  "name": "exifLooter",
+  "url": "https://github.com/aydinnyunus/exifLooter",
+  "repo": "aydinnyunus/exifLooter",
+  "description": "Extrait la géolocalisation EXIF d'images (URLs ou dossiers) et l'ouvre dans OpenStreetMap.",
+  "category": "metadata-documents",
+  "input_types": [
+   "image",
+   "url"
+  ],
+  "kind": "cli",
+  "pricing": "free",
+  "install": "go install github.com/aydinnyunus/exifLooter@latest",
+  "ctf_relevance": 1,
+  "stars": 503,
+  "last_commit": "2026-01-16",
+  "archived": false,
+  "notes": null,
+  "sources": [
+   "github-search",
+   "github:cipher387/osint_stuff_tool_collection",
+   "github:jivoi/awesome-osint"
+  ]
+ },
+ {
+  "name": "Dangerzone",
+  "url": "https://github.com/freedomofpress/dangerzone",
+  "repo": "freedomofpress/dangerzone",
+  "description": "Convertit des documents suspects en PDF sûrs (sandbox) avant de les ouvrir.",
+  "category": "misc",
+  "input_types": [
+   "document"
+  ],
+  "kind": "cli",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 1,
+  "stars": 5863,
+  "last_commit": "2026-12-01",
+  "archived": false,
+  "notes": "Hygiène OPSEC pour ouvrir des pièces jointes inconnues.",
+  "sources": [
+   "github-search",
+   "github:Astrosp/Awesome-OSINT-For-Everything"
+  ]
+ },
+ {
+  "name": "yt-dlp",
+  "url": "https://github.com/yt-dlp/yt-dlp",
+  "repo": "yt-dlp/yt-dlp",
+  "description": "Télécharge vidéos et métadonnées depuis des milliers de sites (YouTube, TikTok, X, Vimeo…).",
+  "category": "video",
+  "input_types": [
+   "url"
+  ],
+  "kind": "cli",
+  "pricing": "free",
+  "install": "pipx install yt-dlp",
+  "ctf_relevance": 3,
+  "stars": 212285,
+  "last_commit": "2026-12-02",
+  "archived": false,
+  "notes": "--write-info-json donne date d'upload, description, chapitres ; --write-subs pour les sous-titres.",
+  "sources": [
+   "github-search",
+   "github:Astrosp/Awesome-OSINT-For-Everything",
+   "github:jivoi/awesome-osint"
+  ]
+ },
+ {
+  "name": "InVID-WeVerify",
+  "url": "https://github.com/AFP-Medialab/verification-plugin",
+  "repo": "AFP-Medialab/verification-plugin",
+  "description": "Extension de vérification vidéo/image : keyframes, recherche inversée, loupe, forensic, métadonnées.",
+  "category": "video",
+  "input_types": [
+   "video",
+   "image",
+   "url"
+  ],
+  "kind": "extension",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 3,
+  "stars": 54,
+  "last_commit": "2026-11-27",
+  "archived": false,
+  "notes": "Le couteau suisse des fact-checkers ; extraction de keyframes pour recherche inversée.",
+  "sources": [
+   "github-search"
+  ]
+ },
+ {
+  "name": "YouTube Metadata",
+  "url": "https://github.com/mattwright324/youtube-metadata",
+  "repo": "mattwright324/youtube-metadata",
+  "description": "Affiche toutes les métadonnées d'une vidéo/chaîne YouTube : date exacte d'upload, géotag, tags.",
+  "category": "video",
+  "input_types": [
+   "url"
+  ],
+  "kind": "web",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 3,
+  "stars": 517,
+  "last_commit": "2026-08-30",
+  "archived": false,
+  "notes": "Donne l'heure d'upload à la seconde et la localisation si renseignée.",
+  "sources": [
+   "github-search"
+  ]
+ },
+ {
+  "name": "YouTube Geofind",
+  "url": "https://github.com/mattwright324/youtube-geofind",
+  "repo": "mattwright324/youtube-geofind",
+  "description": "Recherche des vidéos YouTube géotaguées autour d'une position ou par chaîne.",
+  "category": "video",
+  "input_types": [
+   "coordinates",
+   "text"
+  ],
+  "kind": "web",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 2,
+  "stars": 162,
+  "last_commit": "2026-08-30",
+  "archived": false,
+  "notes": null,
+  "sources": [
+   "github-search"
+  ]
+ },
+ {
+  "name": "youtube-comment-downloader",
+  "url": "https://github.com/egbertbouman/youtube-comment-downloader",
+  "repo": "egbertbouman/youtube-comment-downloader",
+  "description": "Télécharge tous les commentaires d'une vidéo YouTube sans API.",
+  "category": "video",
+  "input_types": [
+   "url"
+  ],
+  "kind": "cli",
+  "pricing": "free",
+  "install": "pipx install youtube-comment-downloader",
+  "ctf_relevance": 2,
+  "stars": 1280,
+  "last_commit": "2026-10-15",
+  "archived": false,
+  "notes": null,
+  "sources": [
+   "github-search",
+   "github:cipher387/osint_stuff_tool_collection"
+  ]
+ },
+ {
+  "name": "youtube-transcript-api",
+  "url": "https://github.com/jdepoix/youtube-transcript-api",
+  "repo": "jdepoix/youtube-transcript-api",
+  "description": "Récupère les transcriptions/sous-titres (y compris auto-générés) d'une vidéo YouTube.",
+  "category": "video",
+  "input_types": [
+   "url"
+  ],
+  "kind": "library",
+  "pricing": "free",
+  "install": "pipx install youtube-transcript-api",
+  "ctf_relevance": 1,
+  "stars": 8677,
+  "last_commit": "2026-11-09",
+  "archived": false,
+  "notes": "Permet de grep une phrase dans de longues vidéos.",
+  "sources": [
+   "github-search",
+   "github:cipher387/osint_stuff_tool_collection"
+  ]
+ },
+ {
+  "name": "chat-downloader",
+  "url": "https://github.com/xenova/chat-downloader",
+  "repo": "xenova/chat-downloader",
+  "description": "Récupère les chats de lives YouTube, Twitch, Reddit.",
+  "category": "video",
+  "input_types": [
+   "url"
+  ],
+  "kind": "cli",
+  "pricing": "free",
+  "install": "pipx install chat-downloader",
+  "ctf_relevance": 1,
+  "stars": 1200,
+  "last_commit": "2025-11-05",
+  "archived": false,
+  "notes": null,
+  "sources": [
+   "github-search",
+   "github:cipher387/osint_stuff_tool_collection"
+  ]
+ },
+ {
+  "name": "PySceneDetect",
+  "url": "https://github.com/Breakthrough/PySceneDetect",
+  "repo": "Breakthrough/PySceneDetect",
+  "description": "Détecte les changements de plan et extrait les images clés d'une vidéo.",
+  "category": "video",
+  "input_types": [
+   "video"
+  ],
+  "kind": "cli",
+  "pricing": "free",
+  "install": "pipx install scenedetect[opencv]",
+  "ctf_relevance": 1,
+  "stars": 5724,
+  "last_commit": "2026-12-02",
+  "archived": false,
+  "notes": "Extraire les keyframes avant une recherche d'image inversée.",
+  "sources": [
+   "github-search"
+  ]
+ },
+ {
+  "name": "gallery-dl",
+  "url": "https://github.com/mikf/gallery-dl",
+  "repo": "mikf/gallery-dl",
+  "description": "Télécharge les galeries d'images de nombreux sites (Instagram, X, Reddit, Pixiv, DeviantArt…) avec métadonnées.",
+  "category": "social-media",
+  "input_types": [
+   "url"
+  ],
+  "kind": "cli",
+  "pricing": "free",
+  "install": "pipx install gallery-dl",
+  "ctf_relevance": 2,
+  "stars": 20722,
+  "last_commit": "2026-12-01",
+  "archived": false,
+  "notes": null,
+  "sources": [
+   "github-search",
+   "github:cipher387/osint_stuff_tool_collection"
+  ]
+ },
+ {
+  "name": "waybackurls",
+  "url": "https://github.com/tomnomnom/waybackurls",
+  "repo": "tomnomnom/waybackurls",
+  "description": "Liste toutes les URLs connues de la Wayback Machine pour un domaine.",
+  "category": "web-archive",
+  "input_types": [
+   "domain"
+  ],
+  "kind": "cli",
+  "pricing": "free",
+  "install": "go install github.com/tomnomnom/waybackurls@latest",
+  "ctf_relevance": 3,
+  "stars": 4615,
+  "last_commit": "2024-05-01",
+  "archived": false,
+  "notes": "Grep ensuite les .pdf, .txt, .bak, /admin… les fichiers oubliés cachent souvent le flag.",
+  "sources": [
+   "github-search",
+   "github:Astrosp/Awesome-OSINT-For-Everything",
+   "github:jivoi/awesome-osint"
+  ]
+ },
+ {
+  "name": "gau (getallurls)",
+  "url": "https://github.com/lc/gau",
+  "repo": "lc/gau",
+  "description": "Récupère les URLs connues d'un domaine depuis Wayback, Common Crawl, OTX et URLScan.",
+  "category": "web-archive",
+  "input_types": [
+   "domain"
+  ],
+  "kind": "cli",
+  "pricing": "free",
+  "install": "go install github.com/lc/gau/v2/cmd/gau@latest",
+  "ctf_relevance": 3,
+  "stars": 5195,
+  "last_commit": "2026-10-12",
+  "archived": false,
+  "notes": "Plus complet que waybackurls grâce aux sources multiples.",
+  "sources": [
+   "github-search",
+   "github:Astrosp/Awesome-OSINT-For-Everything",
+   "github:cipher387/osint_stuff_tool_collection"
+  ]
+ },
+ {
+  "name": "waybackpack",
+  "url": "https://github.com/jsvine/waybackpack",
+  "repo": "jsvine/waybackpack",
+  "description": "Télécharge toutes les versions archivées d'une URL dans la Wayback Machine.",
+  "category": "web-archive",
+  "input_types": [
+   "url"
+  ],
+  "kind": "cli",
+  "pricing": "free",
+  "install": "pipx install waybackpack",
+  "ctf_relevance": 3,
+  "stars": 3249,
+  "last_commit": "2025-04-21",
+  "archived": false,
+  "notes": "Puis diff entre versions pour repérer un contenu supprimé.",
+  "sources": [
+   "github-search",
+   "github:cipher387/osint_stuff_tool_collection",
+   "github:jivoi/awesome-osint"
+  ]
+ },
+ {
+  "name": "waybackpy",
+  "url": "https://github.com/akamhy/waybackpy",
+  "repo": "akamhy/waybackpy",
+  "description": "Interface CLI/Python pour l'API Wayback Machine : snapshots les plus proches d'une date, CDX, sauvegarde.",
+  "category": "web-archive",
+  "input_types": [
+   "url"
+  ],
+  "kind": "cli",
+  "pricing": "free",
+  "install": "pipx install waybackpy",
+  "ctf_relevance": 2,
+  "stars": 617,
+  "last_commit": "2024-02-26",
+  "archived": false,
+  "notes": null,
+  "sources": [
+   "github-search",
+   "github:cipher387/osint_stuff_tool_collection",
+   "github:jivoi/awesome-osint"
+  ]
+ },
+ {
+  "name": "waymore",
+  "url": "https://github.com/xnl-h4ck3r/waymore",
+  "repo": "xnl-h4ck3r/waymore",
+  "description": "Récupère URLs ET réponses archivées (Wayback, Common Crawl, OTX, URLScan, VirusTotal).",
+  "category": "web-archive",
+  "input_types": [
+   "domain"
+  ],
+  "kind": "cli",
+  "pricing": "free",
+  "install": "pipx install waymore",
+  "ctf_relevance": 2,
+  "stars": 2807,
+  "last_commit": "2026-06-11",
+  "archived": false,
+  "notes": "Télécharge le contenu archivé, pas seulement les URLs.",
+  "sources": [
+   "github-search",
+   "github:cipher387/osint_stuff_tool_collection"
+  ]
+ },
+ {
+  "name": "Wayback Machine Downloader",
+  "url": "https://github.com/hartator/wayback-machine-downloader",
+  "repo": "hartator/wayback-machine-downloader",
+  "description": "Télécharge un site entier depuis la Wayback Machine.",
+  "category": "web-archive",
+  "input_types": [
+   "url",
+   "domain"
+  ],
+  "kind": "cli",
+  "pricing": "free",
+  "install": "gem install wayback_machine_downloader",
+  "ctf_relevance": 2,
+  "stars": 5973,
+  "last_commit": "2024-02-08",
+  "archived": false,
+  "notes": "Plus maintenu : voir pywaybackup (bitdruid) comme alternative maintenue.",
+  "sources": [
+   "github-search"
+  ]
+ },
+ {
+  "name": "pywaybackup",
+  "url": "https://github.com/bitdruid/python-wayback-machine-downloader",
+  "repo": "bitdruid/python-wayback-machine-downloader",
+  "description": "Alternative Python maintenue pour interroger et télécharger un site depuis archive.org (reprise, filtres de dates).",
+  "category": "web-archive",
+  "input_types": [
+   "url",
+   "domain"
+  ],
+  "kind": "cli",
+  "pricing": "free",
+  "install": "pipx install pywaybackup",
+  "ctf_relevance": 2,
+  "stars": 131,
+  "last_commit": "2026-10-04",
+  "archived": false,
+  "notes": null,
+  "sources": [
+   "github-search"
+  ]
+ },
+ {
+  "name": "wayback-google-analytics",
+  "url": "https://github.com/bellingcat/wayback-google-analytics",
+  "repo": "bellingcat/wayback-google-analytics",
+  "description": "Extrait les identifiants Google Analytics/GTM actuels et historiques d'un site pour relier des sites entre eux.",
+  "category": "web-archive",
+  "input_types": [
+   "url",
+   "domain"
+  ],
+  "kind": "cli",
+  "pricing": "free",
+  "install": "pipx install wayback-google-analytics",
+  "ctf_relevance": 2,
+  "stars": 242,
+  "last_commit": "2024-08-21",
+  "archived": false,
+  "notes": "Même ID UA-/G- = même propriétaire probable.",
+  "sources": [
+   "github-search",
+   "github:cipher387/osint_stuff_tool_collection"
+  ]
+ },
+ {
+  "name": "wayback-keyword-search",
+  "url": "https://github.com/lorenzoromani1983/wayback-keyword-search",
+  "repo": "lorenzoromani1983/wayback-keyword-search",
+  "description": "Télécharge les snapshots d'un domaine et cherche un mot-clé dedans.",
+  "category": "web-archive",
+  "input_types": [
+   "domain",
+   "text"
+  ],
+  "kind": "cli",
+  "pricing": "free",
+  "install": "git clone https://github.com/lorenzoromani1983/wayback-keyword-search && cd wayback-keyword-search && pip install -r requirements.txt",
+  "ctf_relevance": 2,
+  "stars": 183,
+  "last_commit": "2026-01-10",
+  "archived": false,
+  "notes": null,
+  "sources": [
+   "github-search",
+   "github:cipher387/osint_stuff_tool_collection"
+  ]
+ },
+ {
+  "name": "MemGator",
+  "url": "https://github.com/oduwsdl/MemGator",
+  "repo": "oduwsdl/MemGator",
+  "description": "Agrégateur Memento : interroge simultanément Wayback, archive.today, archives nationales, etc.",
+  "category": "web-archive",
+  "input_types": [
+   "url"
+  ],
+  "kind": "cli",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 2,
+  "stars": 83,
+  "last_commit": "2026-04-09",
+  "archived": false,
+  "notes": "Pépite : trouve des captures dans les archives autres que la Wayback Machine.",
+  "sources": [
+   "github-search"
+  ]
+ },
+ {
+  "name": "cdx_toolkit",
+  "url": "https://github.com/commoncrawl/cdx_toolkit",
+  "repo": "commoncrawl/cdx_toolkit",
+  "description": "Interroge les index CDX de Common Crawl et de l'Internet Archive et extrait des WARC.",
+  "category": "web-archive",
+  "input_types": [
+   "url",
+   "domain"
+  ],
+  "kind": "cli",
+  "pricing": "free",
+  "install": "pipx install cdx_toolkit",
+  "ctf_relevance": 2,
+  "stars": 229,
+  "last_commit": "2026-10-16",
+  "archived": false,
+  "notes": "Common Crawl a parfois des pages absentes de la Wayback Machine.",
+  "sources": [
+   "github-search"
+  ]
+ },
+ {
+  "name": "ReplayWeb.page",
+  "url": "https://github.com/webrecorder/replayweb.page",
+  "repo": "webrecorder/replayweb.page",
+  "description": "Rejoue localement des archives WARC/WACZ dans le navigateur.",
+  "category": "web-archive",
+  "input_types": [
+   "document"
+  ],
+  "kind": "web",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 2,
+  "stars": 1018,
+  "last_commit": "2026-11-28",
+  "archived": false,
+  "notes": "Si un challenge fournit un .warc/.wacz, l'ouvrir ici.",
+  "sources": [
+   "github-search"
+  ]
+ },
+ {
+  "name": "pywb",
+  "url": "https://github.com/webrecorder/pywb",
+  "repo": "webrecorder/pywb",
+  "description": "Moteur de replay et d'archivage web (base de nombreuses archives).",
+  "category": "web-archive",
+  "input_types": [
+   "document",
+   "url"
+  ],
+  "kind": "cli",
+  "pricing": "free",
+  "install": "pipx install pywb",
+  "ctf_relevance": 1,
+  "stars": 1721,
+  "last_commit": "2026-12-02",
+  "archived": false,
+  "notes": null,
+  "sources": [
+   "github-search"
+  ]
+ },
+ {
+  "name": "auto-archiver",
+  "url": "https://github.com/bellingcat/auto-archiver",
+  "repo": "bellingcat/auto-archiver",
+  "description": "Archive automatiquement vidéos, images et posts de réseaux sociaux depuis une liste/Google Sheet.",
+  "category": "web-archive",
+  "input_types": [
+   "url"
+  ],
+  "kind": "cli",
+  "pricing": "free",
+  "install": "pipx install auto-archiver",
+  "ctf_relevance": 1,
+  "stars": 1162,
+  "last_commit": "2026-11-30",
+  "archived": false,
+  "notes": "Utile pour préserver les preuves pendant une enquête.",
+  "sources": [
+   "github-search"
+  ]
+ },
+ {
+  "name": "SingleFile",
+  "url": "https://github.com/gildas-lormeau/SingleFile",
+  "repo": "gildas-lormeau/SingleFile",
+  "description": "Sauvegarde une page web complète dans un seul fichier HTML.",
+  "category": "browser-extension",
+  "input_types": [
+   "url"
+  ],
+  "kind": "extension",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 1,
+  "stars": 23061,
+  "last_commit": "2026-12-02",
+  "archived": false,
+  "notes": null,
+  "sources": [
+   "github-search",
+   "github:cipher387/osint_stuff_tool_collection"
+  ]
+ },
+ {
+  "name": "grab-site",
+  "url": "https://github.com/ArchiveTeam/grab-site",
+  "repo": "ArchiveTeam/grab-site",
+  "description": "Crawler d'archivage produisant des WARC.",
+  "category": "web-archive",
+  "input_types": [
+   "url"
+  ],
+  "kind": "cli",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 1,
+  "stars": 1617,
+  "last_commit": "2026-11-29",
+  "archived": false,
+  "notes": null,
+  "sources": [
+   "github-search",
+   "github:cipher387/osint_stuff_tool_collection"
+  ]
+ },
+ {
+  "name": "Amass",
+  "url": "https://github.com/owasp-amass/amass",
+  "repo": "owasp-amass/amass",
+  "description": "Cartographie de surface d'attaque et énumération de sous-domaines via dizaines de sources.",
+  "category": "domain-dns",
+  "input_types": [
+   "domain"
+  ],
+  "kind": "cli",
+  "pricing": "free",
+  "install": "go install -v github.com/owasp-amass/amass/v4/...@master",
+  "ctf_relevance": 2,
+  "stars": 15585,
+  "last_commit": "2026-12-02",
+  "archived": false,
+  "notes": null,
+  "sources": [
+   "github-search",
+   "github:Astrosp/Awesome-OSINT-For-Everything",
+   "github:jivoi/awesome-osint"
+  ]
+ },
+ {
+  "name": "subfinder",
+  "url": "https://github.com/projectdiscovery/subfinder",
+  "repo": "projectdiscovery/subfinder",
+  "description": "Énumération passive et rapide de sous-domaines.",
+  "category": "domain-dns",
+  "input_types": [
+   "domain"
+  ],
+  "kind": "cli",
+  "pricing": "free",
+  "install": "go install -v github.com/projectdiscovery/subfinder/v2/cmd/subfinder@latest",
+  "ctf_relevance": 2,
+  "stars": 14907,
+  "last_commit": "2026-12-01",
+  "archived": false,
+  "notes": null,
+  "sources": [
+   "github-search",
+   "github:Astrosp/Awesome-OSINT-For-Everything"
+  ]
+ },
+ {
+  "name": "dnsx",
+  "url": "https://github.com/projectdiscovery/dnsx",
+  "repo": "projectdiscovery/dnsx",
+  "description": "Résolution DNS en masse (A, MX, TXT, CNAME…) avec filtres.",
+  "category": "domain-dns",
+  "input_types": [
+   "domain"
+  ],
+  "kind": "cli",
+  "pricing": "free",
+  "install": "go install -v github.com/projectdiscovery/dnsx/cmd/dnsx@latest",
+  "ctf_relevance": 1,
+  "stars": 2936,
+  "last_commit": "2026-12-02",
+  "archived": false,
+  "notes": "Les enregistrements TXT cachent souvent des flags en CTF.",
+  "sources": [
+   "github-search",
+   "github:jivoi/awesome-osint"
+  ]
+ },
+ {
+  "name": "ctfr",
+  "url": "https://github.com/UnaPibaGeek/ctfr",
+  "repo": "UnaPibaGeek/ctfr",
+  "description": "Liste les sous-domaines d'un domaine via les logs Certificate Transparency (crt.sh).",
+  "category": "domain-dns",
+  "input_types": [
+   "domain"
+  ],
+  "kind": "cli",
+  "pricing": "free",
+  "install": "git clone https://github.com/UnaPibaGeek/ctfr && cd ctfr && pip install -r requirements.txt",
+  "ctf_relevance": 2,
+  "stars": 2140,
+  "last_commit": "2024-01-02",
+  "archived": false,
+  "notes": null,
+  "sources": [
+   "github-search"
+  ]
+ },
+ {
+  "name": "crt.sh (multi-CT)",
+  "url": "https://github.com/az7rb/crt.sh",
+  "repo": "az7rb/crt.sh",
+  "description": "Énumération parallèle de sous-domaines sur 4 sources Certificate Transparency.",
+  "category": "domain-dns",
+  "input_types": [
+   "domain"
+  ],
+  "kind": "cli",
+  "pricing": "free",
+  "install": "git clone https://github.com/az7rb/crt.sh && cd crt.sh",
+  "ctf_relevance": 1,
+  "stars": 464,
+  "last_commit": "2026-10-08",
+  "archived": false,
+  "notes": null,
+  "sources": [
+   "github-search"
+  ]
+ },
+ {
+  "name": "dnstwist",
+  "url": "https://github.com/elceef/dnstwist",
+  "repo": "elceef/dnstwist",
+  "description": "Génère et teste les variantes typosquat d'un domaine (phishing, homoglyphes).",
+  "category": "domain-dns",
+  "input_types": [
+   "domain"
+  ],
+  "kind": "cli",
+  "pricing": "free",
+  "install": "pipx install dnstwist",
+  "ctf_relevance": 2,
+  "stars": 5800,
+  "last_commit": "2025-04-15",
+  "archived": false,
+  "notes": null,
+  "sources": [
+   "github-search",
+   "github:cipher387/osint_stuff_tool_collection"
+  ]
+ },
+ {
+  "name": "DNSRecon",
+  "url": "https://github.com/darkoperator/dnsrecon",
+  "repo": "darkoperator/dnsrecon",
+  "description": "Énumération DNS complète : transferts de zone, brute-force, enregistrements SRV, cache snooping.",
+  "category": "domain-dns",
+  "input_types": [
+   "domain"
+  ],
+  "kind": "cli",
+  "pricing": "free",
+  "install": "pipx install dnsrecon",
+  "ctf_relevance": 2,
+  "stars": 3098,
+  "last_commit": "2026-11-25",
+  "archived": false,
+  "notes": null,
+  "sources": [
+   "github-search",
+   "github:Astrosp/Awesome-OSINT-For-Everything"
+  ]
+ },
+ {
+  "name": "Sublist3r",
+  "url": "https://github.com/aboul3la/Sublist3r",
+  "repo": "aboul3la/Sublist3r",
+  "description": "Énumération de sous-domaines via moteurs de recherche et sources passives.",
+  "category": "domain-dns",
+  "input_types": [
+   "domain"
+  ],
+  "kind": "cli",
+  "pricing": "free",
+  "install": "git clone https://github.com/aboul3la/Sublist3r && cd Sublist3r && pip install -r requirements.txt",
+  "ctf_relevance": 1,
+  "stars": 11107,
+  "last_commit": "2024-08-02",
+  "archived": false,
+  "notes": "Ancien mais toujours fonctionnel pour un premier passage.",
+  "sources": [
+   "github-search",
+   "github:Astrosp/Awesome-OSINT-For-Everything"
+  ]
+ },
+ {
+  "name": "Findomain",
+  "url": "https://github.com/Findomain/Findomain",
+  "repo": "Findomain/Findomain",
+  "description": "Découverte rapide de sous-domaines via les logs CT et APIs.",
+  "category": "domain-dns",
+  "input_types": [
+   "domain"
+  ],
+  "kind": "cli",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 1,
+  "stars": 3849,
+  "last_commit": "2026-11-28",
+  "archived": false,
+  "notes": "Binaires précompilés dans les releases.",
+  "sources": [
+   "github-search",
+   "github:Astrosp/Awesome-OSINT-For-Everything"
+  ]
+ },
+ {
+  "name": "theHarvester",
+  "url": "https://github.com/laramies/theHarvester",
+  "repo": "laramies/theHarvester",
+  "description": "Collecte emails, noms, sous-domaines, IPs d'un domaine via moteurs de recherche et APIs.",
+  "category": "domain-dns",
+  "input_types": [
+   "domain"
+  ],
+  "kind": "cli",
+  "pricing": "free",
+  "install": "sudo apt install theharvester",
+  "ctf_relevance": 2,
+  "stars": 18518,
+  "last_commit": "2026-12-01",
+  "archived": false,
+  "notes": null,
+  "sources": [
+   "github-search",
+   "github:jivoi/awesome-osint"
+  ]
+ },
+ {
+  "name": "BBOT",
+  "url": "https://github.com/blacklanternsecurity/bbot",
+  "repo": "blacklanternsecurity/bbot",
+  "description": "Framework récursif d'OSINT/recon : sous-domaines, emails, buckets, technologies, avec 100+ modules.",
+  "category": "framework-toolkit",
+  "input_types": [
+   "domain",
+   "ip",
+   "email"
+  ],
+  "kind": "cli",
+  "pricing": "free",
+  "install": "pipx install bbot",
+  "ctf_relevance": 2,
+  "stars": 11408,
+  "last_commit": "2026-12-02",
+  "archived": false,
+  "notes": null,
+  "sources": [
+   "github-search",
+   "github:cipher387/osint_stuff_tool_collection"
+  ]
+ },
+ {
+  "name": "Web-Check",
+  "url": "https://github.com/lissy93/web-check",
+  "repo": "lissy93/web-check",
+  "description": "Analyse tout-en-un d'un site : DNS, SSL, headers, technologies, ports, historique, traceroute, robots.txt.",
+  "category": "domain-dns",
+  "input_types": [
+   "domain",
+   "url"
+  ],
+  "kind": "web",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 3,
+  "stars": 35708,
+  "last_commit": "2026-12-02",
+  "archived": false,
+  "notes": "Version hébergée web-check.xyz : premier réflexe pour un domaine de challenge.",
+  "sources": [
+   "github-search",
+   "github:Astrosp/Awesome-OSINT-For-Everything"
+  ]
+ },
+ {
+  "name": "FinalRecon",
+  "url": "https://github.com/thewhiteh4t/FinalRecon",
+  "repo": "thewhiteh4t/FinalRecon",
+  "description": "Reconnaissance web complète : headers, whois, SSL, crawler, DNS, sous-domaines, Wayback.",
+  "category": "domain-dns",
+  "input_types": [
+   "url",
+   "domain"
+  ],
+  "kind": "cli",
+  "pricing": "free",
+  "install": "sudo apt install finalrecon",
+  "ctf_relevance": 2,
+  "stars": 3066,
+  "last_commit": "2026-10-31",
+  "archived": false,
+  "notes": null,
+  "sources": [
+   "github-search"
+  ]
+ },
+ {
+  "name": "AnalyticsRelationships",
+  "url": "https://github.com/Josue87/AnalyticsRelationships",
+  "repo": "Josue87/AnalyticsRelationships",
+  "description": "Trouve les domaines partageant le même ID Google Analytics/GTM.",
+  "category": "domain-dns",
+  "input_types": [
+   "domain",
+   "url"
+  ],
+  "kind": "cli",
+  "pricing": "free",
+  "install": "git clone https://github.com/Josue87/AnalyticsRelationships && cd AnalyticsRelationships && pip install -r requirements.txt",
+  "ctf_relevance": 2,
+  "stars": 249,
+  "last_commit": "2022-06-03",
+  "archived": false,
+  "notes": null,
+  "sources": [
+   "github-search",
+   "github:cipher387/osint_stuff_tool_collection"
+  ]
+ },
+ {
+  "name": "favihunter",
+  "url": "https://github.com/eremit4/favihunter",
+  "repo": "eremit4/favihunter",
+  "description": "Calcule le hash d'un favicon et cherche les serveurs qui le partagent sur Shodan, Censys, FOFA, ZoomEye…",
+  "category": "domain-dns",
+  "input_types": [
+   "url"
+  ],
+  "kind": "cli",
+  "pricing": "free",
+  "install": "git clone https://github.com/eremit4/favihunter && cd favihunter && pip install -r requirements.txt",
+  "ctf_relevance": 2,
+  "stars": 257,
+  "last_commit": "2026-08-14",
+  "archived": false,
+  "notes": "Pivot classique pour trouver l'IP réelle derrière Cloudflare.",
+  "sources": [
+   "github-search",
+   "github:cipher387/awesome-ip-search-engines",
+   "github:cipher387/osint_stuff_tool_collection"
+  ]
+ },
+ {
+  "name": "fav-up",
+  "url": "https://github.com/pielco11/fav-up",
+  "repo": "pielco11/fav-up",
+  "description": "Recherche l'IP réelle d'un site via le hash de son favicon dans Shodan.",
+  "category": "domain-dns",
+  "input_types": [
+   "url",
+   "domain"
+  ],
+  "kind": "cli",
+  "pricing": "freemium",
+  "install": "git clone https://github.com/pielco11/fav-up && cd fav-up && pip install -r requirements.txt",
+  "ctf_relevance": 1,
+  "stars": 1210,
+  "last_commit": "2025-02-05",
+  "archived": false,
+  "notes": null,
+  "sources": [
+   "github-search",
+   "github:cipher387/awesome-ip-search-engines"
+  ]
+ },
+ {
+  "name": "CloudFlair",
+  "url": "https://github.com/christophetd/CloudFlair",
+  "repo": "christophetd/CloudFlair",
+  "description": "Trouve l'IP d'origine d'un site derrière Cloudflare via les certificats Censys.",
+  "category": "domain-dns",
+  "input_types": [
+   "domain"
+  ],
+  "kind": "cli",
+  "pricing": "freemium",
+  "install": "git clone https://github.com/christophetd/CloudFlair && cd CloudFlair && pip install -r requirements.txt",
+  "ctf_relevance": 1,
+  "stars": 2989,
+  "last_commit": "2025-05-01",
+  "archived": false,
+  "notes": null,
+  "sources": [
+   "github-search",
+   "github:cipher387/awesome-ip-search-engines"
+  ]
+ },
+ {
+  "name": "CloakQuest3r",
+  "url": "https://github.com/spyboy-productions/CloakQuest3r",
+  "repo": "spyboy-productions/CloakQuest3r",
+  "description": "Tente de révéler l'IP réelle d'un site derrière Cloudflare (historique DNS, sous-domaines).",
+  "category": "domain-dns",
+  "input_types": [
+   "domain"
+  ],
+  "kind": "cli",
+  "pricing": "free",
+  "install": "git clone https://github.com/spyboy-productions/CloakQuest3r && cd CloakQuest3r && pip install -r requirements.txt",
+  "ctf_relevance": 1,
+  "stars": 2300,
+  "last_commit": "2026-01-06",
+  "archived": false,
+  "notes": null,
+  "sources": [
+   "github-search",
+   "github:cipher387/osint_stuff_tool_collection"
+  ]
+ },
+ {
+  "name": "Photon",
+  "url": "https://github.com/s0md3v/Photon",
+  "repo": "s0md3v/Photon",
+  "description": "Crawler OSINT rapide : extrait URLs, emails, comptes sociaux, fichiers, clés API et sous-domaines.",
+  "category": "domain-dns",
+  "input_types": [
+   "url"
+  ],
+  "kind": "cli",
+  "pricing": "free",
+  "install": "git clone https://github.com/s0md3v/Photon && cd Photon && pip install -r requirements.txt",
+  "ctf_relevance": 2,
+  "stars": 13449,
+  "last_commit": "2026-10-17",
+  "archived": false,
+  "notes": null,
+  "sources": [
+   "github-search",
+   "github:Astrosp/Awesome-OSINT-For-Everything",
+   "github:jivoi/awesome-osint"
+  ]
+ },
+ {
+  "name": "LinkFinder",
+  "url": "https://github.com/GerbenJavado/LinkFinder",
+  "repo": "GerbenJavado/LinkFinder",
+  "description": "Extrait endpoints et URLs cachés des fichiers JavaScript.",
+  "category": "domain-dns",
+  "input_types": [
+   "url"
+  ],
+  "kind": "cli",
+  "pricing": "free",
+  "install": "git clone https://github.com/GerbenJavado/LinkFinder && cd LinkFinder && pip install .",
+  "ctf_relevance": 1,
+  "stars": 4486,
+  "last_commit": "2024-04-13",
+  "archived": false,
+  "notes": null,
+  "sources": [
+   "github-search",
+   "github:cipher387/osint_stuff_tool_collection"
+  ]
+ },
+ {
+  "name": "gowitness",
+  "url": "https://github.com/sensepost/gowitness",
+  "repo": "sensepost/gowitness",
+  "description": "Capture d'écran en masse de sites web via Chrome headless.",
+  "category": "domain-dns",
+  "input_types": [
+   "url"
+  ],
+  "kind": "cli",
+  "pricing": "free",
+  "install": "go install github.com/sensepost/gowitness@latest",
+  "ctf_relevance": 1,
+  "stars": 4571,
+  "last_commit": "2026-12-01",
+  "archived": false,
+  "notes": null,
+  "sources": [
+   "github-search",
+   "github:tracelabs/awesome-osint"
+  ]
+ },
+ {
+  "name": "certstream-python",
+  "url": "https://github.com/CaliDog/certstream-python",
+  "repo": "CaliDog/certstream-python",
+  "description": "Flux temps réel des nouveaux certificats Certificate Transparency.",
+  "category": "domain-dns",
+  "input_types": [
+   "domain"
+  ],
+  "kind": "library",
+  "pricing": "free",
+  "install": "pip install certstream",
+  "ctf_relevance": 1,
+  "stars": 484,
+  "last_commit": "2024-07-25",
+  "archived": false,
+  "notes": null,
+  "sources": [
+   "github-search"
+  ]
+ },
+ {
+  "name": "domain_investigation_toolbox",
+  "url": "https://github.com/cipher387/domain_investigation_toolbox",
+  "repo": "cipher387/domain_investigation_toolbox",
+  "description": "Page qui ouvre un domaine dans 33 outils d'investigation en un clic.",
+  "category": "domain-dns",
+  "input_types": [
+   "domain"
+  ],
+  "kind": "web",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 1,
+  "stars": 51,
+  "last_commit": "2023-09-07",
+  "archived": false,
+  "notes": null,
+  "sources": [
+   "github-search"
+  ]
+ },
+ {
+  "name": "asn",
+  "url": "https://github.com/nitefood/asn",
+  "repo": "nitefood/asn",
+  "description": "Lookup ASN, BGP, RPKI, géolocalisation et réputation d'IP en une commande, avec traceroute enrichi.",
+  "category": "ip-network",
+  "input_types": [
+   "ip",
+   "domain"
+  ],
+  "kind": "cli",
+  "pricing": "free",
+  "install": "git clone https://github.com/nitefood/asn && cd asn",
+  "ctf_relevance": 2,
+  "stars": 1957,
+  "last_commit": "2026-10-02",
+  "archived": false,
+  "notes": null,
+  "sources": [
+   "github-search"
+  ]
+ },
+ {
+  "name": "ipinfo CLI",
+  "url": "https://github.com/ipinfo/cli",
+  "repo": "ipinfo/cli",
+  "description": "CLI officielle IPinfo : géolocalisation, ASN, opérateur, traitement en masse.",
+  "category": "ip-network",
+  "input_types": [
+   "ip"
+  ],
+  "kind": "cli",
+  "pricing": "freemium",
+  "install": null,
+  "ctf_relevance": 2,
+  "stars": 2240,
+  "last_commit": "2026-10-29",
+  "archived": false,
+  "notes": "Clé gratuite pour un volume élevé ; brew/deb disponibles dans les releases.",
+  "sources": [
+   "github-search"
+  ]
+ },
+ {
+  "name": "Shodan CLI",
+  "url": "https://github.com/achillean/shodan-python",
+  "repo": "achillean/shodan-python",
+  "description": "Bibliothèque et CLI officielles Shodan : recherche, host lookup, scans.",
+  "category": "ip-network",
+  "input_types": [
+   "ip",
+   "domain"
+  ],
+  "kind": "cli",
+  "pricing": "freemium",
+  "install": "pipx install shodan",
+  "ctf_relevance": 2,
+  "stars": 3535,
+  "last_commit": "2024-08-05",
+  "archived": false,
+  "notes": "'shodan host IP' fonctionne avec une clé gratuite ; InternetDB (sans clé) pour les ports.",
+  "sources": [
+   "github-search",
+   "github:cipher387/awesome-ip-search-engines"
+  ]
+ },
+ {
+  "name": "Smap",
+  "url": "https://github.com/s0md3v/Smap",
+  "repo": "s0md3v/Smap",
+  "description": "Scanner de ports passif avec syntaxe nmap, basé sur l'API gratuite Shodan InternetDB.",
+  "category": "ip-network",
+  "input_types": [
+   "ip",
+   "domain"
+  ],
+  "kind": "cli",
+  "pricing": "free",
+  "install": "go install -v github.com/s0md3v/smap/cmd/smap@latest",
+  "ctf_relevance": 2,
+  "stars": 3320,
+  "last_commit": "2026-08-15",
+  "archived": false,
+  "notes": "Aucun paquet envoyé à la cible et aucune clé requise.",
+  "sources": [
+   "github-search",
+   "github:cipher387/awesome-ip-search-engines"
+  ]
+ },
+ {
+  "name": "Censys Python",
+  "url": "https://github.com/censys/censys-python",
+  "repo": "censys/censys-python",
+  "description": "Client officiel Censys : hosts, certificats, recherche.",
+  "category": "ip-network",
+  "input_types": [
+   "ip",
+   "domain"
+  ],
+  "kind": "cli",
+  "pricing": "freemium",
+  "install": "pipx install censys",
+  "ctf_relevance": 1,
+  "stars": 471,
+  "last_commit": "2026-10-26",
+  "archived": false,
+  "notes": null,
+  "sources": [
+   "github-search",
+   "github:cipher387/awesome-ip-search-engines"
+  ]
+ },
+ {
+  "name": "Netlas Python",
+  "url": "https://github.com/netlas-io/netlas-python",
+  "repo": "netlas-io/netlas-python",
+  "description": "Client Netlas : recherche d'hôtes, DNS, whois, certificats.",
+  "category": "ip-network",
+  "input_types": [
+   "ip",
+   "domain"
+  ],
+  "kind": "cli",
+  "pricing": "freemium",
+  "install": "pipx install netlas",
+  "ctf_relevance": 1,
+  "stars": 34,
+  "last_commit": "2026-11-22",
+  "archived": false,
+  "notes": null,
+  "sources": [
+   "github-search",
+   "github:cipher387/awesome-ip-search-engines"
+  ]
+ },
+ {
+  "name": "awesome-ip-search-engines",
+  "url": "https://github.com/cipher387/awesome-ip-search-engines",
+  "repo": "cipher387/awesome-ip-search-engines",
+  "description": "Tutoriels et outils pour les moteurs de recherche d'IP (Shodan, Censys, FOFA, ZoomEye…).",
+  "category": "methodology-guide",
+  "input_types": [
+   "ip"
+  ],
+  "kind": "guide",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 1,
+  "stars": 367,
+  "last_commit": "2026-11-13",
+  "archived": false,
+  "notes": null,
+  "sources": [
+   "github-search",
+   "github:cipher387/osint_stuff_tool_collection"
+  ]
+ },
+ {
+  "name": "Kamerka GUI",
+  "url": "https://github.com/woj-ciech/kamerka",
+  "repo": "woj-ciech/kamerka",
+  "description": "Cartographie les objets connectés (caméras, ICS) d'une zone via Shodan.",
+  "category": "ip-network",
+  "input_types": [
+   "coordinates"
+  ],
+  "kind": "toolkit",
+  "pricing": "freemium",
+  "install": "git clone https://github.com/woj-ciech/kamerka && cd kamerka && pip install -r requirements.txt",
+  "ctf_relevance": 1,
+  "stars": 1269,
+  "last_commit": "2020-06-28",
+  "archived": true,
+  "notes": "Plus maintenu depuis 2020 ; nécessite une clé Shodan.",
+  "sources": [
+   "github-search",
+   "github:cipher387/awesome-ip-search-engines"
+  ]
+ },
+ {
+  "name": "IVRE",
+  "url": "https://github.com/ivre/ivre",
+  "repo": "ivre/ivre",
+  "description": "Framework de reconnaissance réseau (nmap/masscan/zeek) avec moteur de recherche maison.",
+  "category": "ip-network",
+  "input_types": [
+   "ip"
+  ],
+  "kind": "toolkit",
+  "pricing": "free",
+  "install": "pipx install ivre",
+  "ctf_relevance": 1,
+  "stars": 4235,
+  "last_commit": "2026-11-20",
+  "archived": false,
+  "notes": null,
+  "sources": [
+   "github-search",
+   "github:Astrosp/Awesome-OSINT-For-Everything",
+   "github:cipher387/awesome-ip-search-engines",
+   "github:cipher387/osint_stuff_tool_collection"
+  ]
+ },
+ {
+  "name": "Mitaka",
+  "url": "https://github.com/ninoseki/mitaka",
+  "repo": "ninoseki/mitaka",
+  "description": "Extension : sélectionner un IOC (IP, domaine, hash, BTC…) et le chercher dans des dizaines de services.",
+  "category": "browser-extension",
+  "input_types": [
+   "ip",
+   "domain",
+   "url",
+   "hash",
+   "email"
+  ],
+  "kind": "extension",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 2,
+  "stars": 1901,
+  "last_commit": "2026-12-01",
+  "archived": false,
+  "notes": null,
+  "sources": [
+   "github-search",
+   "github:Astrosp/Awesome-OSINT-For-Everything"
+  ]
+ },
+ {
+  "name": "Cyberbro",
+  "url": "https://github.com/stanfrbd/cyberbro",
+  "repo": "stanfrbd/cyberbro",
+  "description": "Extrait les IOCs d'un texte et vérifie leur réputation sur de multiples services.",
+  "category": "ip-network",
+  "input_types": [
+   "ip",
+   "domain",
+   "url",
+   "hash"
+  ],
+  "kind": "web",
+  "pricing": "free",
+  "install": "git clone https://github.com/stanfrbd/cyberbro && cd cyberbro && pip install -r requirements.txt",
+  "ctf_relevance": 1,
+  "stars": 705,
+  "last_commit": "2026-11-24",
+  "archived": false,
+  "notes": null,
+  "sources": [
+   "github-search",
+   "github:jivoi/awesome-osint"
+  ]
+ },
+ {
+  "name": "IntelOwl",
+  "url": "https://github.com/intelowlproject/IntelOwl",
+  "repo": "intelowlproject/IntelOwl",
+  "description": "Plateforme d'enrichissement d'indicateurs (threat intel) avec 100+ analyseurs.",
+  "category": "ip-network",
+  "input_types": [
+   "ip",
+   "domain",
+   "hash",
+   "url"
+  ],
+  "kind": "toolkit",
+  "pricing": "free",
+  "install": "git clone https://github.com/intelowlproject/IntelOwl && cd IntelOwl",
+  "ctf_relevance": 1,
+  "stars": 4844,
+  "last_commit": "2026-12-01",
+  "archived": false,
+  "notes": null,
+  "sources": [
+   "github-search",
+   "github:Astrosp/Awesome-OSINT-For-Everything"
+  ]
+ },
+ {
+  "name": "h8mail",
+  "url": "https://github.com/khast3x/h8mail",
+  "repo": "khast3x/h8mail",
+  "description": "Recherche un email dans les fuites de données (local ou via services) et récupère les mots de passe associés.",
+  "category": "leaks-breaches",
+  "input_types": [
+   "email",
+   "domain"
+  ],
+  "kind": "cli",
+  "pricing": "freemium",
+  "install": "pipx install h8mail",
+  "ctf_relevance": 2,
+  "stars": 5403,
+  "last_commit": "2023-08-15",
+  "archived": false,
+  "notes": "Peut chercher dans des dumps locaux (Breach Compilation) ; services premium optionnels.",
+  "sources": [
+   "github-search",
+   "github:cipher387/osint_stuff_tool_collection",
+   "github:jivoi/awesome-osint"
+  ]
+ },
+ {
+  "name": "LeakSearch",
+  "url": "https://github.com/JoelGMSec/LeakSearch",
+  "repo": "JoelGMSec/LeakSearch",
+  "description": "Recherche de credentials fuités dans des bases publiques (ProxyNova…) ou un fichier local.",
+  "category": "leaks-breaches",
+  "input_types": [
+   "email",
+   "domain"
+  ],
+  "kind": "cli",
+  "pricing": "free",
+  "install": "git clone https://github.com/JoelGMSec/LeakSearch && cd LeakSearch && pip install -r requirements.txt",
+  "ctf_relevance": 1,
+  "stars": 457,
+  "last_commit": "2024-09-27",
+  "archived": false,
+  "notes": null,
+  "sources": [
+   "github-search",
+   "github:cipher387/osint_stuff_tool_collection"
+  ]
+ },
+ {
+  "name": "pastebinsearchengines",
+  "url": "https://github.com/cipher387/pastebinsearchengines",
+  "repo": "cipher387/pastebinsearchengines",
+  "description": "5 moteurs Google personnalisés pour chercher dans 48 sites de paste.",
+  "category": "leaks-breaches",
+  "input_types": [
+   "text"
+  ],
+  "kind": "web",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 1,
+  "stars": 150,
+  "last_commit": "2024-03-25",
+  "archived": false,
+  "notes": null,
+  "sources": [
+   "github-search"
+  ]
+ },
+ {
+  "name": "TruffleHog",
+  "url": "https://github.com/trufflesecurity/trufflehog",
+  "repo": "trufflesecurity/trufflehog",
+  "description": "Détecte et vérifie les secrets (clés API, tokens) dans les dépôts git, y compris l'historique complet.",
+  "category": "code-git",
+  "input_types": [
+   "url"
+  ],
+  "kind": "cli",
+  "pricing": "free",
+  "install": "brew install trufflehog",
+  "ctf_relevance": 3,
+  "stars": 29839,
+  "last_commit": "2026-12-01",
+  "archived": false,
+  "notes": "Classique CTF : un secret supprimé dans un commit reste dans l'historique.",
+  "sources": [
+   "github-search"
+  ]
+ },
+ {
+  "name": "Gitleaks",
+  "url": "https://github.com/gitleaks/gitleaks",
+  "repo": "gitleaks/gitleaks",
+  "description": "Scan de secrets dans les dépôts git et fichiers.",
+  "category": "code-git",
+  "input_types": [
+   "url"
+  ],
+  "kind": "cli",
+  "pricing": "free",
+  "install": "go install github.com/zricethezav/gitleaks/v8@latest",
+  "ctf_relevance": 2,
+  "stars": 31489,
+  "last_commit": "2026-11-25",
+  "archived": false,
+  "notes": null,
+  "sources": [
+   "github-search"
+  ]
+ },
+ {
+  "name": "KeyHacks",
+  "url": "https://github.com/streaak/keyhacks",
+  "repo": "streaak/keyhacks",
+  "description": "Commandes pour vérifier si une clé API trouvée (Slack, AWS, Google Maps…) est valide.",
+  "category": "code-git",
+  "input_types": [
+   "text"
+  ],
+  "kind": "guide",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 2,
+  "stars": 6404,
+  "last_commit": "2026-08-07",
+  "archived": false,
+  "notes": null,
+  "sources": [
+   "github-search",
+   "github:cipher387/API-s-for-OSINT"
+  ]
+ },
+ {
+  "name": "gitrecon",
+  "url": "https://github.com/GONZOsint/gitrecon",
+  "repo": "GONZOsint/gitrecon",
+  "description": "Récupère les infos d'un profil GitHub/GitLab et les emails fuités dans les commits.",
+  "category": "code-git",
+  "input_types": [
+   "username"
+  ],
+  "kind": "cli",
+  "pricing": "free",
+  "install": "git clone https://github.com/GONZOsint/gitrecon && cd gitrecon && pip install -r requirements.txt",
+  "ctf_relevance": 2,
+  "stars": 325,
+  "last_commit": "2021-03-25",
+  "archived": false,
+  "notes": null,
+  "sources": [
+   "github-search"
+  ]
+ },
+ {
+  "name": "github-recon",
+  "url": "https://github.com/anotherhadi/github-recon",
+  "repo": "anotherhadi/github-recon",
+  "description": "Agrège les données OSINT d'un utilisateur GitHub : emails cachés, clés, orgas, activité.",
+  "category": "code-git",
+  "input_types": [
+   "username",
+   "email"
+  ],
+  "kind": "cli",
+  "pricing": "free",
+  "install": "go install github.com/anotherhadi/github-recon@latest",
+  "ctf_relevance": 2,
+  "stars": 47,
+  "last_commit": "2026-11-12",
+  "archived": false,
+  "notes": "Projet récent et actif ; aussi un mode email → compte.",
+  "sources": [
+   "github-search"
+  ]
+ },
+ {
+  "name": "gitxray",
+  "url": "https://github.com/kulkansecurity/gitxray",
+  "repo": "kulkansecurity/gitxray",
+  "description": "OSINT/forensique GitHub via l'API publique : contributeurs, clés, fuseaux, comptes suspects.",
+  "category": "code-git",
+  "input_types": [
+   "username",
+   "url"
+  ],
+  "kind": "cli",
+  "pricing": "free",
+  "install": "pipx install gitxray",
+  "ctf_relevance": 2,
+  "stars": 189,
+  "last_commit": "2026-01-09",
+  "archived": false,
+  "notes": null,
+  "sources": [
+   "github-search"
+  ]
+ },
+ {
+  "name": "Octosuite",
+  "url": "https://github.com/bellingcat/octosuite",
+  "repo": "bellingcat/octosuite",
+  "description": "Boîte à outils terminal pour analyser comptes, dépôts et organisations GitHub.",
+  "category": "code-git",
+  "input_types": [
+   "username",
+   "url"
+  ],
+  "kind": "cli",
+  "pricing": "free",
+  "install": "pipx install octosuite",
+  "ctf_relevance": 2,
+  "stars": 1896,
+  "last_commit": "2026-10-26",
+  "archived": false,
+  "notes": null,
+  "sources": [
+   "github-search"
+  ]
+ },
+ {
+  "name": "Zen",
+  "url": "https://github.com/s0md3v/Zen",
+  "repo": "s0md3v/Zen",
+  "description": "Trouve les adresses email d'utilisateurs ou membres d'une organisation GitHub.",
+  "category": "code-git",
+  "input_types": [
+   "username"
+  ],
+  "kind": "cli",
+  "pricing": "free",
+  "install": "git clone https://github.com/s0md3v/Zen && cd Zen",
+  "ctf_relevance": 2,
+  "stars": 601,
+  "last_commit": "2019-05-05",
+  "archived": false,
+  "notes": null,
+  "sources": [
+   "github-search",
+   "github:Astrosp/Awesome-OSINT-For-Everything",
+   "github:cipher387/osint_stuff_tool_collection",
+   "github:jivoi/awesome-osint"
+  ]
+ },
+ {
+  "name": "gitcolombo",
+  "url": "https://github.com/soxoj/gitcolombo",
+  "repo": "soxoj/gitcolombo",
+  "description": "Extrait et regroupe les identités (noms/emails) des commits d'un dépôt.",
+  "category": "code-git",
+  "input_types": [
+   "url"
+  ],
+  "kind": "cli",
+  "pricing": "free",
+  "install": "git clone https://github.com/soxoj/gitcolombo && cd gitcolombo && pip install -r requirements.txt",
+  "ctf_relevance": 1,
+  "stars": 102,
+  "last_commit": "2026-08-30",
+  "archived": false,
+  "notes": null,
+  "sources": [
+   "github-search",
+   "github:cipher387/osint_stuff_tool_collection"
+  ]
+ },
+ {
+  "name": "GitSint",
+  "url": "https://github.com/N0rz3/GitSint",
+  "repo": "N0rz3/GitSint",
+  "description": "Tracker OSINT GitHub : infos de profil, emails de commits, organisations.",
+  "category": "code-git",
+  "input_types": [
+   "username"
+  ],
+  "kind": "cli",
+  "pricing": "free",
+  "install": "git clone https://github.com/N0rz3/GitSint && cd GitSint && pip install -r requirements.txt",
+  "ctf_relevance": 1,
+  "stars": 270,
+  "last_commit": "2026-06-28",
+  "archived": false,
+  "notes": null,
+  "sources": [
+   "github-search"
+  ]
+ },
+ {
+  "name": "git-dumper",
+  "url": "https://github.com/arthaud/git-dumper",
+  "repo": "arthaud/git-dumper",
+  "description": "Récupère un dépôt .git exposé sur un site web et reconstruit l'historique.",
+  "category": "code-git",
+  "input_types": [
+   "url"
+  ],
+  "kind": "cli",
+  "pricing": "free",
+  "install": "pipx install git-dumper",
+  "ctf_relevance": 3,
+  "stars": 2721,
+  "last_commit": "2026-09-06",
+  "archived": false,
+  "notes": "Réflexe CTF si /.git/HEAD répond : l'historique contient souvent le flag.",
+  "sources": [
+   "github-search"
+  ]
+ },
+ {
+  "name": "GitTools",
+  "url": "https://github.com/internetwache/GitTools",
+  "repo": "internetwache/GitTools",
+  "description": "Dumper, extracteur et finder de dépôts .git exposés.",
+  "category": "code-git",
+  "input_types": [
+   "url"
+  ],
+  "kind": "cli",
+  "pricing": "free",
+  "install": "git clone https://github.com/internetwache/GitTools && cd GitTools",
+  "ctf_relevance": 2,
+  "stars": 4193,
+  "last_commit": "2026-09-29",
+  "archived": false,
+  "notes": null,
+  "sources": [
+   "github-search"
+  ]
+ },
+ {
+  "name": "gitGraber",
+  "url": "https://github.com/hisxo/gitGraber",
+  "repo": "hisxo/gitGraber",
+  "description": "Surveille GitHub en temps réel pour détecter des secrets d'une cible.",
+  "category": "code-git",
+  "input_types": [
+   "text"
+  ],
+  "kind": "cli",
+  "pricing": "free",
+  "install": "git clone https://github.com/hisxo/gitGraber && cd gitGraber && pip install -r requirements.txt",
+  "ctf_relevance": 1,
+  "stars": 2473,
+  "last_commit": "2026-03-26",
+  "archived": false,
+  "notes": null,
+  "sources": [
+   "github-search"
+  ]
+ },
+ {
+  "name": "git-hound",
+  "url": "https://github.com/tillson/git-hound",
+  "repo": "tillson/git-hound",
+  "description": "Cherche des secrets liés à un domaine/mot-clé dans tout GitHub.",
+  "category": "code-git",
+  "input_types": [
+   "text",
+   "domain"
+  ],
+  "kind": "cli",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 1,
+  "stars": 1476,
+  "last_commit": "2026-02-10",
+  "archived": false,
+  "notes": null,
+  "sources": [
+   "github-search",
+   "github:Astrosp/Awesome-OSINT-For-Everything"
+  ]
+ },
+ {
+  "name": "github-search",
+  "url": "https://github.com/gwen001/github-search",
+  "repo": "gwen001/github-search",
+  "description": "Scripts de recherche GitHub : sous-domaines, emails, secrets, endpoints.",
+  "category": "code-git",
+  "input_types": [
+   "text",
+   "domain"
+  ],
+  "kind": "cli",
+  "pricing": "free",
+  "install": "git clone https://github.com/gwen001/github-search && cd github-search && pip install -r requirements.txt",
+  "ctf_relevance": 1,
+  "stars": 1518,
+  "last_commit": "2023-02-09",
+  "archived": false,
+  "notes": null,
+  "sources": [
+   "github-search",
+   "github:cipher387/osint_stuff_tool_collection"
+  ]
+ },
+ {
+  "name": "SearXNG",
+  "url": "https://github.com/searxng/searxng",
+  "repo": "searxng/searxng",
+  "description": "Métamoteur open source auto-hébergeable agrégeant 70+ moteurs.",
+  "category": "search-engines",
+  "input_types": [
+   "text"
+  ],
+  "kind": "web",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 1,
+  "stars": 40087,
+  "last_commit": "2026-12-01",
+  "archived": false,
+  "notes": null,
+  "sources": [
+   "github-search",
+   "github:cipher387/osint_stuff_tool_collection"
+  ]
+ },
+ {
+  "name": "ddgr",
+  "url": "https://github.com/jarun/ddgr",
+  "repo": "jarun/ddgr",
+  "description": "Recherche DuckDuckGo depuis le terminal.",
+  "category": "search-engines",
+  "input_types": [
+   "text"
+  ],
+  "kind": "cli",
+  "pricing": "free",
+  "install": "pipx install ddgr",
+  "ctf_relevance": 1,
+  "stars": 3582,
+  "last_commit": "2026-11-22",
+  "archived": false,
+  "notes": null,
+  "sources": [
+   "github-search",
+   "github:cipher387/osint_stuff_tool_collection"
+  ]
+ },
+ {
+  "name": "pagodo",
+  "url": "https://github.com/opsdisk/pagodo",
+  "repo": "opsdisk/pagodo",
+  "description": "Automatise les recherches de la Google Hacking Database sur un domaine.",
+  "category": "search-engines",
+  "input_types": [
+   "domain"
+  ],
+  "kind": "cli",
+  "pricing": "free",
+  "install": "git clone https://github.com/opsdisk/pagodo && cd pagodo && pip install -r requirements.txt",
+  "ctf_relevance": 1,
+  "stars": 3419,
+  "last_commit": "2026-11-01",
+  "archived": true,
+  "notes": "Archivé ; Google bloque vite les requêtes automatisées.",
+  "sources": [
+   "github-search"
+  ]
+ },
+ {
+  "name": "GooFuzz",
+  "url": "https://github.com/m3n0sd0n4ld/GooFuzz",
+  "repo": "m3n0sd0n4ld/GooFuzz",
+  "description": "Énumère fichiers, répertoires et paramètres d'un site via Google sans toucher la cible.",
+  "category": "search-engines",
+  "input_types": [
+   "domain"
+  ],
+  "kind": "cli",
+  "pricing": "free",
+  "install": "git clone https://github.com/m3n0sd0n4ld/GooFuzz && cd GooFuzz",
+  "ctf_relevance": 1,
+  "stars": 1599,
+  "last_commit": "2025-12-21",
+  "archived": false,
+  "notes": null,
+  "sources": [
+   "github-search"
+  ]
+ },
+ {
+  "name": "sitedorks",
+  "url": "https://github.com/Zarcolio/sitedorks",
+  "repo": "Zarcolio/sitedorks",
+  "description": "Lance un dork sur une liste de sites ciblés via plusieurs moteurs.",
+  "category": "search-engines",
+  "input_types": [
+   "text"
+  ],
+  "kind": "cli",
+  "pricing": "free",
+  "install": "pipx install sitedorks",
+  "ctf_relevance": 1,
+  "stars": 1074,
+  "last_commit": "2026-11-23",
+  "archived": false,
+  "notes": null,
+  "sources": [
+   "github-search",
+   "github:cipher387/osint_stuff_tool_collection"
+  ]
+ },
+ {
+  "name": "Fast-Google-Dorks-Scan",
+  "url": "https://github.com/IvanGlinkin/Fast-Google-Dorks-Scan",
+  "repo": "IvanGlinkin/Fast-Google-Dorks-Scan",
+  "description": "Scan de dorks Google sur un domaine pour trouver pages admin, fichiers, etc.",
+  "category": "search-engines",
+  "input_types": [
+   "domain"
+  ],
+  "kind": "cli",
+  "pricing": "free",
+  "install": "git clone https://github.com/IvanGlinkin/Fast-Google-Dorks-Scan && cd Fast-Google-Dorks-Scan",
+  "ctf_relevance": 1,
+  "stars": 1746,
+  "last_commit": "2025-07-10",
+  "archived": false,
+  "notes": null,
+  "sources": [
+   "github-search",
+   "github:cipher387/osint_stuff_tool_collection"
+  ]
+ },
+ {
+  "name": "Advanced-search-operators-list",
+  "url": "https://github.com/cipher387/Advanced-search-operators-list",
+  "repo": "cipher387/Advanced-search-operators-list",
+  "description": "Liens vers la documentation des opérateurs de recherche avancée de dizaines de services.",
+  "category": "search-engines",
+  "input_types": [
+   "text"
+  ],
+  "kind": "guide",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 2,
+  "stars": 2216,
+  "last_commit": "2026-10-20",
+  "archived": false,
+  "notes": "Inclut les opérateurs de X, GitHub, Shodan, Bing, Yandex…",
+  "sources": [
+   "github-search",
+   "github:cipher387/osint_stuff_tool_collection"
+  ]
+ },
+ {
+  "name": "Dorks-collections-list",
+  "url": "https://github.com/cipher387/Dorks-collections-list",
+  "repo": "cipher387/Dorks-collections-list",
+  "description": "Liste de dépôts et articles regroupant des dorks pour différents moteurs.",
+  "category": "search-engines",
+  "input_types": [
+   "text"
+  ],
+  "kind": "guide",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 1,
+  "stars": 2806,
+  "last_commit": "2025-04-11",
+  "archived": false,
+  "notes": null,
+  "sources": [
+   "github-search",
+   "github:cipher387/osint_stuff_tool_collection"
+  ]
+ },
+ {
+  "name": "Awesome-Telegram-OSINT",
+  "url": "https://github.com/ItIsMeCall911/Awesome-Telegram-OSINT",
+  "repo": "ItIsMeCall911/Awesome-Telegram-OSINT",
+  "description": "Liste de référence d'outils, moteurs de recherche et bots pour l'OSINT Telegram.",
+  "category": "telegram-discord-messaging",
+  "input_types": [
+   "username",
+   "text"
+  ],
+  "kind": "guide",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 2,
+  "stars": 2965,
+  "last_commit": "2024-08-03",
+  "archived": false,
+  "notes": null,
+  "sources": [
+   "github-search"
+  ]
+ },
+ {
+  "name": "Telegram-OSINT (The OSINT Toolbox)",
+  "url": "https://github.com/The-Osint-Toolbox/Telegram-OSINT",
+  "repo": "The-Osint-Toolbox/Telegram-OSINT",
+  "description": "Dépôt très complet de ressources, outils et techniques d'investigation Telegram.",
+  "category": "telegram-discord-messaging",
+  "input_types": [
+   "username",
+   "text"
+  ],
+  "kind": "guide",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 2,
+  "stars": 2105,
+  "last_commit": "2026-11-14",
+  "archived": false,
+  "notes": null,
+  "sources": [
+   "github-search"
+  ]
+ },
+ {
+  "name": "Telepathy",
+  "url": "https://github.com/prose-intelligence-ltd/Telepathy-Community",
+  "repo": "prose-intelligence-ltd/Telepathy-Community",
+  "description": "Archive et analyse les chats Telegram : membres, messages, forwards, utilisateurs actifs.",
+  "category": "telegram-discord-messaging",
+  "input_types": [
+   "username",
+   "url"
+  ],
+  "kind": "cli",
+  "pricing": "free",
+  "install": "pipx install telepathy",
+  "ctf_relevance": 2,
+  "stars": 1272,
+  "last_commit": "2026-08-13",
+  "archived": false,
+  "notes": "Nécessite un compte Telegram (API ID/hash).",
+  "sources": [
+   "github-search",
+   "github:cipher387/osint_stuff_tool_collection"
+  ]
+ },
+ {
+  "name": "Tosint",
+  "url": "https://github.com/drego85/tosint",
+  "repo": "drego85/tosint",
+  "description": "Extrait des infos à partir d'un token de bot Telegram et d'un chat ID : bot, créateur, groupes, liens d'invitation.",
+  "category": "telegram-discord-messaging",
+  "input_types": [
+   "text"
+  ],
+  "kind": "cli",
+  "pricing": "free",
+  "install": "git clone https://github.com/drego85/tosint && cd tosint && pip install -r requirements.txt",
+  "ctf_relevance": 3,
+  "stars": 884,
+  "last_commit": "2026-11-30",
+  "archived": false,
+  "notes": "Pépite CTF : token de bot trouvé dans un malware/APK/script → infos sur l'opérateur.",
+  "sources": [
+   "github-search",
+   "github:cipher387/osint_stuff_tool_collection",
+   "github:jivoi/awesome-osint"
+  ]
+ },
+ {
+  "name": "Matkap",
+  "url": "https://github.com/0x6rss/matkap",
+  "repo": "0x6rss/matkap",
+  "description": "Récupère les messages transmis à un bot Telegram malveillant à partir de son token (forwardMessage).",
+  "category": "telegram-discord-messaging",
+  "input_types": [
+   "text"
+  ],
+  "kind": "cli",
+  "pricing": "free",
+  "install": "git clone https://github.com/0x6rss/matkap && cd matkap && pip install -r requirements.txt",
+  "ctf_relevance": 2,
+  "stars": 1053,
+  "last_commit": "2026-08-25",
+  "archived": false,
+  "notes": "Recherche aussi des tokens via FOFA/URLScan.",
+  "sources": [
+   "github-search"
+  ]
+ },
+ {
+  "name": "telegram-bot-dumper",
+  "url": "https://github.com/soxoj/telegram-bot-dumper",
+  "repo": "soxoj/telegram-bot-dumper",
+  "description": "Dump complet d'un bot Telegram à partir de son token, consultable comme Telegram Web.",
+  "category": "telegram-discord-messaging",
+  "input_types": [
+   "text"
+  ],
+  "kind": "cli",
+  "pricing": "free",
+  "install": "git clone https://github.com/soxoj/telegram-bot-dumper && cd telegram-bot-dumper && pip install -r requirements.txt",
+  "ctf_relevance": 2,
+  "stars": 434,
+  "last_commit": "2026-11-23",
+  "archived": false,
+  "notes": null,
+  "sources": [
+   "github-search",
+   "github:cipher387/osint_stuff_tool_collection"
+  ]
+ },
+ {
+  "name": "Telerecon",
+  "url": "https://github.com/sockysec/Telerecon",
+  "repo": "sockysec/Telerecon",
+  "description": "Framework de reconnaissance Telegram : activité d'un utilisateur, analyse de canaux, géolocalisation de mentions.",
+  "category": "telegram-discord-messaging",
+  "input_types": [
+   "username"
+  ],
+  "kind": "cli",
+  "pricing": "free",
+  "install": "git clone https://github.com/sockysec/Telerecon && cd Telerecon && pip install -r requirements.txt",
+  "ctf_relevance": 1,
+  "stars": 1337,
+  "last_commit": "2024-07-11",
+  "archived": false,
+  "notes": null,
+  "sources": [
+   "github-search",
+   "github:cipher387/osint_stuff_tool_collection",
+   "github:jivoi/awesome-osint"
+  ]
+ },
+ {
+  "name": "telegram-tracker",
+  "url": "https://github.com/estebanpdl/telegram-tracker",
+  "repo": "estebanpdl/telegram-tracker",
+  "description": "Collecte des canaux Telegram publics et génère des données exploitables (réseaux de forwards).",
+  "category": "telegram-discord-messaging",
+  "input_types": [
+   "url"
+  ],
+  "kind": "cli",
+  "pricing": "free",
+  "install": "git clone https://github.com/estebanpdl/telegram-tracker && cd telegram-tracker && pip install -r requirements.txt",
+  "ctf_relevance": 1,
+  "stars": 386,
+  "last_commit": "2026-11-11",
+  "archived": false,
+  "notes": null,
+  "sources": [
+   "github-search",
+   "github:cipher387/osint_stuff_tool_collection"
+  ]
+ },
+ {
+  "name": "telegram_media_downloader",
+  "url": "https://github.com/Dineshkarthik/telegram_media_downloader",
+  "repo": "Dineshkarthik/telegram_media_downloader",
+  "description": "Télécharge en masse les médias de chats/canaux Telegram.",
+  "category": "telegram-discord-messaging",
+  "input_types": [
+   "url"
+  ],
+  "kind": "cli",
+  "pricing": "free",
+  "install": "git clone https://github.com/Dineshkarthik/telegram_media_downloader && cd telegram_media_downloader && pip install -r requirements.txt",
+  "ctf_relevance": 1,
+  "stars": 2768,
+  "last_commit": "2026-04-27",
+  "archived": false,
+  "notes": null,
+  "sources": [
+   "github-search",
+   "github:cipher387/osint_stuff_tool_collection"
+  ]
+ },
+ {
+  "name": "maltego-telegram",
+  "url": "https://github.com/vognik/maltego-telegram",
+  "repo": "vognik/maltego-telegram",
+  "description": "Transforms Maltego pour investiguer canaux, groupes et utilisateurs Telegram.",
+  "category": "telegram-discord-messaging",
+  "input_types": [
+   "username",
+   "url"
+  ],
+  "kind": "toolkit",
+  "pricing": "free",
+  "install": "git clone https://github.com/vognik/maltego-telegram && cd maltego-telegram && pip install -r requirements.txt",
+  "ctf_relevance": 1,
+  "stars": 603,
+  "last_commit": "2026-10-19",
+  "archived": false,
+  "notes": null,
+  "sources": [
+   "github-search",
+   "github:Astrosp/Awesome-OSINT-For-Everything",
+   "github:jivoi/awesome-osint"
+  ]
+ },
+ {
+  "name": "DiscordChatExporter",
+  "url": "https://github.com/Tyrrrz/DiscordChatExporter",
+  "repo": "Tyrrrz/DiscordChatExporter",
+  "description": "Exporte l'historique de salons Discord en HTML/JSON/CSV.",
+  "category": "telegram-discord-messaging",
+  "input_types": [
+   "url"
+  ],
+  "kind": "cli",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 2,
+  "stars": 12494,
+  "last_commit": "2026-12-01",
+  "archived": false,
+  "notes": "Utiliser un token de compte personnel uniquement sur ses propres serveurs (ToS).",
+  "sources": [
+   "github-search"
+  ]
+ },
+ {
+  "name": "DiscordOSINT",
+  "url": "https://github.com/husseinmuhaisen/DiscordOSINT",
+  "repo": "husseinmuhaisen/DiscordOSINT",
+  "description": "Ressources pour enquêter sur comptes, serveurs et messages Discord (snowflakes, invitations, recherche).",
+  "category": "telegram-discord-messaging",
+  "input_types": [
+   "username",
+   "text"
+  ],
+  "kind": "guide",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 2,
+  "stars": 614,
+  "last_commit": "2024-08-08",
+  "archived": false,
+  "notes": "Astuce : un ID Discord (snowflake) encode la date de création du compte/message.",
+  "sources": [
+   "github-search"
+  ]
+ },
+ {
+  "name": "OSINT-Discord-resources",
+  "url": "https://github.com/Dutchosintguy/OSINT-Discord-resources",
+  "repo": "Dutchosintguy/OSINT-Discord-resources",
+  "description": "Ressources OSINT pour Discord.",
+  "category": "telegram-discord-messaging",
+  "input_types": [
+   "text"
+  ],
+  "kind": "guide",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 1,
+  "stars": 370,
+  "last_commit": "2024-03-17",
+  "archived": false,
+  "notes": null,
+  "sources": [
+   "github-search"
+  ]
+ },
+ {
+  "name": "On-Chain Investigations Tools List",
+  "url": "https://github.com/OffcierCia/On-Chain-Investigations-Tools-List",
+  "repo": "OffcierCia/On-Chain-Investigations-Tools-List",
+  "description": "Liste d'outils d'investigation on-chain : explorateurs, visualiseurs, labels, bridges.",
+  "category": "crypto-blockchain",
+  "input_types": [
+   "crypto-address"
+  ],
+  "kind": "guide",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 2,
+  "stars": 1994,
+  "last_commit": "2026-06-03",
+  "archived": false,
+  "notes": null,
+  "sources": [
+   "github-search",
+   "github:Astrosp/Awesome-OSINT-For-Everything"
+  ]
+ },
+ {
+  "name": "awesome_osint_blockchain_analysis",
+  "url": "https://github.com/aaarghhh/awesome_osint_blockchain_analysis",
+  "repo": "aaarghhh/awesome_osint_blockchain_analysis",
+  "description": "Ressources crypto pour l'OSINT : explorateurs multi-chaînes, attribution, outils de traçage.",
+  "category": "crypto-blockchain",
+  "input_types": [
+   "crypto-address"
+  ],
+  "kind": "guide",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 2,
+  "stars": 374,
+  "last_commit": "2026-11-02",
+  "archived": false,
+  "notes": null,
+  "sources": [
+   "github-search"
+  ]
+ },
+ {
+  "name": "Orbit",
+  "url": "https://github.com/s0md3v/Orbit",
+  "repo": "s0md3v/Orbit",
+  "description": "Trace les transactions Bitcoin d'une adresse et génère un graphe de flux.",
+  "category": "crypto-blockchain",
+  "input_types": [
+   "crypto-address"
+  ],
+  "kind": "cli",
+  "pricing": "free",
+  "install": "git clone https://github.com/s0md3v/Orbit && cd Orbit && pip install -r requirements.txt",
+  "ctf_relevance": 2,
+  "stars": 626,
+  "last_commit": "2022-07-15",
+  "archived": false,
+  "notes": "Ancien mais simple ; visualisation exportable dans Gephi.",
+  "sources": [
+   "github-search",
+   "github:jivoi/awesome-osint"
+  ]
+ },
+ {
+  "name": "txfetch",
+  "url": "https://github.com/xaynov-osint/txfetch",
+  "repo": "xaynov-osint/txfetch",
+  "description": "Retrouve des transactions par horodatage, montant et mémo sur plusieurs blockchains.",
+  "category": "crypto-blockchain",
+  "input_types": [
+   "crypto-address",
+   "text"
+  ],
+  "kind": "cli",
+  "pricing": "free",
+  "install": "git clone https://github.com/xaynov-osint/txfetch && cd txfetch && pip install -r requirements.txt",
+  "ctf_relevance": 2,
+  "stars": 49,
+  "last_commit": "2026-11-29",
+  "archived": false,
+  "notes": "Pratique quand un challenge donne une date et un montant mais pas l'adresse. Projet récent : à tester.",
+  "sources": [
+   "github-search"
+  ]
+ },
+ {
+  "name": "etherblob-explorer",
+  "url": "https://github.com/litneet64/etherblob-explorer",
+  "repo": "litneet64/etherblob-explorer",
+  "description": "Cherche et extrait des fichiers (images, archives) cachés dans les données de transactions Ethereum.",
+  "category": "crypto-blockchain",
+  "input_types": [
+   "crypto-address"
+  ],
+  "kind": "cli",
+  "pricing": "free",
+  "install": "git clone https://github.com/litneet64/etherblob-explorer && cd etherblob-explorer && pip install -r requirements.txt",
+  "ctf_relevance": 2,
+  "stars": 43,
+  "last_commit": "2021-04-03",
+  "archived": false,
+  "notes": "Pépite CTF : fichiers embarqués dans l'input data des transactions.",
+  "sources": [
+   "github-search"
+  ]
+ },
+ {
+  "name": "a_TON_of_privacy",
+  "url": "https://github.com/aaarghhh/a_TON_of_privacy",
+  "repo": "aaarghhh/a_TON_of_privacy",
+  "description": "OSINT sur la blockchain TON : wallets, domaines .ton, pseudos et numéros Telegram NFT.",
+  "category": "crypto-blockchain",
+  "input_types": [
+   "crypto-address",
+   "username"
+  ],
+  "kind": "cli",
+  "pricing": "free",
+  "install": "git clone https://github.com/aaarghhh/a_TON_of_privacy && cd a_TON_of_privacy && pip install -r requirements.txt",
+  "ctf_relevance": 1,
+  "stars": 29,
+  "last_commit": "2024-07-29",
+  "archived": false,
+  "notes": "Lien Telegram ↔ TON (Fragment) exploitable pour attribuer des pseudos.",
+  "sources": [
+   "github-search",
+   "github:cipher387/osint_stuff_tool_collection"
+  ]
+ },
+ {
+  "name": "mempool.space",
+  "url": "https://github.com/mempool/mempool",
+  "repo": "mempool/mempool",
+  "description": "Explorateur Bitcoin open source (mempool.space) : transactions, adresses, blocs, Lightning.",
+  "category": "crypto-blockchain",
+  "input_types": [
+   "crypto-address",
+   "hash"
+  ],
+  "kind": "web",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 2,
+  "stars": 2899,
+  "last_commit": "2026-12-02",
+  "archived": false,
+  "notes": null,
+  "sources": [
+   "github-search"
+  ]
+ },
+ {
+  "name": "EIS3",
+  "url": "https://github.com/salaheldinaz/EIS3",
+  "repo": "salaheldinaz/EIS3",
+  "description": "Recherche les infos d'un domaine ENS ou d'une adresse ETH (enregistrements, liens sociaux).",
+  "category": "crypto-blockchain",
+  "input_types": [
+   "crypto-address",
+   "domain"
+  ],
+  "kind": "cli",
+  "pricing": "free",
+  "install": "git clone https://github.com/salaheldinaz/EIS3 && cd EIS3 && pip install -r requirements.txt",
+  "ctf_relevance": 1,
+  "stars": 10,
+  "last_commit": "2023-05-23",
+  "archived": false,
+  "notes": "Les records ENS contiennent souvent Twitter/GitHub/email.",
+  "sources": [
+   "github-search"
+  ]
+ },
+ {
+  "name": "goerli-image-hunt",
+  "url": "https://github.com/thewhiteh4t/goerli-image-hunt",
+  "repo": "thewhiteh4t/goerli-image-hunt",
+  "description": "Détecte et extrait les images stockées dans des transactions du testnet Goerli.",
+  "category": "crypto-blockchain",
+  "input_types": [
+   "crypto-address"
+  ],
+  "kind": "cli",
+  "pricing": "free",
+  "install": "git clone https://github.com/thewhiteh4t/goerli-image-hunt && cd goerli-image-hunt && pip install -r requirements.txt",
+  "ctf_relevance": 1,
+  "stars": 26,
+  "last_commit": "2021-11-25",
+  "archived": false,
+  "notes": null,
+  "sources": [
+   "github-search"
+  ]
+ },
+ {
+  "name": "adsb-history",
+  "url": "https://github.com/bellingcat/adsb-history",
+  "repo": "bellingcat/adsb-history",
+  "description": "Collecte et requête l'historique ADS-B pour trouver des avions par zone, altitude, cap.",
+  "category": "transport-aviation",
+  "input_types": [
+   "aircraft",
+   "coordinates"
+  ],
+  "kind": "cli",
+  "pricing": "free",
+  "install": "git clone https://github.com/bellingcat/adsb-history && cd adsb-history && pip install -r requirements.txt",
+  "ctf_relevance": 2,
+  "stars": 102,
+  "last_commit": "2026-11-09",
+  "archived": false,
+  "notes": null,
+  "sources": [
+   "github-search"
+  ]
+ },
+ {
+  "name": "traffic",
+  "url": "https://github.com/xoolive/traffic",
+  "repo": "xoolive/traffic",
+  "description": "Bibliothèque Python d'analyse de trajectoires aériennes (OpenSky, ADS-B) avec cartes.",
+  "category": "transport-aviation",
+  "input_types": [
+   "aircraft"
+  ],
+  "kind": "library",
+  "pricing": "free",
+  "install": "pip install traffic",
+  "ctf_relevance": 2,
+  "stars": 528,
+  "last_commit": "2026-11-28",
+  "archived": false,
+  "notes": null,
+  "sources": [
+   "github-search"
+  ]
+ },
+ {
+  "name": "OpenSky API",
+  "url": "https://github.com/openskynetwork/opensky-api",
+  "repo": "openskynetwork/opensky-api",
+  "description": "Client officiel de l'API OpenSky Network (vols, états, historique).",
+  "category": "transport-aviation",
+  "input_types": [
+   "aircraft"
+  ],
+  "kind": "library",
+  "pricing": "free",
+  "install": "git clone https://github.com/openskynetwork/opensky-api && cd opensky-api && pip install -e python",
+  "ctf_relevance": 2,
+  "stars": 476,
+  "last_commit": "2026-11-28",
+  "archived": false,
+  "notes": "Compte gratuit pour l'historique ; parfait pour savoir quel avion survolait une zone à une heure donnée.",
+  "sources": [
+   "github-search"
+  ]
+ },
+ {
+  "name": "pyModeS",
+  "url": "https://github.com/junzis/pyModeS",
+  "repo": "junzis/pyModeS",
+  "description": "Décode les messages Mode-S/ADS-B bruts (identifiant, position, vitesse).",
+  "category": "transport-aviation",
+  "input_types": [
+   "aircraft",
+   "text"
+  ],
+  "kind": "library",
+  "pricing": "free",
+  "install": "pip install pyModeS",
+  "ctf_relevance": 2,
+  "stars": 675,
+  "last_commit": "2026-11-11",
+  "archived": false,
+  "notes": "Challenges CTF avec trames ADS-B hexadécimales ou captures SDR.",
+  "sources": [
+   "github-search"
+  ]
+ },
+ {
+  "name": "dump1090",
+  "url": "https://github.com/antirez/dump1090",
+  "repo": "antirez/dump1090",
+  "description": "Décodeur ADS-B pour récepteurs RTL-SDR.",
+  "category": "transport-aviation",
+  "input_types": [
+   "aircraft"
+  ],
+  "kind": "cli",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 1,
+  "stars": 2981,
+  "last_commit": "2026-02-15",
+  "archived": false,
+  "notes": "Peut décoder un enregistrement IQ fourni dans un challenge.",
+  "sources": [
+   "github-search"
+  ]
+ },
+ {
+  "name": "adsb.lol API",
+  "url": "https://github.com/adsblol/api",
+  "repo": "adsblol/api",
+  "description": "API ouverte et sans filtre d'adsb.lol (données ADS-B communautaires, avions non masqués).",
+  "category": "transport-aviation",
+  "input_types": [
+   "aircraft"
+  ],
+  "kind": "web",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 2,
+  "stars": 85,
+  "last_commit": "2026-08-21",
+  "archived": true,
+  "notes": "Dépôt API archivé, mais le service adsb.lol et ses exports historiques quotidiens (open data) restent la meilleure source ADS-B non filtrée.",
+  "sources": [
+   "github-search"
+  ]
+ },
+ {
+  "name": "Shadowbroker",
+  "url": "https://github.com/BigBodyCobain/Shadowbroker",
+  "repo": "BigBodyCobain/Shadowbroker",
+  "description": "Dashboard de fusion OSINT : jets privés, navires, satellites et événements sur une carte.",
+  "category": "transport-aviation",
+  "input_types": [
+   "aircraft",
+   "vessel"
+  ],
+  "kind": "toolkit",
+  "pricing": "free",
+  "install": "git clone https://github.com/BigBodyCobain/Shadowbroker && cd Shadowbroker",
+  "ctf_relevance": 1,
+  "stars": 11836,
+  "last_commit": "2026-12-02",
+  "archived": false,
+  "notes": null,
+  "sources": [
+   "github-search"
+  ]
+ },
+ {
+  "name": "pyais",
+  "url": "https://github.com/M0r13n/pyais",
+  "repo": "M0r13n/pyais",
+  "description": "Décode et encode les messages AIS (NMEA !AIVDM) : MMSI, position, nom du navire.",
+  "category": "transport-maritime",
+  "input_types": [
+   "vessel",
+   "text"
+  ],
+  "kind": "library",
+  "pricing": "free",
+  "install": "pip install pyais",
+  "ctf_relevance": 2,
+  "stars": 263,
+  "last_commit": "2026-11-15",
+  "archived": false,
+  "notes": "CTF : trames AIS brutes → MMSI → navire sur MarineTraffic/VesselFinder.",
+  "sources": [
+   "github-search"
+  ]
+ },
+ {
+  "name": "libais",
+  "url": "https://github.com/schwehr/libais",
+  "repo": "schwehr/libais",
+  "description": "Bibliothèque C++/Python de décodage AIS.",
+  "category": "transport-maritime",
+  "input_types": [
+   "vessel",
+   "text"
+  ],
+  "kind": "library",
+  "pricing": "free",
+  "install": "pip install libais",
+  "ctf_relevance": 1,
+  "stars": 266,
+  "last_commit": "2026-06-30",
+  "archived": false,
+  "notes": null,
+  "sources": [
+   "github-search"
+  ]
+ },
+ {
+  "name": "AIS-catcher",
+  "url": "https://github.com/jvde-github/AIS-catcher",
+  "repo": "jvde-github/AIS-catcher",
+  "description": "Récepteur/décodeur AIS pour SDR avec interface web.",
+  "category": "transport-maritime",
+  "input_types": [
+   "vessel"
+  ],
+  "kind": "cli",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 1,
+  "stars": 818,
+  "last_commit": "2026-12-01",
+  "archived": false,
+  "notes": null,
+  "sources": [
+   "github-search"
+  ]
+ },
+ {
+  "name": "gfw-api-python-client",
+  "url": "https://github.com/GlobalFishingWatch/gfw-api-python-client",
+  "repo": "GlobalFishingWatch/gfw-api-python-client",
+  "description": "Client de l'API Global Fishing Watch : identité des navires, historiques, événements.",
+  "category": "transport-maritime",
+  "input_types": [
+   "vessel"
+  ],
+  "kind": "library",
+  "pricing": "freemium",
+  "install": "pip install gfw-api-python-client",
+  "ctf_relevance": 1,
+  "stars": 35,
+  "last_commit": "2026-11-24",
+  "archived": false,
+  "notes": "Clé gratuite pour usage non commercial.",
+  "sources": [
+   "github-search"
+  ]
+ },
+ {
+  "name": "phantomtide",
+  "url": "https://github.com/tg12/phantomtide",
+  "repo": "tg12/phantomtide",
+  "description": "Plateforme de suivi maritime : AIS, analyse de trajets, surveillance de sanctions.",
+  "category": "transport-maritime",
+  "input_types": [
+   "vessel"
+  ],
+  "kind": "toolkit",
+  "pricing": "free",
+  "install": "git clone https://github.com/tg12/phantomtide && cd phantomtide",
+  "ctf_relevance": 1,
+  "stars": 131,
+  "last_commit": "2026-11-22",
+  "archived": false,
+  "notes": null,
+  "sources": [
+   "github-search",
+   "github:cipher387/API-s-for-OSINT",
+   "github:jivoi/awesome-osint"
+  ]
+ },
+ {
+  "name": "OpenALPR",
+  "url": "https://github.com/openalpr/openalpr",
+  "repo": "openalpr/openalpr",
+  "description": "Reconnaissance automatique de plaques d'immatriculation sur images/vidéos.",
+  "category": "transport-vehicles",
+  "input_types": [
+   "image",
+   "plate"
+  ],
+  "kind": "cli",
+  "pricing": "free",
+  "install": "sudo apt install openalpr",
+  "ctf_relevance": 1,
+  "stars": 11493,
+  "last_commit": "2024-01-11",
+  "archived": false,
+  "notes": "Projet ancien ; utile pour lire une plaque partiellement visible.",
+  "sources": [
+   "github-search"
+  ]
+ },
+ {
+  "name": "Ultimate License Plate OSINT Guide",
+  "url": "https://github.com/BlackIceHackerspace/Ultimate-License-Plate-OSINT-Guide",
+  "repo": "BlackIceHackerspace/Ultimate-License-Plate-OSINT-Guide",
+  "description": "Guide de l'OSINT sur les plaques : formats par pays, codes régionaux, bases de recherche.",
+  "category": "transport-vehicles",
+  "input_types": [
+   "plate"
+  ],
+  "kind": "guide",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 2,
+  "stars": 1,
+  "last_commit": "2024-08-09",
+  "archived": false,
+  "notes": "Petit dépôt mais utile pour identifier pays/région d'une plaque en géoloc.",
+  "sources": [
+   "github-search"
+  ]
+ },
+ {
+  "name": "linkedin2username",
+  "url": "https://github.com/initstring/linkedin2username",
+  "repo": "initstring/linkedin2username",
+  "description": "Génère des listes de noms/pseudos des employés d'une entreprise via LinkedIn.",
+  "category": "company",
+  "input_types": [
+   "company"
+  ],
+  "kind": "cli",
+  "pricing": "free",
+  "install": "git clone https://github.com/initstring/linkedin2username && cd linkedin2username && pip install -r requirements.txt",
+  "ctf_relevance": 1,
+  "stars": 1924,
+  "last_commit": "2026-05-20",
+  "archived": false,
+  "notes": null,
+  "sources": [
+   "github-search"
+  ]
+ },
+ {
+  "name": "CrossLinked",
+  "url": "https://github.com/m8sec/CrossLinked",
+  "repo": "m8sec/CrossLinked",
+  "description": "Énumère les employés d'une entreprise sur LinkedIn via les moteurs de recherche (sans compte).",
+  "category": "company",
+  "input_types": [
+   "company"
+  ],
+  "kind": "cli",
+  "pricing": "free",
+  "install": "pipx install crosslinked",
+  "ctf_relevance": 1,
+  "stars": 1660,
+  "last_commit": "2024-11-26",
+  "archived": false,
+  "notes": null,
+  "sources": [
+   "github-search",
+   "github:Astrosp/Awesome-OSINT-For-Everything"
+  ]
+ },
+ {
+  "name": "LinkedInDumper",
+  "url": "https://github.com/l4rm4nd/LinkedInDumper",
+  "repo": "l4rm4nd/LinkedInDumper",
+  "description": "Extrait la liste des employés d'une entreprise via l'API LinkedIn.",
+  "category": "company",
+  "input_types": [
+   "company"
+  ],
+  "kind": "cli",
+  "pricing": "free",
+  "install": "git clone https://github.com/l4rm4nd/LinkedInDumper && cd LinkedInDumper && pip install -r requirements.txt",
+  "ctf_relevance": 1,
+  "stars": 624,
+  "last_commit": "2026-08-21",
+  "archived": false,
+  "notes": null,
+  "sources": [
+   "github-search",
+   "github:jivoi/awesome-osint"
+  ]
+ },
+ {
+  "name": "EDGAR-tool",
+  "url": "https://github.com/bellingcat/EDGAR",
+  "repo": "bellingcat/EDGAR",
+  "description": "Récupère les documents et données financières des entreprises auprès de la SEC (US).",
+  "category": "company",
+  "input_types": [
+   "company"
+  ],
+  "kind": "cli",
+  "pricing": "free",
+  "install": "pipx install edgar-tool",
+  "ctf_relevance": 1,
+  "stars": 220,
+  "last_commit": "2025-05-15",
+  "archived": false,
+  "notes": null,
+  "sources": [
+   "github-search"
+  ]
+ },
+ {
+  "name": "sugartrail",
+  "url": "https://github.com/bellingcat/sugartrail",
+  "repo": "bellingcat/sugartrail",
+  "description": "Visualise les réseaux d'entreprises, dirigeants et adresses liés via UK Companies House.",
+  "category": "company",
+  "input_types": [
+   "company",
+   "person-name"
+  ],
+  "kind": "library",
+  "pricing": "free",
+  "install": "git clone https://github.com/bellingcat/sugartrail && cd sugartrail && pip install -r requirements.txt",
+  "ctf_relevance": 1,
+  "stars": 81,
+  "last_commit": "2026-02-21",
+  "archived": false,
+  "notes": null,
+  "sources": [
+   "github-search"
+  ]
+ },
+ {
+  "name": "OpenSanctions",
+  "url": "https://github.com/opensanctions/opensanctions",
+  "repo": "opensanctions/opensanctions",
+  "description": "Base ouverte de sanctions, personnes politiquement exposées et entités d'intérêt.",
+  "category": "company",
+  "input_types": [
+   "person-name",
+   "company"
+  ],
+  "kind": "dataset",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 1,
+  "stars": 888,
+  "last_commit": "2026-12-02",
+  "archived": false,
+  "notes": null,
+  "sources": [
+   "github-search"
+  ]
+ },
+ {
+  "name": "Aleph (OCCRP)",
+  "url": "https://github.com/alephdata/aleph",
+  "repo": "alephdata/aleph",
+  "description": "Plateforme d'investigation documentaire de l'OCCRP (fuites, registres, recherche croisée).",
+  "category": "company",
+  "input_types": [
+   "text",
+   "company",
+   "person-name"
+  ],
+  "kind": "toolkit",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 1,
+  "stars": 2516,
+  "last_commit": "2026-02-20",
+  "archived": false,
+  "notes": null,
+  "sources": [
+   "github-search"
+  ]
+ },
+ {
+  "name": "OnionSearch",
+  "url": "https://github.com/megadose/OnionSearch",
+  "repo": "megadose/OnionSearch",
+  "description": "Interroge plusieurs moteurs de recherche .onion et récupère les URLs.",
+  "category": "darkweb",
+  "input_types": [
+   "text"
+  ],
+  "kind": "cli",
+  "pricing": "free",
+  "install": "pipx install onionsearch",
+  "ctf_relevance": 1,
+  "stars": 1859,
+  "last_commit": "2024-08-08",
+  "archived": false,
+  "notes": null,
+  "sources": [
+   "github-search",
+   "github:cipher387/osint_stuff_tool_collection"
+  ]
+ },
+ {
+  "name": "TorBot",
+  "url": "https://github.com/DedSecInside/TorBot",
+  "repo": "DedSecInside/TorBot",
+  "description": "Crawler OSINT pour sites .onion : liens, emails, structure.",
+  "category": "darkweb",
+  "input_types": [
+   "url"
+  ],
+  "kind": "cli",
+  "pricing": "free",
+  "install": "git clone https://github.com/DedSecInside/TorBot && cd TorBot && pip install -r requirements.txt",
+  "ctf_relevance": 1,
+  "stars": 5277,
+  "last_commit": "2026-11-29",
+  "archived": false,
+  "notes": null,
+  "sources": [
+   "github-search",
+   "github:Astrosp/Awesome-OSINT-For-Everything",
+   "github:cipher387/osint_stuff_tool_collection"
+  ]
+ },
+ {
+  "name": "OnionScan",
+  "url": "https://github.com/s-rah/onionscan",
+  "repo": "s-rah/onionscan",
+  "description": "Analyse les services cachés Tor pour détecter les fuites d'identité (Apache status, EXIF, clés).",
+  "category": "darkweb",
+  "input_types": [
+   "url"
+  ],
+  "kind": "cli",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 1,
+  "stars": 3330,
+  "last_commit": "2024-08-09",
+  "archived": false,
+  "notes": "Archivé mais les techniques restent pédagogiques.",
+  "sources": [
+   "github-search",
+   "github:Astrosp/Awesome-OSINT-For-Everything",
+   "github:jivoi/awesome-osint"
+  ]
+ },
+ {
+  "name": "Robin",
+  "url": "https://github.com/apurvsinghgautam/robin",
+  "repo": "apurvsinghgautam/robin",
+  "description": "Outil d'OSINT dark web assisté par IA : recherche, scraping et résumé.",
+  "category": "darkweb",
+  "input_types": [
+   "text"
+  ],
+  "kind": "cli",
+  "pricing": "freemium",
+  "install": "git clone https://github.com/apurvsinghgautam/robin && cd robin && pip install -r requirements.txt",
+  "ctf_relevance": 1,
+  "stars": 8185,
+  "last_commit": "2026-10-03",
+  "archived": false,
+  "notes": null,
+  "sources": [
+   "github-search",
+   "github:Astrosp/Awesome-OSINT-For-Everything"
+  ]
+ },
+ {
+  "name": "Ahmia",
+  "url": "https://github.com/ahmia/ahmia-site",
+  "repo": "ahmia/ahmia-site",
+  "description": "Code du moteur de recherche Ahmia pour services cachés Tor.",
+  "category": "darkweb",
+  "input_types": [
+   "text"
+  ],
+  "kind": "web",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 1,
+  "stars": 801,
+  "last_commit": "2026-10-08",
+  "archived": false,
+  "notes": null,
+  "sources": [
+   "github-search"
+  ]
+ },
+ {
+  "name": "SpiderFoot",
+  "url": "https://github.com/smicallef/spiderfoot",
+  "repo": "smicallef/spiderfoot",
+  "description": "Automatisation OSINT avec 200+ modules et interface web : domaines, IP, emails, noms.",
+  "category": "framework-toolkit",
+  "input_types": [
+   "domain",
+   "ip",
+   "email",
+   "username",
+   "person-name"
+  ],
+  "kind": "toolkit",
+  "pricing": "free",
+  "install": "pipx install spiderfoot",
+  "ctf_relevance": 2,
+  "stars": 25179,
+  "last_commit": "2026-04-13",
+  "archived": false,
+  "notes": "Lancer en mode passif pour ne pas toucher la cible.",
+  "sources": [
+   "github-search",
+   "github:Astrosp/Awesome-OSINT-For-Everything",
+   "github:jivoi/awesome-osint",
+   "github:tracelabs/awesome-osint"
+  ]
+ },
+ {
+  "name": "Recon-ng",
+  "url": "https://github.com/lanmaster53/recon-ng",
+  "repo": "lanmaster53/recon-ng",
+  "description": "Framework de reconnaissance web modulaire inspiré de Metasploit.",
+  "category": "framework-toolkit",
+  "input_types": [
+   "domain",
+   "company",
+   "email"
+  ],
+  "kind": "toolkit",
+  "pricing": "free",
+  "install": "git clone https://github.com/lanmaster53/recon-ng && cd recon-ng && pip install -r REQUIREMENTS",
+  "ctf_relevance": 1,
+  "stars": 6078,
+  "last_commit": "2026-10-05",
+  "archived": false,
+  "notes": null,
+  "sources": [
+   "github-search",
+   "github:Astrosp/Awesome-OSINT-For-Everything"
+  ]
+ },
+ {
+  "name": "sn0int",
+  "url": "https://github.com/kpcyrd/sn0int",
+  "repo": "kpcyrd/sn0int",
+  "description": "Framework OSINT semi-automatique scriptable avec registre de modules.",
+  "category": "framework-toolkit",
+  "input_types": [
+   "domain",
+   "username",
+   "email"
+  ],
+  "kind": "toolkit",
+  "pricing": "free",
+  "install": "sudo apt install sn0int",
+  "ctf_relevance": 1,
+  "stars": 2578,
+  "last_commit": "2026-09-20",
+  "archived": false,
+  "notes": null,
+  "sources": [
+   "github-search",
+   "github:jivoi/awesome-osint"
+  ]
+ },
+ {
+  "name": "Osmedeus",
+  "url": "https://github.com/j3ssie/osmedeus",
+  "repo": "j3ssie/osmedeus",
+  "description": "Moteur d'orchestration de workflows de reconnaissance offensive.",
+  "category": "framework-toolkit",
+  "input_types": [
+   "domain"
+  ],
+  "kind": "toolkit",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 1,
+  "stars": 6678,
+  "last_commit": "2026-11-25",
+  "archived": false,
+  "notes": null,
+  "sources": [
+   "github-search",
+   "github:Astrosp/Awesome-OSINT-For-Everything"
+  ]
+ },
+ {
+  "name": "reconFTW",
+  "url": "https://github.com/six2dez/reconftw",
+  "repo": "six2dez/reconftw",
+  "description": "Automatisation complète de la recon (sous-domaines, URLs, vulnérabilités, OSINT).",
+  "category": "framework-toolkit",
+  "input_types": [
+   "domain"
+  ],
+  "kind": "toolkit",
+  "pricing": "free",
+  "install": "git clone https://github.com/six2dez/reconftw && cd reconftw && ./install.sh",
+  "ctf_relevance": 1,
+  "stars": 8431,
+  "last_commit": "2026-11-30",
+  "archived": false,
+  "notes": null,
+  "sources": [
+   "github-search",
+   "github:Astrosp/Awesome-OSINT-For-Everything",
+   "github:cipher387/osint_stuff_tool_collection",
+   "github:jivoi/awesome-osint"
+  ]
+ },
+ {
+  "name": "Mr.Holmes",
+  "url": "https://github.com/Lucksi/Mr.Holmes",
+  "repo": "Lucksi/Mr.Holmes",
+  "description": "Outil OSINT tout-en-un : pseudos, téléphones, domaines, IP, dorks.",
+  "category": "framework-toolkit",
+  "input_types": [
+   "username",
+   "phone",
+   "domain",
+   "ip"
+  ],
+  "kind": "toolkit",
+  "pricing": "free",
+  "install": "git clone https://github.com/Lucksi/Mr.Holmes && cd Mr.Holmes && bash install.sh",
+  "ctf_relevance": 1,
+  "stars": 4461,
+  "last_commit": "2026-02-21",
+  "archived": false,
+  "notes": null,
+  "sources": [
+   "github-search",
+   "github:cipher387/osint_stuff_tool_collection"
+  ]
+ },
+ {
+  "name": "DPULSE",
+  "url": "https://github.com/OSINT-TECHNOLOGIES/dpulse",
+  "repo": "OSINT-TECHNOLOGIES/dpulse",
+  "description": "Outil OSINT de domaine générant des rapports (whois, DNS, dorks, fichiers exposés).",
+  "category": "framework-toolkit",
+  "input_types": [
+   "domain"
+  ],
+  "kind": "cli",
+  "pricing": "free",
+  "install": "pipx install dpulse",
+  "ctf_relevance": 1,
+  "stars": 172,
+  "last_commit": "2026-09-28",
+  "archived": false,
+  "notes": null,
+  "sources": [
+   "github-search",
+   "github:cipher387/osint_stuff_tool_collection"
+  ]
+ },
+ {
+  "name": "LinkScope",
+  "url": "https://github.com/AccentuSoft/LinkScope_Client",
+  "repo": "AccentuSoft/LinkScope_Client",
+  "description": "Logiciel d'investigation graphique open source (alternative à Maltego).",
+  "category": "framework-toolkit",
+  "input_types": [
+   "any"
+  ],
+  "kind": "toolkit",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 1,
+  "stars": 499,
+  "last_commit": "2025-03-04",
+  "archived": false,
+  "notes": null,
+  "sources": [
+   "github-search",
+   "github:Astrosp/Awesome-OSINT-For-Everything",
+   "github:jivoi/awesome-osint"
+  ]
+ },
+ {
+  "name": "Trace Labs OSINT VM",
+  "url": "https://github.com/tracelabs/tlosint-vm",
+  "repo": "tracelabs/tlosint-vm",
+  "description": "VM Linux (Kali) préconfigurée avec les outils OSINT utilisés pour les CTF Trace Labs.",
+  "category": "framework-toolkit",
+  "input_types": [
+   "any"
+  ],
+  "kind": "toolkit",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 2,
+  "stars": 1202,
+  "last_commit": "2026-11-12",
+  "archived": false,
+  "notes": null,
+  "sources": [
+   "github-search"
+  ]
+ },
+ {
+  "name": "Harpoon",
+  "url": "https://github.com/Te-k/harpoon",
+  "repo": "Te-k/harpoon",
+  "description": "CLI d'OSINT et threat intel regroupant de nombreuses APIs.",
+  "category": "framework-toolkit",
+  "input_types": [
+   "domain",
+   "ip",
+   "email",
+   "username"
+  ],
+  "kind": "cli",
+  "pricing": "free",
+  "install": "pipx install harpoon",
+  "ctf_relevance": 1,
+  "stars": 1303,
+  "last_commit": "2026-11-24",
+  "archived": false,
+  "notes": null,
+  "sources": [
+   "github-search",
+   "github:cipher387/osint_stuff_tool_collection"
+  ]
+ },
+ {
+  "name": "seekr",
+  "url": "https://github.com/seekr-osint/seekr",
+  "repo": "seekr-osint/seekr",
+  "description": "Outil multi-usage de gestion d'investigation OSINT avec interface web.",
+  "category": "framework-toolkit",
+  "input_types": [
+   "person-name",
+   "username"
+  ],
+  "kind": "toolkit",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 1,
+  "stars": 898,
+  "last_commit": "2026-06-16",
+  "archived": false,
+  "notes": null,
+  "sources": [
+   "github-search",
+   "github:Astrosp/Awesome-OSINT-For-Everything",
+   "github:jivoi/awesome-osint"
+  ]
+ },
+ {
+  "name": "ClatScope",
+  "url": "https://github.com/Clats97/ClatScope",
+  "repo": "Clats97/ClatScope",
+  "description": "Utilitaire OSINT polyvalent : géoloc IP, DNS, WHOIS, téléphone, emails, fuites.",
+  "category": "framework-toolkit",
+  "input_types": [
+   "ip",
+   "domain",
+   "phone",
+   "email",
+   "username"
+  ],
+  "kind": "cli",
+  "pricing": "free",
+  "install": "git clone https://github.com/Clats97/ClatScope && cd ClatScope && pip install -r requirements.txt",
+  "ctf_relevance": 1,
+  "stars": 1622,
+  "last_commit": "2025-11-19",
+  "archived": false,
+  "notes": null,
+  "sources": [
+   "github-search"
+  ]
+ },
+ {
+  "name": "Awesome OSINT",
+  "url": "https://github.com/jivoi/awesome-osint",
+  "repo": "jivoi/awesome-osint",
+  "description": "La liste awesome OSINT de référence, classée par catégorie.",
+  "category": "methodology-guide",
+  "input_types": [
+   "any"
+  ],
+  "kind": "guide",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 2,
+  "stars": 31525,
+  "last_commit": "2026-11-29",
+  "archived": false,
+  "notes": null,
+  "sources": [
+   "github-search",
+   "github:Astrosp/Awesome-OSINT-For-Everything",
+   "github:jivoi/awesome-osint"
+  ]
+ },
+ {
+  "name": "OSINT stuff tool collection",
+  "url": "https://github.com/cipher387/osint_stuff_tool_collection",
+  "repo": "cipher387/osint_stuff_tool_collection",
+  "description": "Collection de plusieurs centaines d'outils en ligne OSINT par Cyber Detective.",
+  "category": "methodology-guide",
+  "input_types": [
+   "any"
+  ],
+  "kind": "guide",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 2,
+  "stars": 9311,
+  "last_commit": "2026-12-01",
+  "archived": false,
+  "notes": null,
+  "sources": [
+   "github-search"
+  ]
+ },
+ {
+  "name": "Awesome-OSINT-For-Everything",
+  "url": "https://github.com/Astrosp/Awesome-OSINT-For-Everything",
+  "repo": "Astrosp/Awesome-OSINT-For-Everything",
+  "description": "Énorme liste d'outils OSINT classés par thème.",
+  "category": "methodology-guide",
+  "input_types": [
+   "any"
+  ],
+  "kind": "guide",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 2,
+  "stars": null,
+  "last_commit": null,
+  "archived": null,
+  "notes": null,
+  "sources": [
+   "github-search"
+  ]
+ },
+ {
+  "name": "Trace Labs awesome-osint",
+  "url": "https://github.com/tracelabs/awesome-osint",
+  "repo": "tracelabs/awesome-osint",
+  "description": "Liste de ressources OSINT maintenue par Trace Labs.",
+  "category": "methodology-guide",
+  "input_types": [
+   "any"
+  ],
+  "kind": "guide",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 1,
+  "stars": 450,
+  "last_commit": "2026-08-23",
+  "archived": false,
+  "notes": null,
+  "sources": [
+   "github-search",
+   "github:tracelabs/awesome-osint"
+  ]
+ },
+ {
+  "name": "OSINT_Collection",
+  "url": "https://github.com/Ph055a/OSINT_Collection",
+  "repo": "Ph055a/OSINT_Collection",
+  "description": "Collection d'outils et ressources OSINT.",
+  "category": "methodology-guide",
+  "input_types": [
+   "any"
+  ],
+  "kind": "guide",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 1,
+  "stars": 2448,
+  "last_commit": "2024-08-03",
+  "archived": true,
+  "notes": "Dépôt archivé.",
+  "sources": [
+   "github-search",
+   "github:Astrosp/Awesome-OSINT-For-Everything"
+  ]
+ },
+ {
+  "name": "sinwindie OSINT",
+  "url": "https://github.com/sinwindie/OSINT",
+  "repo": "sinwindie/OSINT",
+  "description": "Ressources OSINT par plateforme (Facebook, LinkedIn, Snapchat, géoloc…).",
+  "category": "methodology-guide",
+  "input_types": [
+   "any"
+  ],
+  "kind": "guide",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 1,
+  "stars": 3844,
+  "last_commit": "2023-06-30",
+  "archived": false,
+  "notes": null,
+  "sources": [
+   "github-search",
+   "github:Astrosp/Awesome-OSINT-For-Everything"
+  ]
+ },
+ {
+  "name": "OSINT Framework",
+  "url": "https://github.com/lockfale/OSINT-Framework",
+  "repo": "lockfale/OSINT-Framework",
+  "description": "Code de osintframework.com : arbre interactif d'outils OSINT par type de donnée.",
+  "category": "methodology-guide",
+  "input_types": [
+   "any"
+  ],
+  "kind": "web",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 3,
+  "stars": 12549,
+  "last_commit": "2026-10-31",
+  "archived": false,
+  "notes": "Bon point d'entrée quand on ne sait pas par où commencer sur un type de donnée.",
+  "sources": [
+   "github-search"
+  ]
+ },
+ {
+  "name": "Email-Username-OSINT (The OSINT Toolbox)",
+  "url": "https://github.com/The-Osint-Toolbox/Email-Username-OSINT",
+  "repo": "The-Osint-Toolbox/Email-Username-OSINT",
+  "description": "Ressources pour l'OSINT sur emails et pseudos.",
+  "category": "methodology-guide",
+  "input_types": [
+   "email",
+   "username"
+  ],
+  "kind": "guide",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 2,
+  "stars": 424,
+  "last_commit": "2026-11-14",
+  "archived": false,
+  "notes": null,
+  "sources": [
+   "github-search"
+  ]
+ },
+ {
+  "name": "OSINT-Browser-Extensions",
+  "url": "https://github.com/The-Osint-Toolbox/OSINT-Browser-Extensions",
+  "repo": "The-Osint-Toolbox/OSINT-Browser-Extensions",
+  "description": "Liste d'extensions navigateur utiles à l'OSINT, l'OPSEC et la confidentialité.",
+  "category": "browser-extension",
+  "input_types": [
+   "any"
+  ],
+  "kind": "guide",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 1,
+  "stars": 437,
+  "last_commit": "2026-11-22",
+  "archived": false,
+  "notes": null,
+  "sources": [
+   "github-search"
+  ]
+ },
+ {
+  "name": "Bellingcat Online Investigation Toolkit",
+  "url": "https://github.com/bellingcat/toolkit",
+  "repo": "bellingcat/toolkit",
+  "description": "Source de la boîte à outils d'investigation de Bellingcat, outils décrits et testés.",
+  "category": "methodology-guide",
+  "input_types": [
+   "any"
+  ],
+  "kind": "guide",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 2,
+  "stars": 715,
+  "last_commit": "2026-11-22",
+  "archived": false,
+  "notes": null,
+  "sources": [
+   "github-search"
+  ]
+ },
+ {
+  "name": "open-source-research-notebooks",
+  "url": "https://github.com/bellingcat/open-source-research-notebooks",
+  "repo": "bellingcat/open-source-research-notebooks",
+  "description": "Notebooks Jupyter pour apprendre l'OSINT outillé (Python, données ouvertes).",
+  "category": "methodology-guide",
+  "input_types": [
+   "any"
+  ],
+  "kind": "guide",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 1,
+  "stars": 343,
+  "last_commit": "2026-09-01",
+  "archived": false,
+  "notes": null,
+  "sources": [
+   "github-search"
+  ]
+ },
+ {
+  "name": "Cyber Detective cheatsheets",
+  "url": "https://github.com/cipher387/cheatsheets",
+  "repo": "cipher387/cheatsheets",
+  "description": "Fiches mémo OSINT de Cyber Detective en haute résolution.",
+  "category": "methodology-guide",
+  "input_types": [
+   "any"
+  ],
+  "kind": "guide",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 1,
+  "stars": 774,
+  "last_commit": "2024-05-01",
+  "archived": false,
+  "notes": null,
+  "sources": [
+   "github-search"
+  ]
+ },
+ {
+  "name": "API-s-for-OSINT",
+  "url": "https://github.com/cipher387/API-s-for-OSINT",
+  "repo": "cipher387/API-s-for-OSINT",
+  "description": "Liste d'APIs pour téléphones, adresses, domaines, IP, etc.",
+  "category": "methodology-guide",
+  "input_types": [
+   "any"
+  ],
+  "kind": "guide",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 1,
+  "stars": 2677,
+  "last_commit": "2026-11-29",
+  "archived": false,
+  "notes": null,
+  "sources": [
+   "github-search",
+   "github:cipher387/API-s-for-OSINT",
+   "github:cipher387/osint_stuff_tool_collection"
+  ]
+ },
+ {
+  "name": "regex-for-OSINT",
+  "url": "https://github.com/cipher387/regex-for-OSINT",
+  "repo": "cipher387/regex-for-OSINT",
+  "description": "Outils et ressources pour utiliser les regex en OSINT.",
+  "category": "methodology-guide",
+  "input_types": [
+   "text"
+  ],
+  "kind": "guide",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 1,
+  "stars": 85,
+  "last_commit": "2023-09-07",
+  "archived": false,
+  "notes": null,
+  "sources": [
+   "github-search"
+  ]
+ },
+ {
+  "name": "OhShINT",
+  "url": "https://github.com/OhShINT/ohshint.gitbook.io",
+  "repo": "OhShINT/ohshint.gitbook.io",
+  "description": "Blog et collection de ressources/outils OSINT.",
+  "category": "methodology-guide",
+  "input_types": [
+   "any"
+  ],
+  "kind": "guide",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 1,
+  "stars": 985,
+  "last_commit": "2024-08-01",
+  "archived": false,
+  "notes": null,
+  "sources": [
+   "github-search"
+  ]
+ },
+ {
+  "name": "awesome-osint-mcp-servers",
+  "url": "https://github.com/soxoj/awesome-osint-mcp-servers",
+  "repo": "soxoj/awesome-osint-mcp-servers",
+  "description": "Liste de serveurs MCP OSINT pour brancher des outils à un agent IA.",
+  "category": "ai-osint",
+  "input_types": [
+   "any"
+  ],
+  "kind": "guide",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 1,
+  "stars": 560,
+  "last_commit": "2026-12-01",
+  "archived": false,
+  "notes": null,
+  "sources": [
+   "github-search"
+  ]
+ },
+ {
+  "name": "DIVER OSINT CTF writeups",
+  "url": "https://github.com/diver-osint-ctf/writeups",
+  "repo": "diver-osint-ctf/writeups",
+  "description": "Writeups officiels du DIVER OSINT CTF (géoloc, transport, réseaux sociaux).",
+  "category": "ctf-training",
+  "input_types": [
+   "any"
+  ],
+  "kind": "training",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 3,
+  "stars": 74,
+  "last_commit": "2026-08-09",
+  "archived": false,
+  "notes": "Excellent pour voir les méthodes attendues sur des challenges OSINT récents.",
+  "sources": [
+   "github-search"
+  ]
+ },
+ {
+  "name": "Trace Labs weekly challenges",
+  "url": "https://github.com/tracelabs/tracelabs-weekly-osint-challenges",
+  "repo": "tracelabs/tracelabs-weekly-osint-challenges",
+  "description": "Challenges OSINT hebdomadaires de Trace Labs avec méthodologie de résolution.",
+  "category": "ctf-training",
+  "input_types": [
+   "any"
+  ],
+  "kind": "training",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 2,
+  "stars": 23,
+  "last_commit": "2026-01-02",
+  "archived": false,
+  "notes": null,
+  "sources": [
+   "github-search"
+  ]
+ },
+ {
+  "name": "OSINT-Gralhix solutions",
+  "url": "https://github.com/Paius-George/OSINT-Gralhix",
+  "repo": "Paius-George/OSINT-Gralhix",
+  "description": "Solutions détaillées des challenges OSINT de Sofia Santos (Gralhix) : géoloc, chronoloc, recherche inversée.",
+  "category": "ctf-training",
+  "input_types": [
+   "image"
+  ],
+  "kind": "training",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 2,
+  "stars": 5,
+  "last_commit": "2026-08-31",
+  "archived": false,
+  "notes": "Petit dépôt mais très pédagogique sur la démarche.",
+  "sources": [
+   "github-search"
+  ]
+ },
+ {
+  "name": "UYBHYS 2021 OSINT CTF",
+  "url": "https://github.com/0xN0x/UYBHYS2021-OSINT-CTF",
+  "repo": "0xN0x/UYBHYS2021-OSINT-CTF",
+  "description": "Writeups en français du CTF OSINT Unlock Your Brain Harden Your System 2021.",
+  "category": "ctf-training",
+  "input_types": [
+   "any"
+  ],
+  "kind": "training",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 2,
+  "stars": 9,
+  "last_commit": "2021-11-13",
+  "archived": false,
+  "notes": "En français : bon support pour le binôme.",
+  "sources": [
+   "github-search"
+  ]
+ },
+ {
+  "name": "Linux for OSINT (21 jours)",
+  "url": "https://github.com/cipher387/linux-for-OSINT-21-day",
+  "repo": "cipher387/linux-for-OSINT-21-day",
+  "description": "Cours de 21 jours : commandes Linux et fichiers de test pour l'OSINT.",
+  "category": "ctf-training",
+  "input_types": [
+   "any"
+  ],
+  "kind": "training",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 1,
+  "stars": 613,
+  "last_commit": "2026-01-06",
+  "archived": false,
+  "notes": null,
+  "sources": [
+   "github-search"
+  ]
+ },
+ {
+  "name": "Python for OSINT (21 jours)",
+  "url": "https://github.com/cipher387/python-for-OSINT-21-days",
+  "repo": "cipher387/python-for-OSINT-21-days",
+  "description": "Cours de 21 jours : exemples de code Python pour automatiser l'OSINT.",
+  "category": "ctf-training",
+  "input_types": [
+   "any"
+  ],
+  "kind": "training",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 1,
+  "stars": 1132,
+  "last_commit": "2026-01-06",
+  "archived": false,
+  "notes": null,
+  "sources": [
+   "github-search"
+  ]
+ },
+ {
+  "name": "awesome-ctf-resources",
+  "url": "https://github.com/devploit/awesome-ctf-resources",
+  "repo": "devploit/awesome-ctf-resources",
+  "description": "Liste de ressources CTF (outils, plateformes, writeups) incluant l'OSINT.",
+  "category": "ctf-training",
+  "input_types": [
+   "any"
+  ],
+  "kind": "guide",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 1,
+  "stars": 822,
+  "last_commit": "2026-11-20",
+  "archived": false,
+  "notes": null,
+  "sources": [
+   "github-search"
+  ]
+ },
+ {
+  "name": "ctf-skills",
+  "url": "https://github.com/ljagiello/ctf-skills",
+  "repo": "ljagiello/ctf-skills",
+  "description": "Skills d'agent IA pour résoudre des challenges CTF (web, pwn, crypto, OSINT…).",
+  "category": "ai-osint",
+  "input_types": [
+   "any"
+  ],
+  "kind": "toolkit",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 1,
+  "stars": 3829,
+  "last_commit": "2026-12-02",
+  "archived": false,
+  "notes": null,
+  "sources": [
+   "github-search"
+  ]
+ },
+ {
+  "name": "OpenOSINT",
+  "url": "https://github.com/OpenOSINT/OpenOSINT",
+  "repo": "OpenOSINT/OpenOSINT",
+  "description": "Agent OSINT open source : 21 outils sources publiques pilotés en langage naturel, avec serveur MCP.",
+  "category": "ai-osint",
+  "input_types": [
+   "any"
+  ],
+  "kind": "toolkit",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 1,
+  "stars": 2052,
+  "last_commit": "2026-11-27",
+  "archived": false,
+  "notes": null,
+  "sources": [
+   "github-search"
+  ]
+ },
+ {
+  "name": "osint-tools-mcp-server",
+  "url": "https://github.com/frishtik/osint-tools-mcp-server",
+  "repo": "frishtik/osint-tools-mcp-server",
+  "description": "Serveur MCP exposant Sherlock, holehe, SpiderFoot, etc. à un assistant IA.",
+  "category": "ai-osint",
+  "input_types": [
+   "username",
+   "email",
+   "domain"
+  ],
+  "kind": "toolkit",
+  "pricing": "free",
+  "install": "git clone https://github.com/frishtik/osint-tools-mcp-server && cd osint-tools-mcp-server && pip install -r requirements.txt",
+  "ctf_relevance": 1,
+  "stars": 251,
+  "last_commit": "2025-08-07",
+  "archived": false,
+  "notes": null,
+  "sources": [
+   "github-search"
+  ]
+ },
+ {
+  "name": "mcp-maigret",
+  "url": "https://github.com/w0h1v/mcp-maigret",
+  "repo": "w0h1v/mcp-maigret",
+  "description": "Serveur MCP pour lancer Maigret depuis un agent IA.",
+  "category": "ai-osint",
+  "input_types": [
+   "username"
+  ],
+  "kind": "toolkit",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 1,
+  "stars": 276,
+  "last_commit": "2026-11-23",
+  "archived": false,
+  "notes": null,
+  "sources": [
+   "github-search"
+  ]
+ },
+ {
+  "name": "CyberChef",
+  "url": "https://github.com/gchq/CyberChef",
+  "repo": "gchq/CyberChef",
+  "description": "Le couteau suisse du décodage : base64, hex, XOR, extraction de coordonnées, EXIF, regex…",
+  "category": "misc",
+  "input_types": [
+   "text",
+   "any"
+  ],
+  "kind": "web",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 3,
+  "stars": 36644,
+  "last_commit": "2026-11-27",
+  "archived": false,
+  "notes": "Opération 'Magic' pour détecter un encodage inconnu ; 'Extract EXIF' et 'Extract coordinates' utiles en OSINT.",
+  "sources": [
+   "github-search"
+  ]
+ },
+ {
+  "name": "pyWhat",
+  "url": "https://github.com/bee-san/pyWhat",
+  "repo": "bee-san/pyWhat",
+  "description": "Identifie automatiquement ce qu'est une chaîne : adresse BTC/ETH, IBAN, email, IP, numéro, clé API, coordonnées…",
+  "category": "misc",
+  "input_types": [
+   "text",
+   "any"
+  ],
+  "kind": "cli",
+  "pricing": "free",
+  "install": "pipx install pywhat",
+  "ctf_relevance": 3,
+  "stars": 7362,
+  "last_commit": "2026-11-05",
+  "archived": false,
+  "notes": "Lancer 'pywhat fichier' sur un dump : repère les pivots OSINT instantanément.",
+  "sources": [
+   "github-search",
+   "github:cipher387/osint_stuff_tool_collection"
+  ]
+ },
+ {
+  "name": "lemmeknow",
+  "url": "https://github.com/swanandx/lemmeknow",
+  "repo": "swanandx/lemmeknow",
+  "description": "Alternative Rust rapide à pyWhat pour identifier des chaînes (crypto, IP, URLs, hashes…).",
+  "category": "misc",
+  "input_types": [
+   "text"
+  ],
+  "kind": "cli",
+  "pricing": "free",
+  "install": "cargo install lemmeknow",
+  "ctf_relevance": 2,
+  "stars": 1132,
+  "last_commit": "2024-06-05",
+  "archived": false,
+  "notes": null,
+  "sources": [
+   "github-search",
+   "github:cipher387/osint_stuff_tool_collection"
+  ]
+ },
+ {
+  "name": "Ciphey",
+  "url": "https://github.com/bee-san/Ciphey",
+  "repo": "bee-san/Ciphey",
+  "description": "Déchiffrement automatique d'encodages et chiffrements classiques sans connaître la clé.",
+  "category": "misc",
+  "input_types": [
+   "text"
+  ],
+  "kind": "cli",
+  "pricing": "free",
+  "install": "pipx install ciphey",
+  "ctf_relevance": 2,
+  "stars": 21807,
+  "last_commit": "2026-12-01",
+  "archived": false,
+  "notes": "Voir aussi son successeur ares (Rust).",
+  "sources": [
+   "github-search"
+  ]
+ },
+ {
+  "name": "Name-That-Hash",
+  "url": "https://github.com/bee-san/Name-That-Hash",
+  "repo": "bee-san/Name-That-Hash",
+  "description": "Identifie le type d'un hash (MD5, SHA, NTLM…) avec exemples hashcat/john.",
+  "category": "misc",
+  "input_types": [
+   "hash"
+  ],
+  "kind": "cli",
+  "pricing": "free",
+  "install": "pipx install name-that-hash",
+  "ctf_relevance": 1,
+  "stars": 1678,
+  "last_commit": "2025-12-19",
+  "archived": false,
+  "notes": null,
+  "sources": [
+   "github-search"
+  ]
+ },
+ {
+  "name": "DataSurgeon",
+  "url": "https://github.com/Drew-Alleman/DataSurgeon",
+  "repo": "Drew-Alleman/DataSurgeon",
+  "description": "Extrait emails, téléphones, hashes, IP, URLs, cartes, adresses crypto d'un texte ou fichier.",
+  "category": "misc",
+  "input_types": [
+   "text"
+  ],
+  "kind": "cli",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 2,
+  "stars": 909,
+  "last_commit": "2024-02-28",
+  "archived": false,
+  "notes": null,
+  "sources": [
+   "github-search",
+   "github:cipher387/osint_stuff_tool_collection"
+  ]
+ },
+ {
+  "name": "Tesseract OCR",
+  "url": "https://github.com/tesseract-ocr/tesseract",
+  "repo": "tesseract-ocr/tesseract",
+  "description": "OCR open source pour extraire le texte d'images (panneaux, documents, captures).",
+  "category": "misc",
+  "input_types": [
+   "image"
+  ],
+  "kind": "cli",
+  "pricing": "free",
+  "install": "sudo apt install tesseract-ocr",
+  "ctf_relevance": 2,
+  "stars": 77754,
+  "last_commit": "2026-11-30",
+  "archived": false,
+  "notes": "Installer les packs de langue (tesseract-ocr-fra, -rus…) pour les panneaux étrangers.",
+  "sources": [
+   "github-search"
+  ]
+ },
+ {
+  "name": "translate-shell",
+  "url": "https://github.com/soimort/translate-shell",
+  "repo": "soimort/translate-shell",
+  "description": "Traduction en ligne de commande (Google, Bing, Yandex).",
+  "category": "misc",
+  "input_types": [
+   "text"
+  ],
+  "kind": "cli",
+  "pricing": "free",
+  "install": "sudo apt install translate-shell",
+  "ctf_relevance": 1,
+  "stars": 7539,
+  "last_commit": "2024-12-10",
+  "archived": false,
+  "notes": null,
+  "sources": [
+   "github-search",
+   "github:tracelabs/awesome-osint"
+  ]
+ },
+ {
+  "name": "World Monitor",
+  "url": "https://github.com/koala73/worldmonitor",
+  "repo": "koala73/worldmonitor",
+  "description": "Dashboard mondial temps réel open source (actualités, conflits, vols, navires) avec API et MCP.",
+  "category": "misc",
+  "input_types": [
+   "coordinates",
+   "text"
+  ],
+  "kind": "toolkit",
+  "pricing": "free",
+  "install": null,
+  "ctf_relevance": 1,
+  "stars": 91405,
+  "last_commit": "2026-12-02",
+  "archived": false,
+  "notes": null,
+  "sources": [
+   "github-search"
+  ]
+ }
+]
