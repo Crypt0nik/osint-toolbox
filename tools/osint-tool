@@ -88,7 +88,7 @@ cmd_add() {
   [ -n "$n" ] || n="$(default_name "$m" "$s")"
   if registered "$n"; then say "= $n déjà installé"; return 0; fi
   if [ "$temp" = 1 ]; then say "+ $n ($m, temporaire)"; else say "+ $n ($m, permanent)"; fi
-  if do_install "$m" "$s" "$n"; then record "$n" "$m" "$s" "$temp"; else die "échec de l'installation de $n"; fi
+  if do_install "$m" "$s" "$n"; then record "$n" "$m" "$s" "$temp"; else printf '✗ échec de l'"'"'installation de %s\n' "$n" >&2; return 1; fi
 }
 
 cmd_rm() {
@@ -112,9 +112,11 @@ cmd_list() {
 }
 
 cmd_kit() {
-  grep -vE '^\s*(#|$)' "$ROOT/tools/kit.conf" | while read -r m s n; do
-    cmd_add "$m" "$s" "${n:-}" || say "  ⚠ $s : échec, on continue"
-  done
+  local failed=""
+  while read -r m s n; do
+    cmd_add "$m" "$s" "${n:-}" || failed="$failed ${n:-$s}"
+  done < <(grep -vE '^\s*(#|$)' "$ROOT/tools/kit.conf")
+  [ -z "$failed" ] && say "✓ Kit installé" || say "⚠ Échecs :$failed (relance : osint-tool kit)"
 }
 
 cmd_tor() {

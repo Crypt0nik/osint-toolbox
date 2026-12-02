@@ -24,6 +24,7 @@ export MAMBA_ROOT_PREFIX="$OSINT_HOME/mamba"
 export UV_TOOL_DIR="$OSINT_HOME/uv/tools" UV_TOOL_BIN_DIR="$OSINT_HOME/uv/bin"
 export UV_PYTHON_INSTALL_DIR="$OSINT_HOME/uv/python" UV_CACHE_DIR="$OSINT_HOME/cache/uv"
 export PIP_CACHE_DIR="$OSINT_HOME/cache/pip" PIPX_HOME="$OSINT_HOME/pipx" PIPX_BIN_DIR="$OSINT_HOME/uv/bin"
+export CGO_ENABLED=0  # pas de compilateur C requis (le go de conda-forge en attend un qui n'est pas installé)
 export GOPATH="$OSINT_HOME/go" GOBIN="$OSINT_HOME/go/bin" GOCACHE="$OSINT_HOME/cache/go-build" GOMODCACHE="$OSINT_HOME/go/pkg/mod"
 export npm_config_prefix="$OSINT_HOME/npm" npm_config_cache="$OSINT_HOME/cache/npm"
 export CARGO_HOME="$OSINT_HOME/cargo" RUSTUP_HOME="$OSINT_HOME/rustup"

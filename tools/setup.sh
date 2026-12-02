@@ -64,8 +64,8 @@ if [ ! -d "$MAMBA_ROOT_PREFIX/envs/osint" ]; then
 fi
 
 echo "→ Installation du kit de base (tools/kit.conf). Ça peut prendre 10-15 min la première fois."
-"$ROOT/tools/osint-tool" kit
-"$ROOT/tools/osint-tool" doctor
+"$ROOT/tools/osint-tool" kit || true
+"$ROOT/tools/osint-tool" doctor || true
 echo "→ Préparation des serveurs MCP (Playwright, Perplexity) sur le SSD"
 npx -y @playwright/mcp@0.0.86 --help >/dev/null 2>&1 || echo "  ⚠ Playwright MCP : sera téléchargé au premier lancement"
 npx -y @perplexity-ai/mcp-server@1.5.0 --help >/dev/null 2>&1 </dev/null & sleep 5; kill $! 2>/dev/null || true
