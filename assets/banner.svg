@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="400" viewBox="0 0 1280 400" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">
+  <defs>
+    <radialGradient id="bg" cx="72%" cy="50%" r="75%">
+      <stop offset="0" stop-color="#0f2236"/>
+      <stop offset="0.55" stop-color="#0a1424"/>
+      <stop offset="1" stop-color="#060b15"/>
+    </radialGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" fill="none" stroke="#12233a" stroke-width="1"/>
+    </pattern>
+    <linearGradient id="sweep" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#22d3ee" stop-opacity="0"/>
+      <stop offset="1" stop-color="#22d3ee" stop-opacity="0.45"/>
+    </linearGradient>
+    <linearGradient id="title" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#9be7f5"/>
+    </linearGradient>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="3" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <clipPath id="type"><rect x="70" y="214" width="0" height="34">
+      <animate attributeName="width" values="0;632;632;0" keyTimes="0;0.45;0.9;1" dur="9s" repeatCount="indefinite"/>
+    </rect></clipPath>
+    <clipPath id="radar"><circle cx="960" cy="200" r="170"/></clipPath>
+  </defs>
+
+  <rect width="1280" height="400" fill="url(#bg)"/>
+  <rect width="1280" height="400" fill="url(#grid)" opacity="0.7"/>
+
+  <!-- radar -->
+  <g stroke="#1e4766" fill="none">
+    <circle cx="960" cy="200" r="42"/><circle cx="960" cy="200" r="85"/>
+    <circle cx="960" cy="200" r="128"/><circle cx="960" cy="200" r="170" stroke="#2a6a8f"/>
+    <path d="M790 200H1130M960 30V370" stroke-dasharray="3 6"/>
+  </g>
+  <g clip-path="url(#radar)">
+    <path d="M960 200 L1130 200 A170 170 0 0 0 1090 90 Z" fill="url(#sweep)">
+      <animateTransform attributeName="transform" type="rotate" from="0 960 200" to="360 960 200" dur="5s" repeatCount="indefinite"/>
+    </path>
+  </g>
+
+  <!-- cibles -->
+  <g fill="#22d3ee" filter="url(#glow)">
+    <circle cx="905" cy="140" r="4"/><circle cx="1040" cy="245" r="4"/>
+    <circle cx="1015" cy="118" r="4"/><circle cx="890" cy="268" r="4"/><circle cx="1075" cy="170" r="3"/>
+  </g>
+  <g fill="none" stroke="#22d3ee" stroke-width="1.5">
+    <circle cx="905" cy="140" r="4"><animate attributeName="r" values="4;22" dur="2.5s" repeatCount="indefinite"/><animate attributeName="opacity" values="1;0" dur="2.5s" repeatCount="indefinite"/></circle>
+    <circle cx="1040" cy="245" r="4"><animate attributeName="r" values="4;22" dur="2.5s" begin="0.8s" repeatCount="indefinite"/><animate attributeName="opacity" values="1;0" dur="2.5s" begin="0.8s" repeatCount="indefinite"/></circle>
+    <circle cx="1015" cy="118" r="4"><animate attributeName="r" values="4;22" dur="2.5s" begin="1.6s" repeatCount="indefinite"/><animate attributeName="opacity" values="1;0" dur="2.5s" begin="1.6s" repeatCount="indefinite"/></circle>
+    <circle cx="890" cy="268" r="4"><animate attributeName="r" values="4;22" dur="2.5s" begin="1.2s" repeatCount="indefinite"/><animate attributeName="opacity" values="1;0" dur="2.5s" begin="1.2s" repeatCount="indefinite"/></circle>
+  </g>
+  <g font-size="12" fill="#7dd3e8">
+    <text x="830" y="126">IMG ▸ 48.86N 2.29E<animate attributeName="opacity" values="0;1;1;0" dur="5s" repeatCount="indefinite"/></text>
+    <text x="1052" y="268">@pseudo ▸ 7 sites<animate attributeName="opacity" values="0;1;1;0" dur="5s" begin="1.3s" repeatCount="indefinite"/></text>
+    <text x="1028" y="104">0x9f…c2 ▸ sepolia<animate attributeName="opacity" values="0;1;1;0" dur="5s" begin="2.6s" repeatCount="indefinite"/></text>
+    <text x="800" y="292">IMO 93•••83 ▸ AIS<animate attributeName="opacity" values="0;1;1;0" dur="5s" begin="3.6s" repeatCount="indefinite"/></text>
+  </g>
+
+  <!-- texte -->
+  <rect x="70" y="76" width="236" height="28" rx="4" fill="#e3120b"/>
+  <text x="84" y="95" font-size="14" font-weight="700" fill="#ffffff" letter-spacing="2">CTF · OSINT · MCP</text>
+  <text x="66" y="180" font-size="68" font-weight="800" fill="url(#title)" letter-spacing="-1">OSINT TOOLBOX</text>
+  <g clip-path="url(#type)">
+    <text x="72" y="238" font-size="22" fill="#22d3ee">› pars de ce que tu as. on te dit quoi lancer.</text>
+  </g>
+  <rect x="72" y="219" width="11" height="24" fill="#22d3ee">
+    <animate attributeName="x" values="72;694;694;72" keyTimes="0;0.45;0.9;1" dur="9s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="1;0;1" dur="1s" repeatCount="indefinite"/>
+  </rect>
+  <g font-size="15" fill="#8aa4bd">
+    <text x="72" y="300"><tspan fill="#ffffff" font-weight="700">844</tspan> outils   <tspan fill="#ffffff" font-weight="700">265</tspan> challenges résolus   <tspan fill="#ffffff" font-weight="700">24</tspan> déclics   <tspan fill="#ffffff" font-weight="700">5</tspan> agents</text>
+    <text x="72" y="328">image · pseudo · e-mail · crypto · avion · bateau · domaine · .onion</text>
+  </g>
+</svg>
