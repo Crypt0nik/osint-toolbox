@@ -18,6 +18,7 @@
   --rule:light-dark(#d5dde2,#26353d);--chip:light-dark(#f3f6f8,#1c2a32)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
 a{color:var(--slate)}
 .band{padding:clamp(20px,3vw,40px) max(4vw,16px)}
@@ -68,6 +69,15 @@ code{font:13.5px "JetBrains Mono",ui-monospace,monospace;overflow-wrap:anywhere}
 .empty{padding:30px 0;color:var(--mute)}
 .more{margin:16px 0}
 footer{color:var(--mute);font-size:13px}
+.tabs{display:flex;gap:6px;margin-bottom:12px;border-bottom:1px solid var(--rule)}
+.tabs button{font:600 15px Inter,sans-serif;min-height:44px;padding:8px 14px;background:none;border:0;border-bottom:3px solid transparent;color:var(--mute);cursor:pointer}
+.tabs button[aria-selected=true]{color:var(--ink);border-color:var(--red)}
+.pat{border-top:1px solid var(--rule);padding:12px 0}
+.pat h3{font-size:16px;margin:0 0 4px}.pat h3 a{color:var(--ink);text-decoration:none}.pat h3 a:hover{color:var(--red)}
+.pat .ins2{margin:4px 0;font-weight:500}
+.pat details{margin-top:6px;font-size:14px}.pat summary{cursor:pointer;color:var(--slate);min-height:32px}
+.pat ol{padding-left:1.3em;margin:6px 0}.pat .tr{color:var(--mute)}
+.d-hard{background:var(--red)!important;border-color:var(--red)!important;color:#fff!important}
 </style>
 </head>
 <body>
@@ -85,9 +95,11 @@ footer{color:var(--mute);font-size:13px}
         <input type="search" id="q" placeholder="Chercher un outil, un usage… ( / )" aria-label="Recherche">
         <select id="cat" aria-label="Catégorie"><option value="">Toutes catégories</option></select>
         <select id="kind" aria-label="Type d'outil"><option value="">Tous types</option></select>
+        <select id="diff" aria-label="Difficulté" hidden><option value="">Toutes difficultés</option><option value="easy">Facile</option><option value="medium">Moyen</option><option value="hard">Difficile</option></select>
         <label class="ck"><input type="checkbox" id="free"> Gratuit</label>
         <label class="ck"><input type="checkbox" id="favs"> Favoris</label>
       </div>
+      <div class="tabs" role="tablist"><button role="tab" id="tab-t" aria-selected="true">Outils</button><button role="tab" id="tab-p" aria-selected="false">Challenges résolus</button></div>
       <p class="count" id="count"></p>
       <div id="list"></div>
       <button class="sm more" id="more" hidden>Afficher plus</button>
@@ -104,7 +116,7 @@ const safeUrl=u=>/^https?:\/\//i.test(u||'')?u:'#';
 const INPUTS={image:'Une image',video:'Une vidéo',username:'Un pseudo',email:'Un e-mail',phone:'Un téléphone','person-name':'Un nom',domain:'Un domaine',ip:'Une IP',url:'Une URL',coordinates:'Des coordonnées','crypto-address':'Une adresse crypto',plate:'Une plaque',aircraft:'Un avion',vessel:'Un bateau',company:'Une entreprise',document:'Un document','social-account':'Un compte social',hash:'Un hash',wifi:'Un Wi-Fi'};
 const KINDS={cli:'CLI',web:'Site web',extension:'Extension',library:'Librairie',dataset:'Données',guide:'Guide',toolkit:'Toolkit',training:'Entraînement'};
 const CATS={username:'Pseudo',email:'E-mail',phone:'Téléphone',person:'Personne','social-media':'Réseaux sociaux','image-geoloc':'Géoloc image','image-forensics':'Analyse d\'image','maps-satellite':'Cartes & satellite','domain-dns':'Domaine & DNS','ip-network':'IP & réseau','web-archive':'Archives web','metadata-documents':'Métadonnées','company':'Entreprise','crypto-blockchain':'Crypto','transport-aviation':'Aviation','transport-maritime':'Maritime','transport-vehicles':'Véhicules','leaks-breaches':'Fuites','search-engines':'Moteurs de recherche','telegram-discord-messaging':'Telegram & Discord','video':'Vidéo','wifi-bssid':'Wi-Fi & antennes','code-git':'Code & Git','darkweb':'Dark web','framework-toolkit':'Frameworks','browser-extension':'Extensions','methodology-guide':'Guides & méthodes','ctf-training':'Entraînement CTF','ai-osint':'IA','misc':'Divers'};
-let TOOLS=[],PB={},PBMAP={},state={input:'',shown:60};
+let TOOLS=[],PATS=[],FAMS={},PB={},PBMAP={},state={input:'',shown:60,tab:'t'};
 let favs=new Set();
 try{favs=new Set(JSON.parse(localStorage.getItem('osint-favs')||'[]'))}catch(e){}
 const saveFavs=()=>{try{localStorage.setItem('osint-favs',JSON.stringify([...favs]))}catch(e){}};
@@ -132,7 +144,7 @@ function filtered(){
   const cat=$('#cat').value,kind=$('#kind').value,free=$('#free').checked,fo=$('#favs').checked;
   const res=[];
   for(const t of TOOLS){
-    if(state.input&&state.input!=='methode'&&!t.input_types.includes(state.input))continue;
+    if(state.input&&!SPECIAL.has(state.input)&&!t.input_types.includes(state.input))continue;
     if(cat&&t.category!==cat)continue;
     if(kind&&t.kind!==kind)continue;
     if(free&&t.pricing!=='free')continue;
@@ -161,11 +173,40 @@ function card(t){
   ${t.install?`<div class="ins"><code>${esc(t.install)}</code><button class="sm" data-copy="${esc(t.install)}">Copier</button></div>`:''}</article>`;
 }
 
+const SPECIAL=new Set(['methode','raisonnements']);
+const DIFF={easy:'Facile',medium:'Moyen',hard:'Difficile'};
+function patCard(p){
+  const fam=(p.families||[]).map(f=>`<span>${esc((FAMS[f]||{}).label||f)}</span>`).join('');
+  return `<article class="pat"><h3><a href="${esc(safeUrl(p.url))}" target="_blank" rel="noopener">${esc(p.ctf)} ${esc(p.year)} — ${esc(p.title)}</a></h3>
+  <p>${esc(p.statement_summary)}</p><p class="ins2">Déclic : ${esc(p.key_insight)}</p>
+  <div class="tags"><span class="${p.difficulty==='hard'?'d-hard':''}">${DIFF[p.difficulty]||''}</span>${fam}</div>
+  <details><summary>Résolution pas à pas</summary><ol>${(p.solve_path||[]).map(x=>`<li>${esc(x)}</li>`).join('')}</ol>
+  ${p.tools&&p.tools.length?`<p><b>Outils :</b> ${esc(p.tools.join(', '))}</p>`:''}
+  ${p.traps&&p.traps.length?`<p class="tr"><b>Pièges :</b> ${esc(p.traps.join(' · '))}</p>`:''}
+  ${p.flag_format?`<p class="tr">Flag : <code>${esc(p.flag_format)}</code></p>`:''}</details></article>`;
+}
+function filteredPats(){
+  const terms=norm($('#q').value).split(/\s+/).filter(w=>w.length>1),d=$('#diff').value,o={hard:0,medium:1,easy:2};
+  return PATS.filter(p=>(!state.input||SPECIAL.has(state.input)||p.input_types.includes(state.input))&&(!d||p.difficulty===d)&&(!terms.length||terms.every(w=>p._h.includes(w))))
+    .sort((a,b)=>o[a.difficulty]-o[b.difficulty]);
+}
 function render(){
+  $('#tab-t').setAttribute('aria-selected',state.tab==='t');$('#tab-p').setAttribute('aria-selected',state.tab==='p');
+  for(const id of ['#cat','#kind','#free','#favs'])($(id).closest('label')||$(id)).hidden=state.tab==='p';
+  $('#diff').hidden=state.tab!=='p';
+  if(state.tab==='p'){
+    const ps=filteredPats();
+    $('#count').textContent=`${ps.length} challenge${ps.length>1?'s':''} résolu${ps.length>1?'s':''}, du plus dur au plus facile`;
+    $('#list').innerHTML=ps.length?ps.slice(0,state.shown).map(patCard).join(''):'<p class="empty">Aucun challenge ne correspond.</p>';
+    $('#more').hidden=ps.length<=state.shown;renderPb();return;
+  }
   const res=filtered();
-  $('#count').textContent=`${res.length} outil${res.length>1?'s':''}${state.input&&state.input!=='methode'?' pour « '+INPUTS[state.input].toLowerCase()+' »':''}`;
+  $('#count').textContent=`${res.length} outil${res.length>1?'s':''}${state.input&&!SPECIAL.has(state.input)?' pour « '+INPUTS[state.input].toLowerCase()+' »':''}`;
   $('#list').innerHTML=res.length?res.slice(0,state.shown).map(card).join(''):'<p class="empty">Aucun outil ne correspond. Retire un filtre ou change de mots-clés.</p>';
   $('#more').hidden=res.length<=state.shown;
+  renderPb();
+}
+function renderPb(){
   const pb=state.input&&PB[PBMAP[state.input]];
   $('#pb').hidden=!pb;$('#grid').classList.toggle('with-pb',!!pb);
   if(pb)$('#pb').innerHTML=md(pb);
@@ -181,24 +222,28 @@ document.addEventListener('click',async e=>{
   if(b.dataset.fav){const u=b.dataset.fav;favs.has(u)?favs.delete(u):favs.add(u);saveFavs();render()}
   if(b.dataset.copy){try{await navigator.clipboard.writeText(b.dataset.copy);b.textContent='Copié'}catch(err){b.textContent='Sélectionne et copie'}setTimeout(()=>b.textContent='Copier',1500)}
   if(b.id==='more'){state.shown+=60;render()}
+  if(b.id==='tab-t'||b.id==='tab-p'){state.tab=b.id==='tab-p'?'p':'t';state.shown=60;render()}
 });
-for(const id of ['#q','#cat','#kind','#free','#favs'])$(id).addEventListener('input',()=>{state.shown=60;render()});
+for(const id of ['#q','#cat','#kind','#free','#favs','#diff'])$(id).addEventListener('input',()=>{state.shown=60;render()});
 document.addEventListener('keydown',e=>{if(e.key==='/'&&document.activeElement.tagName!=='INPUT'){e.preventDefault();$('#q').focus()}});
-addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(h!==state.input&&(INPUTS[h]||h==='methode'||!h)){state.input=h;render()}});
+addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(h!==state.input&&(INPUTS[h]||SPECIAL.has(h)||!h)){state.input=h;render()}});
 
-Promise.all([fetch('tools.json').then(r=>r.json()),fetch('playbooks.json').then(r=>r.json())]).then(([tools,pbs])=>{
+Promise.all([fetch('tools.json').then(r=>r.json()),fetch('playbooks.json').then(r=>r.json()),fetch('patterns.json').then(r=>r.json()).catch(()=>[])]).then(([tools,pbs,pats])=>{
+  FAMS=pbs.families||{};
+  PATS=pats.map(p=>({...p,input_types:p.input_types||[],_h:norm([p.title,p.ctf,p.statement_summary,p.key_insight,p.reasoning_pattern,(p.tools||[]).join(' '),(p.solve_path||[]).join(' ')].join(' '))}));
   TOOLS=tools.map(t=>({...t,input_types:t.input_types||[],_n:norm(t.name),_d:norm((t.description||'')+' '+(t.notes||'')),_m:norm([t.category,...(t.input_types||[])].join(' '))}));
   PB=pbs.playbooks||{};PBMAP=pbs.map||{};
   const cnt={};for(const t of TOOLS)for(const i of t.input_types)cnt[i]=(cnt[i]||0)+1;
   $('#have').insertAdjacentHTML('beforeend',Object.entries(INPUTS).filter(([k])=>cnt[k]).map(([k,v])=>`<button class="ib" data-in="${k}" aria-pressed="false">${v}<small>${cnt[k]}</small></button>`).join('')
-    +(PB[PBMAP.methode]?'<button class="ib ib-m" data-in="methode" aria-pressed="false">Bloqué ? Méthode générale</button>':''));
+    +(PB[PBMAP.methode]?'<button class="ib ib-m" data-in="methode" aria-pressed="false">Bloqué ? Méthode générale</button>':'')
+    +(PB[PBMAP.raisonnements]?'<button class="ib ib-m" data-in="raisonnements" aria-pressed="false">Les 24 déclics</button>':''));
   const cats=[...new Set(TOOLS.map(t=>t.category))].sort((a,b)=>(CATS[a]||a).localeCompare(CATS[b]||b,'fr'));
   $('#cat').insertAdjacentHTML('beforeend',cats.map(c=>`<option value="${esc(c)}">${esc(CATS[c]||c)}</option>`).join(''));
   const kinds=[...new Set(TOOLS.map(t=>t.kind))].filter(Boolean).sort();
   $('#kind').insertAdjacentHTML('beforeend',kinds.map(k=>`<option value="${esc(k)}">${esc(KINDS[k]||k)}</option>`).join(''));
-  $('#lede').innerHTML=`<b>${TOOLS.length} outils</b> et <b>${Object.keys(PB).length} fiches méthode</b>, triés par utilité en CTF. Choisis ce que le challenge te donne : la fiche méthode s'ouvre avec les outils associés.`;
+  $('#lede').innerHTML=`<b>${TOOLS.length} outils</b>, <b>${Object.keys(PB).length} fiches méthode</b> et <b>${PATS.length} challenges résolus</b>, triés par utilité en CTF. Choisis ce que le challenge te donne : la fiche méthode s'ouvre avec les outils associés.`;
   $('#foot').textContent=`Base mise à jour le ${pbs.updated||'—'}. Sources : GitHub, communautés OSINT, writeups CTF, The OSINT Newsletter. Les favoris restent dans ce navigateur.`;
-  const h=location.hash.slice(1);if(INPUTS[h]||h==='methode')state.input=h;
+  const h=location.hash.slice(1);if(INPUTS[h]||SPECIAL.has(h))state.input=h;
   render();
 }).catch(()=>{$('#lede').textContent="Impossible de charger la base (tools.json). Ouvre la page via un serveur, pas en fichier local."});
 }

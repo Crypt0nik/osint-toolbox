@@ -41,6 +41,16 @@
 - Wikimedia Commons (coordonnées sur les pages de fichiers), Flickr, légendes de banques d'images (lieu + date).
 - Capture d'écran de tout. Prendre les flags faciles en premier.
 
+## Habitudes des CTF français (404CTF, Bleuet de France, HUNT, UYBHYS, Hexa)
+- **Scénarios à épisodes** autour d'un personnage fictif : l'indice de l'étape suivante est souvent dans les réponses, abonnements ou likes d'un compte.
+- **L'outil est désigné par une périphrase** : « réseau des sportifs connectés » = Strava, « mémorandum » = Google Agenda, « n'apparaît plus » = archives web, thème du vin = Vivino.
+- **Patrimoine et culture française** : Gallica, RetroNews, Maitron, Mémoire des hommes, ImagesDéfense (ECPAD), Sudoc/IdRef (thèses), Légifrance (version datée d'un article), WikiTimbres.
+- **Données publiques françaises** : plaques SIV, DVF, Pappers Immobilier (identifiant BDNB), open data de l'Agence ORE, Base Adresse Nationale, SIRET **du siège** (pas d'un établissement).
+- **Codes de localisation cachés** : Plus Code (jusque dans un SSID), what3words, IDs OSM, coordonnées dans un poème ou en morse.
+- **GitHub comme réseau social** : `git log` / `.patch` → e-mail → Epieos → agenda ou avis Maps.
+- **Pièges de format** : nationalité ≠ pays de naissance, arrondi exact, exemple de format qui sert de leurre.
+- Quand Google ne donne rien : dorks `site:` sur Bing, DuckDuckGo, Qwant.
+
 ## Bloqué ? Checklist de pivot
 1. Relire titre + énoncé mot à mot, lister chaque nom/adjectif comme pivot possible.
 2. Relire le format du flag : implique-t-il un type de réponse non envisagé ?

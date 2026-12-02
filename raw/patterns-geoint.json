@@ -1,0 +1,2424 @@
+[
+ {
+  "id": "diver-2024-championships",
+  "title": "championships",
+  "ctf": "DIVER OSINT CTF",
+  "year": 2024,
+  "difficulty": "medium",
+  "category": "geoint",
+  "input_types": [
+   "image"
+  ],
+  "statement_summary": "Photo d'une entrée de centre commercial taïwanais ; il faut trouver le surnom du vainqueur de la compétition dont une affiche était collée à cet endroit en octobre 2010.",
+  "solve_path": [
+   "Lire le texte chinois de l'image (« Bienvenue au Guanghua Mall ») et le chercher : c'est le Guanghua Digital Plaza à Taipei",
+   "Se placer sur Street View au même endroit puis basculer sur l'historique des captures et choisir 2010",
+   "Lire sur l'affiche de 2010 les mots « GIGABYTE » et « Fight » (tester des variantes si illisible)",
+   "Recherche Google 'GIGABYTE Fight winner' limitée aux résultats avant 2011 : article sur le GIGABYTE Open Overclocking Championship 2010 donnant le classement provisoire",
+   "Recherche 'GIGABYTE 2010 Matose' pour confirmer le vainqueur final"
+  ],
+  "key_insight": "La date dans l'énoncé est un ordre d'aller dans l'historique Street View, puis de filtrer la recherche web sur la même période.",
+  "reasoning_pattern": "date dans l'énoncé -> Street View historique + recherche web bornée dans le temps",
+  "tools": [
+   "Google Lens",
+   "Google Street View (historique)",
+   "Google Search (filtre de date)"
+  ],
+  "traps": [
+   "Texte de l'affiche peu lisible : tester plusieurs orthographes proches",
+   "Le premier article donne un classement 2h avant la fin, pas le résultat final"
+  ],
+  "flag_format": "Diver24{Matose}",
+  "url": "https://github.com/diver-osint-ctf/writeups/tree/main/diver2024/geo/championships"
+ },
+ {
+  "id": "diver-2024-chiban",
+  "title": "chiban",
+  "ctf": "DIVER OSINT CTF",
+  "year": 2024,
+  "difficulty": "medium",
+  "category": "geoint",
+  "input_types": [
+   "image"
+  ],
+  "statement_summary": "Photo de rue japonaise ; donner le numéro cadastral (chiban) de la route au centre de l'image.",
+  "solve_path": [
+   "Repérer l'enseigne la plus grande (supermarché « Sandy 7号店 ») ; la recherche texte échoue mais la recherche d'image trouve des photos du « magasin n°7 » = Futaba",
+   "Alternative : cadrer Google Lens sur un seul immeuble (pas toute la rue) qui remonte une annonce immobilière avec l'adresse",
+   "Localiser à Ibaraki (Osaka), quartier Futaba-cho",
+   "Chercher un service 'chiban 検索' : carte cadastrale superposée (MAPPLE labs, données du bureau des affaires juridiques)",
+   "Lire le numéro de la parcelle de la route (筆界未定地-6)"
+  ],
+  "key_insight": "Google Maps ne montre pas le cadastre : après la géoloc il faut aller chercher la donnée publique (cadastre) qui s'y superpose.",
+  "reasoning_pattern": "géoloc -> donnée publique adossée à la parcelle (cadastre)",
+  "tools": [
+   "Google Lens (crop par bâtiment)",
+   "Recherche d'image",
+   "Google Maps",
+   "MAPPLE labs (cadastre JP)"
+  ],
+  "traps": [
+   "Lens sur la scène entière ne donne rien : cadrer sur un bâtiment ou une enseigne",
+   "Adresse postale ≠ numéro cadastral"
+  ],
+  "flag_format": "Diver24{筆界未定地-6}",
+  "url": "https://github.com/diver-osint-ctf/writeups/tree/main/diver2024/geo/chiban"
+ },
+ {
+  "id": "diver-2024-construction",
+  "title": "construction",
+  "ctf": "DIVER OSINT CTF",
+  "year": 2024,
+  "difficulty": "hard",
+  "category": "geoint",
+  "input_types": [
+   "coordinates"
+  ],
+  "statement_summary": "Des coordonnées en Chine (Shandong) où un analyste dit qu'une installation récente a été construite ; donner son nom en chinois.",
+  "solve_path": [
+   "Ouvrir les coordonnées sur Google Maps et Baidu Maps : rien de visible, imagerie trop ancienne",
+   "Passer à Sentinel-2 via EO Browser et remonter le temps : une petite piste d'aéroport apparaît fin 2022",
+   "Mesurer la piste dans EO Browser (~800-900 m) => petit aérodrome",
+   "Traduire mot à mot (aéroport = 机场, petit aéroport = 小机场) et chercher sur Baidu '蓬莱 小机场' pour éviter le bruit du grand aéroport international",
+   "Trouver '蓬莱通用机场' ; image d'architecte dont la disposition piste/parking colle au satellite",
+   "Confirmer via un PDF administratif de Yantai mentionnant le village voisin visible sur Google Maps"
+  ],
+  "key_insight": "Quand Google/Baidu n'ont pas l'objet, Sentinel-2 (EO Browser) montre les constructions récentes, et la longueur mesurée de la piste sert de filtre de recherche.",
+  "reasoning_pattern": "imagerie trop vieille -> Sentinel-2 récent + mesure -> requête en langue locale",
+  "tools": [
+   "EO Browser / Sentinel-2",
+   "Baidu",
+   "Baidu Maps",
+   "Google Translate",
+   "Google Maps"
+  ],
+  "traps": [
+   "Les recherches 'aéroport Penglai' renvoient le grand aéroport international (piste 3400 m) qui ne colle pas"
+  ],
+  "flag_format": "Diver24{蓬莱通用机场}",
+  "url": "https://github.com/diver-osint-ctf/writeups/tree/main/diver2024/geo/construction"
+ },
+ {
+  "id": "diver-2024-imagetrack",
+  "title": "imagetrack",
+  "ctf": "DIVER OSINT CTF",
+  "year": 2024,
+  "difficulty": "easy",
+  "category": "geoint",
+  "input_types": [
+   "image"
+  ],
+  "statement_summary": "Photo d'une bière dans un restaurant ; donner le nom du restaurant de cuisine régionale.",
+  "solve_path": [
+   "Repérer le verre 'open air' (brasserie craft de Kobe) et la tablette de commande",
+   "Lire l'EXIF (exiftool) : coordonnées GPS à Kobe",
+   "Sur Google Maps, sélectionner l'immeuble exact aux coordonnées et lister ses locataires : un restaurant de cuisine régionale « Karasu »",
+   "Recouper via avis Google Maps / Facebook que ce restaurant sert bien la bière Open Air"
+  ],
+  "key_insight": "Toujours lire l'EXIF, puis choisir parmi les commerces voisins celui qui colle à l'énoncé (cuisine régionale), pas le plus évident (bar à bière).",
+  "reasoning_pattern": "EXIF GPS -> occupants du bâtiment -> recoupement avec l'énoncé",
+  "tools": [
+   "exiftool",
+   "Google Maps",
+   "Street View"
+  ],
+  "traps": [
+   "Le bar à bière voisin est une fausse piste : l'énoncé dit cuisine régionale"
+  ],
+  "flag_format": "Diver24{郷土料理からす}",
+  "url": "https://github.com/diver-osint-ctf/writeups/tree/main/diver2024/geo/imagetrack"
+ },
+ {
+  "id": "diver-2024-island",
+  "title": "island",
+  "ctf": "DIVER OSINT CTF",
+  "year": 2024,
+  "difficulty": "medium",
+  "category": "geoint",
+  "input_types": [
+   "text"
+  ],
+  "statement_summary": "Donner l'altitude du point culminant d'une île au nom japonais (四方ぎり島).",
+  "solve_path": [
+   "Recherche entre guillemets : PDF du comité des toponymes antarctiques / GSI => l'île est en Antarctique (Yomogiri Zima)",
+   "Chercher le nom romanisé : Marine Regions et la seule page Wikipédia (en allemand)",
+   "Cliquer les coordonnées Wikipédia -> GeoHack, qui liste un lien vers la carte du GSI",
+   "Dans GSI Maps, menu Cartes > Autres > Antarctique > carte topo 1:25000 avec altitudes : point coté à 18 m"
+  ],
+  "key_insight": "GeoHack (lien depuis les coordonnées Wikipédia) mène aux SIG nationaux, ici les cartes antarctiques japonaises cotées.",
+  "reasoning_pattern": "toponyme obscur -> romanisation -> Wikipédia autre langue -> GeoHack -> SIG officiel",
+  "tools": [
+   "Google (guillemets)",
+   "Wikipédia DE",
+   "GeoHack",
+   "GSI Maps (地理院地図)",
+   "Marine Regions"
+  ],
+  "traps": [
+   "Une recherche sans guillemets ne donne rien",
+   "Deux jeux de données donnaient 18 ou 19 m (les deux acceptés)"
+  ],
+  "flag_format": "Diver24{18}",
+  "url": "https://github.com/diver-osint-ctf/writeups/tree/main/diver2024/geo/island"
+ },
+ {
+  "id": "diver-2024-power",
+  "title": "power",
+  "ctf": "DIVER OSINT CTF",
+  "year": 2024,
+  "difficulty": "medium",
+  "category": "geoint",
+  "input_types": [
+   "image"
+  ],
+  "statement_summary": "Photo de voies ferrées avec pylônes ; donner la capacité opérationnelle (MW) de la ligne électrique à droite.",
+  "solve_path": [
+   "Inventorier les indices : 4 voies parallèles, un pont qui enjambe, pylônes qui s'écartent peu à peu des voies, une ligne qui traverse au fond",
+   "Google Lens sur le train au fond : JR West série 683 (Thunderbird/Shirasagi)",
+   "Déduire : voie quadruple sur le parcours de ces trains => proche Osaka/Kyoto",
+   "Afficher les lignes HT avec Open Infrastructure Map (les cartes normales ne les montrent pas) et chercher la configuration : près de la gare JR Katsuragawa",
+   "Lire le nom de la ligne sur OIM (西院線) puis chercher '西院線 運用容量値' : PDF de Kansai T&D donnant 84 MW"
+  ],
+  "key_insight": "Le modèle de train réduit le réseau, la voie quadruple réduit la zone, et Open Infrastructure Map rend les lignes HT cherchables.",
+  "reasoning_pattern": "matériel roulant -> lignes desservies -> contraintes géométriques sur carte d'infrastructure",
+  "tools": [
+   "Google Lens",
+   "Wikipédia",
+   "Open Infrastructure Map",
+   "OSM"
+  ],
+  "traps": [
+   "Aucun texte dans l'image : il faut tout déduire des objets"
+  ],
+  "flag_format": "Diver24{84}",
+  "url": "https://github.com/diver-osint-ctf/writeups/tree/main/diver2024/geo/power"
+ },
+ {
+  "id": "diver-2024-public-service",
+  "title": "public_service",
+  "ctf": "DIVER OSINT CTF",
+  "year": 2024,
+  "difficulty": "hard",
+  "category": "geoint",
+  "input_types": [
+   "image"
+  ],
+  "statement_summary": "Photo d'un carrefour ; un homme dit s'être plaint à la ville de ce carrefour en novembre il y a 20 ans. Donner le motif de la plainte tel qu'enregistré.",
+  "solve_path": [
+   "Lire panneau 'Citi Field Parking', marquage '111th St' et le '45th Ave' de la mini-carte => Queens, New York",
+   "Longer 111th St sur Street View jusqu'au viaduc ferroviaire : carrefour 111th St / 46th Ave",
+   "Identifier le canal des plaintes non urgentes : NYC 311",
+   "Trouver le jeu '311 Service Requests for 2004' sur NYC OpenData",
+   "Filtrer intersection + novembre 2004 (ou télécharger et grep) : une seule ligne, descripteur 'Street Light Out'"
+  ],
+  "key_insight": "'Se plaindre à la ville' à NYC = 311, et les requêtes 311 historiques sont en open data, filtrables par intersection et date.",
+  "reasoning_pattern": "géoloc -> registre open data local filtré par lieu et date",
+  "tools": [
+   "Street View",
+   "NYC OpenData",
+   "grep"
+  ],
+  "traps": [
+   "Le filtre en ligne est rigide : télécharger le CSV est plus simple"
+  ],
+  "flag_format": "Diver24{Street Light Out}",
+  "url": "https://github.com/diver-osint-ctf/writeups/tree/main/diver2024/geo/public_service"
+ },
+ {
+  "id": "diver-2024-246",
+  "title": "246",
+  "ctf": "DIVER OSINT CTF",
+  "year": 2024,
+  "difficulty": "easy",
+  "category": "geoint",
+  "input_types": [
+   "image"
+  ],
+  "statement_summary": "Photo de route japonaise ; donner le nom du carrefour le plus proche.",
+  "solve_path": [
+   "Relever : panneau route préfectorale 246, grand pont au fond, plaque d'immatriculation « Shimonoseki »",
+   "Lens sur le pont seul : le pont du détroit de Kanmon sort parmi les candidats",
+   "Combiner : route 246 de la préfecture de Yamaguchi côté mer avec vue sur le pont",
+   "Trouver le point sur Google Maps et lire le carrefour voisin (前田)"
+  ],
+  "key_insight": "Les numéros de routes préfectorales se répètent : la plaque d'immatriculation régionale fixe la préfecture.",
+  "reasoning_pattern": "plaque d'immatriculation régionale + numéro de route -> tronçon unique",
+  "tools": [
+   "Google Lens",
+   "Google Maps",
+   "Liste des plaques japonaises"
+  ],
+  "traps": [
+   "Le numéro 246 seul n'identifie pas la préfecture"
+  ],
+  "flag_format": "Diver24{前田}",
+  "url": "https://github.com/diver-osint-ctf/writeups/tree/main/diver2024/introduction/246"
+ },
+ {
+  "id": "diver-2024-satellite",
+  "title": "satellite",
+  "ctf": "DIVER OSINT CTF",
+  "year": 2024,
+  "difficulty": "hard",
+  "category": "geoint",
+  "input_types": [
+   "text"
+  ],
+  "statement_summary": "Trouver la base aérienne militaire la plus proche du satellite de reconnaissance nord-coréen à un instant donné, et son altitude, en utilisant un TLE publié à une date précise.",
+  "solve_path": [
+   "Identifier le satellite (Malligyong-1, COSPAR 2023-179A, NORAD 58400) via la presse",
+   "Apprendre le format TLE ; CelesTrak ne donne que le TLE courant",
+   "Convertir l'époque du TLE en UTC et constater qu'il ne correspond pas à la date imposée",
+   "Récupérer l'historique TLE sur space-track.org (compte gratuit) et prendre celui d'époque 2024-06-06T04:41:45Z",
+   "Propager l'orbite avec Skyfield/Pyorbital à l'instant demandé : sous-point au Texas, altitude 506 km",
+   "Chercher la base militaire la plus proche du sous-point (Goodfellow AFB)"
+  ],
+  "key_insight": "La position d'un satellite se calcule avec un TLE historique (space-track) propagé par une lib ; le bon TLE compte car le satellite avait manœuvré.",
+  "reasoning_pattern": "objet en orbite -> TLE historique daté -> propagation -> point au sol",
+  "tools": [
+   "CelesTrak",
+   "space-track.org",
+   "Skyfield",
+   "Pyorbital",
+   "convertisseur époque TLE"
+  ],
+  "traps": [
+   "Utiliser le TLE le plus récent donne une mauvaise position (manœuvre orbitale quelques jours avant)"
+  ],
+  "flag_format": "Diver24{Goodfellow Air Force Base_506}",
+  "url": "https://github.com/diver-osint-ctf/writeups/tree/main/diver2024/military/satellite"
+ },
+ {
+  "id": "diver-2024-osprey2",
+  "title": "osprey2",
+  "ctf": "DIVER OSINT CTF",
+  "year": 2024,
+  "difficulty": "easy",
+  "category": "geoint",
+  "input_types": [
+   "text"
+  ],
+  "statement_summary": "Une cérémonie d'hommage a eu lieu sur une base US le 15/02/2024 ; donner l'ID de Way OSM de l'endroit précis où elle se tenait à 16:46:37.",
+  "solve_path": [
+   "Chercher l'indicatif trouvé à l'étape précédente : article 'Yokota honors the fallen crew of Gundam 22'",
+   "Télécharger la photo haute résolution ; EXIF horodaté 15/02/2024 16:47",
+   "Repérer l'enseigne Chili's derrière les soldats ; Chili's de la base de Yokota sur Google Maps => terrain de sport voisin",
+   "Sur OSM, clic droit > Interroger les objets : Way du recreation_ground (pas la piste d'athlétisme qui l'entoure)"
+  ],
+  "key_insight": "Les photos officielles en HD gardent l'EXIF horaire, et une enseigne de franchise dans une base militaire est cartographiée.",
+  "reasoning_pattern": "photo officielle HD -> EXIF horaire + enseigne -> objet OSM précis",
+  "tools": [
+   "exiftool",
+   "Google Maps",
+   "OpenStreetMap (Query Features)"
+  ],
+  "traps": [
+   "Way de la piste (track) au lieu du terrain (recreation_ground)"
+  ],
+  "flag_format": "Diver24{810021666}",
+  "url": "https://github.com/diver-osint-ctf/writeups/tree/main/diver2024/military/osprey2"
+ },
+ {
+  "id": "diver-2024-osprey3",
+  "title": "osprey3",
+  "ctf": "DIVER OSINT CTF",
+  "year": 2024,
+  "difficulty": "medium",
+  "category": "geoint",
+  "input_types": [
+   "text"
+  ],
+  "statement_summary": "L'Osprey accidenté était garé dans un aéroport le 15/11/2018 au soir ; donner l'altitude (ft) du point de stationnement.",
+  "solve_path": [
+   "Chercher l'immatriculation 12-0065 sur JetPhotos : photo du 15/11/2018 à Cracovie (EPKK)",
+   "Faire correspondre tour de contrôle et hangar avec l'imagerie pour situer l'aire de stationnement",
+   "Constater que SkyVector ne donne que l'altitude de l'aéroport et des seuils",
+   "Chercher l'AIP Pologne (PANSA) et ouvrir l'Aerodrome Chart d'EPKK",
+   "Lire MILITARY APRON 3, ELEV 774"
+  ],
+  "key_insight": "Les altitudes d'aires de stationnement figurent dans l'Aerodrome Chart de l'AIP national, pas sur les sites grand public.",
+  "reasoning_pattern": "photo de spotter -> poste exact -> carte AIP officielle",
+  "tools": [
+   "JetPhotos",
+   "Google Maps",
+   "AIP PANSA",
+   "SkyVector"
+  ],
+  "traps": [
+   "Altitude générale de l'aéroport au lieu de celle de l'aire",
+   "Sites VATSIM recopient l'AIP mais ne sont pas officiels"
+  ],
+  "flag_format": "Diver24{774}",
+  "url": "https://github.com/diver-osint-ctf/writeups/tree/main/diver2024/military/osprey3"
+ },
+ {
+  "id": "diver-2024-container",
+  "title": "container",
+  "ctf": "DIVER OSINT CTF",
+  "year": 2024,
+  "difficulty": "hard",
+  "category": "geoint",
+  "input_types": [
+   "image"
+  ],
+  "statement_summary": "Deux photos de rue avec des conteneurs maritimes à Tokyo ; donner la date et la demi-journée (AM/PM) de prise de vue.",
+  "solve_path": [
+   "Situer à Tokyo (Lens sur une affiche de fête locale, forme des glissières)",
+   "Lire les codes conteneurs (HLBU…, APZU…) et les suivre sur track-trace : fenêtre d'arrivée à Tokyo vers le 19-22 avril 2024",
+   "Remarquer que la chaussée est mouillée",
+   "Consulter les données horaires JMA (AMeDAS la plus proche) : le 21 il pleut la nuit, le 22 dès le matin",
+   "Conclure 22 avril 2024 matin"
+  ],
+  "key_insight": "Le numéro de conteneur donne une fenêtre de dates via le suivi logistique, la météo horaire tranche le jour et la demi-journée.",
+  "reasoning_pattern": "objet traçable (conteneur) -> fenêtre de dates -> météo historique pour trancher",
+  "tools": [
+   "Google Lens",
+   "track-trace.com",
+   "JMA données météo historiques"
+  ],
+  "traps": [
+   "Plusieurs dates candidates : il faut un second indice (pluie) pour trancher",
+   "Sites de suivi tombés en maintenance pendant le CTF"
+  ],
+  "flag_format": "Diver24{2024-04-22-AM}",
+  "url": "https://github.com/diver-osint-ctf/writeups/tree/main/diver2024/transportation/container"
+ },
+ {
+  "id": "diver-2025-afghanistan",
+  "title": "Afghanistan",
+  "ctf": "DIVER OSINT CTF",
+  "year": 2025,
+  "difficulty": "medium",
+  "category": "geoint",
+  "input_types": [
+   "video"
+  ],
+  "statement_summary": "Une photo de soldats jouant au basket apparaît dans une vidéo YouTube ; donner le lieu et la date exacts de prise de vue.",
+  "solve_path": [
+   "Aucun indice géographique exploitable dans l'image : chercher la source (photo de banque d'images ?)",
+   "Lens, Bing, Yandex échouent ; TinEye trouve un fichier sur img.rt.com",
+   "Les pages RT ne contiennent plus l'image : chercher le répertoire d'images dans la Wayback Machine (préfixe d'URL) et trouver une variante du fichier",
+   "Lens sur l'image archivée : Getty Images, photographe Liu Jin, ID 86012381",
+   "Chercher 'gettyimages 86012381' : la légende donne FOB Bostick, 16/04/2009"
+  ],
+  "key_insight": "Quand une image n'a pas d'indice géo, chercher sa source de stock : la légende de l'agence donne le lieu et la date.",
+  "reasoning_pattern": "image sans indice -> chaîne de recherches inversées multi-moteurs -> légende d'agence photo",
+  "tools": [
+   "TinEye",
+   "Google Lens",
+   "Bing",
+   "Yandex",
+   "Wayback Machine (recherche par préfixe)",
+   "Getty Images"
+  ],
+  "traps": [
+   "Lens donne plein de pages Getty mais pas la bonne : chercher directement l'ID numérique"
+  ],
+  "flag_format": "Diver25{Forward Operating Base Bostick_2009-04-16}",
+  "url": "https://github.com/diver-osint-ctf/writeups/tree/main/diver2025/geo/Afghanistan"
+ },
+ {
+  "id": "diver-2025-talentopolis",
+  "title": "Talentopolis",
+  "ctf": "DIVER OSINT CTF",
+  "year": 2025,
+  "difficulty": "medium",
+  "category": "geoint",
+  "input_types": [
+   "url",
+   "image"
+  ],
+  "statement_summary": "Article de presse de Guinée équatoriale sur un événement ; situer la scène sur une carte.",
+  "solve_path": [
+   "L'article donne le quartier (San Juan, Malabo) et l'organisateur (JPL)",
+   "Lens sur le logo : compte TikTok de l'organisateur avec vidéo de l'événement montrant l'environnement",
+   "Trouver d'autres images du quartier (article sur un accident) montrant les mêmes immeubles",
+   "Dresser un schéma : parkings face à face, 2 immeubles de 6 étages au fond, entrepôt + arbres à gauche, toit sombre en hauteur à droite",
+   "Faute de Street View, parcourir l'imagerie satellite de l'Urbanización San Juan pour trouver la configuration"
+  ],
+  "key_insight": "Dans les pays sans Street View, il faut construire un plan schématique depuis plusieurs médias puis le confronter au satellite.",
+  "reasoning_pattern": "croquis de l'environnement depuis plusieurs angles -> matching satellite",
+  "tools": [
+   "Google Lens",
+   "TikTok",
+   "OpenStreetMap",
+   "Google Maps satellite"
+  ],
+  "traps": [
+   "Pas de Street View ni d'avis : l'EXIF de l'article est vide"
+  ],
+  "flag_format": "point sur carte (rayon 30 m)",
+  "url": "https://github.com/diver-osint-ctf/writeups/tree/main/diver2025/geo/Talentopolis"
+ },
+ {
+  "id": "diver-2025-advertisement",
+  "title": "advertisement",
+  "ctf": "DIVER OSINT CTF",
+  "year": 2025,
+  "difficulty": "easy",
+  "category": "geoint",
+  "input_types": [
+   "url",
+   "image"
+  ],
+  "statement_summary": "Photo illustrant un article (prisonniers recrutés par la Russie) ; situer où elle a été prise.",
+  "solve_path": [
+   "Lens : d'autres articles réutilisent l'image et disent Saint-Pétersbourg",
+   "Lire l'enseigne cyrillique ТОКИО-CITY",
+   "La chaîne a plusieurs restaurants : dans la liste officielle, garder celui au bord d'une voie de tram (8-я линия В.О.)",
+   "Vérifier sur Yandex Maps / Street View, près du métro Vasileostrovskaya"
+  ],
+  "key_insight": "Pour une chaîne, filtrer la liste des succursales par un détail de la photo (rails de tram).",
+  "reasoning_pattern": "enseigne de chaîne -> liste des succursales filtrée par élément urbain",
+  "tools": [
+   "Google Lens",
+   "Yandex Maps",
+   "Google Street View"
+  ],
+  "traps": [
+   "La première succursale trouvée ne correspond pas"
+  ],
+  "flag_format": "point sur carte",
+  "url": "https://github.com/diver-osint-ctf/writeups/tree/main/diver2025/geo/advertisement"
+ },
+ {
+  "id": "diver-2025-convenience",
+  "title": "convenience",
+  "ctf": "DIVER OSINT CTF",
+  "year": 2025,
+  "difficulty": "easy",
+  "category": "geoint",
+  "input_types": [
+   "text"
+  ],
+  "statement_summary": "Trouver, dans la préfecture d'Aomori, le parc le plus au sud qui est à moins de 100 m d'une supérette et d'un supermarché, et donner son ID de Way OSM.",
+  "solve_path": [
+   "Chercher un outil de requête OSM par proximité : Bellingcat OpenStreetMap Search",
+   "Sélectionner Park + Convenience Store + Supermarket, distance max 100 m, zone Aomori",
+   "Parmi ~4 résultats, prendre la latitude la plus basse",
+   "Sur OSM, Query Features sur le parc pour lire l'ID de Way"
+  ],
+  "key_insight": "Une contrainte 'A près de B près de C' est exactement ce que fait l'outil OSM de Bellingcat.",
+  "reasoning_pattern": "contraintes de co-localisation -> requête OSM par proximité",
+  "tools": [
+   "Bellingcat OSM Search",
+   "OpenStreetMap"
+  ],
+  "traps": [],
+  "flag_format": "Diver25{759381890}",
+  "url": "https://github.com/diver-osint-ctf/writeups/tree/main/diver2025/geo/convenience"
+ },
+ {
+  "id": "diver-2025-elevator",
+  "title": "elevator",
+  "ctf": "DIVER OSINT CTF",
+  "year": 2025,
+  "difficulty": "hard",
+  "category": "geoint",
+  "input_types": [
+   "image"
+  ],
+  "statement_summary": "Photos d'une chambre d'hôtel Toyoko Inn et de la vue (bâtiment argenté en démolition) ; donner les dates de panne et le numéro d'enregistrement de l'ascenseur ayant 2 pannes.",
+  "solve_path": [
+   "Identifier la chaîne Toyoko Inn via le décor de la chambre",
+   "Extraire tous les Toyoko Inn avec Overpass Turbo (nom en japonais et anglais), exporter en KML",
+   "Charger dans Google My Maps / Earth et passer en revue les abords : un grand magasin argenté face au Toyoko Inn Busan Seomyeon",
+   "Confirmer en coréen que le grand magasin NC a fermé en 2024 pour démolition",
+   "Trouver le registre national coréen des ascenseurs (elevator.go.kr), via vidéos d'ascenseurs ou QR codes",
+   "Chercher 토요코인 : l'ascenseur 8019-148 a deux pannes (2023-08-10, 2024-11-24)"
+  ],
+  "key_insight": "Une chaîne japonaise peut être à l'étranger : un export Overpass de toutes les succursales évite le biais, puis la Corée publie le registre des ascenseurs.",
+  "reasoning_pattern": "chaîne -> export Overpass de toutes les succursales -> revue satellite -> registre national",
+  "tools": [
+   "Overpass Turbo",
+   "Google My Maps",
+   "Google Earth",
+   "elevator.go.kr",
+   "Google Translate"
+  ],
+  "traps": [
+   "Supposer que Toyoko Inn est forcément au Japon",
+   "Date de signalement ≠ date de panne"
+  ],
+  "flag_format": "Diver25{20230810_20241124_8019-148}",
+  "url": "https://github.com/diver-osint-ctf/writeups/tree/main/diver2025/geo/elevator"
+ },
+ {
+  "id": "diver-2025-hole",
+  "title": "hole",
+  "ctf": "DIVER OSINT CTF",
+  "year": 2025,
+  "difficulty": "medium",
+  "category": "geoint",
+  "input_types": [
+   "image"
+  ],
+  "statement_summary": "Photo d'un trou balisé '6m' et '2.5m' avec un avertissement en chinois ; situer le trou.",
+  "solve_path": [
+   "OCR via Lens du texte chinois : avertissement sur une fonction 'saut'",
+   "Recherche d'image du texte + dimensions : démo de saut de la BYD Yangwang U9",
+   "Trouver la vidéo promo : mention 'Shanxi Datong' et prises aériennes d'un aérodrome",
+   "Parcourir le satellite de Datong : petit aéroport de Lingqiu dont taxiways et routes correspondent",
+   "Mesurer sur Google Earth les distances annoncées dans la vidéo (200 m, 180 m) pour situer le trou sur l'aire de trafic"
+  ],
+  "key_insight": "Le texte d'avertissement renvoie à une pub automobile, et les distances affichées dans la pub permettent de placer le trou au mètre près.",
+  "reasoning_pattern": "OCR -> produit -> vidéo promo -> mesure de distances sur satellite",
+  "tools": [
+   "Google Lens (OCR)",
+   "Google Translate",
+   "YouTube",
+   "Google Earth (mesure)"
+  ],
+  "traps": [
+   "Aéroports récents ou rénovés peu à jour sur les cartes : croiser plusieurs fonds"
+  ],
+  "flag_format": "point sur carte",
+  "url": "https://github.com/diver-osint-ctf/writeups/tree/main/diver2025/geo/hole"
+ },
+ {
+  "id": "diver-2025-night-street",
+  "title": "night_street",
+  "ctf": "DIVER OSINT CTF",
+  "year": 2025,
+  "difficulty": "hard",
+  "category": "geoint",
+  "input_types": [
+   "image"
+  ],
+  "statement_summary": "Photo de nuit, floue : à côté d'un bâtiment façon église, un bâtiment brun de 2 étages avec une enseigne verte ; donner le nom officiel de l'établissement.",
+  "solve_path": [
+   "Redresser l'image puis Lens sur le bâtiment église : chaîne Ringer Hut (Japon)",
+   "Lire l'enseigne verte en comparant aux tables de katakana : '…クリニック' (clinique)",
+   "Noter route 2x2 voies en béton avec terre-plein (rare au Japon)",
+   "Overpass 'Ringer Hut près d'une clinique' échoue : la succursale n'est pas taguée dans OSM",
+   "Récupérer les ~560 adresses Ringer Hut (Mapion), géocoder (abr-geocoder), croiser avec les établissements médicaux du 国土数値情報 par distance",
+   "Écarter les centres commerciaux et vérifier à la main : Ringer Hut Nagoya Yatomi-dori + clinique voisine"
+  ],
+  "key_insight": "Quand OSM est incomplet, refaire soi-même la jointure spatiale avec des jeux officiels (liste de magasins géocodée x base des établissements médicaux).",
+  "reasoning_pattern": "enseigne de chaîne + voisin typé -> jointure spatiale maison sur données officielles",
+  "tools": [
+   "Google Lens",
+   "Mapion",
+   "abr-geocoder",
+   "国土数値情報",
+   "Python",
+   "Overpass Turbo"
+  ],
+  "traps": [
+   "Overpass ne trouve rien car la succursale manque dans OSM",
+   "Lens ne lit pas l'enseigne verte"
+  ],
+  "flag_format": "Diver25{<nom de la clinique>}",
+  "url": "https://github.com/diver-osint-ctf/writeups/tree/main/diver2025/geo/night_street"
+ },
+ {
+  "id": "diver-2025-what3slashes",
+  "title": "what3slashes",
+  "ctf": "DIVER OSINT CTF",
+  "year": 2025,
+  "difficulty": "medium",
+  "category": "geoint",
+  "input_types": [
+   "image"
+  ],
+  "statement_summary": "Photo d'une carte postale mongole manuscrite devant des maisons ; on décrit des maisons construites plus tard, donner le mois/année de la seconde visite.",
+  "solve_path": [
+   "Lens : image issue d'un article what3words sur la poste mongole",
+   "Les '///' indiquent une adresse what3words ; déchiffrer le cyrillique cursif mot par mot avec une table",
+   "Entrer les 3 mots dans what3words : point à Oulan-Bator",
+   "Dater la photo (~2016) d'après l'article et les URL d'images",
+   "Dans l'historique Google Earth, trouver 3 maisons en 2016 puis l'image du 02/10/2018 où une maison est en construction"
+  ],
+  "key_insight": "Le '///' est une adresse what3words, et la chronologie de construction se lit dans l'historique d'imagerie Google Earth.",
+  "reasoning_pattern": "adresse what3words -> imagerie historique pour dater un changement",
+  "tools": [
+   "Google Lens",
+   "what3words",
+   "Google Earth Pro (historique)",
+   "table cyrillique cursive"
+  ],
+  "traps": [
+   "L'OCR échoue sur le cursif : déchiffrer à la main"
+  ],
+  "flag_format": "Diver25{2018/10}",
+  "url": "https://github.com/diver-osint-ctf/writeups/tree/main/diver2025/geo/what3slashes"
+ },
+ {
+  "id": "diver-2025-night-accident",
+  "title": "night_accident",
+  "ctf": "DIVER OSINT CTF",
+  "year": 2025,
+  "difficulty": "easy",
+  "category": "geoint",
+  "input_types": [
+   "video"
+  ],
+  "statement_summary": "Vidéo dashcam d'un quasi-accident avec un bus ; donner le lieu.",
+  "solve_path": [
+   "Lire l'opérateur SBS Transit (Singapour) et les numéros de lignes 52 et 58",
+   "Superposer les 2 lignes sur busrouter.sg et lister les arrêts communs",
+   "Le bus 52 sort d'un arrêt : Blk 115",
+   "Le marquage au sol actuel ne colle pas ; remonter Street View vers 2018 (vidéo de 2014) où il correspond"
+  ],
+  "key_insight": "L'intersection des tracés de plusieurs lignes de bus réduit la zone à quelques arrêts.",
+  "reasoning_pattern": "numéros de lignes de transport -> intersection des tracés",
+  "tools": [
+   "busrouter.sg",
+   "Google Street View (historique)"
+  ],
+  "traps": [
+   "Marquage au sol modifié depuis : regarder les anciennes captures"
+  ],
+  "flag_format": "point sur carte",
+  "url": "https://github.com/diver-osint-ctf/writeups/tree/main/diver2025/introduction/night_accident"
+ },
+ {
+  "id": "diver-2025-radar",
+  "title": "radar",
+  "ctf": "DIVER OSINT CTF",
+  "year": 2025,
+  "difficulty": "easy",
+  "category": "geoint",
+  "input_types": [
+   "image"
+  ],
+  "statement_summary": "Image satellite (nord en haut, sans coordonnées) d'un radar de l'APL au Fujian ; trouver les numéros d'unité et de sous-unité qui l'opèrent.",
+  "solve_path": [
+   "Le plan d'eau à droite => côte : balayer le littoral du Fujian sur Google Earth jusqu'à trouver le site",
+   "Récupérer l'adresse administrative (village de Xiasha, Changle, Fuzhou) en vérifiant sur Baidu",
+   "Traduire 'radar' (雷达) et chercher '下沙村 雷达' : un blog donne '92985部队84分队'",
+   "Corroborer avec un avis de coupure d'électricité 2018 qui liste cette unité"
+  ],
+  "key_insight": "Une fois l'adresse obtenue, les unités militaires chinoises laissent des traces dans des avis civils (coupures de courant).",
+  "reasoning_pattern": "satellite sans coordonnées -> balayage côtier -> adresse locale -> documents civils",
+  "tools": [
+   "Google Earth",
+   "Baidu Maps",
+   "Google Translate"
+  ],
+  "traps": [
+   "Des infos erronées circulent en ligne : chercher une source officielle qui corrobore"
+  ],
+  "flag_format": "Diver25{92985_84}",
+  "url": "https://github.com/diver-osint-ctf/writeups/tree/main/diver2025/military/radar"
+ },
+ {
+  "id": "diver-2026-f3",
+  "title": "F3",
+  "ctf": "DIVER OSINT CTF",
+  "year": 2026,
+  "difficulty": "easy",
+  "category": "geoint",
+  "input_types": [
+   "image"
+  ],
+  "statement_summary": "Photo d'un panneau explicatif sur des tornades ; situer le bâtiment où ce panneau est exposé (pas le lieu de la catastrophe).",
+  "solve_path": [
+   "Lens ne renvoie que les photos de la catastrophe : chercher plutôt le texte (tornade de Saroma 2006, Tsukuba 2012)",
+   "Le 'F3' renvoie à l'échelle de Fujita",
+   "Supposer une expo sur les tornades au Japon et chercher 'expo tornade Japon' : le musée des sciences de Kitakyushu (Space LABO) a un générateur de tornade et un hommage à Ted Fujita, né à Kitakyushu",
+   "Confirmer avec les photos des avis Google Maps du musée"
+  ],
+  "key_insight": "Le titre 'F3' renvoie à Fujita, dont la ville natale accueille l'exposition.",
+  "reasoning_pattern": "titre = indice thématique -> lieu lié à une personne",
+  "tools": [
+   "Google Lens",
+   "Google Search",
+   "avis Google Maps"
+  ],
+  "traps": [
+   "Donner le lieu de la catastrophe montrée sur le panneau"
+  ],
+  "flag_format": "point sur carte (50 m)",
+  "url": "https://github.com/diver-osint-ctf/writeups/tree/main/diver2026/geo/F3"
+ },
+ {
+  "id": "diver-2026-elevation",
+  "title": "elevation",
+  "ctf": "DIVER OSINT CTF",
+  "year": 2026,
+  "difficulty": "hard",
+  "category": "geoint",
+  "input_types": [
+   "text"
+  ],
+  "statement_summary": "Le parc éolien d'Aidu (Estonie) a été bloqué à cause d'un radar militaire ; donner l'altitude absolue maximale du radôme disponible dans les données publiques.",
+  "solve_path": [
+   "Situer le parc et confirmer par la presse que l'armée estonienne bloquait le projet à cause d'un radar",
+   "Chercher en estonien (Aidu tuulepark) pour trouver le site radar",
+   "Lister les sources possibles d'altitude d'un bâtiment : permis de construire, données topo, obstacles aériens, dossiers judiciaires, études d'impact",
+   "Registre des bâtiments (Ehitisregister) : 174,5 m / 177,3 m",
+   "Géoportail Maa-amet : télécharger les nuages de points LiDAR (LAZ) de chaque campagne, découper le radôme dans QGIS et comparer les années : 178,02 m en 2013"
+  ],
+  "key_insight": "Lister systématiquement les familles de sources officielles d'altitude, puis comparer les campagnes LiDAR historiques (certaines masquent le site militaire, d'autres non).",
+  "reasoning_pattern": "inventaire des sources officielles -> LiDAR multi-campagnes dans un SIG",
+  "tools": [
+   "Maa-amet geoportaal",
+   "Ehitisregister",
+   "QGIS",
+   "AIM EANS (obstacles)"
+  ],
+  "traps": [
+   "Les organisateurs eux-mêmes avaient raté la campagne 2013",
+   "Certaines campagnes ne contiennent que le sol (site masqué)"
+  ],
+  "flag_format": "Diver26{178.02}",
+  "url": "https://github.com/diver-osint-ctf/writeups/tree/main/diver2026/geo/elevation"
+ },
+ {
+  "id": "diver-2026-evacuation",
+  "title": "evacuation",
+  "ctf": "DIVER OSINT CTF",
+  "year": 2026,
+  "difficulty": "medium",
+  "category": "geoint",
+  "input_types": [
+   "url",
+   "image"
+  ],
+  "statement_summary": "Une galerie photo d'un journal US sur un incendie au Nouveau-Mexique ; situer une image précise (géobloquée hors des USA).",
+  "solve_path": [
+   "Contourner le géoblocage (VPN US ou coller l'URL de l'image dans Discord pour l'aperçu)",
+   "La légende dit hôtel à Bloomfield (NM)",
+   "Ne passer en revue que les quelques hôtels de la ville : patio du Best Western Territorial Inn"
+  ],
+  "key_insight": "Le géoblocage d'un média se contourne via un proxy d'aperçu (Discord) ; la légende réduit la recherche à une poignée d'hôtels.",
+  "reasoning_pattern": "légende de presse -> petite liste de candidats -> comparaison visuelle",
+  "tools": [
+   "VPN",
+   "Discord (aperçu de lien)",
+   "Google Maps"
+  ],
+  "traps": [
+   "Abandonner parce que l'image ne s'affiche pas"
+  ],
+  "flag_format": "point sur carte (30 m)",
+  "url": "https://github.com/diver-osint-ctf/writeups/tree/main/diver2026/geo/evacuation"
+ },
+ {
+  "id": "diver-2026-houses",
+  "title": "houses",
+  "ctf": "DIVER OSINT CTF",
+  "year": 2026,
+  "difficulty": "hard",
+  "category": "geoint",
+  "input_types": [
+   "image"
+  ],
+  "statement_summary": "Photo de rue résidentielle japonaise sans métadonnées ; situer la prise de vue.",
+  "solve_path": [
+   "Bras de traverse et réflecteurs des poteaux typiques de Kansai Electric => région du Kansai",
+   "Plaque d'égout bien visible : chercher les égouts du Kansai => Tawaramoto (Nara), motif du pavillon de Karako-Kagi",
+   "Antennes Yagi : dans cette zone elles visent l'émetteur du mont Ikoma (ouest) => photo prise vers l'ouest sur une rue est-ouest",
+   "Garde-corps isolé au fond = pont, route qui s'infléchit vers le sud",
+   "Conclure rive est de la rivière Tera ; vérifier chaque pont sur Street View"
+  ],
+  "key_insight": "Les antennes TV pointent vers l'émetteur régional : leur direction donne l'orientation de la photo.",
+  "reasoning_pattern": "méta GeoGuessr (poteaux, égouts) -> commune ; antennes -> orientation",
+  "tools": [
+   "wiki GeoGuessr Japon (poteaux)",
+   "catalogues de plaques d'égout",
+   "Google Street View"
+  ],
+  "traps": [],
+  "flag_format": "point sur carte (20 m)",
+  "url": "https://github.com/diver-osint-ctf/writeups/tree/main/diver2026/geo/houses"
+ },
+ {
+  "id": "diver-2026-kaitai1",
+  "title": "kaitai1",
+  "ctf": "DIVER OSINT CTF",
+  "year": 2026,
+  "difficulty": "medium",
+  "category": "geoint",
+  "input_types": [
+   "image"
+  ],
+  "statement_summary": "Photo d'un poteau tagué ; donner le numéro cadastral du terrain juste derrière.",
+  "solve_path": [
+   "Lens : le graffiti est partagé sur X/Instagram, mention de Tokyo",
+   "Plaque du poteau '...AGAYA' => arrondissement de Setagaya",
+   "Une des photos des réseaux montre une enseigne bleue 'パチンコ ミナミ' : chercher '世田谷区 ミナミ' => Kitazawa 2-chome",
+   "Repérer l'enseigne en 3D sur Google Earth et en déduire la position du poteau",
+   "Ouvrir le plan cadastral (地籍図) du bureau des impôts de Tokyo pour Kitazawa 2 : parcelle 959-23"
+  ],
+  "key_insight": "Les photos du même graffiti postées par d'autres montrent d'autres angles avec des enseignes cherchables.",
+  "reasoning_pattern": "objet viral -> photos d'autres personnes = angles supplémentaires",
+  "tools": [
+   "Google Lens",
+   "X/Instagram",
+   "Google Earth 3D",
+   "地籍図 Tokyo"
+  ],
+  "traps": [
+   "Adresse résidentielle ≠ numéro cadastral"
+  ],
+  "flag_format": "Diver26{959-23}",
+  "url": "https://github.com/diver-osint-ctf/writeups/tree/main/diver2026/geo/kaitai1"
+ },
+ {
+  "id": "diver-2026-kaitai3",
+  "title": "kaitai3",
+  "ctf": "DIVER OSINT CTF",
+  "year": 2026,
+  "difficulty": "hard",
+  "category": "geoint",
+  "input_types": [
+   "text"
+  ],
+  "statement_summary": "Donner le nom du magasin qui occupait la même parcelle à la fin de l'ère Shōwa.",
+  "solve_path": [
+   "Street View historique ne remonte pas assez loin",
+   "Chercher l'adresse sous toutes ses graphies dans la bibliothèque numérique de la NDL",
+   "Le 'Répertoire national des usines 1968' cite l'usine Kitazawa de Tsukushiya à cette adresse",
+   "Le site de Tsukushiya parle d'une ancienne boutique côté sortie nord de Shimokitazawa"
+  ],
+  "key_insight": "Pour le passé d'une adresse, chercher l'adresse elle-même (toutes graphies) dans les annuaires numérisés.",
+  "reasoning_pattern": "adresse -> annuaires historiques numérisés",
+  "tools": [
+   "NDL Digital Collections",
+   "Google Maps"
+  ],
+  "traps": [
+   "Une seule graphie d'adresse ne trouve rien"
+  ],
+  "flag_format": "Diver26{つくしや}",
+  "url": "https://github.com/diver-osint-ctf/writeups/tree/main/diver2026/geo/kaitai3"
+ },
+ {
+  "id": "diver-2026-sprej",
+  "title": "sprej",
+  "ctf": "DIVER OSINT CTF",
+  "year": 2026,
+  "difficulty": "easy",
+  "category": "geoint",
+  "input_types": [
+   "video"
+  ],
+  "statement_summary": "Reportage TV tchèque sur des graffitis à Prague 5 ; donner le(s) propriétaire(s) actuel(s) du bâtiment tagué.",
+  "solve_path": [
+   "Le reportage situe Prague 5 ; les pavés suggèrent le centre",
+   "Lens sur le logo en haut à droite : Raiffeisen Bank",
+   "Dans la liste des agences, trouver celle de Prague 5 centre (Lidická)",
+   "Consulter le cadastre tchèque en ligne (nahlizenidokn.cuzk.gov.cz) pour la parcelle"
+  ],
+  "key_insight": "Logo bancaire partiel -> agence précise ; le cadastre tchèque donne les propriétaires publiquement.",
+  "reasoning_pattern": "logo -> agence -> cadastre public",
+  "tools": [
+   "Google Lens",
+   "site Raiffeisen (agences)",
+   "ČÚZK Nahlížení do KN"
+  ],
+  "traps": [],
+  "flag_format": "Diver26{Nom1_Nom2}",
+  "url": "https://github.com/diver-osint-ctf/writeups/tree/main/diver2026/geo/sprej"
+ },
+ {
+  "id": "diver-2026-stargazing",
+  "title": "stargazing",
+  "ctf": "DIVER OSINT CTF",
+  "year": 2026,
+  "difficulty": "medium",
+  "category": "geoint",
+  "input_types": [
+   "video"
+  ],
+  "statement_summary": "Clip musical ; une scène montre une passerelle piétonne au-dessus d'une route, trouver le café récemment ouvert le plus proche.",
+  "solve_path": [
+   "Image inversée sur un avion : Air Astana ; terminal imposant => Almaty ou Astana ; match à l'aéroport d'Almaty",
+   "Image inversée de la passerelle + 'Almaty/Алматы' : passerelles similaires",
+   "Agrandir et éclaircir la scène : enseigne 'Qara Qazan'",
+   "Vérifier : TikTok du café avec hashtags Almaty, fiche 2GIS (via Yandex), panoramas Yandex",
+   "Recouper l'écart temporel avec une Street View utilisateur montrant le marché voisin reconstruit"
+  ],
+  "key_insight": "En Asie centrale, Yandex + 2GIS remplacent Google ; l'avion de la compagnie nationale donne la ville.",
+  "reasoning_pattern": "compagnie aérienne -> aéroport -> ville ; services cartographiques régionaux",
+  "tools": [
+   "Google Lens",
+   "Yandex",
+   "2GIS",
+   "Yandex Panoramas",
+   "TikTok"
+  ],
+  "traps": [
+   "Les scènes d'un clip ne sont pas forcément dans la même ville",
+   "Un second café valide a été ajouté comme flag"
+  ],
+  "flag_format": "Diver26{Qara Qazan}",
+  "url": "https://github.com/diver-osint-ctf/writeups/tree/main/diver2026/geo/stargazing"
+ },
+ {
+  "id": "diver-2026-trot",
+  "title": "trot",
+  "ctf": "DIVER OSINT CTF",
+  "year": 2026,
+  "difficulty": "hard",
+  "category": "geoint",
+  "input_types": [
+   "video",
+   "url"
+  ],
+  "statement_summary": "Vidéo Reddit d'un chiot qui court devant une sculpture ; donner le nom du sculpteur.",
+  "solve_path": [
+   "Enseigne de pharmacie en 'Ph…' => anglophone ou francophone ; rues => Europe francophone",
+   "Plaques sans bande bleue UE => Suisse, Andorre ou Monaco ; plaque courte avec blason => Monaco",
+   "Place plate et ouverte, rare à Monaco => villes voisines Nice / Cannes",
+   "Chercher 'Pharmacie' sur Google Maps à Nice/Cannes et comparer : Pharmacie du Palais à Nice",
+   "Vue aérienne : monument 'L'Oulivié' à côté ; son socle blanc est visible dans la vidéo ; la presse locale donne l'auteur"
+  ],
+  "key_insight": "Une voiture immatriculée à Monaco n'est pas forcément à Monaco : raisonner sur le bassin de circulation.",
+  "reasoning_pattern": "plaque non-UE -> pays -> bassin de circulation voisin",
+  "tools": [
+   "Google Maps",
+   "Street View",
+   "presse locale"
+  ],
+  "traps": [
+   "Chercher à Monaco même alors que le terrain ne colle pas"
+  ],
+  "flag_format": "Diver26{Laurent Bosio}",
+  "url": "https://github.com/diver-osint-ctf/writeups/tree/main/diver2026/geo/trot"
+ },
+ {
+  "id": "diver-2026-where",
+  "title": "where",
+  "ctf": "DIVER OSINT CTF",
+  "year": 2026,
+  "difficulty": "easy",
+  "category": "geoint",
+  "input_types": [
+   "image"
+  ],
+  "statement_summary": "Photo de rue coréenne avec un numéro de poteau électrique lisible ; situer.",
+  "solve_path": [
+   "Hangeul => Corée du Sud",
+   "Chercher en coréen 'recherche numéro de poteau' (전주번호 검색) : ElecMap, For Cartographer",
+   "Saisir le numéro 0224F9811 : coordonnées du poteau"
+  ],
+  "key_insight": "En Corée, les numéros de poteaux KEPCO sont géocodables par des services publics.",
+  "reasoning_pattern": "identifiant d'infrastructure -> base de géocodage dédiée",
+  "tools": [
+   "ElecMap.kr",
+   "cartographer.ivyro.net"
+  ],
+  "traps": [],
+  "flag_format": "point sur carte",
+  "url": "https://github.com/diver-osint-ctf/writeups/tree/main/diver2026/introduction/where"
+ },
+ {
+  "id": "diver-2026-sunny-saturday",
+  "title": "sunny_saturday",
+  "ctf": "DIVER OSINT CTF",
+  "year": 2026,
+  "difficulty": "medium",
+  "category": "geoint",
+  "input_types": [
+   "video"
+  ],
+  "statement_summary": "Vidéo d'un carrefour de Ginza filmée un samedi ensoleillé ; donner la date et l'heure (±3 min).",
+  "solve_path": [
+   "Lens : carrefour Sukiyabashi, Ginza",
+   "Affiche '100 80 60' du Ginza Sony Park => exposition de 2026",
+   "Des piétons marchent sur l'autoroute surélevée KK : événement 'Roof Park Fest & Walk 2026' les 25 et 26 avril, donc samedi 25",
+   "Une horloge à l'image indique 16:15 (la luminosité exclut 4h)"
+  ],
+  "key_insight": "Une anomalie dans la scène (piétons sur une autoroute) est un événement daté ; l'expo à l'affiche donne l'année.",
+  "reasoning_pattern": "anomalie dans la scène -> événement ponctuel daté",
+  "tools": [
+   "Google Lens",
+   "Google Search"
+  ],
+  "traps": [],
+  "flag_format": "Diver26{2026-04-25_16:15}",
+  "url": "https://github.com/diver-osint-ctf/writeups/tree/main/diver2026/misc/sunny_saturday"
+ },
+ {
+  "id": "diver-2026-telelens",
+  "title": "telelens",
+  "ctf": "DIVER OSINT CTF",
+  "year": 2026,
+  "difficulty": "medium",
+  "category": "geoint",
+  "input_types": [
+   "video"
+  ],
+  "statement_summary": "Vidéo au téléobjectif d'une aire de stationnement d'aéroport sous la pluie ; donner la date.",
+  "solve_path": [
+   "'JGAS' à l'image : société d'assistance au sol => Haneda",
+   "Ignorer JAL/ANA (trop fréquents) et chercher les avions rares : Lens => Air Niugini, Cathay, EVA",
+   "Air Niugini ne dessert pas Haneda : vol de démonstration en février 2026 (10-12)",
+   "Météo historique de Haneda : seule la journée du 11 est pluvieuse ; photos FlyTeam du 11 sous la pluie"
+  ],
+  "key_insight": "Pour dater une scène d'aéroport, ne pas suivre les avions courants mais l'avion rare dont la venue est un événement.",
+  "reasoning_pattern": "objet rare dans la scène -> date d'un événement unique -> météo pour trancher",
+  "tools": [
+   "Google Lens",
+   "FlyTeam",
+   "données météo historiques"
+  ],
+  "traps": [
+   "Suivre des avions de compagnies basées sur place = trop de données"
+  ],
+  "flag_format": "Diver26{2026-02-11}",
+  "url": "https://github.com/diver-osint-ctf/writeups/tree/main/diver2026/transportation/telelens"
+ },
+ {
+  "id": "diver-2026-0802",
+  "title": "0802",
+  "ctf": "DIVER OSINT CTF",
+  "year": 2026,
+  "difficulty": "hard",
+  "category": "geoint",
+  "input_types": [
+   "url",
+   "image"
+  ],
+  "statement_summary": "Photo d'un article sur une frappe aérienne au Myanmar (2 août 2025) ; situer la prise de vue.",
+  "solve_path": [
+   "La légende donne la date et l'ouest de Mogok ; obtenir la graphie birmane (LLM) et chercher les médias locaux",
+   "Les articles précisent : faubourg de Kyatpyin, près du poste de police, sur la route Mogok–Mandalay",
+   "Situer le poste de police grâce à un post d'analyste (ASPI)",
+   "Comparer les bâtiments le long de la route avec la photo et une vidéo YouTube prise au même endroit"
+  ],
+  "key_insight": "La presse en langue locale donne un point de repère précis (poste de police) que les médias étrangers omettent.",
+  "reasoning_pattern": "légende -> presse en langue locale -> repère -> satellite",
+  "tools": [
+   "LLM (traduction birmane)",
+   "X",
+   "Google Earth",
+   "YouTube"
+  ],
+  "traps": [
+   "Les médias anglophones disent seulement 'Mogok'"
+  ],
+  "flag_format": "point sur carte",
+  "url": "https://github.com/diver-osint-ctf/writeups/tree/main/diver2026/military/0802"
+ },
+ {
+  "id": "diver-2026-excited",
+  "title": "excited",
+  "ctf": "DIVER OSINT CTF",
+  "year": 2026,
+  "difficulty": "easy",
+  "category": "geoint",
+  "input_types": [
+   "video"
+  ],
+  "statement_summary": "Short YouTube d'un fan japonais interviewé ; situer où il se tient.",
+  "solve_path": [
+   "Chercher la phrase de l'interview : vidéo complète, contexte Coupe du monde",
+   "Lens sur l'arrière-plan : stade AT&T à Arlington ; en réalité le décor correspond au Globe Life Field voisin",
+   "Les barrières et zébras indiquent un parking",
+   "Identifier la personne (présentateur TV japonais) et trouver un reportage de sa chaîne avec un autre angle"
+  ],
+  "key_insight": "Trouver la vidéo source plus longue et des reportages sur la personne donne d'autres angles.",
+  "reasoning_pattern": "extrait court -> vidéo source -> autres angles",
+  "tools": [
+   "Google Search",
+   "Google Lens",
+   "YouTube",
+   "Google Maps"
+  ],
+  "traps": [
+   "Confondre deux stades voisins"
+  ],
+  "flag_format": "point sur carte",
+  "url": "https://github.com/diver-osint-ctf/writeups/tree/main/diver2026/introduction/excited"
+ },
+ {
+  "id": "ductf-2022-birds-eye-view",
+  "title": "Bird's eye view!",
+  "ctf": "DownUnderCTF",
+  "year": 2022,
+  "difficulty": "easy",
+  "category": "geoint",
+  "input_types": [
+   "image"
+  ],
+  "statement_summary": "Vue de drone d'un coin pique-nique ; donner le nom de l'aire où la photo a été prise.",
+  "solve_path": [
+   "Le mot EXAMINE en majuscules pointe vers les métadonnées",
+   "Lire l'EXIF (Photos Windows Alt+Entrée affiche une carte Bing) : Mt Coot-tha",
+   "L'énoncé parle de pique-nique : zoomer sur la carte jusqu'à l'aire de pique-nique précise (Hoop Pine)"
+  ],
+  "key_insight": "Un mot en majuscules dans l'énoncé est un indice de méthode (EXAMINE = EXIF).",
+  "reasoning_pattern": "titre/énoncé = indice de méthode -> EXIF GPS -> affiner avec le vocabulaire de l'énoncé",
+  "tools": [
+   "exiftool",
+   "Photos Windows / Bing Maps"
+  ],
+  "traps": [
+   "Répondre avec le nom large (le mont) au lieu de l'aire précise"
+  ],
+  "flag_format": "DUCTF{HoopPinePicnicArea}",
+  "url": "https://github.com/DownUnderCTF/Challenges_2022_Public/tree/main/osint/birds-eye-view"
+ },
+ {
+  "id": "ductf-2022-bridget-returns",
+  "title": "Bridget Returns!",
+  "ctf": "DownUnderCTF",
+  "year": 2022,
+  "difficulty": "easy",
+  "category": "geoint",
+  "input_types": [
+   "text"
+  ],
+  "statement_summary": "On reçoit trois mots séparés par des points ; donner le nom du pont où a lieu le rendez-vous.",
+  "solve_path": [
+   "Reconnaître le format mot.mot.mot de what3words",
+   "Saisir la combinaison : plusieurs propositions proches",
+   "Garder la seule qui tombe sur un pont (Clontarf, Queensland)"
+  ],
+  "key_insight": "Trois mots séparés par des points = adresse what3words.",
+  "reasoning_pattern": "format reconnaissable -> géocodeur dédié (what3words) -> élimination par contexte",
+  "tools": [
+   "what3words"
+  ],
+  "traps": [
+   "Plusieurs suggestions what3words : filtrer avec 'pont'"
+  ],
+  "flag_format": "DUCTF{TedSmoutMemorialBridge}",
+  "url": "https://github.com/DownUnderCTF/Challenges_2022_Public/tree/main/osint/bridget-returns"
+ },
+ {
+  "id": "ductf-2022-pre-kebab-competition",
+  "title": "Pre-Kebab Competition",
+  "ctf": "DownUnderCTF",
+  "year": 2022,
+  "difficulty": "easy",
+  "category": "geoint",
+  "input_types": [
+   "image"
+  ],
+  "statement_summary": "Photo d'une rue australienne ; donner le bâtiment d'où elle a été prise.",
+  "solve_path": [
+   "Repérer une enseigne néon éteinte et un panneau 'Drive Thru' partiellement lisible ('…cellars')",
+   "Lire en bas un panneau de rue coupé : Rawsons (nom de rue)",
+   "Retoucher l'image (contraste) pour lire l'enseigne néon, qui donne directement le nom de l'hôtel",
+   "Confirmer avec Street View à Epping"
+  ],
+  "key_insight": "Les enseignes éteintes deviennent lisibles en jouant sur le contraste.",
+  "reasoning_pattern": "amélioration d'image -> lecture d'enseigne -> nom de rue pour confirmer",
+  "tools": [
+   "éditeur d'image (contraste)",
+   "Google Street View"
+  ],
+  "traps": [],
+  "flag_format": "DUCTF{EppingHotel}",
+  "url": "https://github.com/DownUnderCTF/Challenges_2022_Public/tree/main/osint/pre-kebab-competition"
+ },
+ {
+  "id": "ductf-2023-bridgetsback",
+  "title": "Bridget's Back!",
+  "ctf": "DownUnderCTF",
+  "year": 2023,
+  "difficulty": "easy",
+  "category": "geoint",
+  "input_types": [
+   "image"
+  ],
+  "statement_summary": "Photo du Golden Gate prise depuis un point de vue ; donner le nom de ce point de vue.",
+  "solve_path": [
+   "Couleur du pont => recherche 'red bridge' : Golden Gate",
+   "Analyser le relief : la ville est en face, donc prise depuis la rive nord, côté boisé",
+   "Lister les belvédères au nord et faire correspondre la courbure de la route : H. Dana Bowers Rest Area / Vista Point"
+  ],
+  "key_insight": "Pour un monument connu, la question devient 'd'où' : l'orientation et le premier plan fixent la rive.",
+  "reasoning_pattern": "monument connu -> orientation de la vue -> belvédère",
+  "tools": [
+   "Google Images",
+   "Google Maps"
+  ],
+  "traps": [],
+  "flag_format": "DUCTF{H._Dana_Bowers_Rest_Area}",
+  "url": "https://github.com/DownUnderCTF/Challenges_2023_Public/tree/main/osint/bridgetsback"
+ },
+ {
+  "id": "ductf-2023-comeacroppa",
+  "title": "Comeacroppa",
+  "ctf": "DownUnderCTF",
+  "year": 2023,
+  "difficulty": "easy",
+  "category": "geoint",
+  "input_types": [
+   "image"
+  ],
+  "statement_summary": "Vieille photo de rue avec un bâtiment daté ; donner la banlieue (suburb).",
+  "solve_path": [
+   "La date visible semble '1800', mais le style ne colle pas : le titre suggère une image recadrée (crop)",
+   "Supposer que la date réelle est 1866",
+   "Plaques d'immatriculation VIC => État de Victoria",
+   "Chercher les bâtiments victoriens de 1866 : Maldon"
+  ],
+  "key_insight": "Le titre annonce que l'image est recadrée : une partie de la date est coupée.",
+  "reasoning_pattern": "titre = indice de manipulation de l'image",
+  "tools": [
+   "Google Lens",
+   "Google Search"
+  ],
+  "traps": [
+   "Lire '1800' littéralement"
+  ],
+  "flag_format": "DUCTF{maldon}",
+  "url": "https://github.com/DownUnderCTF/Challenges_2023_Public/tree/main/osint/comeacroppa"
+ },
+ {
+  "id": "ductf-2023-shipwrecked",
+  "title": "Shipwrecked",
+  "ctf": "DownUnderCTF",
+  "year": 2023,
+  "difficulty": "hard",
+  "category": "geoint",
+  "input_types": [
+   "image"
+  ],
+  "statement_summary": "Photo côtière avec une mouette, une sculpture de requin et un petit drapeau ; donner la banlieue.",
+  "solve_path": [
+   "Repérer un drapeau dans le coin bas droit et des éléments marins (mouette, requin)",
+   "Identifier le drapeau : Marine Rescue NSW",
+   "Lister toutes les bases Marine Rescue NSW et les examiner",
+   "Street View est trop ancien : utiliser une photo d'utilisateur de janvier 2022 où l'on voit le requin à travers le mât : Laurieton"
+  ],
+  "key_insight": "Le petit drapeau identifie une organisation dont les bases forment une liste finie.",
+  "reasoning_pattern": "drapeau/logo d'organisation -> liste de ses sites -> photos d'utilisateurs récentes",
+  "tools": [
+   "Google Images",
+   "Google Maps (photos d'utilisateurs)"
+  ],
+  "traps": [
+   "Street View trop vieux pour montrer la sculpture"
+  ],
+  "flag_format": "DUCTF{laurieton}",
+  "url": "https://github.com/DownUnderCTF/Challenges_2023_Public/tree/main/osint/shipwrecked"
+ },
+ {
+  "id": "ductf-2023-faraday",
+  "title": "faraday",
+  "ctf": "DownUnderCTF",
+  "year": 2023,
+  "difficulty": "medium",
+  "category": "geoint",
+  "input_types": [
+   "api",
+   "text"
+  ],
+  "statement_summary": "Une API de 'vérification de localisation' (style GSMA) répond vrai/faux si un numéro est dans un cercle donné ; trouver la ville du Victoria où se trouve la cible.",
+  "solve_path": [
+   "Lire la doc de l'API : on soumet un centre et un rayon, réponse TRUE/FALSE",
+   "Partir du centre du Victoria avec un rayon de 200 km",
+   "À chaque étape tester le centre et 8 voisins, garder celui qui répond TRUE, réduire le rayon d'un facteur 1,5",
+   "Gérer la limite de requêtes (attendre puis réessayer)",
+   "Arrivé à ~2 km, lire la ville : Milawa"
+  ],
+  "key_insight": "Un oracle booléen 'dans la zone ?' se transforme en position par recherche dichotomique en 2D.",
+  "reasoning_pattern": "oracle oui/non de localisation -> recherche par cercles de plus en plus petits",
+  "tools": [
+   "Python requests",
+   "Google Maps"
+  ],
+  "traps": [
+   "Limite de débit de l'API"
+  ],
+  "flag_format": "DUCTF{milawa}",
+  "url": "https://github.com/DownUnderCTF/Challenges_2023_Public/tree/main/osint/faraday"
+ },
+ {
+  "id": "ductf-2024-cityviews",
+  "title": "cityviews",
+  "ctf": "DownUnderCTF",
+  "year": 2024,
+  "difficulty": "easy",
+  "category": "geoint",
+  "input_types": [
+   "image"
+  ],
+  "statement_summary": "Vue depuis une fenêtre en ville ; donner le bâtiment d'où la photo a été prise.",
+  "solve_path": [
+   "Panneau publicitaire pour 3AW Melbourne => Melbourne",
+   "Sur le bâtiment en face, lettres partielles 'E G SO*THERN H' => The Great Southern Hotel",
+   "Sur Street View, regarder le bâtiment en face du Great Southern : Hotel Indigo"
+  ],
+  "key_insight": "Le texte partiel sur le bâtiment d'en face suffit ; la réponse est le bâtiment opposé.",
+  "reasoning_pattern": "texte partiel -> complétion -> bâtiment en vis-à-vis",
+  "tools": [
+   "Google Search",
+   "Google Street View"
+  ],
+  "traps": [
+   "Donner le bâtiment visible au lieu de celui d'où la photo est prise"
+  ],
+  "flag_format": "DUCTF{Hotel_Indigo_Melbourne}",
+  "url": "https://github.com/DownUnderCTF/Challenges_2024_Public/tree/main/osint/cityviews"
+ },
+ {
+  "id": "ductf-2024-they-re-making-decoys",
+  "title": "They're Making Decoys",
+  "ctf": "DownUnderCTF",
+  "year": 2024,
+  "difficulty": "medium",
+  "category": "geoint",
+  "input_types": [
+   "image",
+   "text"
+  ],
+  "statement_summary": "Image de sculptures d'émeus au bord d'une route + un énoncé plein de jeux de mots ; donner les coordonnées à 4 décimales.",
+  "solve_path": [
+   "Décoder l'énoncé : 'Clarence' = Clarence Valley (NSW), 'broom heads' = Brooms Head",
+   "Chercher 'Clarence emu sightings' : carte des observations d'émeus du conseil local ; suivre la zone avec le plus d'observations",
+   "Ou bien : recherche d'image 'emu metal sculpture roadside' depuis l'Australie (VPN) : page Facebook 'Friends of Brooms Head'",
+   "Vérifier sur Street View et relever les coordonnées"
+  ],
+  "key_insight": "Les jeux de mots de l'énoncé encodent les toponymes (Clarence, Brooms Head).",
+  "reasoning_pattern": "jeux de mots de l'énoncé = toponymes",
+  "tools": [
+   "Google Search",
+   "carte communautaire du conseil local",
+   "VPN (résultats locaux)",
+   "Street View"
+  ],
+  "traps": [
+   "Chercher hors d'Australie donne des résultats moins locaux"
+  ],
+  "flag_format": "DUCTF{-xx.xxxx,yyy.yyyy}",
+  "url": "https://github.com/DownUnderCTF/Challenges_2024_Public/tree/main/osint/they-re-making-decoys"
+ },
+ {
+  "id": "ductf-2024-bridget-lives",
+  "title": "Bridget Lives",
+  "ctf": "DownUnderCTF",
+  "year": 2024,
+  "difficulty": "easy",
+  "category": "geoint",
+  "input_types": [
+   "image"
+  ],
+  "statement_summary": "Photo d'un pont prise en hauteur ; donner le bâtiment d'où elle a été prise.",
+  "solve_path": [
+   "Recherche d'image : les piles du pont sont uniques => Robertson Bridge, Singapour",
+   "Raisonner sur l'angle et la hauteur pour trouver l'hôtel en surplomb : Four Points by Sheraton"
+  ],
+  "key_insight": "La réponse demandée est le point de vue, pas l'objet visible.",
+  "reasoning_pattern": "objet identifié -> angle de vue -> bâtiment d'observation",
+  "tools": [
+   "Google Lens",
+   "Google Maps 3D"
+  ],
+  "traps": [],
+  "flag_format": "DUCTF{name_of_building}",
+  "url": "https://github.com/DownUnderCTF/Challenges_2024_Public/tree/main/osint/bridget-lives"
+ },
+ {
+  "id": "uiuctf-2024-night",
+  "title": "Night",
+  "ctf": "UIUCTF",
+  "year": 2024,
+  "difficulty": "easy",
+  "category": "geoint",
+  "input_types": [
+   "image"
+  ],
+  "statement_summary": "Vue de nuit d'une ville avec des mots floutés ; donner la rue et la ville.",
+  "solve_path": [
+   "Reconnaître la tour la plus haute : Prudential Tower => Boston",
+   "Repérer l'autoroute I-90, partiellement enterrée (Boston est connu pour ça)",
+   "Faire correspondre la perspective (tour + autoroute) : Arlington Street"
+  ],
+  "key_insight": "Quand le texte est flouté, la silhouette des tours et le tracé autoroutier suffisent.",
+  "reasoning_pattern": "skyline + infrastructure -> alignement de perspective",
+  "tools": [
+   "Google Maps",
+   "Google Earth 3D"
+  ],
+  "traps": [
+   "La recherche d'image inversée ne marche pas sur l'image floutée"
+  ],
+  "flag_format": "uiuctf{Arlington Street, Boston}",
+  "url": "https://github.com/sigpwny/UIUCTF-2024-Public/tree/main/challenges/osint/city"
+ },
+ {
+  "id": "uiuctf-2024-chunky-boi",
+  "title": "Chunky Boi",
+  "ctf": "UIUCTF",
+  "year": 2024,
+  "difficulty": "medium",
+  "category": "geoint",
+  "input_types": [
+   "image"
+  ],
+  "statement_summary": "Photo d'un gros avion militaire au sol ; donner le type d'avion et ses coordonnées précises.",
+  "solve_path": [
+   "Recherche d'image + numéro de série : C-17 Globemaster III",
+   "EXIF : photo du 11 mai",
+   "Retrouver le code Mode-S (AE20C3) et afficher sa trace du jour sur ADS-B Exchange : atterrissage à Seattle-Tacoma",
+   "Lire les panneaux de taxiway (E, B, C) sur la photo et les placer sur le Airport Diagram FAA : zone cargo"
+  ],
+  "key_insight": "L'immatriculation donne le hex ADS-B, la date EXIF donne la trace, les panneaux de taxiway donnent le poste.",
+  "reasoning_pattern": "avion -> hex ADS-B + date -> aéroport -> panneaux taxiway sur plan officiel",
+  "tools": [
+   "Google Lens",
+   "exiftool",
+   "ADS-B Exchange",
+   "FAA Airport Diagram"
+  ],
+  "traps": [
+   "Coordonnées tronquées et non arrondies"
+  ],
+  "flag_format": "uiuctf{Boeing C-17 Globemaster III, 47.462, -122.303}",
+  "url": "https://github.com/sigpwny/UIUCTF-2024-Public/tree/main/challenges/osint/plane"
+ },
+ {
+  "id": "uiuctf-2024-new-dallas",
+  "title": "New Dallas",
+  "ctf": "UIUCTF",
+  "year": 2024,
+  "difficulty": "medium",
+  "category": "geoint",
+  "input_types": [
+   "image"
+  ],
+  "statement_summary": "Photo d'une route très large avec un train vert en viaduc ; donner les coordonnées du croisement voie/route.",
+  "solve_path": [
+   "Recherche d'image : Chine",
+   "Ce n'est pas un TGV chinois (blancs) mais un métro aérien",
+   "Plaques : une du Shanxi (voiture de passage), une de Suzhou ; la ligne verte de Suzhou est souterraine",
+   "Ville voisine Wuxi : rames de cette livrée, métro surtout aérien",
+   "Seule route assez large (8 voies + bandes d'arrêt) : autoroute G2 ; trouver son croisement avec la ligne 2 près d'IKEA Wuxi"
+  ],
+  "key_insight": "Les plaques indiquent la région, mais il faut éliminer : la ville de la plaque n'a pas de métro aérien, la voisine si.",
+  "reasoning_pattern": "plaques -> région, puis élimination par le matériel et le type d'infrastructure",
+  "tools": [
+   "Google Lens",
+   "Wikipédia (lignes de métro)",
+   "Google Maps / Baidu"
+  ],
+  "traps": [
+   "Prendre la ville de la plaque comme lieu de la photo"
+  ],
+  "flag_format": "uiuctf{31.579, 120.388}",
+  "url": "https://github.com/sigpwny/UIUCTF-2024-Public/tree/main/challenges/osint/train"
+ },
+ {
+  "id": "uiuctf-2023-first-class-mail",
+  "title": "First class mail",
+  "ctf": "UIUCTF",
+  "year": 2023,
+  "difficulty": "medium",
+  "category": "geoint",
+  "input_types": [
+   "image"
+  ],
+  "statement_summary": "Photo d'objets sur une table dont une enveloppe ; donner le code postal.",
+  "solve_path": [
+   "Les noms d'assureurs sur les papiers sont des leurres",
+   "Repérer le code-barres POSTNET de l'enveloppe",
+   "Décoder les barres (tables POSTNET) pour obtenir le ZIP 60661"
+  ],
+  "key_insight": "Le code-barres postal encode le code postal ; le texte lisible est un leurre.",
+  "reasoning_pattern": "code machine (code-barres) plutôt que texte lisible",
+  "tools": [
+   "décodeur POSTNET"
+  ],
+  "traps": [
+   "Les adresses d'assureurs visibles sont des fausses pistes"
+  ],
+  "flag_format": "uiuctf{60661}",
+  "url": "https://github.com/sigpwny/UIUCTF-2023-Public/tree/main/challenges/osint/explorer-5"
+ },
+ {
+  "id": "diver-2024-mapper",
+  "title": "mapper",
+  "ctf": "DIVER OSINT CTF",
+  "year": 2024,
+  "difficulty": "hard",
+  "category": "geoint",
+  "input_types": [
+   "image"
+  ],
+  "statement_summary": "Photo de rue mise en ligne par un homme recherché ; donner l'heure locale exacte de prise de vue (aucune date dans l'image ni dans l'EXIF).",
+  "solve_path": [
+   "Constater : pas d'heure dans l'EXIF, rien de datable dans l'image, pas de copie trouvée par recherche inversée",
+   "Lens sur les immeubles à gauche : devant la gare JR de Gifu",
+   "Street View et ses photos d'utilisateurs : rien",
+   "Indice du titre 'mapper' + 'il a pris et mis en ligne' => plateforme d'imagerie participative ; via Wikipédia (gare de Gifu) -> coordonnées -> GeoHack, lien 'Mapillary'",
+   "Bonus : l'IPTC contient une chaîne 'FBMD…' typique des services Meta (Mapillary appartient à Meta)",
+   "Chercher autour de la gare sur Mapillary : l'image d'origine, Image Details = 06/02/2023 9h46"
+  ],
+  "key_insight": "Une photo 'mise en ligne' de rue sans Street View correspondant vient souvent de Mapillary, dont la fiche donne date et heure exactes.",
+  "reasoning_pattern": "titre = nom de la plateforme -> imagerie participative (Mapillary) -> métadonnées de capture",
+  "tools": [
+   "Google Lens",
+   "Wikipédia",
+   "GeoHack",
+   "Mapillary",
+   "exiftool (IPTC)"
+  ],
+  "traps": [
+   "Classé easy par les organisateurs mais seulement 2 solves : ils reconnaissent que c'était une erreur",
+   "Chercher seulement dans les photos utilisateurs de Google Maps"
+  ],
+  "flag_format": "Diver24{2023-02-06 09:46} (format approx.)",
+  "url": "https://github.com/diver-osint-ctf/writeups/tree/main/diver2024/investigation_request/mapper"
+ },
+ {
+  "id": "diver-2024-italy",
+  "title": "italy",
+  "ctf": "DIVER OSINT CTF",
+  "year": 2024,
+  "difficulty": "hard",
+  "category": "geoint",
+  "input_types": [
+   "text"
+  ],
+  "statement_summary": "Un étudiant affirme qu'un hélicoptère italien a survolé son campus de Niigata le 27/10/2023 ; donner son propriétaire, l'heure et l'altitude pression du survol.",
+  "solve_path": [
+   "Les immatriculations italiennes commencent par I-",
+   "Flightradar24 demande un compte payant pour l'historique : chercher une alternative => ADS-B Exchange (Replay gratuit)",
+   "Rejouer le 27/10/2023 au-dessus de Niigata et repérer un hélicoptère I-LIDI",
+   "Chercher I-LIDI : appartient à Alidaunia",
+   "Ouvrir la trace d'I-LIDI : 04:45:46Z (13:45:46 JST) à 1600 ft au-dessus du campus d'Igarashi"
+  ],
+  "key_insight": "Le préfixe d'immatriculation sert de filtre, et le Replay d'ADS-B Exchange donne gratuitement l'historique à la seconde.",
+  "reasoning_pattern": "préfixe d'immatriculation -> replay ADS-B au-dessus du lieu et de la date",
+  "tools": [
+   "ADS-B Exchange (Replay)",
+   "FlyTeam",
+   "Flightradar24"
+  ],
+  "traps": [
+   "Croire que l'historique demande un abonnement payant",
+   "Le campus a deux sites : regarder large autour de la ville"
+  ],
+  "flag_format": "Diver24{Alidaunia_13:45:46_1600}",
+  "url": "https://github.com/diver-osint-ctf/writeups/tree/main/diver2024/transportation/italy"
+ },
+ {
+  "id": "diver-2025-air2air",
+  "title": "air2air",
+  "ctf": "DIVER OSINT CTF",
+  "year": 2025,
+  "difficulty": "medium",
+  "category": "geoint",
+  "input_types": [
+   "video"
+  ],
+  "statement_summary": "Vidéo filmée depuis un avion le 11/03/2025 montrant un autre avion au loin (indiscernable) ; donner l'indicatif et l'immatriculation de cet autre avion.",
+  "solve_path": [
+   "L'avion lointain est inidentifiable : identifier plutôt celui du filmeur",
+   "Lens sur le logo de bout d'aile : Starlux (Taïwan)",
+   "Siège 40A visible : seuls A330neo et A350-900 ont un rang 40 ; la décoration du winglet indique A350",
+   "La carte de l'écran de bord montre la mer de Chine orientale",
+   "ADS-B Exchange Replay du 11/03 filtré sur type A359 et immatriculation Taïwan, puis retirer le filtre quand le Starlux est au bon endroit pour voir l'avion proche (SKY8026)"
+  ],
+  "key_insight": "Quand la cible est invisible, géolocaliser l'observateur (son avion) puis chercher qui était à côté de lui.",
+  "reasoning_pattern": "identifier l'observateur plutôt que la cible -> filtres ADS-B -> voisinage",
+  "tools": [
+   "Google Lens",
+   "plans de cabine",
+   "ADS-B Exchange (Replay, filtres)"
+  ],
+  "traps": [
+   "Balayer une journée entière sans filtre"
+  ],
+  "flag_format": "Diver25{SKY8026_<immat>}",
+  "url": "https://github.com/diver-osint-ctf/writeups/tree/main/diver2025/transportation/air2air"
+ },
+ {
+  "id": "diver-2026-250",
+  "title": "250",
+  "ctf": "DIVER OSINT CTF",
+  "year": 2026,
+  "difficulty": "medium",
+  "category": "geoint",
+  "input_types": [
+   "video",
+   "url"
+  ],
+  "statement_summary": "Reel Facebook montrant un bus ; où était ce bus le 04/07/2026 vers 18h00 heure locale ?",
+  "solve_path": [
+   "Le compte qui publie indique Broward County Transit ; numéro de véhicule 20094 visible",
+   "Chercher comment sont publiées les positions des bus : GTFS-Realtime",
+   "Trouver une archive des flux GTFS-RT pour l'agence",
+   "Écrire un petit script (aidé d'un LLM) pour lire l'archive et sortir la position du véhicule 20094 vers 18:00"
+  ],
+  "key_insight": "Les positions des bus sont publiées en GTFS-RT, et des archives permettent de remonter le temps.",
+  "reasoning_pattern": "numéro de véhicule -> flux temps réel archivé (GTFS-RT)",
+  "tools": [
+   "GTFS-RT",
+   "archive GTFS-RT",
+   "Python",
+   "LLM"
+  ],
+  "traps": [
+   "Deux relevés encadrent 18:00 (17:59:53 et 18:00:11) : flag élargi pendant le CTF"
+  ],
+  "flag_format": "point sur carte (70 m)",
+  "url": "https://github.com/diver-osint-ctf/writeups/tree/main/diver2026/transportation/250"
+ },
+ {
+  "id": "swimmer-2026-debris",
+  "title": "debris",
+  "ctf": "SWIMMER OSINT CTF",
+  "year": 2026,
+  "difficulty": "medium",
+  "category": "geoint",
+  "input_types": [
+   "text",
+   "video"
+  ],
+  "statement_summary": "Un reportage TV du 08/12/2025 suit une patrouille d'autoroute envoyée ramasser un big bag tombé sur la chaussée ; où était-il tombé ?",
+  "solve_path": [
+   "Rechercher le reportage par date + 'patrouille autoroute' et le regarder",
+   "Noter chaque indice parlé ou écrit : après la jonction de Gokokuji, Otowa, Shuto Ikebukuro, Bunkyo, panneau de la ligne 5, immeuble 'FUKU…', panneau d'un ophtalmo",
+   "Parcourir la voie express en Street View : immeuble de la société 'Fukuin'",
+   "À 10:59 le big bag est à côté de cet immeuble ; répondre sur OSM en s'aidant d'un parc voisin"
+  ],
+  "key_insight": "Dans une vidéo, les répliques radio et les panneaux successifs forment un itinéraire qu'on suit sur la carte.",
+  "reasoning_pattern": "vidéo -> liste chronologique d'indices -> remontée de l'itinéraire",
+  "tools": [
+   "YouTube",
+   "Google Street View",
+   "OpenStreetMap"
+  ],
+  "traps": [
+   "Le formulaire OSM n'affiche pas les noms d'immeubles : se repérer avec un parc"
+  ],
+  "flag_format": "point sur carte (50 m)",
+  "url": "https://github.com/diver-osint-ctf/writeups/tree/main/swimmer2026/research_2025/debris"
+ },
+ {
+  "id": "swimmer-2026-satellite-imagery",
+  "title": "satellite_imagery",
+  "ctf": "SWIMMER OSINT CTF",
+  "year": 2026,
+  "difficulty": "easy",
+  "category": "geoint",
+  "input_types": [
+   "image"
+  ],
+  "statement_summary": "Capture d'imagerie satellite d'une zone aéroportuaire ; donner la date d'acquisition.",
+  "solve_path": [
+   "Lire les étiquettes 'ケータリングビル' et '美々' et les chercher : abords de New Chitose",
+   "Remarquer le filigrane Google Earth en bas",
+   "Google Earth web > Historical Imagery et comparer parkings et avions stationnés : 18/04/2025"
+  ],
+  "key_insight": "Une capture Google Earth se date en comparant les avions et voitures garés dans l'historique d'imagerie.",
+  "reasoning_pattern": "capture satellite -> historique Google Earth -> détails mobiles (avions, voitures)",
+  "tools": [
+   "Google Earth (Historical Imagery)",
+   "Yahoo! Map"
+  ],
+  "traps": [
+   "La date affichée dépend du fuseau du navigateur (17 ou 18/04)"
+  ],
+  "flag_format": "SWIMMER{2025/04/18}",
+  "url": "https://github.com/diver-osint-ctf/writeups/tree/main/swimmer2026/research_2025/satellite_imagery"
+ },
+ {
+  "id": "swimmer-2026-truck",
+  "title": "truck",
+  "ctf": "SWIMMER OSINT CTF",
+  "year": 2026,
+  "difficulty": "easy",
+  "category": "geoint",
+  "input_types": [
+   "text"
+  ],
+  "statement_summary": "Un camion est passé à un Plus Code donné le 21/06/2025 à 13:39:54 ; donner le FQDN écrit sur le camion.",
+  "solve_path": [
+   "Chercher le Plus Code : le pont '11foot8' à Durham (NC)",
+   "Ce pont est célèbre pour les camions qui s'y encastrent, filmés par une caméra fixe",
+   "Sur le site/YouTube du filmeur, trouver la vidéo du jour",
+   "Lire l'adresse web sur le camion"
+  ],
+  "key_insight": "Certains lieux ont une caméra fixe et une archive vidéo datée : le lieu donne la source.",
+  "reasoning_pattern": "Plus Code -> lieu célèbre -> caméra fixe archivée",
+  "tools": [
+   "Google Search (Plus Code)",
+   "YouTube"
+  ],
+  "traps": [],
+  "flag_format": "SWIMMER{www.miraclemoversusa.com}",
+  "url": "https://github.com/diver-osint-ctf/writeups/tree/main/swimmer2026/research_2025/truck"
+ },
+ {
+  "id": "swimmer-2026-rain-02-region",
+  "title": "rain_02_region",
+  "ctf": "SWIMMER OSINT CTF",
+  "year": 2026,
+  "difficulty": "medium",
+  "category": "geoint",
+  "input_types": [
+   "url",
+   "image"
+  ],
+  "statement_summary": "Le blog de voyage d'une cible contient surtout des images générées par IA ; trouver la seule vraie photo et la géolocaliser.",
+  "solve_path": [
+   "Repérer les images IA (texte incohérent) et vérifier le filigrane SynthID en demandant à Gemini",
+   "Garder la photo d'un train Keihan dont le texte de fond est cohérent",
+   "Chercher les enseignes visibles (dentiste, pub d'une entreprise de rénovation) : Hirakata (Osaka)",
+   "La pub figure sur toute la ligne Katano ; comparer les gares voisines avec le plan officiel : Hoshigaoka"
+  ],
+  "key_insight": "Trier vraies et fausses photos (SynthID, texte cassé) avant de géolocaliser ; seul le vrai texte est cherchable.",
+  "reasoning_pattern": "filtrage des images IA -> géoloc de la seule vraie",
+  "tools": [
+   "Gemini (détection SynthID)",
+   "Google Search",
+   "plans de gares Keihan"
+  ],
+  "traps": [
+   "Perdre du temps à géolocaliser des images générées"
+  ],
+  "flag_format": "point sur carte (40 m)",
+  "url": "https://github.com/diver-osint-ctf/writeups/tree/main/swimmer2026/tgt_rain/rain_02_region"
+ },
+ {
+  "id": "swimmer-2026-ops-swimmer",
+  "title": "ops_swimmer",
+  "ctf": "SWIMMER OSINT CTF",
+  "year": 2026,
+  "difficulty": "hard",
+  "category": "mixed",
+  "input_types": [
+   "social"
+  ],
+  "statement_summary": "Trois personas fictifs se sont réunis pour la première fois en 2025 ; donner la date, l'heure et le restaurant (chaîne + succursale).",
+  "solve_path": [
+   "Persona A : post 'on vient de se séparer' du 30/12 avec affiche mentionnant Shinagawa ; Street View de la gare d'Oimachi correspond ; photo de steak haché => Lens : Denny's",
+   "Persona B : un agenda public indique 'réunion' le 30/12 à 18h30 devant le restaurant",
+   "Persona C : photo de pâtes avec un verre Denny's et le steak de A en arrière-plan",
+   "Recouper : Denny's Oimachi Ekimae, intérieur comparé aux photos Google Maps"
+  ],
+  "key_insight": "Chaque compte donne un fragment (lieu, heure, chaîne) ; un même objet visible sur deux photos prouve le rendez-vous commun.",
+  "reasoning_pattern": "recoupement de fragments multi-comptes -> lieu + heure",
+  "tools": [
+   "X",
+   "Google Lens",
+   "Google Street View",
+   "avis Google Maps"
+  ],
+  "traps": [
+   "Utiliser le nom de succursale exact du site officiel, sans espaces"
+  ],
+  "flag_format": "SWIMMER{2025/12/30_1830_デニーズ大井町駅前店}",
+  "url": "https://github.com/diver-osint-ctf/writeups/tree/main/swimmer2026/ops_swimmer/ops_swimmer"
+ },
+ {
+  "id": "ductf-2025-yippee",
+  "title": "Yippee",
+  "ctf": "DownUnderCTF",
+  "year": 2025,
+  "difficulty": "medium",
+  "category": "geoint",
+  "input_types": [
+   "image"
+  ],
+  "statement_summary": "Vieille carte postale d'une plage avec un panneau de courant et un cap rocheux ; au dos, un dessin de waratah. Donner la plage.",
+  "solve_path": [
+   "Waratah = fleur emblème de la Nouvelle-Galles du Sud => NSW",
+   "Le panneau 'rip' n'existe que sur les plages surveillées",
+   "Carte postale => site touristique",
+   "Recadrer sur le cap et chercher en image avec 'NSW beach' / 'NSW patrolled beach' : Flynns Beach"
+  ],
+  "key_insight": "L'emblème floral sur la carte donne l'État, et recadrer sur le relief avec un mot-clé régional suffit.",
+  "reasoning_pattern": "emblème régional -> crop sur relief + mot-clé régional",
+  "tools": [
+   "Google Images/Lens",
+   "Google Maps"
+  ],
+  "traps": [
+   "EXIF piégé : coordonnées au milieu du triangle des Bermudes et rickroll en base64"
+  ],
+  "flag_format": "DUCTF{flynnsbeach}",
+  "url": "https://github.com/DownUnderCTF/Challenges_2025_Public/tree/main/osint/yippee"
+ },
+ {
+  "id": "ductf-2025-lovegrannie",
+  "title": "Love GranniE",
+  "ctf": "DownUnderCTF",
+  "year": 2025,
+  "difficulty": "easy",
+  "category": "geoint",
+  "input_types": [
+   "image"
+  ],
+  "statement_summary": "Photo noir et blanc d'un pont ; donner le nom et l'adresse d'un ancien cinéma voisin.",
+  "solve_path": [
+   "Recherche inversée : 2 résultats sur l'Epping Bridge Project (Transport for NSW) => Epping",
+   "Chercher 'old cinema epping nsw' : Cambria Hall (Cinema Treasures, patrimoine de Parramatta)",
+   "Adresse publiée au 46 Beecroft Road, mais Google Maps montre que le 46 est le bâtiment voisin : c'est le 47"
+  ],
+  "key_insight": "Vérifier sur la carte les adresses des sources patrimoniales, qui peuvent être décalées d'un numéro.",
+  "reasoning_pattern": "photo historique -> projet d'infrastructure -> base patrimoniale -> vérification du numéro",
+  "tools": [
+   "Google Images",
+   "Cinema Treasures",
+   "Google Maps"
+  ],
+  "traps": [
+   "Adresse historique erronée d'un numéro"
+  ],
+  "flag_format": "DUCTF{CambriaHall_47BeecroftRd_Epping}",
+  "url": "https://github.com/DownUnderCTF/Challenges_2025_Public/tree/main/osint/LoveGranniE"
+ },
+ {
+  "id": "uiuctf-2025-age-of-aquarius",
+  "title": "Age of Aquarius",
+  "ctf": "UIUCTF",
+  "year": 2025,
+  "difficulty": "easy",
+  "category": "mixed",
+  "input_types": [
+   "social"
+  ],
+  "statement_summary": "La cible publie des infos astrologiques (thème natal, ascendant) sur Tumblr ; trouver le pays et la région de sa fête d'anniversaire, organisée près de son lieu de naissance.",
+  "solve_path": [
+   "Sur Tumblr, un post dit que la fête est près de son lieu de naissance ; anniversaire en juillet (post sur le satellite Aura)",
+   "Relever les signes : soleil, lune, Saturne, ascendant (16° Scorpion), milieu du ciel sur le thème publié",
+   "Saisir ces valeurs dans un outil de 'reverse engineering' de thème astral (astro-seek)",
+   "L'outil donne un lieu de naissance au Saskatchewan"
+  ],
+  "key_insight": "Un thème astral complet encode heure et lieu de naissance : ascendant et milieu du ciel se résolvent en coordonnées.",
+  "reasoning_pattern": "données dérivées (thème astral) -> inversion -> coordonnées",
+  "tools": [
+   "Tumblr",
+   "astro-seek reverse chart"
+  ],
+  "traps": [],
+  "flag_format": "uiuctf{Canada, Saskatchewan}",
+  "url": "https://github.com/sigpwny/UIUCTF-2025-Public/tree/main/challenges/osint/age-of-aquarius"
+ },
+ {
+  "id": "cybergame-2025-golden-hour",
+  "title": "Suspect tracking - Golden Hour",
+  "ctf": "CyberGame (Slovaquie)",
+  "year": 2025,
+  "difficulty": "hard",
+  "category": "geoint",
+  "input_types": [
+   "image",
+   "coordinates"
+  ],
+  "statement_summary": "Photo en Malte avec coordonnées connues et heure 17:14 ; trouver la date (MMDD).",
+  "solve_path": [
+   "Reproduire la perspective dans Google Earth Pro pour confirmer le point",
+   "Le titre 'Golden Hour' + l'image : soleil bas à l'ouest, entre un rocher et la côte",
+   "Estimer l'élévation solaire (~2°) et l'azimut depuis l'image",
+   "Sur SunCalc, fixer lieu et heure et faire varier la date ; l'hiver est plausible",
+   "Le 30 janvier colle (29 et 31 légèrement décalés)"
+  ],
+  "key_insight": "À lieu et heure fixés, chaque date donne un azimut/élévation unique : on balaie les dates dans SunCalc.",
+  "reasoning_pattern": "lieu + heure connus -> balayage de dates dans SunCalc (azimut/élévation)",
+  "tools": [
+   "Google Earth Pro",
+   "SunCalc"
+  ],
+  "traps": [
+   "Élévation estimée à l'œil",
+   "Année supposée sans preuve"
+  ],
+  "flag_format": "0130",
+  "url": "https://razvan-radutoiu.github.io/writeups/CyberGame2025/suspect_tracking/index.html"
+ },
+ {
+  "id": "l3akctf-2024-geosint-4",
+  "title": "Geosint-4",
+  "ctf": "L3akCTF",
+  "year": 2024,
+  "difficulty": "medium",
+  "category": "geoint",
+  "input_types": [
+   "image"
+  ],
+  "statement_summary": "Capture d'une route sans repère évident ; trouver le lieu.",
+  "solve_path": [
+   "Paysage avec îles et allure européenne ; geohints.com => Grèce",
+   "Lens ne donne rien d'utile",
+   "Chercher '<pays> scenery roads' : vidéo YouTube de trajet Vouliagmeni–Lavrio où la route apparaît",
+   "Juste après, la vidéo passe devant le restaurant Alkyonides : le situer sur Google Maps"
+  ],
+  "key_insight": "Une vidéo dashcam touristique de la région donne les commerces en bord de route qui permettent de figer le point.",
+  "reasoning_pattern": "méta pays -> vidéo de trajet routier -> commerce en bord de route",
+  "tools": [
+   "geohints.com",
+   "Google Lens",
+   "YouTube",
+   "Google Maps"
+  ],
+  "traps": [
+   "La route seule ne fixe pas le point exact"
+  ],
+  "flag_format": "L3AK{...}",
+  "url": "https://ctftime.org/writeup/39174"
+ },
+ {
+  "id": "hexa-v2-final-countdown",
+  "title": "Final Countdown",
+  "ctf": "Hexa OSINT CTF",
+  "year": 2026,
+  "difficulty": "hard",
+  "category": "geoint",
+  "input_types": [
+   "file",
+   "text"
+  ],
+  "statement_summary": "Un fichier KML de zones (trouvé sur un .onion) + contraintes : bâtiment en zone 4 en Malaisie, lieu religieux proche, à plus de 3 km de la mer, terrain de foot à 5 min à pied. Donner l'ID OSM.",
+  "solve_path": [
+   "Tracer le KML (GPS Visualizer) : zone 4 autour de Marang",
+   "Traduire chaque contrainte en clause Overpass (religion, distance à la côte, terrain de foot dans un rayon)",
+   "Exécuter sur la zone : un seul résultat, une mosquée",
+   "Lire l'ID du nœud OSM"
+  ],
+  "key_insight": "Empiler les contraintes en une requête Overpass réduit les candidats à un seul.",
+  "reasoning_pattern": "contraintes textuelles -> requête Overpass multi-critères",
+  "tools": [
+   "GPS Visualizer",
+   "Overpass Turbo",
+   "OpenStreetMap"
+  ],
+  "traps": [],
+  "flag_format": "HEXA{3975813161}",
+  "url": "https://matboivin.github.io/posts/2026/03/hexa-osint-ctf-v2"
+ },
+ {
+  "id": "hexa-v2-sovereign-city",
+  "title": "Sovereign City",
+  "ctf": "Hexa OSINT CTF",
+  "year": 2026,
+  "difficulty": "easy",
+  "category": "geoint",
+  "input_types": [
+   "text"
+  ],
+  "statement_summary": "Un message contient des identifiants node / way / relation pour l'atterrissage, la planque, le changement de voiture et la sortie de la ville.",
+  "solve_path": [
+   "Le vocabulaire node/way/relation = OpenStreetMap",
+   "Résoudre chaque ID sur openstreetmap.org : planque à Hougang (Singapour), relation vers Johor Bahru",
+   "Construire le flag avec planque + destination"
+  ],
+  "key_insight": "node/way/relation est le vocabulaire OSM : chaque ID est un objet sur la carte.",
+  "reasoning_pattern": "format reconnaissable -> résolution d'identifiants OSM",
+  "tools": [
+   "OpenStreetMap"
+  ],
+  "traps": [
+   "Le point d'atterrissage n'est pas dans la ville finale"
+  ],
+  "flag_format": "HEXA{hougang_johorbahru}",
+  "url": "https://matboivin.github.io/posts/2026/03/hexa-osint-ctf-v2"
+ },
+ {
+  "id": "hexa-v2-the-contract",
+  "title": "The Contract",
+  "ctf": "Hexa OSINT CTF",
+  "year": 2026,
+  "difficulty": "medium",
+  "category": "geoint",
+  "input_types": [
+   "image"
+  ],
+  "statement_summary": "Photo d'une aile d'avion et d'une piste marquée '14 32' en rouge ; trouver la destination.",
+  "solve_path": [
+   "Décoration de l'aile => Garuda Indonesia",
+   "Extraire du code source du site de la compagnie l'objet JS listant ses destinations",
+   "Chercher parmi ces aéroports une piste 14/32 avec ce marquage : Maurice (MRU)"
+  ],
+  "key_insight": "La liste des destinations de la compagnie réduit les aéroports candidats avant de comparer les pistes.",
+  "reasoning_pattern": "compagnie aérienne -> réseau de destinations -> numéro de piste",
+  "tools": [
+   "Google Lens",
+   "code source du site",
+   "Google Earth"
+  ],
+  "traps": [
+   "Beaucoup d'aéroports ont une piste 14/32"
+  ],
+  "flag_format": "HEXA{mauritius}",
+  "url": "https://matboivin.github.io/posts/2026/03/hexa-osint-ctf-v2"
+ },
+ {
+  "id": "hexa-v2-chocolate",
+  "title": "Chocolate",
+  "ctf": "Hexa OSINT CTF",
+  "year": 2026,
+  "difficulty": "easy",
+  "category": "geoint",
+  "input_types": [
+   "image"
+  ],
+  "statement_summary": "Photo de rue avec tram et enseignes ; donner la rue.",
+  "solve_path": [
+   "Décor suisse + tram",
+   "Enseigne 'Dolmetsch' => Zurich",
+   "Retrouver la rue sur Street View : Limmatquai"
+  ],
+  "key_insight": "Le tram restreint aux villes qui en ont, l'enseigne tranche.",
+  "reasoning_pattern": "type de transport + enseigne -> ville -> rue",
+  "tools": [
+   "Google Street View"
+  ],
+  "traps": [
+   "Plusieurs villes suisses ont des trams"
+  ],
+  "flag_format": "HEXA{Limmatquai}",
+  "url": "https://matboivin.github.io/posts/2026/03/hexa-osint-ctf-v2"
+ },
+ {
+  "id": "hexa-v2-grow-owlder",
+  "title": "Grow Owlder",
+  "ctf": "Hexa OSINT CTF",
+  "year": 2026,
+  "difficulty": "medium",
+  "category": "geoint",
+  "input_types": [
+   "image"
+  ],
+  "statement_summary": "Capture de webcam d'hôtel sur l'Adriatique (Vénétie) avec une petite enseigne 'Fantasy' ; identifier l'hôtel qui filme.",
+  "solve_path": [
+   "Zoomer : enseigne 'Fantasy' en bas à droite",
+   "Chercher 'Fantasy' en Vénétie : Pizzeria Fantasy, avec une webcam à proximité",
+   "L'annuaire des webcams situe Sottomarina/Chioggia ; l'hôtel qui filme : Hotel Ambasciatori"
+  ],
+  "key_insight": "Une image de webcam se rattache à un annuaire de webcams ; une petite enseigne suffit à le retrouver.",
+  "reasoning_pattern": "image de webcam -> annuaires de webcams + enseigne",
+  "tools": [
+   "Google Search",
+   "annuaires de webcams"
+  ],
+  "traps": [
+   "Beaucoup de commerces 'Fantasy'"
+  ],
+  "flag_format": "partie de flag multi-étapes",
+  "url": "https://matboivin.github.io/posts/2026/03/hexa-osint-ctf-v2"
+ },
+ {
+  "id": "gralhix-009",
+  "title": "Gralhix OSINT Exercise #009",
+  "ctf": "Gralhix (exercice)",
+  "year": 2023,
+  "difficulty": "medium",
+  "category": "geoint",
+  "input_types": [
+   "video",
+   "social"
+  ],
+  "statement_summary": "Vidéo de 24 s d'une marche sur une piste cyclable centrale à Tirana, présentée comme 'coucher de soleil' en février ; trouver le lieu et l'heure.",
+  "solve_path": [
+   "Piste piétons/vélos au milieu d'un grand axe (2x2), grand immeuble au fond, pharmacie avec croix",
+   "Le soleil se couche dans l'axe => rue est-ouest",
+   "Overpass : immeubles > 50 m à ~25 m d'une piste cyclable et ~100 m d'une pharmacie => 4 candidats ; garder celui sur un axe est-ouest (Rruga e Kavajës)",
+   "Confirmer avec Street View, Google Earth et superposition OSM/satellite",
+   "SunCalc avec la date du tweet : aligner l'azimut sur la rue => ~16:47 (UTC+1)"
+  ],
+  "key_insight": "Le soleil dans l'axe d'une rue donne à la fois l'orientation de la rue (géoloc) et l'heure (chronoloc).",
+  "reasoning_pattern": "soleil aligné sur la rue -> orientation + heure via SunCalc",
+  "tools": [
+   "Overpass Turbo",
+   "Google Street View",
+   "Google Earth Pro",
+   "SunCalc"
+  ],
+  "traps": [
+   "Croire le 'coucher de soleil' du tweet : c'est l'heure dorée juste avant",
+   "Seuils de distance Overpass choisis au jugé"
+  ],
+  "flag_format": "41.3269, 19.8073 / ~16:47",
+  "url": "https://medium.com/points-unknown/gralhix-osint-exercise-009-65834e8888eb"
+ },
+ {
+  "id": "sector035-2020-q18-holzmarkt",
+  "title": "Q18 - Azimut du soleil à Holzmarkt",
+  "ctf": "Sector035 OSINT CTF",
+  "year": 2020,
+  "difficulty": "medium",
+  "category": "geoint",
+  "input_types": [
+   "social"
+  ],
+  "statement_summary": "Post Instagram daté du 19/07/2017 avec hashtags Berlin/Katerschmaus/Holzmarkt ; donner l'azimut du soleil au moment de la photo.",
+  "solve_path": [
+   "Hashtags => restaurant Katerschmaus, Holzmarktstrasse 25",
+   "Street View : la question porte sur la position de la photographe, pas sur l'adresse : déplacer le point vers la Spree",
+   "SunCalc avec ce point, la date et l'heure du post : lire l'azimut"
+  ],
+  "key_insight": "Distinguer le lieu nommé du point de vue exact avant le calcul solaire.",
+  "reasoning_pattern": "hashtags -> lieu -> point de vue -> SunCalc",
+  "tools": [
+   "Instagram",
+   "Google Street View",
+   "SunCalc"
+  ],
+  "traps": [
+   "Contrainte 'nombre pair' non respectée par la réponse de l'auteur (285)"
+  ],
+  "flag_format": "azimut en degrés",
+  "url": "https://warnerchad.medium.com/sector035-osint-ctf-2020-writeup-77332ec62ca3"
+ },
+ {
+  "id": "sector035-2020-q16-johannes-rau",
+  "title": "Q16 - Statue près de Johannes-Rau-Platz",
+  "ctf": "Sector035 OSINT CTF",
+  "year": 2020,
+  "difficulty": "easy",
+  "category": "geoint",
+  "input_types": [
+   "image"
+  ],
+  "statement_summary": "Photo d'une statue avec un camion 'Feuerwehr' ; nommer la place.",
+  "solve_path": [
+   "'Feuerwehr' => Allemagne",
+   "EXIF vide, recherche par mots-clés trop vague",
+   "Recadrer et essayer Google, Bing, Yandex, TinEye : Yandex trouve une photo Flickr proche",
+   "Le titre Flickr 'Johannes Rau in Düsseldorf' => Johannes-Rau-Platz"
+  ],
+  "key_insight": "Varier les moteurs de recherche inversée (Yandex trouve souvent ce que Google rate) et lire titres/légendes.",
+  "reasoning_pattern": "recherche inversée multi-moteurs -> légende de la photo trouvée",
+  "tools": [
+   "Yandex Images",
+   "TinEye",
+   "Bing",
+   "Flickr"
+  ],
+  "traps": [
+   "Recherches génériques 'statue place Allemagne'"
+  ],
+  "flag_format": "Johannes-Rau-Platz",
+  "url": "https://warnerchad.medium.com/sector035-osint-ctf-2020-writeup-77332ec62ca3"
+ },
+ {
+  "id": "sah-finding-megan-again",
+  "title": "Finding Megan Again",
+  "ctf": "Simulations Arcade Hack CTF",
+  "year": 2022,
+  "difficulty": "hard",
+  "category": "geoint",
+  "input_types": [
+   "image"
+  ],
+  "statement_summary": "Deux photos de la même route (Wendy's, Shell, Circle K) ; donner le nom de la route.",
+  "solve_path": [
+   "Commerces : Wendy's, Shell, Circle K (confirmé sur la 2e photo)",
+   "Plaque arrière seule => États sans plaque avant ; affiner avec les inspections",
+   "Végétation (ormes) => sud des USA ; élimination => Floride",
+   "Vérifier les ~526 Wendy's de Floride avec la liste officielle : échec",
+   "Comprendre que le restaurant manque dans le localisateur officiel ; le trouver autrement : Mango Road, Mango (FL)"
+  ],
+  "key_insight": "Quand une recherche exhaustive échoue, remettre en cause la source : le localisateur de la chaîne était incomplet.",
+  "reasoning_pattern": "élimination par lois (plaques) -> brute force sur liste de chaîne -> remise en cause de la liste",
+  "tools": [
+   "Google Maps",
+   "Google Earth",
+   "localisateur Wendy's",
+   "iExit"
+  ],
+  "traps": [
+   "Des jours de brute force sur une liste incomplète",
+   "Flag refusé avec 'Rd.' au lieu de 'Road'"
+  ],
+  "flag_format": "SAH{Mango Road}",
+  "url": "https://ctftime.org/writeup/33504"
+ },
+ {
+  "id": "umdctf-2024-literally-arrakis-1",
+  "title": "literally arrakis I",
+  "ctf": "UMDCTF",
+  "year": 2024,
+  "difficulty": "medium",
+  "category": "geoint",
+  "input_types": [
+   "image"
+  ],
+  "statement_summary": "Photo d'une formation rocheuse sur des dunes ; donner les coordonnées exactes du panorama Street View.",
+  "solve_path": [
+   "Lens : fichier Wikimedia Commons 'Khermen Tsav - Shambala gate' (Gobi, Mongolie)",
+   "La page Commons donne la position de l'appareil (approximative)",
+   "Ouvrir le panorama Street View le plus proche",
+   "Lire les coordonnées dans l'URL du panorama"
+  ],
+  "key_insight": "Le flag attend la position du panorama Street View (dans l'URL), pas celle de l'appareil photo.",
+  "reasoning_pattern": "recherche inversée -> Commons -> panorama Street View -> coordonnées de l'URL",
+  "tools": [
+   "Google Lens",
+   "Wikimedia Commons",
+   "Google Street View"
+  ],
+  "traps": [
+   "Utiliser directement les coordonnées Commons"
+  ],
+  "flag_format": "UMDCTF{43.4693781,99.8275023}",
+  "url": "https://centinels.gitbook.io/home/writeups/umdctf/osint-literally-arrakis-i"
+ },
+ {
+  "id": "darkctf-2020-time-travel",
+  "title": "Time Travel",
+  "ctf": "DarkCTF",
+  "year": 2020,
+  "difficulty": "hard",
+  "category": "geoint",
+  "input_types": [
+   "image"
+  ],
+  "statement_summary": "Image satellite des feux de brousse australiens ; donner la date exacte (jj-mm-aaaa).",
+  "solve_path": [
+   "Reconnaître la saison des feux 2019-2020 en Australie",
+   "Ouvrir NASA Worldview (couches VIIRS/MODIS en couleur vraie, il existe un préréglage feux australiens)",
+   "Avancer jour par jour jusqu'à trouver l'image identique : 15/09/2019"
+  ],
+  "key_insight": "Les images satellites quotidiennes (MODIS/VIIRS) permettent de dater une scène à grande échelle comme des panaches de fumée.",
+  "reasoning_pattern": "phénomène visible depuis l'espace -> imagerie quotidienne datée (Worldview)",
+  "tools": [
+   "NASA Worldview"
+  ],
+  "traps": [
+   "Format jour-mois-année",
+   "Horodatage UTC des images"
+  ],
+  "flag_format": "darkCTF{15-09-2019}",
+  "url": "https://ctftime.org/writeup/24899"
+ },
+ {
+  "id": "victoris4-2025-sport",
+  "title": "Sport",
+  "ctf": "IEEE VICTORIS 4.0 CTF (finale)",
+  "year": 2025,
+  "difficulty": "medium",
+  "category": "geoint",
+  "input_types": [
+   "image"
+  ],
+  "statement_summary": "Photo d'un terrain de sport grillagé avec une banderole en arabe peu lisible ; donner les coordonnées à 3 décimales.",
+  "solve_path": [
+   "Architecture et terrain => Maroc (Casablanca, Aïn Sebaâ) par comparaison d'images",
+   "Améliorer l'image, OCR/traduction par IA : 'espace sportif, résidence de jeunesse'",
+   "Chercher la formule sur la carte dans la zone",
+   "Passer en revue les terrains de la zone sur Street View"
+  ],
+  "key_insight": "La banderole en langue locale, une fois lisible, donne une formule cherchable sur la carte.",
+  "reasoning_pattern": "texte local amélioré + traduit -> requête cartographique",
+  "tools": [
+   "recherche inversée",
+   "éditeur d'image",
+   "LLM (OCR/traduction)",
+   "Google Maps",
+   "Street View"
+  ],
+  "traps": [
+   "Beaucoup de terrains similaires"
+  ],
+  "flag_format": "IEEE{33.607,-7.523}",
+  "url": "https://5ome-one.github.io/write-ups/Victoris4-finals-OSINT"
+ },
+ {
+  "id": "intigriti-2024-trackdown",
+  "title": "Trackdown",
+  "ctf": "1337UP LIVE (Intigriti)",
+  "year": 2024,
+  "difficulty": "easy",
+  "category": "geoint",
+  "input_types": [
+   "image"
+  ],
+  "statement_summary": "Photo d'une boutique Gucci ; trouver d'où la photo a été prise.",
+  "solve_path": [
+   "Chercher 'Gucci Trang Tien Plaza' à Hanoï",
+   "Retrouver l'angle sur Street View",
+   "Se retourner : les tables visibles au premier plan correspondent à un bar en face"
+  ],
+  "key_insight": "Le sujet de la photo n'est pas le point de vue : se retourner dans Street View.",
+  "reasoning_pattern": "sujet -> se retourner -> point de vue",
+  "tools": [
+   "Google Maps",
+   "Street View"
+  ],
+  "traps": [
+   "Confondre le sujet et le lieu de prise de vue"
+  ],
+  "flag_format": "INTIGRITI{Si_Lounge_Hanoi}",
+  "url": "https://ctftime.org/writeup/39679"
+ },
+ {
+  "id": "htb-ca-2025-mechanical-birds-nest",
+  "title": "The Mechanical Bird's Nest",
+  "ctf": "HTB Cyber Apocalypse",
+  "year": 2025,
+  "difficulty": "easy",
+  "category": "geoint",
+  "input_types": [
+   "image"
+  ],
+  "statement_summary": "Image satellite d'une piste avec hélipad, piste de terre et bâtiments ; donner les coordonnées de l'aéronef.",
+  "solve_path": [
+   "Lens sur l'image satellite : Nevada, Area 51",
+   "Comparer sur Google Maps les marquages (hélipad, routes) pour situer l'objet",
+   "Relever les coordonnées et les tronquer au format demandé"
+  ],
+  "key_insight": "Les sites connus sont reconnus par la recherche inversée, puis on confirme par les marquages au sol.",
+  "reasoning_pattern": "satellite -> recherche inversée -> correspondance de marquages",
+  "tools": [
+   "Google Lens",
+   "Google Maps satellite"
+  ],
+  "traps": [
+   "Précision demandée (3 décimales)"
+  ],
+  "flag_format": "HTB{37.247_-115.812}",
+  "url": "https://ctftime.org/writeup/40125"
+ },
+ {
+  "id": "umdctf-2023-gone-missing-2",
+  "title": "Gone Missing 2",
+  "ctf": "UMDCTF",
+  "year": 2023,
+  "difficulty": "medium",
+  "category": "geoint",
+  "input_types": [
+   "geoguessr"
+  ],
+  "statement_summary": "Vue type GeoGuessr depuis le sommet d'une colline rocheuse aride avec un drapeau et une étoile ; trouver le lieu.",
+  "solve_path": [
+   "Le soleil levant donne l'est",
+   "L'étoile est l'objet le plus inhabituel : recherche inversée Yandex sur ce seul objet => Castle Rock (Colorado)",
+   "C'est une butte/mesa : chercher en vue 3D les reliefs voisins",
+   "Confirmer avec Street View sur le plateau au drapeau"
+  ],
+  "key_insight": "Lancer la recherche inversée sur l'objet le plus insolite, puis utiliser la vue 3D pour le relief.",
+  "reasoning_pattern": "objet insolite -> recherche inversée ciblée -> relief en 3D",
+  "tools": [
+   "Yandex Images",
+   "Google Maps 3D",
+   "Street View"
+  ],
+  "traps": [
+   "Ne pas voir que la mesa est juste devant soi"
+  ],
+  "flag_format": "UMDCTF{why_d0es_th1s_r0ck_h4ve_a_st4r??}",
+  "url": "https://ctftime.org/writeup/37031"
+ },
+ {
+  "id": "texsaw-2024-geo-location",
+  "title": "Geo-Location",
+  "ctf": "TexSAW",
+  "year": 2024,
+  "difficulty": "easy",
+  "category": "geoint",
+  "input_types": [
+   "image"
+  ],
+  "statement_summary": "Photo d'un immeuble ; donner la rue d'où elle a été prise.",
+  "solve_path": [
+   "Recadrer sur l'immeuble le plus visible seulement et lancer la recherche inversée (Exact matches) : TCC Legacy Kincaid",
+   "Récupérer son adresse",
+   "Sur Street View, tourner autour jusqu'à retrouver un repère de la photo (enseigne Beal Bank) : Legacy Drive"
+  ],
+  "key_insight": "L'adresse du bâtiment n'est pas le point de vue ; un repère secondaire fixe la rue de prise de vue.",
+  "reasoning_pattern": "crop -> bâtiment -> repère secondaire -> rue du photographe",
+  "tools": [
+   "Google Images (Exact matches)",
+   "Google Street View"
+  ],
+  "traps": [
+   "Abréviation 'Dr' vs 'DRIVE' dans le flag"
+  ],
+  "flag_format": "texsaw{LEGACY_DRIVE}",
+  "url": "https://ctftime.org/writeup/38957"
+ }
+]

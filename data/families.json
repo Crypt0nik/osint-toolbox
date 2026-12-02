@@ -1,0 +1,98 @@
+{
+ "enonce-indice": {
+  "label": "L'énoncé est un indice",
+  "count": 37
+ },
+ "osm-contraintes": {
+  "label": "Traduire les contraintes en requête OSM",
+  "count": 9
+ },
+ "chaine-succursales": {
+  "label": "Chaîne : lister toutes les succursales puis filtrer",
+  "count": 11
+ },
+ "recherche-inversee": {
+  "label": "Remonter à la source de l'image",
+  "count": 14
+ },
+ "meta-pays": {
+  "label": "Éliminer par les méta (pays, région)",
+  "count": 12
+ },
+ "chronolocalisation": {
+  "label": "Dater : soleil, météo, événement, imagerie historique",
+  "count": 27
+ },
+ "point-de-vue": {
+  "label": "Localiser l'observateur / se retourner",
+  "count": 10
+ },
+ "identifiant-dedie": {
+  "label": "Un identifiant visible se résout dans sa base dédiée",
+  "count": 26
+ },
+ "registre-public": {
+  "label": "Lieu ou entité → registre public / open data",
+  "count": 25
+ },
+ "historique-git": {
+  "label": "L'historique git fuit tout",
+  "count": 27
+ },
+ "archives-web": {
+  "label": "Le contenu supprimé reste archivé",
+  "count": 22
+ },
+ "email-google": {
+  "label": "E-mail → compte Google (avis, agenda, Docs)",
+  "count": 21
+ },
+ "pseudo-pivot": {
+  "label": "Pivoter sur le pseudo et ses variantes",
+  "count": 21
+ },
+ "fonctions-plateforme": {
+  "label": "Fouiller les fonctions secondaires des plateformes",
+  "count": 19
+ },
+ "metadonnees-fichier": {
+  "label": "Métadonnées du fichier original",
+  "count": 15
+ },
+ "crypto-onchain": {
+  "label": "Adresse crypto : chaînes, testnets, input data",
+  "count": 9
+ },
+ "transport-identifiant": {
+  "label": "Transport : l'identifiant qui ne change jamais",
+  "count": 34
+ },
+ "infra-web": {
+  "label": "Domaine → IP → certificats → sous-domaines",
+  "count": 8
+ },
+ "entourage": {
+  "label": "Cible discrète : passer par l'entourage",
+  "count": 9
+ },
+ "archives-patrimoine": {
+  "label": "Archives, presse numérisée, patrimoine",
+  "count": 15
+ },
+ "donnees-activite": {
+  "label": "Les traces d'activité donnent heure et lieu",
+  "count": 10
+ },
+ "coherence-physique": {
+  "label": "Vérifier que la donnée a un sens physique",
+  "count": 4
+ },
+ "darkweb": {
+  "label": "Liens .onion et Tor",
+  "count": 4
+ },
+ "wifi-antennes": {
+  "label": "Wi-Fi, BSSID, antennes",
+  "count": 6
+ }
+}

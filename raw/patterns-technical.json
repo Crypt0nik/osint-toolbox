@@ -1,0 +1,2321 @@
+[
+ {
+  "id": "diver2024-akeome",
+  "title": "Akeome",
+  "ctf": "DIVER OSINT CTF",
+  "year": 2024,
+  "difficulty": "hard",
+  "category": "crypto",
+  "input_types": [
+   "url",
+   "forum_profile"
+  ],
+  "statement_summary": "On donne un profil bitcointalk.org ; il faut retrouver la chaîne YouTube créée en 2017 par cette personne.",
+  "solve_path": [
+   "Lire l'historique de posts du profil bitcointalk : il gérait le mixer Bitcoin Fog et y faisait la promo de sa chaîne YouTube",
+   "Identifier l'opérateur (Roman Sterlingov) condamné aux USA via le communiqué du DOJ",
+   "Ouvrir le dossier judiciaire sur CourtListener et rechercher 'youtube' dans le docket (docket_id:59988850)",
+   "Une pièce du procès récapitulant ses activités contient le lien de la chaîne (avec une coquille dans la page web)"
+  ],
+  "key_insight": "Une identité crypto condamnée laisse un dossier judiciaire public (CourtListener/PACER) indexable en plein texte : chercher le mot-clé dans les pièces du docket.",
+  "reasoning_pattern": "pseudo crypto -> affaire judiciaire -> recherche plein texte dans le docket",
+  "tools": [
+   "bitcointalk.org",
+   "justice.gov",
+   "CourtListener"
+  ],
+  "traps": [
+   "Le lien dans la page web contient une coquille, il faut vérifier la chaîne réelle"
+  ],
+  "flag_format": "Diver24{@technologyofwinning8592}",
+  "url": "https://github.com/diver-osint-ctf/writeups/blob/main/diver2024/crypto/Akeome/README.md"
+ },
+ {
+  "id": "diver2024-leak",
+  "title": "leak",
+  "ctf": "DIVER OSINT CTF",
+  "year": 2024,
+  "difficulty": "easy",
+  "category": "crypto",
+  "input_types": [
+   "text"
+  ],
+  "statement_summary": "Un exchange japonais s'est fait voler massivement des BTC le mois précédent ; donner l'adresse de destination du vol.",
+  "solve_path": [
+   "Rechercher 'btc leak may 2024' : hack DMM Bitcoin du 31 mai (~300 M$)",
+   "Chercher sur X 'dmm btc address' : un thread Lookonchain liste l'adresse réceptrice",
+   "Recouper avec Binance News et Whale Alert (hash de transaction)"
+  ],
+  "key_insight": "Les gros hacks crypto sont documentés en quasi-temps réel par des comptes d'analyse on-chain (Lookonchain, Whale Alert, ZachXBT) : chercher sur X plutôt que dans l'explorateur.",
+  "reasoning_pattern": "incident crypto médiatisé -> comptes d'analyse on-chain -> adresse",
+  "tools": [
+   "Google",
+   "X search",
+   "Whale Alert",
+   "Lookonchain"
+  ],
+  "traps": [],
+  "flag_format": "Diver24{1B6rJRfjTXwEy36SCs5zofGMmdv2kdZw7P}",
+  "url": "https://github.com/diver-osint-ctf/writeups/blob/main/diver2024/crypto/leak/README.md"
+ },
+ {
+  "id": "diver2024-serial",
+  "title": "serial",
+  "ctf": "DIVER OSINT CTF",
+  "year": 2024,
+  "difficulty": "easy",
+  "category": "transport",
+  "input_types": [
+   "video_url"
+  ],
+  "statement_summary": "Deux vidéos TikTok d'ANA montrent un avion en arrière-plan ; donner son numéro de série.",
+  "solve_path": [
+   "Lire sur le fuselage 'JA222A' (immatriculation) et '222' sur le nez",
+   "Chercher JA222A sur Planespotters / Flyteam / JA-Fleet",
+   "Relever le MSN (manufacturer serial number) = 9580"
+  ],
+  "key_insight": "L'immatriculation n'est pas le numéro de série : le MSN est stable à vie alors que l'immatriculation change à la revente, et les bases de spotters les lient.",
+  "reasoning_pattern": "immatriculation -> base spotters -> MSN (identifiant invariant)",
+  "tools": [
+   "Planespotters.net",
+   "Flyteam",
+   "JA-Fleet"
+  ],
+  "traps": [
+   "Répondre l'immatriculation JA222A au lieu du MSN"
+  ],
+  "flag_format": "Diver24{9580}",
+  "url": "https://github.com/diver-osint-ctf/writeups/blob/main/diver2024/introduction/serial/README.md"
+ },
+ {
+  "id": "diver2024-container",
+  "title": "container",
+  "ctf": "DIVER OSINT CTF",
+  "year": 2024,
+  "difficulty": "medium",
+  "category": "transport",
+  "input_types": [
+   "image"
+  ],
+  "statement_summary": "Deux photos de rue à Tokyo montrant des conteneurs maritimes ; dater la prise de vue (jour + matin/après-midi).",
+  "solve_path": [
+   "Géolocaliser à Tokyo (bannière du festival Katsuya via Google Lens, glissières)",
+   "Lire les numéros de conteneurs (préfixes HLBU et APZU) et les suivre sur track-trace.com",
+   "APZU était dans Tokyo entre le 19/04 15:35 et le 22/04 13:18 ; la bannière 'festival du 5 mai' confirme avant le 5 mai",
+   "Chaussée mouillée -> consulter l'historique météo horaire JMA (station Tokyo/Edogawa)",
+   "Pluie le 21 au soir (photo de jour, exclu) et le 22 au matin -> 22/04 AM"
+  ],
+  "key_insight": "Un numéro de conteneur (code BIC) est un traceur public : l'historique d'escales du transporteur donne une fenêtre temporelle que la météo affine.",
+  "reasoning_pattern": "code BIC conteneur -> fenêtre de présence -> météo historique pour trancher",
+  "tools": [
+   "track-trace.com",
+   "Google Lens",
+   "JMA historique météo"
+  ],
+  "traps": [
+   "Le site de suivi d'un transporteur était en maintenance pendant le CTF",
+   "Pluie du 21 tombée la nuit seulement"
+  ],
+  "flag_format": "Diver24{2024-04-22-AM}",
+  "url": "https://github.com/diver-osint-ctf/writeups/blob/main/diver2024/transportation/container/README.md"
+ },
+ {
+  "id": "diver2024-satellite",
+  "title": "satellite",
+  "ctf": "DIVER OSINT CTF",
+  "year": 2024,
+  "difficulty": "hard",
+  "category": "technical",
+  "input_types": [
+   "text"
+  ],
+  "statement_summary": "Trouver la base aérienne militaire la plus proche du satellite espion nord-coréen à un instant donné, et son altitude, en utilisant un jeu de TLE émis à une date précise.",
+  "solve_path": [
+   "Identifier le satellite (Malligyong-1) via 38 North / Wikipedia ; COSPAR 2023-179A, NORAD 58400",
+   "Comprendre que la position se calcule à partir de TLE ; CelesTrak ne donne que la TLE courante",
+   "Récupérer l'historique de TLE sur space-track.org (compte requis) et choisir celle dont l'époque correspond à 2024-06-06T04:41:45Z (convertir l'époque 24158.19566690)",
+   "Propager avec pyorbital/Skyfield à l'instant demandé -> ~31.45,-100.60 (Texas), 506 km",
+   "Chercher la base militaire la plus proche sur la carte : Goodfellow AFB"
+  ],
+  "key_insight": "Les orbites changent (traînée, manœuvres) : il faut la TLE historique exacte de space-track et non la TLE courante de CelesTrak.",
+  "reasoning_pattern": "satellite -> NORAD ID -> TLE historique datée -> propagation SGP4 -> point au sol",
+  "tools": [
+   "CelesTrak",
+   "space-track.org",
+   "pyorbital",
+   "Skyfield",
+   "convertisseur d'époque TLE"
+  ],
+  "traps": [
+   "Utiliser la TLE actuelle (le satellite avait manœuvré quelques jours avant)",
+   "Prendre un aéroport civil"
+  ],
+  "flag_format": "Diver24{Goodfellow Air Force Base_506}",
+  "url": "https://github.com/diver-osint-ctf/writeups/blob/main/diver2024/military/satellite/README.md"
+ },
+ {
+  "id": "diver2024-italy",
+  "title": "italy",
+  "ctf": "DIVER OSINT CTF",
+  "year": 2024,
+  "difficulty": "hard",
+  "category": "transport",
+  "input_types": [
+   "text"
+  ],
+  "statement_summary": "Un étudiant affirme avoir vu un hélicoptère italien au-dessus de l'université de Niigata le 27/10/2023 ; trouver l'exploitant, l'heure de passage et l'altitude barométrique.",
+  "solve_path": [
+   "Les aéronefs italiens ont une immatriculation en I-XXXX",
+   "Flightradar24 payant pour l'historique -> utiliser ADS-B Exchange (fonction Replay) sur Niigata le 27/10",
+   "En accéléré, repérer vers 04h UTC l'hélicoptère I-LIDI",
+   "Chercher I-LIDI : propriétaire Alidaunia",
+   "Ouvrir la trace individuelle (icao=3007a7, showTrace=2023-10-27) : 04:45:46Z à 1600 ft au-dessus du campus d'Igarashi"
+  ],
+  "key_insight": "ADS-B Exchange Replay donne l'historique gratuit et non censuré à la seconde, et le préfixe d'immatriculation trahit le pays.",
+  "reasoning_pattern": "préfixe pays d'immatriculation + replay ADS-B sur zone/date",
+  "tools": [
+   "ADS-B Exchange (replay, showTrace)",
+   "Flyteam",
+   "Flightradar24"
+  ],
+  "traps": [
+   "Croire qu'il faut un compte FR24 payant",
+   "Deux campus possibles à Niigata"
+  ],
+  "flag_format": "Diver24{Alidaunia_13:45:46_1600}",
+  "url": "https://github.com/diver-osint-ctf/writeups/blob/main/diver2024/transportation/italy/README.md"
+ },
+ {
+  "id": "diver2024-number",
+  "title": "number",
+  "ctf": "DIVER OSINT CTF",
+  "year": 2024,
+  "difficulty": "easy",
+  "category": "transport",
+  "input_types": [
+   "image"
+  ],
+  "statement_summary": "Photo d'un véhicule à Tokyo ; trouver le numéro de téléphone de son gestionnaire.",
+  "solve_path": [
+   "Repérer 'TOKYO MIDTOWN' -> Tokyo",
+   "Zoomer sur la plaque bleue '外-4906' : plaque diplomatique",
+   "Wikipedia : préfixe 49 = Koweït ; confirmer par des photos de voitures 49-xx avec drapeau koweïtien",
+   "Flag = numéro de l'ambassade du Koweït au Japon"
+  ],
+  "key_insight": "Les plaques diplomatiques encodent le pays dans leur préfixe numérique : la voiture mène à l'ambassade.",
+  "reasoning_pattern": "plaque diplomatique -> code pays -> ambassade",
+  "tools": [
+   "Wikipedia (plaques japonaises)",
+   "Google Images"
+  ],
+  "traps": [
+   "La liste Wikipedia n'est pas sourcée : recouper"
+  ],
+  "flag_format": "Diver24{0123456789}",
+  "url": "https://github.com/diver-osint-ctf/writeups/blob/main/diver2024/misc/number/README.md"
+ },
+ {
+  "id": "diver2024-timestamp",
+  "title": "timestamp",
+  "ctf": "DIVER OSINT CTF",
+  "year": 2024,
+  "difficulty": "easy",
+  "category": "documents",
+  "input_types": [
+   "tweet_url"
+  ],
+  "statement_summary": "Dater précisément la photo d'un avion '53' publiée par l'état-major japonais sur X.",
+  "solve_path": [
+   "Aller sur le site de l'état-major (press releases) au jour du tweet",
+   "Télécharger le PDF officiel contenant la même photo",
+   "Déplacer/extraire l'image dans un éditeur PDF : sous le bandeau 'photo JASDF' apparaît l'horodatage 2024/03/12 15:33"
+  ],
+  "key_insight": "Le masquage dans un PDF est souvent un simple calque posé dessus : extraire l'image révèle ce qui était caché, et la source primaire est meilleure que le repost SNS.",
+  "reasoning_pattern": "repost SNS -> source primaire PDF -> calque de caviardage amovible",
+  "tools": [
+   "Éditeur PDF",
+   "pdfimages"
+  ],
+  "traps": [
+   "Travailler sur l'image compressée du tweet"
+  ],
+  "flag_format": "Diver24{2024-03-12T15:33}",
+  "url": "https://github.com/diver-osint-ctf/writeups/blob/main/diver2024/misc/timestamp/README.md"
+ },
+ {
+  "id": "diver2024-office",
+  "title": "Office",
+  "ctf": "DIVER OSINT CTF",
+  "year": 2024,
+  "difficulty": "easy",
+  "category": "documents",
+  "input_types": [
+   "file_odt"
+  ],
+  "statement_summary": "Un fichier .odt est fourni ; le flag n'apparaît pas à l'ouverture.",
+  "solve_path": [
+   "Comprendre que l'ODT (comme DOCX) est une archive ZIP",
+   "Décompresser : Thumbnails/thumbnail.png contient le flag (le texte a été modifié après génération de la miniature)"
+  ],
+  "key_insight": "Les documents bureautiques sont des ZIP : la miniature embarquée peut refléter une ancienne version du contenu.",
+  "reasoning_pattern": "document bureautique = zip -> miniature périmée",
+  "tools": [
+   "unzip",
+   "7-Zip"
+  ],
+  "traps": [],
+  "flag_format": "Diver24{World Ocean Day}",
+  "url": "https://github.com/diver-osint-ctf/writeups/blob/main/diver2024/introduction/Office/README.md"
+ },
+ {
+  "id": "diver2024-uploader",
+  "title": "uploader",
+  "ctf": "DIVER OSINT CTF",
+  "year": 2024,
+  "difficulty": "medium",
+  "category": "social",
+  "input_types": [
+   "username"
+  ],
+  "statement_summary": "La cible (identifiée dans un challenge précédent via Mapillary) a posté une vidéo de chat quelque part ; donner son heure d'upload en Unix time. (Noté medium mais 2 solves seulement.)",
+  "solve_path": [
+   "Même identifiant sur X que sur Mapillary -> le compte X partage un lien TikTok",
+   "Ouvrir le lien partagé en vue mobile : TikTok affiche le compte de la personne qui a partagé (fonction 'suggérer mon compte')",
+   "Identifier la vidéo de chat sur ce compte",
+   "Décoder l'ID TikTok (les 32 bits de poids fort = timestamp Unix)"
+  ],
+  "key_insight": "Un lien TikTok partagé fuit l'identité du partageur, et l'ID Snowflake-like d'une vidéo TikTok encode son horodatage.",
+  "reasoning_pattern": "lien de partage = fuite du partageur + ID -> timestamp",
+  "tools": [
+   "TikTok vue mobile",
+   "dfir.blog TikTok timestamp",
+   "Unfurl"
+  ],
+  "traps": [
+   "Le nom n'apparaît qu'en vue mobile"
+  ],
+  "flag_format": "Diver24{1713589198}",
+  "url": "https://github.com/diver-osint-ctf/writeups/blob/main/diver2024/investigation_request/uploader/README.md"
+ },
+ {
+  "id": "diver2024-osprey1",
+  "title": "osprey1",
+  "ctf": "DIVER OSINT CTF",
+  "year": 2024,
+  "difficulty": "easy",
+  "category": "transport",
+  "input_types": [
+   "text"
+  ],
+  "statement_summary": "Donner le numéro de l'Osprey américain écrasé au large de Yakushima le 29/11/2023 et son indicatif d'appel.",
+  "solve_path": [
+   "Chercher 'V-22 accident list' -> Aviation Safety Network wikibase",
+   "Page de l'accident : Registration 12-0065, callsign Gundam 22"
+  ],
+  "key_insight": "Les accidents aériens (y compris militaires) sont compilés dans l'Aviation Safety Network, qui donne serial et callsign.",
+  "reasoning_pattern": "événement aérien -> base d'accidents ASN",
+  "tools": [
+   "Aviation Safety Network"
+  ],
+  "traps": [
+   "Infos contradictoires juste après l'accident : recouper"
+  ],
+  "flag_format": "Diver24{12-0065_GUNDAM22}",
+  "url": "https://github.com/diver-osint-ctf/writeups/blob/main/diver2024/military/osprey1/README.md"
+ },
+ {
+  "id": "diver2024-osprey2",
+  "title": "osprey2",
+  "ctf": "DIVER OSINT CTF",
+  "year": 2024,
+  "difficulty": "easy",
+  "category": "mixed",
+  "input_types": [
+   "text"
+  ],
+  "statement_summary": "Localiser à 16:46:37 la cérémonie d'hommage à l'équipage, tenue sur une base US, sous forme d'ID de Way OpenStreetMap.",
+  "solve_path": [
+   "Chercher 'GUNDAM22' : article de Yokota AB 'honors the fallen crew'",
+   "Télécharger la photo HD depuis DVIDS/site de la base et lire l'EXIF (16:47)",
+   "Repérer l'enseigne Chili's en arrière-plan -> restaurant de la base -> terrain de sport voisin",
+   "Dans OSM, Query Features sur le terrain : landuse=recreation_ground Way 810021666"
+  ],
+  "key_insight": "Les sites militaires US publient des photos HD avec EXIF intact via 'Download hi-res'.",
+  "reasoning_pattern": "callsign -> communiqué militaire -> photo HD EXIF -> enseigne -> objet OSM",
+  "tools": [
+   "DVIDS / af.mil",
+   "ExifTool",
+   "OpenStreetMap Query Features"
+  ],
+  "traps": [
+   "Choisir la Way de la piste d'athlétisme (leisure=track) au lieu du terrain"
+  ],
+  "flag_format": "Diver24{810021666}",
+  "url": "https://github.com/diver-osint-ctf/writeups/blob/main/diver2024/military/osprey2/README.md"
+ },
+ {
+  "id": "diver2024-osprey3",
+  "title": "osprey3",
+  "ctf": "DIVER OSINT CTF",
+  "year": 2024,
+  "difficulty": "medium",
+  "category": "transport",
+  "input_types": [
+   "text"
+  ],
+  "statement_summary": "L'Osprey 12-0065 était garé dans un aéroport le soir du 15/11/2018 ; donner l'élévation (ft) exacte de son point de stationnement.",
+  "solve_path": [
+   "Chercher 12-0065 sur JetPhotos : photo du 15/11/2018 à Cracovie (EPKK)",
+   "Positionner le parking via la tour de contrôle et le hangar (Google Maps + Street View)",
+   "SkyVector ne donne que l'élévation globale -> chercher l'AIP polonaise (PANSA) et l'Aerodrome Chart EPKK",
+   "Sur la carte : MILITARY APRON 3, ELEV 774"
+  ],
+  "key_insight": "Les AIP / Aerodrome Charts officiels donnent l'élévation de chaque aire de stationnement ; les photos de spotters prouvent la présence d'un appareil.",
+  "reasoning_pattern": "photo spotter (date/lieu) -> carte d'aérodrome AIP",
+  "tools": [
+   "JetPhotos",
+   "Google Maps",
+   "eAIP PANSA",
+   "SkyVector"
+  ],
+  "traps": [
+   "Prendre l'élévation de l'aéroport entier",
+   "Source non officielle (site VATSIM de joueurs)"
+  ],
+  "flag_format": "Diver24{774}",
+  "url": "https://github.com/diver-osint-ctf/writeups/blob/main/diver2024/military/osprey3/README.md"
+ },
+ {
+  "id": "diver2025-bid",
+  "title": "bid",
+  "ctf": "DIVER OSINT CTF",
+  "year": 2025,
+  "difficulty": "medium",
+  "category": "technical",
+  "input_types": [
+   "video_url"
+  ],
+  "statement_summary": "Une vidéo d'actualité omanaise (2023) évoque un établissement ; trouver le PDG de l'entreprise classée 3e à l'appel d'offres 2024 pour les puits et pipelines associés.",
+  "solve_path": [
+   "Traduire le titre arabe : accord de gestion d'un hôpital vétérinaire à Al-Bashair, wilayat d'Adam",
+   "Découper la phrase et traduire mot à mot pour isoler les toponymes (البشائر, أدم), puis chercher en arabe (Wikipedia ar/arz -> graphie Al-Bashair)",
+   "Trouver le portail officiel des marchés publics omanais (etendering.tenderboard.gov.om)",
+   "Section Awarded, recherche 'veterinary hospital' -> appel d'offres de forage pour AL-BASHAYER VETERINARY HOSPITAL",
+   "'View Tender Opening Status' -> classement des offres ; 3e = Golden Sands Transport Services LLC -> PDG sur leur site"
+  ],
+  "key_insight": "Les marchés publics sont des bases ouvertes interrogeables : il faut passer la barrière de la langue et des translittérations pour trouver le bon mot-clé.",
+  "reasoning_pattern": "toponyme translittéré -> portail national d'appels d'offres -> classement des soumissionnaires",
+  "tools": [
+   "Google Translate",
+   "Wikipedia arabe",
+   "citypopulation.de",
+   "Oman eTendering"
+  ],
+  "traps": [
+   "Translittérations multiples (Al-Bashir / Al-Bashair / Al-Bashayer)"
+  ],
+  "flag_format": "Diver25{Kelly Ortberg}",
+  "url": "https://github.com/diver-osint-ctf/writeups/blob/main/diver2025/company/bid/README.md"
+ },
+ {
+  "id": "diver2025-expense",
+  "title": "expense",
+  "ctf": "DIVER OSINT CTF",
+  "year": 2025,
+  "difficulty": "medium",
+  "category": "technical",
+  "input_types": [
+   "text"
+  ],
+  "statement_summary": "Donner le montant payé par carte de paiement par le maire de São Miguel do Guamá (Brésil) à une société alimentaire en janvier 2025.",
+  "solve_path": [
+   "Identifier le maire sur le site de la mairie : Eduardo Sampaio Gomes Leite",
+   "Chercher comment les dépenses des élus brésiliens sont publiques (projet 'Transparency Card' de Congresso em Foco)",
+   "Passer en portugais : 'Cartão da Transparência' -> Portal da Transparência, section Cartões de Pagamento",
+   "Consulta Detalhada : période janvier 2025, porteur = nom du maire -> paiement à BURITI DISTRIBUIDORA DE ALIMENTOS"
+  ],
+  "key_insight": "Les données ouvertes gouvernementales existent souvent par obligation légale mais ne sont trouvables qu'avec le vocabulaire local.",
+  "reasoning_pattern": "obligation de transparence -> portail open data dans la langue locale",
+  "tools": [
+   "Portal da Transparência (Brésil)",
+   "Google Translate",
+   "Serasa Experian"
+  ],
+  "traps": [
+   "Chercher en anglais/japonais seulement"
+  ],
+  "flag_format": "Diver25{1234.56}",
+  "url": "https://github.com/diver-osint-ctf/writeups/blob/main/diver2025/company/expense/README.md"
+ },
+ {
+  "id": "diver2025-document",
+  "title": "document",
+  "ctf": "DIVER OSINT CTF",
+  "year": 2025,
+  "difficulty": "easy",
+  "category": "documents",
+  "input_types": [
+   "text"
+  ],
+  "statement_summary": "Trouver qui a créé en 2023 le document indiquant les points de prise de la navette aéroport de la base navale US de Yokosuka.",
+  "solve_path": [
+   "Chercher 'CFAY Bus Service' -> page Airport Shuttles du site navy.mil",
+   "Télécharger le PDF 'Shuttle Location Guide'",
+   "Afficher les propriétés du PDF (Acrobat/Chrome/exiftool) : champ Author"
+  ],
+  "key_insight": "Les PDF officiels gardent l'auteur dans leurs métadonnées.",
+  "reasoning_pattern": "document public -> métadonnées auteur",
+  "tools": [
+   "exiftool",
+   "Adobe Reader"
+  ],
+  "traps": [],
+  "flag_format": "Diver25{George Washington}",
+  "url": "https://github.com/diver-osint-ctf/writeups/blob/main/diver2025/introduction/document/README.md"
+ },
+ {
+  "id": "diver2025-flight-from",
+  "title": "flight_from",
+  "ctf": "DIVER OSINT CTF",
+  "year": 2025,
+  "difficulty": "easy",
+  "category": "transport",
+  "input_types": [
+   "image"
+  ],
+  "statement_summary": "Capture Flightradar24 d'un hélicoptère indiquant un départ 'OKO (Tokyo)' ; donner le code OACI du vrai aérodrome de départ.",
+  "solve_path": [
+   "Remarquer que la trace ne part pas de Yokota (OKO) mais d'un point voisin",
+   "Utiliser les toponymes autour (Tachikawa) sur Google Maps",
+   "Identifier l'aérodrome de Tachikawa -> RJTC"
+  ],
+  "key_insight": "FR24 attribue l'aéroport le plus proche : il faut vérifier la trace plutôt que le champ 'From'.",
+  "reasoning_pattern": "ne pas croire le champ, vérifier la trace",
+  "tools": [
+   "Flightradar24",
+   "Google Maps"
+  ],
+  "traps": [
+   "Répondre RJTY (Yokota)"
+  ],
+  "flag_format": "Diver25{RJTC}",
+  "url": "https://github.com/diver-osint-ctf/writeups/blob/main/diver2025/introduction/flight_from/README.md"
+ },
+ {
+  "id": "diver2025-hidden-service",
+  "title": "hidden_service",
+  "ctf": "DIVER OSINT CTF",
+  "year": 2025,
+  "difficulty": "easy",
+  "category": "technical",
+  "input_types": [
+   "onion_address"
+  ],
+  "statement_summary": "Une adresse .onion v3 est fournie ; récupérer le flag.",
+  "solve_path": [
+   "Comprendre que .onion = service caché Tor",
+   "Ouvrir l'adresse avec Tor Browser et lire le flag"
+  ],
+  "key_insight": "Une adresse .onion n'est accessible que via Tor ; c'est l'outil de base de la CTI dark web.",
+  "reasoning_pattern": ".onion -> Tor Browser",
+  "tools": [
+   "Tor Browser"
+  ],
+  "traps": [],
+  "flag_format": "Diver25{w3lc0m3_70_d4rkw3b!}",
+  "url": "https://github.com/diver-osint-ctf/writeups/blob/main/diver2025/introduction/hidden_service/README.md"
+ },
+ {
+  "id": "diver2025-ship",
+  "title": "ship",
+  "ctf": "DIVER OSINT CTF",
+  "year": 2025,
+  "difficulty": "easy",
+  "category": "transport",
+  "input_types": [
+   "image"
+  ],
+  "statement_summary": "Photo d'un navire ; donner son nom en langue locale et le numéro qui ne changerait pas en cas de revente à l'étranger.",
+  "solve_path": [
+   "Lire l'indicatif radio 7JVV sur la coque (ou Google Lens)",
+   "Chercher 7JVV -> Shinyo Maru (神鷹丸) de l'université maritime de Tokyo",
+   "Sur MarineTraffic/Wikipedia relever l'IMO 9767675 (le MMSI et le pavillon changent, pas l'IMO)"
+  ],
+  "key_insight": "L'IMO est l'identifiant permanent d'une coque ; MMSI, nom et indicatif changent avec le pavillon.",
+  "reasoning_pattern": "indicatif d'appel -> navire -> IMO invariant",
+  "tools": [
+   "Google Lens",
+   "MarineTraffic"
+  ],
+  "traps": [
+   "Homonymes 'Shinyo Maru' : filtrer par l'opérateur"
+  ],
+  "flag_format": "Diver25{神鷹丸_9767675}",
+  "url": "https://github.com/diver-osint-ctf/writeups/blob/main/diver2025/introduction/ship/README.md"
+ },
+ {
+  "id": "diver2025-uart",
+  "title": "UART",
+  "ctf": "DIVER OSINT CTF",
+  "year": 2025,
+  "difficulty": "hard",
+  "category": "technical",
+  "input_types": [
+   "url"
+  ],
+  "statement_summary": "Pour un routeur TP-Link Archer AX20 V2, donner la référence PCB du contrôleur de switch Ethernet et ses broches UART RX/TX.",
+  "solve_path": [
+   "Distinguer les révisions matérielles (V1/V2) via des photos d'étiquettes sur des annonces (Amazon MX)",
+   "Lire le FCC ID de la V2 : TE7AX20V2",
+   "Sur fcc.report, consulter les photos internes : puce RTL8367S repérée U7 sur le PCB",
+   "Chercher la datasheet RTL8367S : broche 45 = UART_RX, 46 = UART_TX"
+  ],
+  "key_insight": "Le FCC ID ouvre les dossiers de certification US avec photos internes du PCB ; la datasheet donne le brochage.",
+  "reasoning_pattern": "révision matérielle -> FCC ID -> photos internes -> datasheet",
+  "tools": [
+   "fcc.report / fccid.io",
+   "Amazon (photos étiquettes)",
+   "datasheets"
+  ],
+  "traps": [
+   "Confondre révisions V1/V2",
+   "Donner les broches d'un connecteur au lieu de la puce",
+   "Les organisateurs eux-mêmes s'étaient trompés de composant (U1 vs U7)"
+  ],
+  "flag_format": "Diver25{U7_45_46}",
+  "url": "https://github.com/diver-osint-ctf/writeups/blob/main/diver2025/hardware/UART/README.md"
+ },
+ {
+  "id": "diver2025-phone",
+  "title": "phone",
+  "ctf": "DIVER OSINT CTF",
+  "year": 2025,
+  "difficulty": "medium",
+  "category": "technical",
+  "input_types": [
+   "image"
+  ],
+  "statement_summary": "Un test CEM d'un téléphone a eu lieu en juillet 2016 dans un labo de Mie ; donner le numéro de série de l'exemplaire testé.",
+  "solve_path": [
+   "Comprendre que les rapports de tests radio/CEM sont publics via la certification FCC",
+   "Lire le modèle SH-01J sur l'appareil, chercher 'SH-01J FCC' -> FCC ID APYHRO00240",
+   "Ouvrir le rapport de test sur fccid.io : page 8, l'exemplaire testé avec son numéro de série"
+  ],
+  "key_insight": "Les rapports FCC publient le numéro de série exact de l'échantillon testé.",
+  "reasoning_pattern": "modèle -> FCC ID -> rapport de test",
+  "tools": [
+   "fccid.io",
+   "fcc.report"
+  ],
+  "traps": [],
+  "flag_format": "Diver25{004401/11/583099/0}",
+  "url": "https://github.com/diver-osint-ctf/writeups/blob/main/diver2025/hardware/phone/README.md"
+ },
+ {
+  "id": "diver2025-radar",
+  "title": "radar",
+  "ctf": "DIVER OSINT CTF",
+  "year": 2025,
+  "difficulty": "easy",
+  "category": "geoint",
+  "input_types": [
+   "satellite_image"
+  ],
+  "statement_summary": "Image satellite (nord en haut) d'un radar de l'APL au Fujian ; trouver les numéros d'unité et de détachement attribués par des analystes en ligne.",
+  "solve_path": [
+   "Balayer le littoral du Fujian sur l'imagerie satellite -> site vers 25.7975,119.6121",
+   "Récupérer l'adresse administrative (village de Xiasha, district de Changle) via Google/Baidu Maps",
+   "Chercher '下沙村 雷達' en chinois -> blog listant 'unité 92985 détachement 84'",
+   "Confirmer avec un avis officiel de coupure de courant 2018 qui cite la même unité"
+  ],
+  "key_insight": "Les unités militaires chinoises sans site officiel laissent des traces dans des documents civils (avis de coupure d'électricité) indexés par adresse.",
+  "reasoning_pattern": "coordonnées -> adresse locale -> recherche langue locale -> confirmation par document administratif",
+  "tools": [
+   "Google Earth",
+   "Baidu Maps",
+   "Google/Baidu search"
+  ],
+  "traps": [
+   "Infos erronées en ligne (indice)"
+  ],
+  "flag_format": "Diver25{92985_84}",
+  "url": "https://github.com/diver-osint-ctf/writeups/blob/main/diver2025/military/radar/README.md"
+ },
+ {
+  "id": "diver2025-unknown-aircraft",
+  "title": "unknown_aircraft",
+  "ctf": "DIVER OSINT CTF",
+  "year": 2025,
+  "difficulty": "hard",
+  "category": "transport",
+  "input_types": [
+   "image"
+  ],
+  "statement_summary": "Rapport libre : expliquer des 'avions' en N-registration affichés immobiles à 50-150 ft en mer de Bohai sur FR24 (1 solve).",
+  "solve_path": [
+   "Constater altitude très basse, vitesse nulle et position fixe pour des avions à voilure fixe -> pas des aéronefs",
+   "Chercher les callsigns sur Baidu en les découpant (KL 61 CEP) -> avis maritime MSA sur le champ pétrolier Kenli 6-1",
+   "Décoder CEP = Central Equipment Platform, WHP = Wellhead Platform ; B352 = Bohai Nanpu 35-2",
+   "Expliquer les N-regs : codes hex A00xxx tombant dans la plage US, LADD masquant certains",
+   "Conclure : plateformes pétrolières émettant de l'ADS-B anticollision pour les hélicoptères"
+  ],
+  "key_insight": "Un 'avion' immobile à très basse altitude est un émetteur fixe ; le callsign encode le nom de la plateforme.",
+  "reasoning_pattern": "anomalie physique -> ce n'est pas un avion -> décoder le callsign en langue locale",
+  "tools": [
+   "Flightradar24",
+   "Baidu",
+   "MSA China",
+   "décodeur hex ICAO"
+  ],
+  "traps": [
+   "Croire au pays d'immatriculation affiché (N = US)",
+   "Chercher les callsigns sans espaces"
+  ],
+  "flag_format": "(rapport rédigé, noté sur barème)",
+  "url": "https://github.com/diver-osint-ctf/writeups/blob/main/diver2025/report/unknown_aircraft/README.md"
+ },
+ {
+  "id": "diver2025-air2air",
+  "title": "air2air",
+  "ctf": "DIVER OSINT CTF",
+  "year": 2025,
+  "difficulty": "medium",
+  "category": "transport",
+  "input_types": [
+   "video_url"
+  ],
+  "statement_summary": "Vidéo filmée d'un avion le 11/03/2025 montrant un autre avion au loin ; donner callsign et immatriculation de l'avion lointain.",
+  "solve_path": [
+   "Le winglet porte le logo Starlux (Google Lens) -> c'est l'avion du filmeur",
+   "Siège 40A + forme des winglets/livrée -> A350-900",
+   "ADS-B Exchange Replay avec filtres type A359 + pays Taïwan sur la mer de Chine orientale",
+   "Repérer l'avion volant en parallèle : SKY8026 / JA73NY"
+  ],
+  "key_insight": "Identifier d'abord l'avion du filmeur (visible) pour filtrer ADS-B, puis chercher son voisin.",
+  "reasoning_pattern": "identifier l'observateur pour trouver l'observé + filtres ADS-B",
+  "tools": [
+   "Google Lens",
+   "seatmaps",
+   "Planespotters",
+   "ADS-B Exchange filtres"
+  ],
+  "traps": [
+   "Parcourir une journée entière sans filtre"
+  ],
+  "flag_format": "Diver25{SKY8026_JA73NY}",
+  "url": "https://github.com/diver-osint-ctf/writeups/blob/main/diver2025/transportation/air2air/README.md"
+ },
+ {
+  "id": "diver2025-listen",
+  "title": "listen",
+  "ctf": "DIVER OSINT CTF",
+  "year": 2025,
+  "difficulty": "medium",
+  "category": "transport",
+  "input_types": [
+   "audio"
+  ],
+  "statement_summary": "Enregistrement de communications ATC ; donner le code OACI de l'aéroport.",
+  "solve_path": [
+   "Transcrire : fréquences 133.65 et (1)21.7, pistes 30 et 02, vols Air Canada 248 et Porter 289",
+   "Les deux vols arrivent à Edmonton (FlightAware)",
+   "Vérifier les fréquences sur LiveATC et les pistes 02/20 et 12/30 sur l'imagerie -> CYEG"
+  ],
+  "key_insight": "Fréquences + numéros de piste + destinations communes des vols cités = empreinte unique d'aéroport.",
+  "reasoning_pattern": "callsigns entendus -> destination commune -> validation fréquences/pistes",
+  "tools": [
+   "FlightAware",
+   "LiveATC",
+   "Google Maps"
+  ],
+  "traps": [
+   "'21.7' est l'abréviation de 121.7"
+  ],
+  "flag_format": "Diver25{CYEG}",
+  "url": "https://github.com/diver-osint-ctf/writeups/blob/main/diver2025/transportation/listen/README.md"
+ },
+ {
+  "id": "diver2025-sanction",
+  "title": "sanction",
+  "ctf": "DIVER OSINT CTF",
+  "year": 2025,
+  "difficulty": "easy",
+  "category": "transport",
+  "input_types": [
+   "text"
+  ],
+  "statement_summary": "Le roulier russe sanctionné ANGARA était au mouillage dans un port le 25/10/2024 (imagerie satellite) ; donner la position.",
+  "solve_path": [
+   "Chercher 'Angara Russia ship' : transport d'armes Corée du Nord -> Russie",
+   "Reuters : 64 rotations vers Rajin",
+   "Chercher 'Angara North Korea Rajin' -> rapport MSMT / MOFA avec image satellite datée et position (~42.227,130.283)"
+  ],
+  "key_insight": "Pour les navires sanctionnés (AIS coupé), les rapports internationaux d'experts publient déjà l'imagerie et les positions.",
+  "reasoning_pattern": "navire sanctionné -> rapports ONU/MSMT plutôt qu'AIS",
+  "tools": [
+   "Reuters graphics",
+   "rapport MSMT",
+   "Google Maps"
+  ],
+  "traps": [
+   "Chercher l'AIS alors que le navire l'a coupé"
+  ],
+  "flag_format": "Diver25{lat_lon}",
+  "url": "https://github.com/diver-osint-ctf/writeups/blob/main/diver2025/transportation/sanction/README.md"
+ },
+ {
+  "id": "diver2025-recruit",
+  "title": "02_recruit",
+  "ctf": "DIVER OSINT CTF",
+  "year": 2025,
+  "difficulty": "medium",
+  "category": "technical",
+  "input_types": [
+   "domain"
+  ],
+  "statement_summary": "Trouver le nom de la personne chargée du recrutement dans l'entreprise fictive Magneight.",
+  "solve_path": [
+   "La page recrutement actuelle est vide -> la consulter dans la Wayback Machine",
+   "L'ancienne offre pointe vers un Google Doc de fiche de poste",
+   "Mettre une étoile au Google Doc puis l'ouvrir depuis son Drive : l'adresse du propriétaire apparaît",
+   "Passer l'adresse Gmail dans Epieos/GHunt -> avis Google Maps signés du vrai nom"
+  ],
+  "key_insight": "Un Google Doc partagé laisse fuiter l'email du propriétaire via Drive, et l'email Gmail mène au profil Google (avis Maps).",
+  "reasoning_pattern": "page supprimée -> Wayback -> Google Doc -> email propriétaire -> GHunt",
+  "tools": [
+   "Wayback Machine",
+   "Google Drive",
+   "Epieos",
+   "GHunt"
+  ],
+  "traps": [],
+  "flag_format": "Diver25{Makoto Uchigashima}",
+  "url": "https://github.com/diver-osint-ctf/writeups/blob/main/diver2025/recon/02_recruit/README.md"
+ },
+ {
+  "id": "diver2025-ceo",
+  "title": "03_ceo",
+  "ctf": "DIVER OSINT CTF",
+  "year": 2025,
+  "difficulty": "medium",
+  "category": "technical",
+  "input_types": [
+   "username"
+  ],
+  "statement_summary": "Trouver l'adresse Gmail du PDG de Magneight.",
+  "solve_path": [
+   "Sur X, l'ingénieur annonce une formation git dont les slides sont sur Speaker Deck",
+   "Les slides demandent de forker un dépôt d'exercice kodai-sn/fork-practice",
+   "Lister les forks : un fork par le compte Instagram du PDG (mizuki1206edelweiss)",
+   "Cloner le fork et faire git log : l'auteur du commit expose mizuki1206anemone@gmail.com",
+   "Valider avec Epieos/GHunt (calendrier, nom)"
+  ],
+  "key_insight": "Les forks d'un dépôt d'exercice révèlent les participants, et git log expose l'email d'auteur de chaque commit.",
+  "reasoning_pattern": "dépôt public -> liste des forks -> git log email",
+  "tools": [
+   "Speaker Deck",
+   "GitHub forks",
+   "git log",
+   "Epieos"
+  ],
+  "traps": [
+   "Le pseudo GitHub diffère légèrement de l'email (edelweiss vs anemone)"
+  ],
+  "flag_format": "Diver25{example@gmail.com}",
+  "url": "https://github.com/diver-osint-ctf/writeups/blob/main/diver2025/recon/03_ceo/README.md"
+ },
+ {
+  "id": "diver2025-internal",
+  "title": "04_internal",
+  "ctf": "DIVER OSINT CTF",
+  "year": 2025,
+  "difficulty": "medium",
+  "category": "technical",
+  "input_types": [
+   "domain"
+  ],
+  "statement_summary": "Trouver la version exacte de la plateforme DevOps interne (accessible en web) de l'entreprise.",
+  "solve_path": [
+   "Résoudre magneight.com -> 202.212.71.93",
+   "Reverse IP (ViewDNS) : un autre domaine magn8soft.tokyo partage l'IP",
+   "crt.sh sur magn8soft.tokyo -> sous-domaine gitea.magn8soft.tokyo",
+   "Ouvrir Gitea : version en pied de page"
+  ],
+  "key_insight": "Reverse IP trouve les domaines frères, et la Certificate Transparency révèle les sous-domaines internes.",
+  "reasoning_pattern": "domaine -> IP -> reverse IP -> crt.sh -> sous-domaine interne",
+  "tools": [
+   "ViewDNS reverse IP",
+   "crt.sh",
+   "dig"
+  ],
+  "traps": [],
+  "flag_format": "Diver25{1.24.0+dev-303-gd88b012525}",
+  "url": "https://github.com/diver-osint-ctf/writeups/blob/main/diver2025/recon/04_internal/README.md"
+ },
+ {
+  "id": "diver2025-designer",
+  "title": "05_designer",
+  "ctf": "DIVER OSINT CTF",
+  "year": 2025,
+  "difficulty": "hard",
+  "category": "documents",
+  "input_types": [
+   "domain"
+  ],
+  "statement_summary": "Trouver l'email du designer qui a réalisé le site de Magneight (7 solves).",
+  "solve_path": [
+   "L'ancien domaine magn8soft.tokyo redirige -> le consulter dans la Wayback Machine (mars 2025)",
+   "Une page teaser contenait magneight-teaser.mp4 archivé",
+   "exiftool sur le MP4 : pas d'EXIF mais des métadonnées XMP Adobe (After Effects/Premiere)",
+   "Les chemins de projet contiennent /Users/callalily0629izuhara/",
+   "sherlock sur ce pseudo -> Instagram du designer -> email de contact"
+  ],
+  "key_insight": "Les vidéos exportées par Adobe gardent un XMP avec le chemin local du projet, donc le nom d'utilisateur macOS du créateur.",
+  "reasoning_pattern": "ancien domaine archivé -> média -> XMP chemin utilisateur -> pseudo",
+  "tools": [
+   "Wayback Machine",
+   "exiftool",
+   "sherlock"
+  ],
+  "traps": [
+   "Croire qu'un MP4 sans EXIF n'a pas de métadonnées"
+  ],
+  "flag_format": "Diver25{foo.bar@example.com}",
+  "url": "https://github.com/diver-osint-ctf/writeups/blob/main/diver2025/recon/05_designer/README.md"
+ },
+ {
+  "id": "diver2025-leaked",
+  "title": "06_leaked",
+  "ctf": "DIVER OSINT CTF",
+  "year": 2025,
+  "difficulty": "medium",
+  "category": "technical",
+  "input_types": [
+   "username"
+  ],
+  "statement_summary": "Le mot de passe de l'ingénieur a fuité publiquement puis été changé ; le retrouver.",
+  "solve_path": [
+   "git log sur ses dépôts GitHub : deux emails d'auteur (dont kodaisn.development@gmail.com)",
+   "Chercher ces emails sur Pastebin -> paste contenant le mot de passe"
+  ],
+  "key_insight": "Chaque email d'auteur git est un nouveau sélecteur ; Pastebin reste le lieu classique des fuites en CTF.",
+  "reasoning_pattern": "git log -> tous les emails -> recherche paste sites",
+  "tools": [
+   "git log",
+   "Pastebin (Google dork)"
+  ],
+  "traps": [
+   "Ne tester qu'un seul email"
+  ],
+  "flag_format": "Diver25{his_password}",
+  "url": "https://github.com/diver-osint-ctf/writeups/blob/main/diver2025/recon/06_leaked/README.md"
+ },
+ {
+  "id": "diver2026-druk",
+  "title": "druk",
+  "ctf": "DIVER OSINT CTF",
+  "year": 2026,
+  "difficulty": "medium",
+  "category": "crypto",
+  "input_types": [
+   "text"
+  ],
+  "statement_summary": "Localiser précisément la grande ferme de minage Bitcoin du gouvernement bhoutanais dans le district de Dagana (estimation : 407 pts, 110 solves).",
+  "solve_path": [
+   "Chercher 'Dagana Bitcoin' -> enquête Forbes 2023 : site près d'un 'middle school' en zone forestière",
+   "Lister les écoles sur le site officiel du district",
+   "Inspecter l'imagerie autour de chaque école : bâtiments identiques à la photo aérienne de Forbes près de Gesarling Central School"
+  ],
+  "key_insight": "Un indice textuel vague ('près d'une école') devient une liste finie de candidats via les annuaires officiels.",
+  "reasoning_pattern": "description presse -> liste officielle de repères -> vérification satellite",
+  "tools": [
+   "Forbes",
+   "dagana.gov.bt",
+   "Google Maps satellite"
+  ],
+  "traps": [],
+  "flag_format": "coordonnées (tolérance 230 m)",
+  "url": "https://github.com/diver-osint-ctf/writeups/blob/main/diver2026/crypto/druk/README.md"
+ },
+ {
+  "id": "diver2026-stable",
+  "title": "stable",
+  "ctf": "DIVER OSINT CTF",
+  "year": 2026,
+  "difficulty": "medium",
+  "category": "crypto",
+  "input_types": [
+   "wallet_address"
+  ],
+  "statement_summary": "Une adresse EVM est donnée ; trouver le nom (langue locale) du commerce qui l'utilise (estimation : 339 pts, 144 solves).",
+  "solve_path": [
+   "Scanner l'adresse sur plusieurs chaînes : active sur Polygon",
+   "Les transactions sont en JPYC (stablecoin yen)",
+   "Trouver jpyc-map.jp (commerces acceptant JPYC) et sa page de statistiques d'usage par commerce",
+   "Calculer la somme reçue le mois précédent par l'adresse et la comparer aux chiffres publiés -> 千房 有楽町ビックカメラ支店"
+  ],
+  "key_insight": "Une adresse EVM existe sur toutes les chaînes : tester Polygon/BSC etc. ; les montants agrégés publiés permettent une corrélation.",
+  "reasoning_pattern": "adresse multi-chaînes -> token -> annuaire marchands -> corrélation de montants",
+  "tools": [
+   "Polygonscan",
+   "jpyc-map.jp"
+  ],
+  "traps": [
+   "Ne regarder que Ethereum mainnet"
+  ],
+  "flag_format": "Diver26{千房 有楽町ビックカメラ支店}",
+  "url": "https://github.com/diver-osint-ctf/writeups/blob/main/diver2026/crypto/stable/README.md"
+ },
+ {
+  "id": "diver2026-arctic",
+  "title": "arctic",
+  "ctf": "DIVER OSINT CTF",
+  "year": 2026,
+  "difficulty": "easy",
+  "category": "technical",
+  "input_types": [
+   "news_url"
+  ],
+  "statement_summary": "Un faux ambassadeur de Westarctica arrêté en Inde utilisait une fausse plaque diplomatique ; donner le CIN de la société au nom de laquelle elle était enregistrée (estimation : 277 pts).",
+  "solve_path": [
+   "Times of India cite 'Indra Business Private Limited' mais introuvable au registre MCA",
+   "Chercher la plaque DL4CR8559 sur Carinfo/Vehicleinfo : propriétaire masqué I****A B******S (*****) P**",
+   "Le nombre de caractères ne colle pas -> coquille : INDIRA BUSINESS (INDIA) PRIVATE LIMITED",
+   "Registre MCA : CIN, et le suspect figure parmi les administrateurs"
+  ],
+  "key_insight": "Les noms partiellement masqués donnent la longueur des mots, ce qui permet de corriger une coquille de presse.",
+  "reasoning_pattern": "plaque -> registre véhicule masqué -> gabarit de lettres -> registre des sociétés",
+  "tools": [
+   "Carinfo / Vehicleinfo",
+   "MCA India"
+  ],
+  "traps": [
+   "Faire confiance à la graphie de la presse"
+  ],
+  "flag_format": "Diver26{U51909DL2002PTC114202}",
+  "url": "https://github.com/diver-osint-ctf/writeups/blob/main/diver2026/company/arctic/README.md"
+ },
+ {
+  "id": "diver2026-shopping1",
+  "title": "shopping1",
+  "ctf": "DIVER OSINT CTF",
+  "year": 2026,
+  "difficulty": "easy",
+  "category": "technical",
+  "input_types": [
+   "url"
+  ],
+  "statement_summary": "Un site e-commerce fuit les cartes bancaires ; trouver le compte GitHub qui publie la librairie abusée comme vecteur de skimming.",
+  "solve_path": [
+   "view-source : scripts dans le head dont js-deliver.com/v2/polyfill.min.js (typosquat de jsdelivr)",
+   "Passer une commande factice avec DevTools Network ouvert : POST des données de carte vers js-deliver.com/upload",
+   "Visiter js-deliver.com : lien vers github.com/smpri194-beep/js-deliver"
+  ],
+  "key_insight": "Un domaine CDN typosquatté + l'onglet Network pendant le checkout démasque un skimmer Magecart.",
+  "reasoning_pattern": "typosquat CDN + observation réseau -> attribution",
+  "tools": [
+   "view-source",
+   "DevTools Network"
+  ],
+  "traps": [],
+  "flag_format": "Diver26{smpri194-beep}",
+  "url": "https://github.com/diver-osint-ctf/writeups/blob/main/diver2026/recon/shopping1/README.md"
+ },
+ {
+  "id": "diver2026-shopping2",
+  "title": "shopping2",
+  "ctf": "DIVER OSINT CTF",
+  "year": 2026,
+  "difficulty": "medium",
+  "category": "technical",
+  "input_types": [
+   "username"
+  ],
+  "statement_summary": "L'attaquant mène une campagne parallèle ; trouver le FQDN de ce second site (estimation : 275 pts).",
+  "solve_path": [
+   "Lister les gists du compte GitHub : tutoriel Cloudflare avec capture du dashboard montrant le Worker 'plain-cherry-ca06'",
+   "L'email du compte Cloudflare est masqué -> cloner le gist (c'est un dépôt git) et lire l'email d'auteur : smpri194@gmail.com",
+   "Construire l'URL <worker>.<sous-domaine>.workers.dev -> plain-cherry-ca06.smpri194.workers.dev",
+   "Confirmer l'attribution par le même ID Google Analytics G-WXWZVC8P09 sur les deux sites"
+  ],
+  "key_insight": "Les gists sont clonables avec historique git, et le sous-domaine workers.dev dérive par défaut de l'email du compte.",
+  "reasoning_pattern": "capture d'écran + email git -> reconstruction d'URL + pivot ID analytics",
+  "tools": [
+   "gist.github.com",
+   "git log",
+   "curl/grep G-ID"
+  ],
+  "traps": [
+   "S'arrêter sur l'email masqué de la capture"
+  ],
+  "flag_format": "Diver26{plain-cherry-ca06.smpri194.workers.dev}",
+  "url": "https://github.com/diver-osint-ctf/writeups/blob/main/diver2026/recon/shopping2/README.md"
+ },
+ {
+  "id": "diver2026-suspicious-acft",
+  "title": "suspicious_acft",
+  "ctf": "DIVER OSINT CTF",
+  "year": 2026,
+  "difficulty": "hard",
+  "category": "transport",
+  "input_types": [
+   "document"
+  ],
+  "statement_summary": "Rapport (RFI) sur la destination d'un ex-777 de JAL parti à Shanghai : risque de transfert vers l'Iran ? (0 solve).",
+  "solve_path": [
+   "Historique Planespotters : JA709J -> N837KW -> ferry vers Shanghai en livrée JAL",
+   "Télécharger la base FAA Releasable Aircraft (Deregistered) : radiation de N837KW avec pays de destination GEORGIA",
+   "Interroger le Company Registry de Hong Kong pour la société lessor : dirigeants liés à MyWay Airlines (Géorgie)",
+   "Lister la flotte MyWay (4M-MWA..), indices LinkedIn d'un 2e 777 en MRO à Shanghai -> futur 4M-MWD"
+  ],
+  "key_insight": "Le fichier FAA des immatriculations radiées indique le pays d'export ; les SPV de leasing se démasquent au registre des sociétés.",
+  "reasoning_pattern": "historique d'immatriculations -> base FAA radiations -> registre société du lessor",
+  "tools": [
+   "Planespotters",
+   "FAA Releasable Aircraft Database",
+   "HK Company Registry",
+   "LinkedIn"
+  ],
+  "traps": [
+   "Conclure 'société écran' sans considérer les SPV de leasing"
+  ],
+  "flag_format": "(rapport rédigé)",
+  "url": "https://github.com/diver-osint-ctf/writeups/blob/main/diver2026/report/suspicious_acft/README.md"
+ },
+ {
+  "id": "diver2026-link",
+  "title": "link",
+  "ctf": "DIVER OSINT CTF",
+  "year": 2026,
+  "difficulty": "hard",
+  "category": "social",
+  "input_types": [
+   "linkedin_url"
+  ],
+  "statement_summary": "À partir d'un profil LinkedIn, trouver le lieu visité le 17/09/2023 et le numéro de siège attribué (estimation : 493 pts, 32 solves).",
+  "solve_path": [
+   "La vidéo de remise de diplôme sur LinkedIn est aussi postée sur Instagram/TikTok -> pseudo d'influenceuse",
+   "Profil supposé chinois -> chercher sur RED (Xiaohongshu) le même pseudo",
+   "Remonter les posts : vlog Corée d'octobre 2023 montrant le concert BLACKPINK de Séoul du 17/09",
+   "À 02:16 du vlog, le billet est visible : lieu et bloc/rang/siège"
+  ],
+  "key_insight": "Étendre la recherche aux réseaux du pays d'origine (RED, Weibo, Douyin) où la personne poste plus librement.",
+  "reasoning_pattern": "pivot vers le réseau social national + date -> événement -> billet filmé",
+  "tools": [
+   "LinkedIn",
+   "Instagram",
+   "TikTok",
+   "Xiaohongshu (RED)"
+  ],
+  "traps": [
+   "Se limiter aux réseaux occidentaux"
+  ],
+  "flag_format": "Diver26{lieu_bloc-rang-siège}",
+  "url": "https://github.com/diver-osint-ctf/writeups/blob/main/diver2026/sns/link/README.md"
+ },
+ {
+  "id": "diver2026-250",
+  "title": "250",
+  "ctf": "DIVER OSINT CTF",
+  "year": 2026,
+  "difficulty": "medium",
+  "category": "transport",
+  "input_types": [
+   "video_url"
+  ],
+  "statement_summary": "Un reel Facebook montre un bus de Broward County Transit ; dire où était ce bus le 04/07/2026 vers 18:00 locale (estimation : 461 pts, 72 solves).",
+  "solve_path": [
+   "Identifier l'opérateur (BCT) et lire le numéro de véhicule 20094 dans la vidéo",
+   "Comprendre que les positions temps réel sont publiées en GTFS-Realtime (VehiclePositions)",
+   "Trouver l'archive gtfsrt.io qui stocke les flux protobuf horodatés (clé = URL du flux encodée base64url)",
+   "Script Python (gtfs_realtime_pb2) pour télécharger le snapshot le plus proche de 18:00 EDT et filtrer le véhicule 20094"
+  ],
+  "key_insight": "Les flux GTFS-RT des transports publics sont archivés par des tiers : on peut rejouer la position d'un bus précis dans le passé.",
+  "reasoning_pattern": "numéro de véhicule -> flux open data temps réel -> archive historique",
+  "tools": [
+   "gtfsrt.io",
+   "GTFS-Realtime protobuf",
+   "Python"
+  ],
+  "traps": [
+   "Prendre le snapshot 17:59:53 alors qu'un 18:00:11 existe"
+  ],
+  "flag_format": "coordonnées (tolérance 70 m)",
+  "url": "https://github.com/diver-osint-ctf/writeups/blob/main/diver2026/transportation/250/README.md"
+ },
+ {
+  "id": "diver2024-howmany",
+  "title": "howmany",
+  "ctf": "DIVER OSINT CTF",
+  "year": 2024,
+  "difficulty": "hard",
+  "category": "technical",
+  "input_types": [
+   "image"
+  ],
+  "statement_summary": "Deux photos de plaques d'égout + un croquis de position : combien de vélos rouges pouvaient être rendus entre elles le 30/05/2024 à 23:46, et quel est l'ID de la station ?",
+  "solve_path": [
+   "Lire le code de regard '62 0I 3F' sur la plaque d'égout de Tokyo",
+   "Le site 'Ekikara manhole' convertit le code en numéro de regard et position (près de Shinjuku)",
+   "La station entre les deux regards est la station docomo bike share du bureau d'arrondissement de Shinjuku",
+   "Trouver l'API GBFS publique (ODPT) : station_information -> station_id 00010184",
+   "station_status ne donne que le présent -> chercher l'URL JSON fixe dans archive.today au bon moment : num_docks_available = 41"
+  ],
+  "key_insight": "Une API JSON à URL fixe peut avoir été archivée par archive.today/Wayback : c'est un historique gratuit de données temps réel.",
+  "reasoning_pattern": "code de mobilier urbain -> position ; API open data à URL fixe -> archive web pour le passé",
+  "tools": [
+   "Ekikara manhole map",
+   "ODPT GBFS API",
+   "archive.today"
+  ],
+  "traps": [
+   "Confondre 0I et 01",
+   "Répondre les vélos disponibles au lieu des places de retour"
+  ],
+  "flag_format": "Diver24{41_00010184}",
+  "url": "https://github.com/diver-osint-ctf/writeups/blob/main/diver2024/misc/howmany/README.md"
+ },
+ {
+  "id": "diver2025-worker",
+  "title": "worker",
+  "ctf": "DIVER OSINT CTF",
+  "year": 2025,
+  "difficulty": "easy",
+  "category": "technical",
+  "input_types": [
+   "text"
+  ],
+  "statement_summary": "Une personne née en 1964 ayant travaillé sur une base russe (Olenya Guba PD-72) vit à Akhtubinsk ; donner l'OGRN de l'organisation où elle a travaillé 1987-2009 (noté easy, mais 12 solves).",
+  "solve_path": [
+   "Chercher en russe sur Yandex 'Оленья губа ПД-72 Ахтубинск' -> site d'anciens militaires (namebook)",
+   "Le profil d'Igor (1964, Akhtubinsk) indique '26273' de 1987 à 2009 : numéro d'unité militaire (в/ч)",
+   "Chercher 'Войсковая часть 26273' -> fiche Rusprofile avec l'OGRN"
+  ],
+  "key_insight": "Les unités militaires russes (в/ч) sont des personnes morales inscrites au registre, donc avec un OGRN public.",
+  "reasoning_pattern": "réseau d'anciens -> numéro d'unité -> registre des sociétés",
+  "tools": [
+   "Yandex",
+   "namebook.club",
+   "Rusprofile"
+  ],
+  "traps": [
+   "Chercher en anglais"
+  ],
+  "flag_format": "Diver25{1023000507936}",
+  "url": "https://github.com/diver-osint-ctf/writeups/blob/main/diver2025/military/worker/README.md"
+ },
+ {
+  "id": "htb-easy-phish",
+  "title": "Easy Phish",
+  "ctf": "Hack The Box (challenge)",
+  "year": 2019,
+  "difficulty": "easy",
+  "category": "technical",
+  "input_types": [
+   "domain"
+  ],
+  "statement_summary": "Les clients de secure-startup.com reçoivent des phishing très crédibles ; expliquer pourquoi (flag caché dans la config du domaine).",
+  "solve_path": [
+   "dig secure-startup.com TXT : record SPF en ~all (softfail) contenant la 1re moitié du flag",
+   "Comprendre SPF/DKIM/DMARC",
+   "dig _dmarc.secure-startup.com TXT : politique p=none + 2e moitié du flag",
+   "Concaténer"
+  ],
+  "key_insight": "Le spoofing est possible car SPF softfail + DMARC p=none : les records TXT de messagerie sont le premier endroit où regarder.",
+  "reasoning_pattern": "question 'pourquoi le phishing marche' -> records SPF/DMARC",
+  "tools": [
+   "dig",
+   "nslookup",
+   "MXToolbox"
+  ],
+  "traps": [
+   "Oublier le sous-domaine _dmarc"
+  ],
+  "flag_format": "HTB{...}",
+  "url": "https://7rocky.github.io/en/ctf/htb-challenges/osint/easy-phish"
+ },
+ {
+  "id": "nitectf-money-trail",
+  "title": "Money Trail",
+  "ctf": "niteCTF",
+  "year": 2025,
+  "difficulty": "easy",
+  "category": "crypto",
+  "input_types": [
+   "tx_hash",
+   "wallet_address"
+  ],
+  "statement_summary": "Des fonds (100 000 FLOW) ont été blanchis via une chaîne d'EOA sur le testnet Flow EVM ; retrouver le message caché dans une transaction.",
+  "solve_path": [
+   "Vérifier le dépôt initial sur Blockscout/Flowscan",
+   "Interroger l'API txlist de l'explorateur : éventail de transferts sans calldata",
+   "Écrire un crawler BFS qui suit toutes les adresses 'to', déduplique, et garde les tx avec input non vide (backoff sur 429)",
+   "367 EOA visitées, une seule tx avec calldata : un self-call (from == to)",
+   "Décoder l'input hex en ASCII -> flag"
+  ],
+  "key_insight": "Dans un graphe de blanchiment, le signal est la seule transaction 'anormale' (calldata non vide, self-call) : il faut automatiser le parcours plutôt que cliquer.",
+  "reasoning_pattern": "parcours BFS du graphe de transactions -> filtre calldata non vide",
+  "tools": [
+   "Flowscan / Blockscout API",
+   "RPC eth_getTransactionByHash",
+   "Python crawler"
+  ],
+  "traps": [
+   "Rate limiting de l'API",
+   "Suivi manuel trop long"
+  ],
+  "flag_format": "nite{...}",
+  "url": "https://acergion.github.io/writeups/nitectf-money-trail-2c99e73a17aa806db220c2da79f06eb4"
+ },
+ {
+  "id": "hexa2-trustworthy",
+  "title": "Trustworthy",
+  "ctf": "HEXA OSINT CTF",
+  "year": 2023,
+  "difficulty": "medium",
+  "category": "technical",
+  "input_types": [
+   "domain"
+  ],
+  "statement_summary": "Sur le site de la société fictive Nexelat, trouver une adresse email de contact. (200 pts, difficulté estimée d'après les points.)",
+  "solve_path": [
+   "Énumérer l'API REST WordPress (/wp-json/wp/v2/pages, /users)",
+   "Inspecter le certificat TLS du site : une adresse email figure dans les champs du sujet"
+  ],
+  "key_insight": "Les champs du certificat (subject, email) et l'API WordPress exposent des infos absentes des pages visibles.",
+  "reasoning_pattern": "site web -> métadonnées techniques (certificat, API CMS)",
+  "tools": [
+   "navigateur (détails du certificat)",
+   "crt.sh",
+   "WordPress REST API"
+  ],
+  "traps": [],
+  "flag_format": "HEXA{user@domain}",
+  "url": "https://matboivin.github.io/posts/2026/03/hexa-osint-ctf-v2"
+ },
+ {
+  "id": "hexa2-herbaceous",
+  "title": "Herbaceous",
+  "ctf": "HEXA OSINT CTF",
+  "year": 2023,
+  "difficulty": "medium",
+  "category": "technical",
+  "input_types": [
+   "email"
+  ],
+  "statement_summary": "À partir d'un email trouvé précédemment, trouver le flag caché. (200 pts, difficulté estimée d'après les points.)",
+  "solve_path": [
+   "Passer l'email dans Epieos : un Google Agenda public est associé",
+   "Un événement contient une URL .onion",
+   "Ouvrir l'onion via Tor Browser et lire le flag dans le code source"
+  ],
+  "key_insight": "Un Gmail peut exposer un agenda public dont les invitations contiennent des liens sensibles.",
+  "reasoning_pattern": "email -> Google Calendar public -> lien .onion",
+  "tools": [
+   "Epieos",
+   "Google Calendar",
+   "Tor Browser"
+  ],
+  "traps": [
+   "Le flag est dans la source, pas le rendu"
+  ],
+  "flag_format": "HEXA{...}",
+  "url": "https://matboivin.github.io/posts/2026/03/hexa-osint-ctf-v2"
+ },
+ {
+  "id": "hexa2-decentralized",
+  "title": "Decentralized",
+  "ctf": "HEXA OSINT CTF",
+  "year": 2023,
+  "difficulty": "medium",
+  "category": "crypto",
+  "input_types": [
+   "wallet_address"
+  ],
+  "statement_summary": "Une adresse Ethereum trouvée sur le site onion;  en tirer un nom de code exploitable. (200 pts, difficulté estimée d'après les points.)",
+  "solve_path": [
+   "Chercher l'adresse sur Etherscan",
+   "Ouvrir une transaction et afficher l'Input Data en UTF-8 : email de contact + nom de code",
+   "Utiliser le nom de code sur l'API de Nexelat pour obtenir le flag"
+  ],
+  "key_insight": "Le champ input data d'une transaction peut porter un message en clair (View Input As UTF-8).",
+  "reasoning_pattern": "adresse -> input data décodé -> nouveau sélecteur",
+  "tools": [
+   "Etherscan"
+  ],
+  "traps": [],
+  "flag_format": "HEXA{...}",
+  "url": "https://matboivin.github.io/posts/2026/03/hexa-osint-ctf-v2"
+ },
+ {
+  "id": "hexa2-kanagawa",
+  "title": "Kanagawa",
+  "ctf": "HEXA OSINT CTF",
+  "year": 2023,
+  "difficulty": "hard",
+  "category": "crypto",
+  "input_types": [
+   "wallet_address",
+   "image"
+  ],
+  "statement_summary": "Même adresse Ethereum + logo du site onion;  trouver l'œuvre associée. (300 pts, difficulté estimée d'après les points.)",
+  "solve_path": [
+   "Analyser l'activité NFT de l'adresse",
+   "Chercher le visuel du logo sur OpenSea : il existe comme NFT lié au wallet",
+   "Lire la description/les attributs du NFT -> flag"
+  ],
+  "key_insight": "Un wallet se pivote vers les marketplaces NFT (OpenSea) où l'image et la description sont publiques.",
+  "reasoning_pattern": "wallet -> NFT -> métadonnées de l'œuvre",
+  "tools": [
+   "Etherscan (onglet NFT)",
+   "OpenSea"
+  ],
+  "traps": [],
+  "flag_format": "HEXA{...}",
+  "url": "https://matboivin.github.io/posts/2026/03/hexa-osint-ctf-v2"
+ },
+ {
+  "id": "hexa2-programming",
+  "title": "Programming",
+  "ctf": "HEXA OSINT CTF",
+  "year": 2023,
+  "difficulty": "easy",
+  "category": "technical",
+  "input_types": [
+   "domain"
+  ],
+  "statement_summary": "Trouver le GitHub du développeur du site d'une entreprise. (100 pts, difficulté estimée d'après les points.)",
+  "solve_path": [
+   "Ouvrir un snapshot Wayback du site : le footer crédite un développeur",
+   "Chercher sur GitHub les pseudos plausibles",
+   "La bio GitHub donne un second pseudo -> URL du compte"
+  ],
+  "key_insight": "Les crédits 'site réalisé par' disparaissent du site live mais restent dans les archives.",
+  "reasoning_pattern": "footer archivé -> nom du dev -> GitHub",
+  "tools": [
+   "Wayback Machine",
+   "GitHub search"
+  ],
+  "traps": [],
+  "flag_format": "HEXA{https://github.com/...}",
+  "url": "https://matboivin.github.io/posts/2026/03/hexa-osint-ctf-v2"
+ },
+ {
+  "id": "hexa2-impersonator",
+  "title": "Impersonator",
+  "ctf": "HEXA OSINT CTF",
+  "year": 2023,
+  "difficulty": "medium",
+  "category": "technical",
+  "input_types": [
+   "image"
+  ],
+  "statement_summary": "Photos de notes manuscrites et capture de carte;  identifier le lieu via des données d'antennes relais. (200 pts, difficulté estimée d'après les points.)",
+  "solve_path": [
+   "Le préfixe +44 indique le Royaume-Uni",
+   "OpenCellID exige MCC/MNC : trouver dans une liste d'opérateurs le MNC d'EE (MCC 234)",
+   "Saisir LAC + Cell ID relevés dans les notes -> zone de Londres",
+   "Identifier le quartier : Chelsea"
+  ],
+  "key_insight": "Les identifiants de cellule GSM se géolocalisent via des bases collaboratives (OpenCellID).",
+  "reasoning_pattern": "identifiants cellulaires -> base d'antennes -> zone",
+  "tools": [
+   "OpenCellID",
+   "CellMapper"
+  ],
+  "traps": [
+   "Il manque MCC/MNC dans les notes : les déduire de l'indicatif et de l'opérateur"
+  ],
+  "flag_format": "HEXA{Chelsea}",
+  "url": "https://matboivin.github.io/posts/2026/03/hexa-osint-ctf-v2"
+ },
+ {
+  "id": "hexa2-fly-me-to-the-moon",
+  "title": "Fly me to the moon",
+  "ctf": "HEXA OSINT CTF",
+  "year": 2023,
+  "difficulty": "easy",
+  "category": "transport",
+  "input_types": [
+   "image"
+  ],
+  "statement_summary": "Photo d'un papier portant un indicatif de vol;  trouver la destination. (100 pts, difficulté estimée d'après les points.)",
+  "solve_path": [
+   "Lire le numéro de vol / callsign sur le papier (FSF145P)",
+   "Remonter à l'immatriculation puis à l'historique de vols (FlightAware / FR24) : vol Paris-Le Bourget -> VIP",
+   "VIP = code IATA de Payerne (base aérienne suisse)"
+  ],
+  "key_insight": "Les callsigns ICAO (même militaires/étatiques) se cherchent directement dans FlightAware/ADS-B.",
+  "reasoning_pattern": "callsign -> tracker de vols",
+  "tools": [
+   "FlightAware"
+  ],
+  "traps": [
+   "L'historique gratuit FR24 ne couvre qu'environ une semaine",
+   "Chercher 'VIP' seul est bruyant"
+  ],
+  "flag_format": "HEXA{PAYERNE}",
+  "url": "https://matboivin.github.io/posts/2026/03/hexa-osint-ctf-v2"
+ },
+ {
+  "id": "htb-ca2026-ledger-beneath-the-hull",
+  "title": "The Ledger Beneath the Hull",
+  "ctf": "HTB Cyber Apocalypse",
+  "year": 2026,
+  "difficulty": "easy",
+  "category": "transport",
+  "input_types": [
+   "imo",
+   "document"
+  ],
+  "statement_summary": "Scénario simulé : reconstituer la chaîne de propriété d'un cargo (propriétaire enregistré, manager ISM, opérateur commercial, affréteur à temps, société contrôlante ultime) à partir d'un IMO et d'une entrée P&I.",
+  "solve_path": [
+   "Constater que la 'console registre' est une SPA React : tous les registres sont dans le bundle /assets/index-*.js",
+   "Extraire du bundle les objets navire (IMO), entrée P&I, charte-partie et fiches sociétés",
+   "Relier registeredOwner, ismManager, commercialOperator, timeCharterer puis remonter les liens parent/actionnaires jusqu'au contrôleur",
+   "Valider via POST /api/check"
+  ],
+  "key_insight": "En maritime, la propriété est en couches (propriétaire nominal, manager ISM, opérateur, affréteur) : il faut distinguer les rôles et remonter les parents, et ici les données étaient côté client.",
+  "reasoning_pattern": "IMO -> rôles distincts (owner/ISM/opérateur/affréteur) -> graphe de sociétés",
+  "tools": [
+   "curl",
+   "Python",
+   "lecture du bundle JS"
+  ],
+  "traps": [
+   "La société qui approuve n'est pas le propriétaire"
+  ],
+  "flag_format": "HTB{...}",
+  "url": "https://github.com/Sudo-Zaid/Cyber-Apocalypse-CTF-2026/tree/main/03-the-ledger-beneath-the-hull"
+ },
+ {
+  "id": "htb-ca2026-hull-beneath-the-name",
+  "title": "The Hull Beneath the Name",
+  "ctf": "HTB Cyber Apocalypse",
+  "year": 2026,
+  "difficulty": "medium",
+  "category": "transport",
+  "input_types": [
+   "mmsi"
+  ],
+  "statement_summary": "Scénario simulé : à partir d'un MMSI noté par un docker et d'un nom de navire douteux, retrouver nom actuel, IMO, poste à quai et port précédent.",
+  "solve_path": [
+   "Extraire du bundle JS le registre maritime et le registre portuaire",
+   "Résoudre le MMSI -> enregistrement navire : nom actuel, ancien nom, date de changement, IMO",
+   "Pivoter par l'IMO (pas le nom) dans le ledger du port : quai et port précédent déclaré, recoupés par le numéro de scellé douanier",
+   "Valider le formulaire complet"
+  ],
+  "key_insight": "Le nom peint change, l'IMO survit : on pivote toujours par l'IMO entre bases, le MMSI ne sert qu'à l'accroche.",
+  "reasoning_pattern": "MMSI -> IMO -> historique de noms -> escales",
+  "tools": [
+   "curl",
+   "Python"
+  ],
+  "traps": [
+   "Leurre de nom (BRINE WALKER vs BRINEWALKER)"
+  ],
+  "flag_format": "HTB{...}",
+  "url": "https://github.com/Sudo-Zaid/Cyber-Apocalypse-CTF-2026/tree/main/05-the-hull-beneath-the-name"
+ },
+ {
+  "id": "htb-ca2026-raven-landed-twice",
+  "title": "The Raven That Landed Twice",
+  "ctf": "HTB Cyber Apocalypse",
+  "year": 2026,
+  "difficulty": "medium",
+  "category": "transport",
+  "input_types": [
+   "mode_s_hex",
+   "callsign"
+  ],
+  "statement_summary": "Scénario simulé : un jet d'affaires a atterri discrètement ; avec son hex Mode-S et son callsign, trouver immatriculation, opérateur réel, aérodrome de départ et poste de stationnement.",
+  "solve_path": [
+   "Extraire registre aéronefs et journal des mouvements du bundle JS",
+   "Résoudre le hex Mode-S -> immatriculation, vérifier que le callsign appartient au même appareil",
+   "Distinguer propriétaire (société de leasing) et opérateur réel",
+   "Chercher dans le journal des mouvements l'entrée côté sol (sous l'immatriculation) : départ et parking"
+  ],
+  "key_insight": "Un même vol est loggé côté ciel (callsign) et côté sol (immatriculation) : le hex Mode-S, lié à la cellule, réunit les deux ; propriétaire ≠ opérateur.",
+  "reasoning_pattern": "hex ICAO -> immatriculation -> joindre callsign et registre sol ; owner vs operator",
+  "tools": [
+   "Python",
+   "décodage hex ICAO"
+  ],
+  "traps": [
+   "Répondre la société de leasing comme opérateur"
+  ],
+  "flag_format": "HTB{REGISTRATION_FROM_DEPARTURE_TO_STAND}",
+  "url": "https://github.com/Sudo-Zaid/Cyber-Apocalypse-CTF-2026/tree/main/06-the-raven-that-landed-twice"
+ },
+ {
+  "id": "tsukuctf2025-hidden-wpath",
+  "title": "hidden_wpath",
+  "ctf": "TsukuCTF",
+  "year": 2025,
+  "difficulty": "hard",
+  "category": "technical",
+  "input_types": [
+   "url"
+  ],
+  "statement_summary": "Un blog WordPress cache une page à l'URL de plus de 100 caractères, impossible à deviner ; la trouver sans bruteforce (estimation : 14 solves).",
+  "solve_path": [
+   "Essayer /wp-json/wp/v2/posts et /feed : rien",
+   "/wp-admin/ affiche des notices PHP révélant le plugin 404-solution",
+   "curl -I sur /?p=4 : en-tête X-Redirect-By donne plugin + version 2.33.0",
+   "Version -> CVE-2023-52146 (fuite via fichier de log) ; le diff GitHub du correctif montre le chemin fixe du log",
+   "Récupérer /wp-content/uploads/temp_abj404_solution/abj404_debug.txt : l'URL cachée y figure -> Google Doc avec flag"
+  ],
+  "key_insight": "Un en-tête HTTP qui divulgue la version d'un plugin mène à une CVE, et le commit de correctif révèle le chemin prévisible du fichier de log.",
+  "reasoning_pattern": "fingerprint version (headers/erreurs) -> CVE -> diff du correctif -> chemin prévisible",
+  "tools": [
+   "curl -I",
+   "wpscan",
+   "GitHub (diff de commit)",
+   "base CVE"
+  ],
+  "traps": [
+   "REST API et RSS sont des impasses",
+   "Bruteforce interdit et inutile"
+  ],
+  "flag_format": "TsukuCTF25{...}",
+  "url": "https://hackmd.io/@eaint/tsukuctf-2025-writeup"
+ },
+ {
+  "id": "deconstructf2023-macncheese",
+  "title": "MACnCheese",
+  "ctf": "DeconstruCT.F",
+  "year": 2023,
+  "difficulty": "medium",
+  "category": "technical",
+  "input_types": [
+   "github_profile"
+  ],
+  "statement_summary": "Seul un lien GitHub est donné, avec une demande vague sur une caméra de surveillance d'un marché ; le flag est un BSSID (estimation).",
+  "solve_path": [
+   "Ouvrir le dépôt épinglé et parcourir l'historique de commits : un commit 'par erreur' contient une capture de caméra",
+   "Reconnaître le marché Nishiki à Kyoto, trouver la webcam publique et sa position sur un annuaire de webcams",
+   "Affiner l'intersection et le côté de rue en Street View, relever l'adresse",
+   "Chercher cette position sur WiGLE : le réseau GlocalNet_0UTSJD -> son BSSID"
+  ],
+  "key_insight": "Une fois un point précis connu, WiGLE donne les SSID/BSSID cartographiés à cet endroit.",
+  "reasoning_pattern": "commit oublié -> lieu précis -> base wardriving",
+  "tools": [
+   "GitHub commits",
+   "annuaire webcams",
+   "Google Street View",
+   "WiGLE"
+  ],
+  "traps": [
+   "Le fichier clé n'est que dans l'historique",
+   "Plusieurs réseaux au même endroit",
+   "Le flag est le BSSID, pas le SSID"
+  ],
+  "flag_format": "dsc{30:89:D3:2E:04:22}",
+  "url": "https://ctftime.org/writeup/37711"
+ },
+ {
+  "id": "maltego-community-2026-showboarting-2",
+  "title": "Showboarting – 2",
+  "ctf": "Maltego Community OSINT CTF",
+  "year": 2026,
+  "difficulty": "easy",
+  "category": "transport",
+  "input_types": [
+   "image"
+  ],
+  "statement_summary": "Pour le yacht Dilbar (identifié par recherche inversée), donner le MMSI utilisé en 2015-2016.",
+  "solve_path": [
+   "Identifier le yacht puis son IMO",
+   "Global Fishing Watch : recherche par IMO -> historique des identités AIS",
+   "Choisir le MMSI valable sur 2015-2016"
+  ],
+  "key_insight": "Le MMSI change avec le pavillon ; GFW conserve l'historique des identités rattachées à un IMO.",
+  "reasoning_pattern": "IMO -> historique MMSI daté",
+  "tools": [
+   "Google Lens",
+   "Global Fishing Watch"
+  ],
+  "traps": [
+   "Prendre le MMSI actuel"
+  ],
+  "flag_format": "211708190",
+  "url": "https://www.maltego.com/blog/osint-ctf-challenge-walkthroughs/"
+ },
+ {
+  "id": "maltego-community-2026-gone-fishing-2",
+  "title": "Gone fishing – 2",
+  "ctf": "Maltego Community OSINT CTF",
+  "year": 2026,
+  "difficulty": "medium",
+  "category": "transport",
+  "input_types": [
+   "vessel_name",
+   "date"
+  ],
+  "statement_summary": "Le chalutier Jing Yuan 626 a eu une rencontre en mer le 17/12/2025 ; donner l'IMO de l'autre navire (20/18 pts).",
+  "solve_path": [
+   "Global Fishing Watch -> fiche du navire -> événements 'Encounters'",
+   "L'événement du 17/12 donne MMSI et nom de l'autre navire (souvent un reefer de transbordement)",
+   "Pivoter MMSI -> registre (GFW/Equasis) -> IMO"
+  ],
+  "key_insight": "GFW détecte automatiquement rencontres et loitering (transbordements) ; l'événement n'a qu'une identité partielle, il faut un second pivot.",
+  "reasoning_pattern": "événements AIS dérivés (encounter/loitering) -> MMSI -> IMO",
+  "tools": [
+   "Global Fishing Watch",
+   "Equasis"
+  ],
+  "traps": [
+   "Les versions gratuites de MarineTraffic/VesselFinder ont peu d'historique"
+  ],
+  "flag_format": "9860130",
+  "url": "https://www.maltego.com/blog/osint-ctf-challenge-walkthroughs/"
+ },
+ {
+  "id": "maltego-community-2026-crude-oil-inspection",
+  "title": "Crude Oil – Port of Inspection / Managing Logistics",
+  "ctf": "Maltego Community OSINT CTF",
+  "year": 2026,
+  "difficulty": "medium",
+  "category": "transport",
+  "input_types": [
+   "mmsi"
+  ],
+  "statement_summary": "À partir du MMSI 273257030, trouver le port d'inspection au 24/11/2015 et le gestionnaire du navire au 20/04/2024 (20-22 pts).",
+  "solve_path": [
+   "MMSI -> navire KRASNOYARSK, IMO 9312896",
+   "Equasis (compte gratuit) recherche par IMO -> section Inspections (PSC) : date -> port de Whitegate",
+   "Equasis Ship History -> Company : Ship manager / Commercial manager à la date demandée"
+  ],
+  "key_insight": "Les bases d'inspection et de gestion (Equasis) sont indexées par IMO, pas par MMSI, et historisées.",
+  "reasoning_pattern": "MMSI -> IMO -> Equasis historique daté",
+  "tools": [
+   "Equasis",
+   "MarineTraffic"
+  ],
+  "traps": [
+   "Rôle de manager qui change dans le temps",
+   "Coquille dans le flag publié"
+  ],
+  "flag_format": "Port of Whitegate / Sun Ship Management",
+  "url": "https://www.maltego.com/blog/osint-ctf-challenge-walkthroughs/"
+ },
+ {
+  "id": "maltego-community-2026-crude-oil-itu",
+  "title": "Crude Oil – Inmarsat / EPIRB Hex ID",
+  "ctf": "Maltego Community OSINT CTF",
+  "year": 2026,
+  "difficulty": "medium",
+  "category": "transport",
+  "input_types": [
+   "mmsi"
+  ],
+  "statement_summary": "Pour le même MMSI, trouver les numéros Inmarsat du navire et ses identifiants hex de balises EPIRB (20 pts chacun).",
+  "solve_path": [
+   "Interroger la base ITU MARS (Ship Station List) par MMSI",
+   "Lire la ligne télécoms satellite : plage '427315325-26' = deux numéros",
+   "Lire les champs EPIRB Hex ID (deux balises de 15 caractères)"
+  ],
+  "key_insight": "La base ITU des stations de navire liste tout l'équipement radio (Inmarsat, EPIRB, indicatif) à partir du MMSI.",
+  "reasoning_pattern": "MMSI -> registre radio ITU",
+  "tools": [
+   "ITU MARS"
+  ],
+  "traps": [
+   "Notation en plage à développer",
+   "Deux balises listées"
+  ],
+  "flag_format": "9 chiffres / 15 caractères hex",
+  "url": "https://www.maltego.com/blog/osint-ctf-challenge-walkthroughs/"
+ },
+ {
+  "id": "maltego-community-2026-unknown-flight",
+  "title": "Unknown Flight – 1 & 2",
+  "ctf": "Maltego Community OSINT CTF",
+  "year": 2026,
+  "difficulty": "medium",
+  "category": "transport",
+  "input_types": [
+   "audio"
+  ],
+  "statement_summary": "Un WAV contient du morse ; identifier l'aéronef, puis l'origine de son vol du 15/04/2026 vers Cincinnati (20 + 10 pts).",
+  "solve_path": [
+   "Décoder le morse -> chaîne hexadécimale",
+   "Reconnaître une trame ADS-B (Mode S 112 bits) et la décoder avec contrôle CRC -> message d'identification : N777SA",
+   "FlightAware historique de N777SA -> vol du 15/04 vers KCVG venant de PANC"
+  ],
+  "key_insight": "Une chaîne hex de 28 caractères est une trame ADS-B brute décodable (pyModeS) qui contient l'identification.",
+  "reasoning_pattern": "encodage -> trame ADS-B brute -> décodeur Mode S",
+  "tools": [
+   "décodeur morse",
+   "pyModeS / décodeur ADS-B en ligne",
+   "FlightAware"
+  ],
+  "traps": [
+   "Donner le nom d'aéroport au lieu du code OACI"
+  ],
+  "flag_format": "N777SA / PANC",
+  "url": "https://www.maltego.com/blog/osint-ctf-challenge-walkthroughs/"
+ },
+ {
+  "id": "maltego-community-2026-signal-decoding",
+  "title": "Signal Decoding",
+  "ctf": "Maltego Community OSINT CTF",
+  "year": 2026,
+  "difficulty": "medium",
+  "category": "transport",
+  "input_types": [
+   "text"
+  ],
+  "statement_summary": "Une trame texte '/QUKAXBA.ADS.G-VIIM...' est fournie ; donner le hex Mode S de l'avion (20 pts).",
+  "solve_path": [
+   "Reconnaître un message ACARS/VDL (adressage type SITA) contenant l'immatriculation G-VIIM",
+   "Chercher G-VIIM sur Flightradar24 ou ADS-B Exchange",
+   "Relever le hex ICAO 24 bits : 400685"
+  ],
+  "key_insight": "Les messages ACARS embarquent l'immatriculation, qui se convertit en adresse Mode S via les trackers.",
+  "reasoning_pattern": "format de message aéro -> immatriculation -> hex ICAO",
+  "tools": [
+   "ADS-B Exchange",
+   "Flightradar24"
+  ],
+  "traps": [],
+  "flag_format": "6 caractères hex",
+  "url": "https://www.maltego.com/blog/osint-ctf-challenge-walkthroughs/"
+ },
+ {
+  "id": "maltego-community-2026-bad-manners",
+  "title": "Bad Manners – 1 & 2",
+  "ctf": "Maltego Community OSINT CTF",
+  "year": 2026,
+  "difficulty": "hard",
+  "category": "transport",
+  "input_types": [
+   "vin"
+  ],
+  "statement_summary": "À partir d'un VIN, trouver le type et le lieu d'une infraction commise le 23/03/2023 (30 + 15 pts, la plus haute valeur du CTF).",
+  "solve_path": [
+   "Le VIN ne mène pas directement aux amendes : chercher le VIN -> annonce de vente aux enchères du NYC Department of Finance qui donne plaque + État",
+   "Interroger le service public de recherche d'infractions de NYC (open data) avec plaque/État",
+   "Filtrer à la date : 'Obstruction Driveway', adresse à Brooklyn"
+  ],
+  "key_insight": "Il faut un maillon intermédiaire (enchères municipales) pour convertir un VIN en plaque, clé des bases d'amendes.",
+  "reasoning_pattern": "VIN -> enchère publique -> plaque -> open data infractions",
+  "tools": [
+   "NYC DOF auctions",
+   "NYC Open Data / recherche d'amendes"
+  ],
+  "traps": [
+   "Chercher les amendes par VIN directement"
+  ],
+  "flag_format": "Violation Type / adresse",
+  "url": "https://www.maltego.com/blog/osint-ctf-challenge-walkthroughs/"
+ },
+ {
+  "id": "maltego-community-2026-major-tom",
+  "title": "Major Tom",
+  "ctf": "Maltego Community OSINT CTF",
+  "year": 2026,
+  "difficulty": "hard",
+  "category": "technical",
+  "input_types": [
+   "pdf"
+  ],
+  "statement_summary": "Un PDF contient du morse ; donner la température max d'un panneau du satellite à une date donnée (25 pts).",
+  "solve_path": [
+   "Décoder le morse du PDF -> lignes TLE",
+   "Extraire le numéro NORAD 41789 de la TLE",
+   "Ouvrir le satellite dans SatNOGS DB -> dashboard de télémétrie décodée",
+   "Lire la température EPS du 21/04/2026 (maximum du jour)"
+  ],
+  "key_insight": "Une TLE contient le NORAD ID, et SatNOGS archive la télémétrie décodée des petits satellites captée par des amateurs.",
+  "reasoning_pattern": "TLE -> NORAD ID -> télémétrie SatNOGS",
+  "tools": [
+   "décodeur morse",
+   "CelesTrak",
+   "SatNOGS DB"
+  ],
+  "traps": [
+   "Lire une autre date ou la moyenne"
+  ],
+  "flag_format": "12.3",
+  "url": "https://www.maltego.com/blog/osint-ctf-challenge-walkthroughs/"
+ },
+ {
+  "id": "maltego-community-2026-domain-pivot",
+  "title": "Domain Pivot / From the archives",
+  "ctf": "Maltego Community OSINT CTF",
+  "year": 2026,
+  "difficulty": "easy",
+  "category": "technical",
+  "input_types": [
+   "hash",
+   "ip"
+  ],
+  "statement_summary": "À partir d'un hash SHA-256 (ou d'une IP), retrouver le nom de l'archive ZIP liée à l'infrastructure (10-15 pts).",
+  "solve_path": [
+   "VirusTotal -> fichier -> onglet Relations -> domaine contacté (7051.gsm.360safe.company)",
+   "Relations du domaine -> fichiers téléchargés -> ZIP (IPanyVPNsetup.zip)",
+   "Recouper avec le rapport public sur PlushDaemon ; pour l'IP, Relations -> communicating files"
+  ],
+  "key_insight": "Le graphe Relations de VirusTotal relie hash, domaines, IP et fichiers : on pivote d'un IoC à l'autre.",
+  "reasoning_pattern": "IoC -> graphe de relations VT -> artefact",
+  "tools": [
+   "VirusTotal",
+   "rapports CTI (ESET)"
+  ],
+  "traps": [
+   "Plusieurs artefacts liés : vérifier lequel correspond"
+  ],
+  "flag_format": "Samplefile.zip",
+  "url": "https://www.maltego.com/blog/osint-ctf-challenge-walkthroughs/"
+ },
+ {
+  "id": "hexa2-owl-secrets",
+  "title": "Tell me owl your secrets / Owlmost there",
+  "ctf": "HEXA OSINT CTF",
+  "year": 2023,
+  "difficulty": "hard",
+  "category": "mixed",
+  "input_types": [
+   "video",
+   "discord_bot"
+  ],
+  "statement_summary": "Série de questions posées par un bot Discord (600 et 900 pts) : identifiants de messageries, SSID à partir d'un MAC partiel, registre de sociétés mauricien, station radio.",
+  "solve_path": [
+   "LINE desktop : recherche par ID -> date de naissance du profil",
+   "Activer le mode développeur Discord -> ID utilisateur",
+   "MAC partiel lu dans une vidéo + OUI DrayTek -> recherche WiGLE par préfixe BSSID -> SSID",
+   "Registre CBRIS de Maurice -> date de liquidation d'une société",
+   "Adresse what3words -> Zushi -> fréquence radio locale (78.0 MHz + 500 kHz)"
+  ],
+  "key_insight": "Un préfixe MAC (OUI) identifie le fabricant, ce qui réduit l'espace de recherche WiGLE ; chaque plateforme a son mode 'développeur' ou de recherche par ID.",
+  "reasoning_pattern": "MAC partiel + OUI -> WiGLE ; registres offshore nationaux",
+  "tools": [
+   "LINE",
+   "Discord developer mode",
+   "WiGLE",
+   "CBRIS Mauritius",
+   "what3words"
+  ],
+  "traps": [
+   "Réponses à essais limités",
+   "Un article de loi erroné (70 au lieu de 17) dans un sous-défi"
+  ],
+  "flag_format": "!c8-SSID, !c11-...",
+  "url": "https://zenn.dev/ryo_a/articles/eff1e46fd22e07"
+ },
+ {
+  "id": "hexa2-tank-engine",
+  "title": "Tank Engine",
+  "ctf": "HEXA OSINT CTF",
+  "year": 2023,
+  "difficulty": "medium",
+  "category": "transport",
+  "input_types": [
+   "text"
+  ],
+  "statement_summary": "Trouver la ville atteinte en train direct depuis Zurich en exactement 3h07 (200 pts).",
+  "solve_path": [
+   "Utiliser le planificateur SBB Mobile",
+   "Tester les destinations directes depuis Zurich et comparer les durées",
+   "Garder celle à 3h07"
+  ],
+  "key_insight": "Les calculateurs d'itinéraires officiels donnent des durées exactes : une durée précise est une empreinte de trajet.",
+  "reasoning_pattern": "durée exacte -> planificateur ferroviaire officiel",
+  "tools": [
+   "SBB Mobile / sbb.ch"
+  ],
+  "traps": [
+   "Trajets avec correspondance"
+  ],
+  "flag_format": "HEXA{city}",
+  "url": "https://zenn.dev/ryo_a/articles/eff1e46fd22e07"
+ },
+ {
+  "id": "sdctf2022-paypal-playboy",
+  "title": "Paypal Playboy",
+  "ctf": "San Diego CTF",
+  "year": 2022,
+  "difficulty": "hard",
+  "category": "crypto",
+  "input_types": [
+   "mbox"
+  ],
+  "statement_summary": "Un mail (mbox) de vendeur de flags ; identifier son 'boss' sans dépenser d'argent (300 pts, 23 solves).",
+  "solve_path": [
+   "Décoder la pièce jointe base64 : QR code vers un Cash App $limosheen",
+   "Décoder le corps (base64 UTF-8, chinois) : mention de PayPal, 'blockchain', une adresse 0x et un faux flag",
+   "Chercher limosheen sur PayPal : profil avec logo SDCTF, adresse 0x et allusion à 'ropETH'",
+   "Etherscan mainnet : aucune tx, mais l'adresse existe sur d'autres réseaux -> testnet Ropsten",
+   "Suivre le transfert vers une seconde adresse qui ne fait que recevoir = le boss",
+   "Chercher cette adresse sur Twitter -> compte avec chaîne base64 = flag"
+  ],
+  "key_insight": "Une adresse 0x vide sur mainnet peut être active sur un testnet ; l'adresse qui ne fait que recevoir est le collecteur.",
+  "reasoning_pattern": "testnet oublié + adresse collectrice -> recherche de l'adresse sur les réseaux sociaux",
+  "tools": [
+   "CyberChef",
+   "QR decoder",
+   "PayPal.me",
+   "Etherscan (Ropsten)",
+   "Twitter search"
+  ],
+  "traps": [
+   "Décoder 0x... comme de l'hex",
+   "Faux flag dans le mail",
+   "Ne regarder que le mainnet"
+  ],
+  "flag_format": "sdctf{...}",
+  "url": "https://ctftime.org/writeup/33771"
+ },
+ {
+  "id": "sdctf2022-part-of-the-ship",
+  "title": "Part of the ship...",
+  "ctf": "San Diego CTF",
+  "year": 2022,
+  "difficulty": "easy",
+  "category": "technical",
+  "input_types": [
+   "username"
+  ],
+  "statement_summary": "Seul le pseudo DanFlashes et une allusion à une 'forbidden app' sont donnés (150 pts, 76 solves).",
+  "solve_path": [
+   "Urban Dictionary : 'forbidden app' = iFunny, 'part of the ship' en est un mème",
+   "Profil ifunny.co/user/DanFlashes supprimé",
+   "Wayback Machine sur l'URL du profil : snapshot de janvier 2022 avec le flag"
+  ],
+  "key_insight": "Un profil supprimé se consulte via la Wayback Machine si l'URL est devinable.",
+  "reasoning_pattern": "argot -> plateforme -> URL de profil devinée -> archive",
+  "tools": [
+   "Urban Dictionary",
+   "Wayback Machine"
+  ],
+  "traps": [
+   "Instagram homonyme hors sujet"
+  ],
+  "flag_format": "sdctf{...}",
+  "url": "https://ctftime.org/writeup/33767"
+ },
+ {
+  "id": "aswan2025-crypto-whale",
+  "title": "Crypto whale (série de 3)",
+  "ctf": "Aswan CTF",
+  "year": 2025,
+  "difficulty": "medium",
+  "category": "crypto",
+  "input_types": [
+   "text"
+  ],
+  "statement_summary": "Une baleine de trading à levier sur Hyperliquid : retrouver la signature liant wallet et compte X, la date de mise à jour d'un Telegram, puis le hash du premier transfert vers un nouveau wallet (estimation).",
+  "solve_path": [
+   "Chercher les mots-clés de l'incident -> article -> enquêteur ZachXBT",
+   "Thread X de ZachXBT : pseudo du suspect et preuve de signature (hash)",
+   "Capture Telegram : la date affichée est incohérente avec la chronologie -> tester les jours précédents",
+   "Suivre les sorties du wallet du suspect avec un graphe de flux jusqu'au premier nouveau wallet -> hash de tx"
+  ],
+  "key_insight": "Les enquêtes on-chain publiques (ZachXBT) fournissent déjà le lien wallet-identité ; la chronologie permet de corriger une date mal affichée.",
+  "reasoning_pattern": "incident crypto -> thread d'enquêteur -> suivi des flux sortants",
+  "tools": [
+   "X search",
+   "explorateur Ethereum",
+   "graphe de flux (Arkham/Breadcrumbs)"
+  ],
+  "traps": [
+   "Date affichée sur la capture ≠ date réelle"
+  ],
+  "flag_format": "YAO{...}",
+  "url": "https://t4qi-blog.netlify.app/ctf/aswan_ctf/osint"
+ },
+ {
+  "id": "diver2024-label",
+  "title": "label",
+  "ctf": "DIVER OSINT CTF",
+  "year": 2024,
+  "difficulty": "medium",
+  "category": "documents",
+  "input_types": [
+   "image"
+  ],
+  "statement_summary": "Une étiquette de colis déchirée sans adresse lisible porte trois codes-barres ; trouver le code postal du destinataire probable.",
+  "solve_path": [
+   "Les codes-barres 1D et QR ne donnent que des numéros",
+   "Le troisième code, inhabituel (rectangulaire), est un rMQR (QR rectangulaire, chercher 'QR horizontal')",
+   "Le décoder : adresse Baba-cho 14-1, Tsuruoka, Yamagata",
+   "Adresse = campus Keio de Tsuruoka -> code postal sur leur site"
+  ],
+  "key_insight": "Il existe des variantes de codes 2D (rMQR, Micro QR, Aztec...) qu'un lecteur standard ignore : identifier le format avant de conclure.",
+  "reasoning_pattern": "code inconnu -> identifier la symbologie -> décodeur dédié",
+  "tools": [
+   "lecteur rMQR / zxing",
+   "Google"
+  ],
+  "traps": [
+   "Croire que tous les codes ne contiennent que des numéros"
+  ],
+  "flag_format": "Diver24{997-0035}",
+  "url": "https://github.com/diver-osint-ctf/writeups/blob/main/diver2024/misc/label/README.md"
+ },
+ {
+  "id": "diver2026-tuition",
+  "title": "tuition",
+  "ctf": "DIVER OSINT CTF",
+  "year": 2026,
+  "difficulty": "medium",
+  "category": "documents",
+  "input_types": [
+   "image"
+  ],
+  "statement_summary": "Une sculpture-robot d'un artiste contemporain : combien a-t-il payé à un établissement d'enseignement le 20/02/1961 ? (estimation : 483 pts, 48 solves)",
+  "solve_path": [
+   "Recherche inversée -> Nam June Paik",
+   "Parcours : Tokyo, Munich et aussi université de Cologne en 1961",
+   "Chercher 'Nam June Paik Universität zu Köln' -> scan de son Studienbuch sur Monoskop",
+   "Page 11 : reçu de 97,50 DM à la caisse de l'université le 20/02/1961 -> code ISO DEM"
+  ],
+  "key_insight": "Les archives d'artistes numérisées (Monoskop) contiennent des documents administratifs datés ; chercher dans la langue de l'institution.",
+  "reasoning_pattern": "œuvre -> artiste -> institution à la date -> archive numérisée en langue locale",
+  "tools": [
+   "Google Lens",
+   "Monoskop"
+  ],
+  "traps": [
+   "Penser aux universités célèbres (Tokyo, Munich)",
+   "Code ISO historique DEM et non EUR"
+  ],
+  "flag_format": "Diver26{97.50DEM}",
+  "url": "https://github.com/diver-osint-ctf/writeups/blob/main/diver2026/history/tuition/README.md"
+ },
+ {
+  "id": "metactf-flash-2026-boarding-school",
+  "title": "Boarding School",
+  "ctf": "MetaCTF Flash CTF",
+  "year": 2026,
+  "difficulty": "easy",
+  "category": "transport",
+  "input_types": [
+   "image_boarding_pass"
+  ],
+  "statement_summary": "Une carte d'embarquement avec code-barres PDF417 ; retrouver la référence de réservation (PNR).",
+  "solve_path": [
+   "Décoder le PDF417 (ZXing ou lecteur en ligne)",
+   "Interpréter la chaîne selon le standard IATA BCBP : 'M1' = format, NOM/PRÉNOM, puis le PNR",
+   "Extraire le PNR et l'emballer dans le format de flag"
+  ],
+  "key_insight": "Le code-barres d'une carte d'embarquement suit le standard IATA BCBP : nom, PNR, vol, siège sont lisibles en clair une fois décodé.",
+  "reasoning_pattern": "code-barres de carte d'embarquement -> champs BCBP",
+  "tools": [
+   "ZXing",
+   "décodeur BCBP"
+  ],
+  "traps": [
+   "Ne pas valider le PNR par sa longueur",
+   "Confondre le PNR avec un autre bloc alphanumérique"
+  ],
+  "flag_format": "MetaCTF{PNR}",
+  "url": "https://metactf.com/blog/flash-ctf-boarding-school/"
+ },
+ {
+  "id": "acectf2025-fall-of-2022",
+  "title": "Fall of 2022",
+  "ctf": "ACECTF",
+  "year": 2025,
+  "difficulty": "easy",
+  "category": "technical",
+  "input_types": [
+   "domain"
+  ],
+  "statement_summary": "Le domaine du CTF et l'indice qu'un flag est dans un record TXT.",
+  "solve_path": [
+   "nslookup -q=txt acectf.tech",
+   "Ignorer le record SPF et lire l'autre TXT qui contient le flag"
+  ],
+  "key_insight": "Lire tous les records TXT : SPF, vérifications de domaine et données arbitraires y cohabitent.",
+  "reasoning_pattern": "domaine -> tous les records DNS",
+  "tools": [
+   "nslookup",
+   "dig"
+  ],
+  "traps": [
+   "S'arrêter au record SPF"
+  ],
+  "flag_format": "ACECTF{...}",
+  "url": "https://shreethaar.github.io/ctf-writeups/writeups/2025/acectf/fall-of-2022"
+ },
+ {
+  "id": "uiuctf2024-chunky-boi",
+  "title": "Chunky Boi",
+  "ctf": "UIUCTF",
+  "year": 2024,
+  "difficulty": "medium",
+  "category": "transport",
+  "input_types": [
+   "image"
+  ],
+  "statement_summary": "Photo prise depuis un avion dans un aéroport montrant un gros porteur militaire ; donner le type d'avion et ses coordonnées (estimation).",
+  "solve_path": [
+   "Lire le numéro de série 77182 sur la dérive et le chercher (airhistory.net) -> Boeing C-17 Globemaster III",
+   "Un avion Alaska Airlines oriente vers l'Alaska, mais ce n'est qu'un indice de compagnie",
+   "Trouver une vidéo YouTube montrant le même environnement -> aéroport de Seattle (SEA)",
+   "Placer l'appareil sur l'imagerie satellite et relever les coordonnées"
+  ],
+  "key_insight": "Le numéro de série militaire peint sur la dérive identifie le type exact ; la compagnie d'un avion voisin indique un hub, pas forcément le lieu.",
+  "reasoning_pattern": "serial militaire -> type ; décor -> aéroport via vidéos de spotters",
+  "tools": [
+   "airhistory.net",
+   "YouTube",
+   "Google Maps"
+  ],
+  "traps": [
+   "Conclure Alaska à cause de la livrée Alaska Airlines"
+  ],
+  "flag_format": "uiuctf{plane type, lat, lon}",
+  "url": "https://warlocksmurf.github.io/posts/uiuctf2024"
+ },
+ {
+  "id": "uiuctf2024-new-dallas",
+  "title": "New Dallas",
+  "ctf": "UIUCTF",
+  "year": 2024,
+  "difficulty": "medium",
+  "category": "transport",
+  "input_types": [
+   "image"
+  ],
+  "statement_summary": "Photo d'une autoroute longée par une ligne de métro/train ; donner les coordonnées du croisement rail-route (estimation).",
+  "solve_path": [
+   "Plaques d'immatriculation -> Chine, région de Shanghai/Jiangsu",
+   "Matériel roulant et base de lignes ferroviaires -> candidates (Shanghai ligne 2, Wuxi ligne 2, Shenzhen)",
+   "Parcourir les croisements candidats sur Baidu Maps jusqu'à correspondance -> Wuxi"
+  ],
+  "key_insight": "En Chine, Baidu Maps offre une meilleure couverture que Google ; les plaques donnent la province et le matériel roulant la ligne.",
+  "reasoning_pattern": "plaque -> région ; matériel roulant -> ligne ; carte locale",
+  "tools": [
+   "Baidu Maps",
+   "OpenRailwayMap",
+   "worldlicenseplates"
+  ],
+  "traps": [
+   "Plusieurs lignes au matériel similaire"
+  ],
+  "flag_format": "uiuctf{lat, lon}",
+  "url": "https://warlocksmurf.github.io/posts/uiuctf2024"
+ },
+ {
+  "id": "damctf2020-pretty-good",
+  "title": "pretty-good",
+  "ctf": "DamCTF",
+  "year": 2020,
+  "difficulty": "hard",
+  "category": "technical",
+  "input_types": [
+   "pdf",
+   "image"
+  ],
+  "statement_summary": "Dossier type FBI (PDF + portrait) d'un sujet qui utilise Keybase et PGP ; le flag est une adresse IP liée à lui (483 pts, 30 solves).",
+  "solve_path": [
+   "Recherche inversée : Google échoue, TinEye trouve le blog personnel du sujet",
+   "Le blog évoque deux comptes GitHub récents et l'étude de SSH/GPG ; seul le compte 'pro' se trouve par le nom",
+   "Les commits du compte pro sont signés (Verified) -> ID de clé GPG D66D33D350AAB609",
+   "Chercher l'ID de clé sur keybase.io -> lien vers le GitHub personnel",
+   "Dépôt dotfiles : l'état actuel est vide mais l'historique contient une modif de config SSH avec l'IP"
+  ],
+  "key_insight": "Une signature GPG de commit expose un ID de clé qui, via Keybase, relie deux identités GitHub cloisonnées.",
+  "reasoning_pattern": "commit signé -> ID de clé PGP -> Keybase -> second compte -> historique git",
+  "tools": [
+   "TinEye",
+   "GitHub (commits signés)",
+   "keybase.io",
+   "git log -p"
+  ],
+  "traps": [
+   "Google Lens échoue là où TinEye réussit",
+   "L'IP d'exemple de l'énoncé",
+   "Le blog invite à tort à de l'injection SQL",
+   "Le flag est dans l'historique, pas dans les fichiers actuels"
+  ],
+  "flag_format": "dam{IP}",
+  "url": "https://ctftime.org/writeup/24141"
+ },
+ {
+  "id": "uiuctf2021-chaplin-8",
+  "title": "Chaplin's PR Nightmare - 8",
+  "ctf": "UIUCTF",
+  "year": 2021,
+  "difficulty": "medium",
+  "category": "technical",
+  "input_types": [
+   "github_profile"
+  ],
+  "statement_summary": "Trouver l'email utilisé par le personnage pour ses comptes et l'exploiter (suite d'une série OSINT).",
+  "solve_path": [
+   "Ouvrir le dépôt de l'organisation trouvée précédemment et filtrer les commits de juillet 2021",
+   "Un fichier security.txt a été supprimé : afficher le diff -> email",
+   "Passer l'email dans GHunt : l'image retournée (photo de profil Google) affiche le flag"
+  ],
+  "key_insight": "Les fichiers supprimés restent dans les diffs de l'historique, et l'email Gmail ouvre le profil Google via GHunt.",
+  "reasoning_pattern": "fichier supprimé dans l'historique git -> email -> GHunt",
+  "tools": [
+   "GitHub commit history",
+   "GHunt"
+  ],
+  "traps": [
+   "Ne regarder que l'état actuel du dépôt",
+   "Le flag est dans une image, pas du texte"
+  ],
+  "flag_format": "uiuctf{...}",
+  "url": "https://ctftime.org/writeup/29609"
+ },
+ {
+  "id": "404ctf2024-not-on-my-watch",
+  "title": "Not on my watch",
+  "ctf": "404CTF",
+  "year": 2024,
+  "difficulty": "easy",
+  "category": "technical",
+  "input_types": [
+   "image"
+  ],
+  "statement_summary": "Photo d'une montre de poche ancienne ; donner le nombre de mouvements produits pour ce modèle (estimation).",
+  "solve_path": [
+   "Lire les inscriptions du cadran 'Waltham Mass AWWCO' et le numéro de série 15404141",
+   "Chercher la marque -> pocketwatchdatabase.com",
+   "Saisir le numéro de série : fiche du calibre avec la quantité produite (197 100)"
+  ],
+  "key_insight": "Les numéros de série d'objets manufacturés (montres, armes, appareils) se décodent dans des bases de collectionneurs.",
+  "reasoning_pattern": "numéro de série gravé -> base de collectionneurs",
+  "tools": [
+   "pocketwatchdatabase.com"
+  ],
+  "traps": [],
+  "flag_format": "404CTF{197,100}",
+  "url": "https://nouman404.github.io/CTFs/404_CTF_2024/ROSO/Not_on_my_watch"
+ },
+ {
+  "id": "diver2026-air2air2",
+  "title": "air2air2",
+  "ctf": "DIVER OSINT CTF",
+  "year": 2026,
+  "difficulty": "medium",
+  "category": "transport",
+  "input_types": [
+   "video_url"
+  ],
+  "statement_summary": "Vidéo filmée d'un avion le 09/01/2026 montrant un autre avion ; donner immatriculation et callsign OACI de l'avion filmé (445 pts, 85 solves).",
+  "solve_path": [
+   "Identifier le type et la compagnie de l'avion du filmeur (quelques candidats, bruteforce manuel acceptable)",
+   "Le sol visible indique une phase d'approche",
+   "ADS-B Exchange : la trace de JA803A (AJX122) se posant à Narita correspond ; Narita a deux pistes parallèles",
+   "Rejouer l'instant : un B777-300ER d'Air Canada atterrit en parallèle -> C-FIVW / ACA9"
+  ],
+  "key_insight": "Les approches parallèles simultanées sur aéroports à pistes doubles expliquent un 'air-to-air' ; on identifie d'abord l'avion du filmeur.",
+  "reasoning_pattern": "identifier l'observateur -> replay ADS-B -> voisin en approche parallèle",
+  "tools": [
+   "ADS-B Exchange replay"
+  ],
+  "traps": [
+   "FR24 payant pour l'historique",
+   "Donner le code IATA au lieu du callsign OACI"
+  ],
+  "flag_format": "Diver26{C-FIVW_ACA9}",
+  "url": "https://github.com/diver-osint-ctf/writeups/blob/main/diver2026/transportation/air2air2/README.md"
+ }
+]

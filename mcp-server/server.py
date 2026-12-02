@@ -128,5 +128,66 @@ def get_playbook(name: str) -> str:
     return p.read_text(encoding="utf-8")
 
 
+PATTERNS_FILE = ROOT / "data" / "patterns.json"
+
+
+def _load_patterns() -> list[dict]:
+    if not PATTERNS_FILE.exists():
+        return []
+    with PATTERNS_FILE.open(encoding="utf-8") as f:
+        return json.load(f)
+
+
+@mcp.tool()
+def search_patterns(query: str = "", input_type: str = "", category: str = "",
+                    difficulty: str = "", limit: int = 8) -> list[dict]:
+    """Cherche des challenges CTF OSINT déjà résolus (tirés de writeups publics) qui ressemblent
+    au challenge en cours, pour réutiliser leur raisonnement.
+
+    query: indices du challenge en mots-clés (ex. "photo gare panneau japonais", "adresse eth testnet").
+    input_type: ce qu'on a (image, username, email, crypto-address...).
+    category: geoint | people | social | technical | transport | crypto | documents | mixed.
+    difficulty: easy | medium | hard.
+    Renvoie titre, CTF, déclic, schéma de raisonnement, étapes, outils, pièges, format du flag, URL.
+    """
+    terms = [w for w in _norm(query).split() if len(w) > 2]
+    out = []
+    for p in _load_patterns():
+        if input_type and input_type not in p.get("input_types", []):
+            continue
+        if category and p.get("category") != category:
+            continue
+        if difficulty and p.get("difficulty") != difficulty:
+            continue
+        hay = _norm(" ".join([p.get("title", ""), p.get("statement_summary", ""), p.get("key_insight", ""),
+                              p.get("reasoning_pattern", ""), " ".join(p.get("tools", [])),
+                              " ".join(p.get("solve_path", [])), " ".join(p.get("input_types", []))]))
+        key = _norm(p.get("reasoning_pattern", "") + " " + p.get("key_insight", ""))
+        s = sum(2 if w in key else 1 for w in terms if w in hay) if terms else 1
+        if s > 0:
+            out.append((s, p))
+    out.sort(key=lambda x: x[0], reverse=True)
+    keys = ("title", "ctf", "year", "difficulty", "category", "statement_summary", "key_insight",
+            "reasoning_pattern", "solve_path", "tools", "traps", "flag_format", "url")
+    return [{k: p.get(k) for k in keys} for _, p in out[:max(1, min(limit, 30))]]
+
+
+@mcp.tool()
+def list_reasoning_patterns() -> dict:
+    """Les familles de raisonnement récurrentes des CTF OSINT (tirées de 265 writeups), avec leur fréquence
+    et deux exemples de déclic. À passer en revue en début de challenge ou quand on est bloqué.
+    Détail complet : get_playbook("01-raisonnements")."""
+    fams_file = ROOT / "data" / "families.json"
+    labels = json.loads(fams_file.read_text(encoding="utf-8")) if fams_file.exists() else {}
+    agg: dict[str, dict] = {}
+    for p in _load_patterns():
+        for f in p.get("families", []):
+            a = agg.setdefault(f, {"label": labels.get(f, {}).get("label", f), "count": 0, "examples": []})
+            a["count"] += 1
+            if len(a["examples"]) < 2 and p.get("difficulty") != "easy":
+                a["examples"].append(f"{p.get('ctf')} {p.get('year')} « {p.get('title')} » : {p.get('key_insight')}")
+    return dict(sorted(agg.items(), key=lambda kv: -kv[1]["count"]))
+
+
 if __name__ == "__main__":
     mcp.run()

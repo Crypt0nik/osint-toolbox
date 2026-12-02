@@ -1,6 +1,6 @@
 # OSINT Toolbox — CTF
 
-Boîte à outils OSINT pour les CTF : une base d'outils triés par utilité en CTF, des fiches méthode par type d'entrée, une app web pour retrouver le bon outil en quelques secondes, et un serveur MCP pour qu'un assistant IA s'appuie sur la base.
+Boîte à outils OSINT pour les CTF : **844 outils** triés par utilité en CTF, **19 fiches méthode**, **265 challenges résolus** analysés depuis des writeups publics (déclic, étapes, pièges), une app web, un serveur MCP et un skill pour qu'un assistant IA résolve avec la même méthode.
 
 **Principe : on part de ce que le challenge nous donne** (une image, un pseudo, un e-mail, une adresse crypto…). L'app ouvre la fiche méthode correspondante et liste les outils, du plus utile au moins utile.
 
@@ -9,12 +9,16 @@ Boîte à outils OSINT pour les CTF : une base d'outils triés par utilité en C
 | Dossier | Rôle |
 |---|---|
 | `data/tools.json` | **La base** (source de vérité) : outils dédoublonnés, catégorisés, avec install, notes et sources |
-| `playbooks/*.md` | Fiches méthode par type d'entrée + `00-methode-generale.md` (pièges, formats de flag, checklist « bloqué ») |
+| `playbooks/*.md` | Fiches méthode par type d'entrée + `00-methode-generale.md` (pièges, formats de flag, habitudes des CTF français, checklist « bloqué ») + `01-raisonnements.md` (les 24 familles de déclics, générée) |
+| `data/patterns.json` | 265 challenges résolus : énoncé, étapes, déclic, famille de raisonnement, outils, pièges, format du flag, lien du writeup |
+| `.claude/skills/osint-ctf/` | Skill de résolution (triage → hypothèses → pivots → checklist), chargé automatiquement par Claude Code |
+| `.mcp.json` | Déclare le serveur MCP pour Claude Code (ouvrir le dossier suffit) |
 | `app/index.html` | L'app web (une seule page, sans dépendance) |
 | `docs/` | Site généré pour GitHub Pages (ne pas éditer à la main) |
 | `mcp-server/server.py` | Serveur MCP : expose la base et les fiches à Claude / un client MCP |
-| `raw/` | Collectes brutes (GitHub, web/Reddit, writeups, newsletters) + `methodology.md` |
+| `raw/` | Collectes brutes (GitHub, web/Reddit, writeups, newsletters, `patterns-*.json`) + `methodology.md` |
 | `scripts/merge.py` | Fusionne `raw/` → `data/tools.json` (dédoublonnage, métadonnées GitHub, vérification des liens) |
+| `scripts/merge_patterns.py`, `families.py`, `build_reasoning.py` | Fusion des writeups, classement en familles, génération de la fiche des déclics |
 | `scripts/build.py` | Génère `docs/` |
 
 ## Utiliser l'app
@@ -41,9 +45,13 @@ Prérequis : [uv](https://docs.astral.sh/uv/) (`brew install uv`).
 }
 ```
 
-Redémarrer Claude Desktop. **Claude Code** : `claude mcp add osint-toolbox -- uv run --with mcp python /CHEMIN/VERS/osint-toolbox/mcp-server/server.py`
+Redémarrer Claude Desktop.
 
-Outils exposés : `search_tools`, `tools_for_input`, `list_categories`, `list_playbooks`, `get_playbook`.
+Outils exposés : `search_tools`, `tools_for_input`, `list_categories`, `list_playbooks`, `get_playbook`, `search_patterns` (challenges similaires déjà résolus), `list_reasoning_patterns` (les familles de déclics).
+
+**Claude Code** : ouvrir le dossier du repo suffit, `.mcp.json` et le skill `osint-ctf` sont chargés automatiquement.
+
+**App Claude (web/desktop)** : ajouter le skill `osint-ctf` (copie de `.claude/skills/osint-ctf/SKILL.md`) dans les réglages des skills.
 
 Exemple de prompt en CTF : *« Voici l'énoncé et l'image. Lis d'abord la fiche méthode adaptée via osint-toolbox, puis propose-moi les pistes dans l'ordre. »*
 
@@ -55,8 +63,10 @@ Sur un Mac M2 16 Go, un modèle 7-8B quantifié tourne correctement (ex. `ollama
 ## Mettre à jour la base
 
 1. Ajouter des entrées dans un fichier de `raw/` (format : `raw/SCHEMA.md`), par exemple `raw/manual.json` à déclarer dans `PRIORITY` de `scripts/merge.py`.
-2. `python3 scripts/merge.py --refs <dossier de listes de référence>` puis `python3 scripts/build.py`.
-3. Commit + push : GitHub Pages se met à jour.
+2. `scripts/fetch_refs.sh refs` puis `python3 scripts/merge.py --refs refs`.
+3. Writeups : ajouter un `raw/patterns-<thème>.json` (format `raw/PATTERNS_SCHEMA.md`), puis `python3 scripts/merge_patterns.py && python3 scripts/build_reasoning.py`.
+4. `python3 scripts/build.py`.
+5. Commit + push : GitHub Pages se met à jour.
 
 ## Règles
 - Pas de marketplaces de données volées, pas de stalkerware, pas de services payants de doxxing.

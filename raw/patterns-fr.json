@@ -1,0 +1,1989 @@
+[
+  {
+    "id": "404ctf-2023-quete-du-sens-1",
+    "title": "La Quête du sens [1/3]",
+    "ctf": "404CTF",
+    "year": 2023,
+    "difficulty": "easy",
+    "category": "documents",
+    "input_types": [
+      "audio",
+      "text"
+    ],
+    "statement_summary": "Un extrait audio fredonné par une femme dont le nom ou prénom commence par « Mar » ; il faut retrouver le titre de la chanson (thème : grandes figures littéraires françaises).",
+    "solve_path": [
+      "Relier le thème de l'édition (littérature française) à l'audio : chercher une autrice dont les textes ont été mis en musique.",
+      "Restreindre à la poésie (format court, adapté à la chanson) et lister les poétesses françaises dont le nom commence par « Mar ».",
+      "Wikipédia : Marceline Desbordes-Valmore, poétesse romantique dont des textes ont été chantés.",
+      "Écouter ses mises en musique sur YouTube jusqu'à reconnaître la mélodie de l'audio : « Les séparés »."
+    ],
+    "key_insight": "Le titre « quête de sens » renvoie au romantisme, ce qui confirme Marceline Desbordes-Valmore parmi les candidates en « Mar ».",
+    "reasoning_pattern": "thème de l'édition + initiale -> liste fermée de candidats -> comparaison auditive",
+    "tools": [
+      "Wikipédia",
+      "YouTube"
+    ],
+    "traps": [
+      "Chercher un roman ou une nouvelle alors qu'un texte chanté est forcément court (poème)"
+    ],
+    "flag_format": "404CTF{les_separes}",
+    "url": "https://github.com/HackademINT/404CTF-2023/tree/main/RenseignementEnSourcesOuvertes/QueteDeSens"
+  },
+  {
+    "id": "404ctf-2023-quete-du-sens-2",
+    "title": "La Quête du sens [2/3]",
+    "ctf": "404CTF",
+    "year": 2023,
+    "difficulty": "medium",
+    "category": "documents",
+    "input_types": [
+      "text"
+    ],
+    "statement_summary": "L'énoncé cite les pseudonymes « Sainte-Marie » et « Auverney » et demande le nom d'un journal romantique éphémère auquel l'auteur a contribué.",
+    "solve_path": [
+      "Rechercher les deux pseudonymes : ils désignent tous deux Victor Hugo.",
+      "Chercher les revues auxquelles Hugo a participé jeune avec ses frères Abel et Eugène.",
+      "Identifier « Le Conservateur littéraire », revue de courte durée qui colle aux critères."
+    ],
+    "key_insight": "Les pseudonymes littéraires sont une clé de recherche directe vers l'auteur réel.",
+    "reasoning_pattern": "pseudonyme -> identité réelle -> bibliographie/biographie",
+    "tools": [
+      "Moteur de recherche",
+      "Wikipédia"
+    ],
+    "traps": [],
+    "flag_format": "404CTF{le_conservateur_litteraire}",
+    "url": "https://github.com/HackademINT/404CTF-2023/tree/main/RenseignementEnSourcesOuvertes/QueteDeSens"
+  },
+  {
+    "id": "404ctf-2023-quete-du-sens-3",
+    "title": "La Quête du sens [3/3]",
+    "ctf": "404CTF",
+    "year": 2023,
+    "difficulty": "medium",
+    "category": "geoint",
+    "input_types": [
+      "text"
+    ],
+    "statement_summary": "Une phrase attribuée à l'un des « Alfred » contient trois mots en italique ; il faut trouver un lieu et la personne qui y recevait des auteurs.",
+    "solve_path": [
+      "Repérer les trois mots en italique : retracer, superbe, ignorer.",
+      "Les saisir dans what3words (retracer.superbe.ignorer) : on tombe au 3 rue de Sully à Paris.",
+      "Identifier l'occupant historique : Charles Nodier, qui accueillait les auteurs de La Muse française (dont Musset et Vigny)."
+    ],
+    "key_insight": "Trois mots mis en forme à part dans un texte = adresse what3words.",
+    "reasoning_pattern": "triplet de mots mis en évidence -> what3words",
+    "tools": [
+      "what3words",
+      "Wikipédia"
+    ],
+    "traps": [
+      "Chercher uniquement par biographie croisée des deux Alfred (possible mais bien plus long)"
+    ],
+    "flag_format": "404CTF{3_rue_de_sully_charles_nodier}",
+    "url": "https://github.com/HackademINT/404CTF-2023/tree/main/RenseignementEnSourcesOuvertes/QueteDeSens"
+  },
+  {
+    "id": "404ctf-2023-ame-poete-1",
+    "title": "L'âme d'un poète et le cœur d'une femme [1/4]",
+    "ctf": "404CTF",
+    "year": 2023,
+    "difficulty": "easy",
+    "category": "social",
+    "input_types": [
+      "text"
+    ],
+    "statement_summary": "Trouver des informations sur une certaine « Louise Colet » qui commence à utiliser les réseaux sociaux.",
+    "solve_path": [
+      "Chercher le nom du personnage sur Facebook.",
+      "Ouvrir l'onglet « À propos » du profil : le flag est dans le champ citations préférées."
+    ],
+    "key_insight": "Les personnages fictifs de CTF cachent souvent le flag dans les champs secondaires du profil (bio, citations, infos).",
+    "reasoning_pattern": "nom du personnage -> réseau social -> champs « à propos »",
+    "tools": [
+      "Facebook"
+    ],
+    "traps": [],
+    "flag_format": "404CTF{4_mon_ch3r_4mi_v1ctor}",
+    "url": "https://github.com/HackademINT/404CTF-2023/tree/main/RenseignementEnSourcesOuvertes/LAmeDUnPoeteEtLeCoeurDUneFemme"
+  },
+  {
+    "id": "404ctf-2023-ame-poete-2",
+    "title": "L'âme d'un poète et le cœur d'une femme [2/4]",
+    "ctf": "404CTF",
+    "year": 2023,
+    "difficulty": "easy",
+    "category": "social",
+    "input_types": [
+      "text"
+    ],
+    "statement_summary": "Trouver la date de l'évènement organisé par le personnage et le nom du compte qui le mentionne.",
+    "solve_path": [
+      "Décliner la recherche sur Instagram : compte colet_louise.",
+      "Unique publication : une invitation à un salon littéraire ; la date (25 mai 2023) est lisible sur l'image."
+    ],
+    "key_insight": "Un même personnage est décliné sur plusieurs réseaux avec des variantes de pseudo (nom_prénom inversé).",
+    "reasoning_pattern": "pivot multi-plateformes avec variantes de pseudo",
+    "tools": [
+      "Instagram"
+    ],
+    "traps": [
+      "Le format attendu demande le nom du compte, pas le nom du personnage"
+    ],
+    "flag_format": "404CTF{25_mai_colet_louise}",
+    "url": "https://github.com/HackademINT/404CTF-2023/tree/main/RenseignementEnSourcesOuvertes/LAmeDUnPoeteEtLeCoeurDUneFemme"
+  },
+  {
+    "id": "404ctf-2023-ame-poete-3",
+    "title": "L'âme d'un poète et le cœur d'une femme [3/4]",
+    "ctf": "404CTF",
+    "year": 2023,
+    "difficulty": "easy",
+    "category": "social",
+    "input_types": [
+      "text"
+    ],
+    "statement_summary": "Trouver une invitation pour rejoindre le salon littéraire du personnage.",
+    "solve_path": [
+      "Chercher le nom du personnage dans la recherche GitHub.",
+      "Premier résultat : un dépôt dont le README contient une invitation Discord et le flag."
+    ],
+    "key_insight": "GitHub est un réseau social à part entière pour les personnages de CTF (README, commits).",
+    "reasoning_pattern": "nom du personnage -> recherche GitHub -> README",
+    "tools": [
+      "GitHub"
+    ],
+    "traps": [],
+    "flag_format": "404CTF{B13nv3nue_d4ns_le_s4lon_l1tter4ir3_de_lou1se_C0l3t}",
+    "url": "https://github.com/HackademINT/404CTF-2023/tree/main/RenseignementEnSourcesOuvertes/LAmeDUnPoeteEtLeCoeurDUneFemme"
+  },
+  {
+    "id": "404ctf-2023-ame-poete-4",
+    "title": "L'âme d'un poète et le cœur d'une femme [4/4]",
+    "ctf": "404CTF",
+    "year": 2023,
+    "difficulty": "medium",
+    "category": "documents",
+    "input_types": [
+      "text",
+      "discord"
+    ],
+    "statement_summary": "Sur le serveur Discord du salon, répondre aux questions du personnage pour débloquer des salons successifs jusqu'au flag.",
+    "solve_path": [
+      "Salon 1 : retrouver l'année d'une phrase tirée d'« Un drame dans la rue de Rivoli » (1853) via recherche plein texte.",
+      "Salon 2 : compléter un poème (« La voix d'une mère ») en cherchant le vers exact.",
+      "Salon 3 : date et lieu de la première visite à Victor Hugo, trouvés dans un recueil de correspondance numérisé sur Gallica (Guernesey, 1857).",
+      "Le dernier salon (bibliothèque) affiche le flag."
+    ],
+    "key_insight": "Gallica (BnF) donne accès aux correspondances et ouvrages anciens numérisés, cherchables en plein texte.",
+    "reasoning_pattern": "escalade de salons Discord par questions de culture -> sources patrimoniales numérisées",
+    "tools": [
+      "Discord",
+      "Gallica (BnF)",
+      "Moteur de recherche plein texte"
+    ],
+    "traps": [
+      "Respecter précisément le format de réponse (majuscules, ponctuation des vers, Lieu_Année)"
+    ],
+    "flag_format": "404CTF{j3_su1s_ravie_d_av0ir_fait_v0tre_connaiss4nce}",
+    "url": "https://github.com/HackademINT/404CTF-2023/tree/main/RenseignementEnSourcesOuvertes/LAmeDUnPoeteEtLeCoeurDUneFemme"
+  },
+  {
+    "id": "404ctf-2023-or-monseignor",
+    "title": "Il est l'or Monseignor !",
+    "ctf": "404CTF",
+    "year": 2023,
+    "difficulty": "hard",
+    "category": "mixed",
+    "input_types": [
+      "text"
+    ],
+    "statement_summary": "Énigme autour du trésor d'Harpagon et d'une plainte en ligne : il faut convertir la somme, retrouver l'auteur d'une plainte, remonter au constructeur puis à la société mère et donner le SIRET du siège.",
+    "solve_path": [
+      "Culture littéraire : les 10 000 écus d'Harpagon (L'Avare) convertis donnent 30 000 livres.",
+      "Rechercher la plainte décrite (détails très précis dans l'énoncé) : message d'un certain John (pseudo variable selon la page).",
+      "Remonter du produit/plainte au constructeur, puis à son entreprise mère.",
+      "Dans les registres d'entreprises, prendre le SIRET de l'établissement siège en Île-de-France (pas un établissement secondaire)."
+    ],
+    "key_insight": "Partir de l'élément le plus spécifique de l'énoncé (la plainte détaillée) plutôt que des éléments génériques.",
+    "reasoning_pattern": "détail le plus précis d'abord -> chaîne produit -> constructeur -> holding -> SIRET du siège",
+    "tools": [
+      "Moteur de recherche",
+      "Annuaire des entreprises / Pappers / societe.com"
+    ],
+    "traps": [
+      "Confondre SIREN et SIRET, ou prendre le SIRET d'un établissement secondaire au lieu du siège",
+      "Le pseudo de l'auteur de la plainte change selon la page consultée"
+    ],
+    "flag_format": "404CTF{30000_32092091100817_maison_familiale_john}",
+    "url": "https://github.com/HackademINT/404CTF-2023/tree/main/RenseignementEnSourcesOuvertes/OrMonseignor"
+  },
+  {
+    "id": "404ctf-2023-osintables-3",
+    "title": "Les OSINTables [3/3]",
+    "ctf": "404CTF",
+    "year": 2023,
+    "difficulty": "hard",
+    "category": "mixed",
+    "input_types": [
+      "image",
+      "phone"
+    ],
+    "statement_summary": "Photo du bureau de « Jean Valjean » (téléphone, pièces d'échecs, livres, carte de visite) : retrouver où se trouve Victor Hugo.",
+    "solve_path": [
+      "Appeler le numéro visible sur la photo : message vocal d'une femme demandant d'aller chercher son fils, bruit de machine en fond.",
+      "Biographie de Valjean (Les Misérables) : sa sœur travaillait dans une imprimerie rue du Sabot à Paris.",
+      "Street View rue du Sabot : au n°4, un bar à échecs (écho aux échecs du bureau) ; sur ses réseaux, commentaire d'un compte « LeHugo Miserable » évoquant une promenade familière avec sa fille.",
+      "Le lieu familier de Valjean et Cosette : boulevard de l'Hôpital ; Google Maps historique (2021) y montre le restaurant « La tête ailleurs », nom présent sur la carte de visite du bureau.",
+      "Avis Restaurant Guru d'un « LeVictor Miserable » : vocabulaire de « Demain, dès l'aube » ; le poème mène à la tombe de Léopoldine à Villequier."
+    ],
+    "key_insight": "Chaque indice de l'image (numéro, échecs, carte de visite) se recoupe avec un lieu réel lié à l'œuvre littéraire.",
+    "reasoning_pattern": "objets d'une photo de bureau = liste d'indices à recouper un par un avec l'œuvre de référence",
+    "tools": [
+      "Téléphone",
+      "Google Maps / Street View (historique)",
+      "Facebook",
+      "Restaurant Guru",
+      "Wikipédia"
+    ],
+    "traps": [
+      "Le restaurant n'existe que dans une version historique de Street View/Maps",
+      "Les avis sont dispersés sur des plateformes secondaires (Restaurant Guru) plutôt que Google"
+    ],
+    "flag_format": "404CTF{cimetiere_de_villequier}",
+    "url": "https://github.com/HackademINT/404CTF-2023/tree/main/RenseignementEnSourcesOuvertes/Osintables"
+  },
+  {
+    "id": "404ctf-2023-edrabellah",
+    "title": "Chateaubrion Edrabellah : la célèbre figure littéraire française",
+    "ctf": "404CTF",
+    "year": 2023,
+    "difficulty": "hard",
+    "category": "social",
+    "input_types": [
+      "text",
+      "chatbot"
+    ],
+    "statement_summary": "Le personnage récurrent a « modernisé » sa présence en ligne ; il faut trouver son compte, exploiter sa vidéo et obtenir le flag auprès d'un bot.",
+    "solve_path": [
+      "Discuter avec le bot du personnage pour cerner sa personnalité (vantard, fait la promotion de son livre).",
+      "Deviner un pseudo TikTok cohérent (variantes de « best seller ») : the_best_seller_ever.",
+      "Télécharger photo de profil (métadonnées présentes) et vidéo.",
+      "Traduire la musique dissonante de la vidéo en phrase, puis soumettre cette phrase au bot qui renvoie le flag."
+    ],
+    "key_insight": "La personnalité du personnage (et l'objet qu'il promeut) dicte le pseudo à deviner sur la nouvelle plateforme.",
+    "reasoning_pattern": "profil psychologique du personnage -> génération de pseudos -> nouvelle plateforme",
+    "tools": [
+      "TikTok",
+      "Exiftool",
+      "Bot Discord"
+    ],
+    "traps": [
+      "Le personnage changeait de plateforme d'une édition à l'autre (LinkedIn/site web l'année précédente)"
+    ],
+    "flag_format": "404CTF{S0n_3xc3ll3nc3_3dr4b3ll4h_4ppr0uv3_t0n_3x1st3nc3}",
+    "url": "https://github.com/HackademINT/404CTF-2023/tree/main/RenseignementEnSourcesOuvertes/Edrabellah"
+  },
+  {
+    "id": "uybhys-2021-m3th4n0l",
+    "title": "M3TH4N0L",
+    "ctf": "UYBHYS OSINT CTF (OSINT-FR)",
+    "year": 2021,
+    "difficulty": "easy",
+    "category": "people",
+    "input_types": [
+      "text"
+    ],
+    "statement_summary": "Une entreprise fictive (Berzelius Corp, chimie, Bretagne) : donner les prénoms de tous les employés hors PDG, triés alphabétiquement.",
+    "solve_path": [
+      "Rechercher le nom de la société : page LinkedIn de l'entreprise.",
+      "L'onglet Personnes montre 4 salariés mais masqués en « Membre LinkedIn ».",
+      "Google dork site:linkedin.com \"Berzelius Corp\" : les profils individuels indexés apparaissent avec leur nom.",
+      "Retirer le PDG et trier les prénoms."
+    ],
+    "key_insight": "Ce que LinkedIn masque aux non-connectés reste indexé par Google : on contourne via un dork site:.",
+    "reasoning_pattern": "profils masqués -> dork site:linkedin.com \"Entreprise\"",
+    "tools": [
+      "LinkedIn",
+      "Google dorks"
+    ],
+    "traps": [
+      "Oublier d'exclure le PDG ou de trier alphabétiquement"
+    ],
+    "flag_format": "UYBHYS{PrenomPrenom...}",
+    "url": "https://github.com/0xN0x/UYBHYS2021-OSINT-CTF/blob/main/Writeups/Investigations%20principales/1_M3TH4N0L.md"
+  },
+  {
+    "id": "uybhys-2021-4mm0n14c",
+    "title": "4MM0N14C",
+    "ctf": "UYBHYS OSINT CTF (OSINT-FR)",
+    "year": 2021,
+    "difficulty": "easy",
+    "category": "social",
+    "input_types": [
+      "text"
+    ],
+    "statement_summary": "Un camion de produits chimiques a été volé et l'info a fuité via un compte anonyme : donner l'identifiant de ce compte.",
+    "solve_path": [
+      "Rechercher le nom de l'entreprise sur Twitter/X.",
+      "Trouver le tweet d'un compte d'actu régionale annonçant la perte du véhicule.",
+      "Noter au passage la réponse d'un salarié disant que le camion est passé dans son village (pivot pour la suite)."
+    ],
+    "key_insight": "Dans une enquête à épisodes, lire les réponses sous le post : elles contiennent le pivot du challenge suivant.",
+    "reasoning_pattern": "nom d'entreprise -> recherche Twitter -> lire les réponses",
+    "tools": [
+      "Twitter/X"
+    ],
+    "traps": [],
+    "flag_format": "UYBHYS{AliasDuCompte}",
+    "url": "https://github.com/0xN0x/UYBHYS2021-OSINT-CTF/blob/main/Writeups/Investigations%20principales/2_4MM0N14C.md"
+  },
+  {
+    "id": "uybhys-2021-d10xyd3",
+    "title": "D10XYD3",
+    "ctf": "UYBHYS OSINT CTF (OSINT-FR)",
+    "year": 2021,
+    "difficulty": "easy",
+    "category": "social",
+    "input_types": [
+      "text"
+    ],
+    "statement_summary": "Le camion a été filmé dans une petite ville ; une vidéo circule sur un réseau « pour sportifs connectés » : trouver la ville.",
+    "solve_path": [
+      "Repartir du salarié qui a vu passer le camion dans son village.",
+      "Son Twitter contient un lien vers son profil Strava.",
+      "Le profil Strava indique sa ville : La Couyère."
+    ],
+    "key_insight": "La périphrase de l'énoncé désigne une plateforme précise (Strava) qui expose la localisation.",
+    "reasoning_pattern": "périphrase de l'énoncé -> plateforme -> champ localisation du profil",
+    "tools": [
+      "Twitter/X",
+      "Strava"
+    ],
+    "traps": [],
+    "flag_format": "UYBHYS{Ville}",
+    "url": "https://github.com/0xN0x/UYBHYS2021-OSINT-CTF/blob/main/Writeups/Investigations%20principales/3_D10XYD3.md"
+  },
+  {
+    "id": "uybhys-2021-gluc053",
+    "title": "GLUC053",
+    "ctf": "UYBHYS OSINT CTF (OSINT-FR)",
+    "year": 2021,
+    "difficulty": "medium",
+    "category": "geoint",
+    "input_types": [
+      "video"
+    ],
+    "statement_summary": "Vidéo du camion à un rond-point : trouver la boulangerie voisine puis le nom de son ancien co-gérant.",
+    "solve_path": [
+      "Extraire les indices visuels : bâtiment d'une entreprise locale, panneaux vers « Plage du Moulin Blanc » et « Le Relecq-Kerhuon ».",
+      "Ces panneaux placent la scène autour de Brest ; filtrer les ronds-points par taille et par le fait que les deux directions partagent la même sortie.",
+      "Confirmer sur Google Maps/Street View le rond-point central, identifier la boulangerie voisine.",
+      "Le nom de l'ancien co-gérant est lisible sur une image Street View (enseigne/plaque)."
+    ],
+    "key_insight": "Les panneaux directionnels qui partagent une même sortie contraignent fortement le carrefour exact.",
+    "reasoning_pattern": "panneaux directionnels -> zone -> élimination des ronds-points par géométrie",
+    "tools": [
+      "Google Maps",
+      "Street View"
+    ],
+    "traps": [
+      "Un rond-point voisin (près d'un hypermarché) semble correspondre mais la configuration des sorties l'exclut"
+    ],
+    "flag_format": "UYBHYS{Nom}",
+    "url": "https://github.com/0xN0x/UYBHYS2021-OSINT-CTF/blob/main/Writeups/Investigations%20principales/4_GLUC053.md"
+  },
+  {
+    "id": "uybhys-2021-4lum1n1um",
+    "title": "4LUM1N1UM",
+    "ctf": "UYBHYS OSINT CTF (OSINT-FR)",
+    "year": 2021,
+    "difficulty": "medium",
+    "category": "transport",
+    "input_types": [
+      "image"
+    ],
+    "statement_summary": "La plaque du camion a été échangée : trouver la marque du véhicule associé à la nouvelle plaque et son année de mise en circulation.",
+    "solve_path": [
+      "Lire la plaque sur l'image fournie.",
+      "Interroger un site public de décodage de plaques SIV (siv-auto.fr) : Renault, 1997."
+    ],
+    "key_insight": "Les plaques françaises au format SIV se décodent en marque/modèle/date via des sites publics d'assurance ou de pièces auto.",
+    "reasoning_pattern": "plaque d'immatriculation -> décodeur SIV public",
+    "tools": [
+      "siv-auto.fr"
+    ],
+    "traps": [],
+    "flag_format": "UYBHYS{MarqueAnnée}",
+    "url": "https://github.com/0xN0x/UYBHYS2021-OSINT-CTF/blob/main/Writeups/Investigations%20principales/5_4LUM1N1UM.md"
+  },
+  {
+    "id": "uybhys-2021-c1n3t1qu3",
+    "title": "C1N3T1QU3",
+    "ctf": "UYBHYS OSINT CTF (OSINT-FR)",
+    "year": 2021,
+    "difficulty": "medium",
+    "category": "transport",
+    "input_types": [
+      "text"
+    ],
+    "statement_summary": "La plaque a été signalée plusieurs fois en ligne : trouver les signalements et l'alias d'un voleur.",
+    "solve_path": [
+      "Rechercher la plaque entre guillemets sur Google.",
+      "Arriver sur un site d'avis sur les conducteurs (evaluer-chauffeur.fr) qui permet de chercher par plaque.",
+      "Lire le commentaire d'origine et relever l'alias de l'auteur."
+    ],
+    "key_insight": "Il existe des sites d'avis indexés par plaque d'immatriculation : la plaque devient un sélecteur de recherche.",
+    "reasoning_pattern": "plaque entre guillemets -> sites d'avis conducteurs",
+    "tools": [
+      "Google",
+      "evaluer-chauffeur.fr"
+    ],
+    "traps": [
+      "Des participants ont ajouté de faux commentaires : prendre le commentaire d'origine"
+    ],
+    "flag_format": "UYBHYS{Alias}",
+    "url": "https://github.com/0xN0x/UYBHYS2021-OSINT-CTF/blob/main/Writeups/Investigations%20principales/6_C1N3T1QU3.md"
+  },
+  {
+    "id": "uybhys-2021-c0mm1t-pu5h-4dd",
+    "title": "C0MM1T_PU5H_4DD",
+    "ctf": "UYBHYS OSINT CTF (OSINT-FR)",
+    "year": 2021,
+    "difficulty": "medium",
+    "category": "technical",
+    "input_types": [
+      "text"
+    ],
+    "statement_summary": "Trouver le compte de l'alias sur une forge logicielle et l'adresse e-mail associée.",
+    "solve_path": [
+      "Chercher l'alias sur GitHub : profil existant avec trois commits récents.",
+      "Cloner le dépôt et lire git log : les deux premiers commits ont l'adresse noreply générée par GitHub, le dernier la vraie adresse Gmail."
+    ],
+    "key_insight": "L'e-mail d'auteur d'un commit fait localement est conservé dans l'historique git même si le profil le cache.",
+    "reasoning_pattern": "alias -> GitHub -> git log (e-mail d'auteur des commits)",
+    "tools": [
+      "GitHub",
+      "git log"
+    ],
+    "traps": [
+      "Les commits faits via l'interface web ne montrent que l'adresse noreply de GitHub"
+    ],
+    "flag_format": "UYBHYS{adressemail}",
+    "url": "https://github.com/0xN0x/UYBHYS2021-OSINT-CTF/blob/main/Writeups/Investigations%20principales/7_C0MM1T_PU5H_4DD.md"
+  },
+  {
+    "id": "uybhys-2021-c4f31n3",
+    "title": "C4F31N3",
+    "ctf": "UYBHYS OSINT CTF (OSINT-FR)",
+    "year": 2021,
+    "difficulty": "medium",
+    "category": "technical",
+    "input_types": [
+      "email"
+    ],
+    "statement_summary": "À partir de l'adresse Gmail du voleur, trouver le nom du groupuscule qu'il retrouve chaque semaine d'après son agenda personnel public.",
+    "solve_path": [
+      "Passer l'adresse Gmail dans Epieos : avis Google Maps et Google Agenda public exposés.",
+      "Holehe confirme l'usage de l'adresse (GitHub).",
+      "Dans l'agenda : des « réunions secrètes » hebdomadaires dont la description nomme le groupe et une adresse à Rennes."
+    ],
+    "key_insight": "« Mémorandum personnel accessible à tous » = Google Agenda public lié au compte Gmail.",
+    "reasoning_pattern": "Gmail -> Epieos/GHunt -> agenda public et avis Maps",
+    "tools": [
+      "Epieos",
+      "Holehe",
+      "Google Agenda"
+    ],
+    "traps": [
+      "Google Photos était privé/vide : ne pas s'y attarder"
+    ],
+    "flag_format": "UYBHYS{Nom du groupe}",
+    "url": "https://github.com/0xN0x/UYBHYS2021-OSINT-CTF/blob/main/Writeups/Investigations%20principales/8_C4F31N3.md"
+  },
+  {
+    "id": "uybhys-2021-d14t0m1c",
+    "title": "D14T0M1C",
+    "ctf": "UYBHYS OSINT CTF (OSINT-FR)",
+    "year": 2021,
+    "difficulty": "medium",
+    "category": "documents",
+    "input_types": [
+      "text"
+    ],
+    "statement_summary": "Le groupuscule affichait ses actions sur son site mais la page a disparu : trouver la ville de leur dernière manifestation.",
+    "solve_path": [
+      "Rechercher le nom du groupe : profil Twitter de sa présidente, qui renvoie au site Wix.",
+      "La rubrique « Nos actions » du menu renvoie une page introuvable.",
+      "Wayback Machine sur l'URL de la page : capture montrant une manifestation à Cambrai (avril 2021)."
+    ],
+    "key_insight": "« N'apparaît plus » dans l'énoncé = archives web (Wayback Machine).",
+    "reasoning_pattern": "page supprimée -> Wayback Machine",
+    "tools": [
+      "Twitter/X",
+      "Wayback Machine"
+    ],
+    "traps": [],
+    "flag_format": "UYBHYS{Ville}",
+    "url": "https://github.com/0xN0x/UYBHYS2021-OSINT-CTF/blob/main/Writeups/Investigations%20principales/9_D14T0M1C.md"
+  },
+  {
+    "id": "uybhys-2021-b4rb13",
+    "title": "B4RB13",
+    "ctf": "UYBHYS OSINT CTF (OSINT-FR)",
+    "year": 2021,
+    "difficulty": "medium",
+    "category": "technical",
+    "input_types": [
+      "text"
+    ],
+    "statement_summary": "Une adresse MAC (BSSID) liée au téléphone d'un suspect est fournie : trouver l'adresse postale du local où le camion est caché.",
+    "solve_path": [
+      "Chercher la MAC dans WiGLE : aucun résultat via l'interface web.",
+      "Interroger l'API WiGLE : elle renvoie aussi les réseaux sans coordonnées ; le SSID vaut « XCM9+GR Corps-Nuds ».",
+      "Reconnaître un Plus Code Google (XCM9+GR) + une commune bretonne ; le saisir dans Google Maps pour obtenir l'adresse."
+    ],
+    "key_insight": "L'interface WiGLE masque les réseaux non géolocalisés que l'API renvoie ; le SSID lui-même contenait un Plus Code.",
+    "reasoning_pattern": "BSSID -> WiGLE API -> SSID = Plus Code",
+    "tools": [
+      "WiGLE (API)",
+      "Google Maps Plus Codes"
+    ],
+    "traps": [
+      "Conclure à une impasse parce que la recherche web WiGLE ne renvoie rien"
+    ],
+    "flag_format": "UYBHYS{Adresse du local}",
+    "url": "https://github.com/0xN0x/UYBHYS2021-OSINT-CTF/blob/main/Writeups/Investigations%20principales/10_B4RB13.md"
+  },
+  {
+    "id": "uybhys-2021-c4ill4ss3",
+    "title": "C4ILL4SS3",
+    "ctf": "UYBHYS OSINT CTF (OSINT-FR)",
+    "year": 2021,
+    "difficulty": "hard",
+    "category": "documents",
+    "input_types": [
+      "text"
+    ],
+    "statement_summary": "Trouver le montant de la vente immobilière (2020) de la maison localisée précédemment.",
+    "solve_path": [
+      "Rechercher l'adresse exacte sur Google et parcourir plusieurs pages de résultats.",
+      "Trouver un agrégateur des ventes immobilières (immo-data.fr, basé sur DVF) listant les transactions de la rue.",
+      "Lire le prix de vente de la maison."
+    ],
+    "key_insight": "Les ventes immobilières françaises sont publiques (DVF) et consultables par adresse via des agrégateurs.",
+    "reasoning_pattern": "adresse -> base DVF des valeurs foncières",
+    "tools": [
+      "immo-data.fr",
+      "DVF (data.gouv / app.dvf.etalab.gouv.fr)"
+    ],
+    "traps": [],
+    "flag_format": "UYBHYS{Montant}",
+    "url": "https://github.com/0xN0x/UYBHYS2021-OSINT-CTF/blob/main/Writeups/Investigations%20principales/11_C4ILL4SS3.md"
+  },
+  {
+    "id": "uybhys-2021-cu1cu1",
+    "title": "CU1CU1",
+    "ctf": "UYBHYS OSINT CTF (OSINT-FR)",
+    "year": 2021,
+    "difficulty": "hard",
+    "category": "technical",
+    "input_types": [
+      "url"
+    ],
+    "statement_summary": "Un second site du groupuscule serait accessible depuis le site d'origine : donner le nom de la deuxième image de sa page d'accueil.",
+    "solve_path": [
+      "Lire le code source des pages du site Wix.",
+      "Sur la page « Notre philosophie », un lien .onion écrit en blanc sur fond blanc (visible avec Dark Reader).",
+      "Ouvrir le service caché via Tor et relever le nom de fichier de la deuxième image."
+    ],
+    "key_insight": "Texte caché blanc sur blanc : inspecter le source ou inverser les couleurs.",
+    "reasoning_pattern": "texte invisible dans une page -> source HTML -> lien .onion",
+    "tools": [
+      "Code source HTML",
+      "Dark Reader",
+      "Tor Browser"
+    ],
+    "traps": [],
+    "flag_format": "UYBHYS{Nom}",
+    "url": "https://github.com/0xN0x/UYBHYS2021-OSINT-CTF/blob/main/Writeups/Investigations%20principales/12_CU1CU1.md"
+  },
+  {
+    "id": "uybhys-2021-b00m",
+    "title": "B00M",
+    "ctf": "UYBHYS OSINT CTF (OSINT-FR)",
+    "year": 2021,
+    "difficulty": "hard",
+    "category": "documents",
+    "input_types": [
+      "image"
+    ],
+    "statement_summary": "L'image trouvée évoque un attentat passé en France : trouver la commune de l'attaque qui a inspiré le groupe.",
+    "solve_path": [
+      "Lire l'image : mention d'un évènement n° 201507140079 du « GTD » et un logo.",
+      "Chercher le numéro : Global Terrorism Database (Université du Maryland, START), dont le logo correspond.",
+      "La fiche de l'évènement indique Berre-l'Étang."
+    ],
+    "key_insight": "Un identifiant numérique daté (AAAAMMJJ + séquence) cité avec un sigle pointe vers une base publique de référence.",
+    "reasoning_pattern": "identifiant + sigle sur un document -> base de données publique",
+    "tools": [
+      "Global Terrorism Database (START/UMD)"
+    ],
+    "traps": [],
+    "flag_format": "UYBHYS{Nom de la commune}",
+    "url": "https://github.com/0xN0x/UYBHYS2021-OSINT-CTF/blob/main/Writeups/Investigations%20principales/13_B00M.md"
+  },
+  {
+    "id": "uybhys-2021-on-the-road-again",
+    "title": "On the road again",
+    "ctf": "UYBHYS OSINT CTF (OSINT-FR)",
+    "year": 2021,
+    "difficulty": "medium",
+    "category": "social",
+    "input_types": [
+      "text"
+    ],
+    "statement_summary": "Trouver l'itinéraire préféré d'un salarié amateur de nature (numéro et nom de route).",
+    "solve_path": [
+      "Fausse piste : son Strava est vide et une photo de paysage sur Twitter ne mène nulle part.",
+      "Chercher son pseudo sur Bing/DuckDuckGo/Qwant : apparaît un profil SoundCloud absent de Google ; il suit aussi SoundCloud sur Twitter.",
+      "Dans les titres likés : « D 137 Bubble Breizh », qui est la réponse."
+    ],
+    "key_insight": "Changer de moteur de recherche fait apparaître des profils que Google n'indexe pas.",
+    "reasoning_pattern": "multi-moteurs + abonnements du compte -> plateforme inattendue -> likes",
+    "tools": [
+      "Bing",
+      "DuckDuckGo",
+      "Qwant",
+      "SoundCloud",
+      "Twitter/X"
+    ],
+    "traps": [
+      "Strava et la photo de paysage étaient des leurres",
+      "Les commentaires horodatés SoundCloud ne servaient pas ici"
+    ],
+    "flag_format": "UYBHYS{la route empruntée en entier numéro et nom}",
+    "url": "https://github.com/0xN0x/UYBHYS2021-OSINT-CTF/blob/main/Writeups/Investigations%20parall%C3%A8les/On_the_road_again.md"
+  },
+  {
+    "id": "uybhys-2021-secret-mal-garde",
+    "title": "Secret mal gardé",
+    "ctf": "UYBHYS OSINT CTF (OSINT-FR)",
+    "year": 2021,
+    "difficulty": "medium",
+    "category": "geoint",
+    "input_types": [
+      "text"
+    ],
+    "statement_summary": "Trouver le coin de chasse secret du PDG (nom de la forêt).",
+    "solve_path": [
+      "Rechercher le nom du PDG : profil Pinterest indexé par Google.",
+      "Ouvrir le tableau « Spot secret » : photos de cairns, tombeau de Merlin, fontaine de Barenton.",
+      "Reconnaître la forêt de Paimpont (Brocéliande), ou confirmer par recherche d'image inversée."
+    ],
+    "key_insight": "Les lieux légendaires (Merlin, Barenton) identifient la forêt sans géolocalisation fine.",
+    "reasoning_pattern": "tableau Pinterest thématique -> monuments emblématiques -> lieu",
+    "tools": [
+      "Pinterest",
+      "Recherche d'image inversée"
+    ],
+    "traps": [
+      "Les cairns existent ailleurs : s'appuyer sur les monuments uniques"
+    ],
+    "flag_format": "UYBHYS{Nom de la forêt}",
+    "url": "https://github.com/0xN0x/UYBHYS2021-OSINT-CTF/blob/main/Writeups/Investigations%20parall%C3%A8les/Secret_mal_gard%C3%A9.md"
+  },
+  {
+    "id": "uybhys-2021-sacre-chenapan",
+    "title": "Un sacré Chenapan",
+    "ctf": "UYBHYS OSINT CTF (OSINT-FR)",
+    "year": 2021,
+    "difficulty": "hard",
+    "category": "social",
+    "input_types": [
+      "text"
+    ],
+    "statement_summary": "Énoncé centré sur le vin : trouver le pseudo de la personne avec qui le PDG a partagé un bon repas.",
+    "solve_path": [
+      "Déduire de l'énoncé un réseau social du vin (Vivino).",
+      "Tester des variantes du nom du PDG (prenom.nom, pseudo Twitter, initiale+nom) : compte « sperillard ».",
+      "Le compte suit une seule personne dont le pseudo rappelle une salariée de l'entreprise."
+    ],
+    "key_insight": "Le thème de l'énoncé (vin) désigne la plateforme de niche où chercher.",
+    "reasoning_pattern": "thème de l'énoncé -> réseau social de niche -> variantes de pseudo -> abonnements",
+    "tools": [
+      "Vivino"
+    ],
+    "traps": [],
+    "flag_format": "UYBHYS{Pseudo}",
+    "url": "https://github.com/0xN0x/UYBHYS2021-OSINT-CTF/blob/main/Writeups/Investigations%20parall%C3%A8les/Un_sacr%C3%A9_Chenapan.md"
+  },
+  {
+    "id": "404ctf-2023-osintables-1",
+    "title": "Les OSINTables [1/3]",
+    "ctf": "404CTF",
+    "year": 2023,
+    "difficulty": "easy",
+    "category": "geoint",
+    "input_types": [
+      "image"
+    ],
+    "statement_summary": "Image d'une enveloppe adressée à « Causette » : retrouver l'adresse complète.",
+    "solve_path": [
+      "Lire l'enveloppe : numéro écrit en chiffres romains (83), « rue Victor Hugo », début de ville « Ve… ».",
+      "Fausse piste : la liste Wikipédia des rues Victor-Hugo ne donne pas de ville en « Ve » correspondante.",
+      "Saisir directement « 83 rue Victor Hugo Ve » dans Google Maps : l'autocomplétion propose Vergèze."
+    ],
+    "key_insight": "L'autocomplétion d'un service de cartes résout une adresse partielle mieux qu'une liste encyclopédique.",
+    "reasoning_pattern": "adresse partielle (numéro décodé + rue + début de ville) -> autocomplétion cartographique",
+    "tools": [
+      "Google Maps"
+    ],
+    "traps": [
+      "Mal décoder les chiffres romains",
+      "Se limiter à la liste Wikipédia des rues"
+    ],
+    "flag_format": "404CTF{83_rue_victor_hugo_vergèze}",
+    "url": "https://nouman404.github.io/CTFs/404CTF_2023/ROSO_OSINT/Les_OSINTables"
+  },
+  {
+    "id": "bleuet-2025-parachutage-zone-interdite",
+    "title": "Parachutage en zone interdite",
+    "ctf": "CTF Bleuet de France (AEGE)",
+    "year": 2025,
+    "difficulty": "medium",
+    "category": "geoint",
+    "input_types": [
+      "image",
+      "text"
+    ],
+    "statement_summary": "Photo déchirée d'un terrain de parachutage de la Résistance ; indice : Alpes du Sud, à moins de 2 km à l'est d'un sommet de 1 754 m.",
+    "solve_path": [
+      "Traduire l'indice en requête Overpass Turbo : sommets (natural=peak) d'altitude 1754 m ayant un autre sommet à moins de 2 km.",
+      "Deux candidats : le plus au sud n'a aucun voisin, le plus au nord a un sommet à l'est (Morgon).",
+      "Associer la photo au massif du Grand Morgon et vérifier le libellé exact attendu."
+    ],
+    "key_insight": "Une contrainte « altitude + distance + direction » se traduit directement en requête Overpass sur les données OSM.",
+    "reasoning_pattern": "contraintes géométriques textuelles -> requête Overpass",
+    "tools": [
+      "Overpass Turbo",
+      "OpenStreetMap",
+      "ChatGPT (aide à écrire la requête)"
+    ],
+    "traps": [
+      "Le flag attend le nom du sommet tel qu'il figure dans la donnée (pic de Morgon) et non le nom usuel du lieu de la photo"
+    ],
+    "flag_format": "pic_de_Morgon",
+    "url": "https://www.aege.fr/docs/2025145156_511490732_write-up-ctf-bleuet.pdf"
+  },
+  {
+    "id": "bleuet-2025-honneur-reconnaissance",
+    "title": "Honneur et reconnaissance",
+    "ctf": "CTF Bleuet de France (AEGE)",
+    "year": 2025,
+    "difficulty": "easy",
+    "category": "documents",
+    "input_types": [
+      "text"
+    ],
+    "statement_summary": "Donner le numéro de l'article, modifié le 1er août 2023, qui étend l'attribution de la mention « Mort pour la France ».",
+    "solve_path": [
+      "Aller sur Légifrance, Code des pensions militaires d'invalidité et des victimes de guerre.",
+      "Parcourir le chapitre sur la mention (articles L511-1 à L511-5).",
+      "Utiliser les versions/articles liés et la date de modification pour isoler L511-2."
+    ],
+    "key_insight": "Une date de modification législative se vérifie dans l'historique des versions d'un article sur Légifrance.",
+    "reasoning_pattern": "question juridique datée -> Légifrance -> versions de l'article",
+    "tools": [
+      "Légifrance"
+    ],
+    "traps": [],
+    "flag_format": "L511-2",
+    "url": "https://www.aege.fr/docs/2025145156_511490732_write-up-ctf-bleuet.pdf"
+  },
+  {
+    "id": "bleuet-2025-aux-origines-2",
+    "title": "Aux origines du CTF 2/2",
+    "ctf": "CTF Bleuet de France (AEGE)",
+    "year": 2025,
+    "difficulty": "hard",
+    "category": "people",
+    "input_types": [
+      "text"
+    ],
+    "statement_summary": "Le résistant a été tué sur une route portant le nom d'une ville où deux corps ont été découverts les 16 et 17 septembre ; identifier l'un d'eux et donner sa cote au Service historique de la Défense.",
+    "solve_path": [
+      "Fiche du Maitron (dictionnaire des fusillés 1940-1944) : la route de la mort porte le nom de Saint-Loup-sur-Semouse.",
+      "Rechercher la commune avec « deux corps » : article de presse locale sur les commémorations de la Libération, deux noms candidats.",
+      "Vérifier chaque nom sur le Maitron (date de naissance) puis sur Mémoire des hommes (dossiers de résistants homologués) : Marcel Robert.",
+      "Relever la cote SHD du dossier."
+    ],
+    "key_insight": "Les bases mémorielles publiques (Maitron, Mémoire des hommes) se recoupent pour valider une identité et obtenir une cote d'archive.",
+    "reasoning_pattern": "double validation d'identité entre bases mémorielles -> cote d'archive",
+    "tools": [
+      "Maitron des fusillés",
+      "Mémoire des hommes",
+      "Presse régionale"
+    ],
+    "traps": [
+      "L'énoncé parle du SHD de Caen alors que les pistes mènent aussi à Vincennes : vérifier le format de cote attendu"
+    ],
+    "flag_format": "shd/ac_21_p_xxxxxx",
+    "url": "https://www.aege.fr/docs/2025145156_511490732_write-up-ctf-bleuet.pdf"
+  },
+  {
+    "id": "bleuet-2025-combattants-du-desert",
+    "title": "Combattants du désert",
+    "ctf": "CTF Bleuet de France (AEGE)",
+    "year": 2025,
+    "difficulty": "easy",
+    "category": "geoint",
+    "input_types": [
+      "text"
+    ],
+    "statement_summary": "Dans le village de Damprichard (Doubs), une voie porte le nom d'un régiment du débarquement de Provence : trouver son chef de corps en 1944.",
+    "solve_path": [
+      "Google Maps / Street View autour de l'église du village : place du « 3e Tirailleurs algériens ».",
+      "Rechercher la liste des chefs de corps du régiment.",
+      "Retenir celui en poste en 1944 : le colonel de Linarès."
+    ],
+    "key_insight": "La toponymie locale (noms de rues/places) conserve la mémoire des unités militaires.",
+    "reasoning_pattern": "commune -> Street View des plaques de rue -> historique de l'entité nommée",
+    "tools": [
+      "Google Maps",
+      "Street View",
+      "Wikipédia"
+    ],
+    "traps": [],
+    "flag_format": "colonel_de_Linarès",
+    "url": "https://www.aege.fr/docs/2025145156_511490732_write-up-ctf-bleuet.pdf"
+  },
+  {
+    "id": "bleuet-2025-vaisseau-perdu",
+    "title": "À la recherche du vaisseau perdu",
+    "ctf": "CTF Bleuet de France (AEGE)",
+    "year": 2025,
+    "difficulty": "medium",
+    "category": "transport",
+    "input_types": [
+      "image"
+    ],
+    "statement_summary": "Photo recadrée de deux navires du Débarquement : lister toutes les marines sous lesquelles a servi le navire de droite.",
+    "solve_path": [
+      "Recherche d'image inversée pour retrouver la photo complète d'origine.",
+      "Choisir la version nette où l'immatriculation du navire est lisible (522).",
+      "Rechercher « USS 522 » « landing craft » : fiche NavSource d'un LCI qui liste les pavillons successifs (US Navy puis marine soviétique)."
+    ],
+    "key_insight": "Retrouver la photo non recadrée donne accès au numéro de coque, clé des bases navales historiques.",
+    "reasoning_pattern": "image recadrée -> original pleine résolution -> numéro de coque -> base spécialisée",
+    "tools": [
+      "Recherche d'image inversée",
+      "NavSource"
+    ],
+    "traps": [
+      "Beaucoup de copies floues",
+      "Un destroyer homonyme apparaît en premier résultat"
+    ],
+    "flag_format": "USA_URSS",
+    "url": "https://www.aege.fr/docs/2025145156_511490732_write-up-ctf-bleuet.pdf"
+  },
+  {
+    "id": "bleuet-2025-grotte-oubliee",
+    "title": "Grotte oubliée, histoire retrouvée",
+    "ctf": "CTF Bleuet de France (AEGE)",
+    "year": 2025,
+    "difficulty": "medium",
+    "category": "geoint",
+    "input_types": [
+      "text"
+    ],
+    "statement_summary": "Un long poème truffé de nombres : trouver le lieu (une grotte ayant servi à la Résistance).",
+    "solve_path": [
+      "Extraire les chiffres du poème dans l'ordre.",
+      "Les assembler en coordonnées décimales (43.43…, 6.15…) dans le Var.",
+      "Ouvrir les coordonnées sur une carte : grotte associée aux résistants."
+    ],
+    "key_insight": "Une suite de nombres dans un texte forme souvent latitude/longitude décimales.",
+    "reasoning_pattern": "nombres dispersés dans un texte -> coordonnées GPS",
+    "tools": [
+      "Google Maps"
+    ],
+    "traps": [
+      "Certains nombres du poème sont des distracteurs"
+    ],
+    "flag_format": "grotte_de_savoye",
+    "url": "https://www.aege.fr/docs/2025145156_511490732_write-up-ctf-bleuet.pdf"
+  },
+  {
+    "id": "bleuet-2025-on-y-danse",
+    "title": "On y danse tous en rond",
+    "ctf": "CTF Bleuet de France (AEGE)",
+    "year": 2025,
+    "difficulty": "medium",
+    "category": "documents",
+    "input_types": [
+      "text"
+    ],
+    "statement_summary": "Identifier le premier officier américain entré dans Avignon lors de la libération de la Provence.",
+    "solve_path": [
+      "Établir la date de libération d'Avignon (fin août 1944).",
+      "Recherche avancée sur Gallica et RetroNews, filtrée sur 1944, avec « libération » et « Provence » à faible distance de proximité.",
+      "Un article de presse régionale de l'époque nomme le lieutenant."
+    ],
+    "key_insight": "La presse d'époque numérisée (Gallica, RetroNews) avec filtres de date et opérateurs de proximité répond aux questions historiques fines.",
+    "reasoning_pattern": "fait historique local -> presse numérisée filtrée par date",
+    "tools": [
+      "Gallica (BnF)",
+      "RetroNews"
+    ],
+    "traps": [],
+    "flag_format": "lieutenant_prenom_initiale_nom",
+    "url": "https://www.aege.fr/docs/2025145156_511490732_write-up-ctf-bleuet.pdf"
+  },
+  {
+    "id": "bleuet-2025-pas-besoin-dessin",
+    "title": "Pas besoin de vous faire un dessin",
+    "ctf": "CTF Bleuet de France (AEGE)",
+    "year": 2025,
+    "difficulty": "medium",
+    "category": "geoint",
+    "input_types": [
+      "image"
+    ],
+    "statement_summary": "Un tableau ; trouver la date d'inauguration de la plaque commémorant la galerie qui servait de couverture à un résistant.",
+    "solve_path": [
+      "Recherche d'image inversée : œuvre de Maurice Utrillo.",
+      "Rechercher Utrillo + exposition + galerie + 1943 : nom et adresse de la galerie.",
+      "Street View devant l'adresse : la date est lisible sur la plaque commémorative."
+    ],
+    "key_insight": "Les plaques commémoratives se lisent souvent directement sur Street View.",
+    "reasoning_pattern": "œuvre -> artiste -> lieu historique -> Street View de la plaque",
+    "tools": [
+      "Google Lens",
+      "Street View"
+    ],
+    "traps": [],
+    "flag_format": "JJ_MM_AAAA",
+    "url": "https://www.aege.fr/docs/2025145156_511490732_write-up-ctf-bleuet.pdf"
+  },
+  {
+    "id": "bleuet-2025-sang-et-larmes",
+    "title": "Du sang et des larmes",
+    "ctf": "CTF Bleuet de France (AEGE)",
+    "year": 2025,
+    "difficulty": "hard",
+    "category": "documents",
+    "input_types": [
+      "image",
+      "text"
+    ],
+    "statement_summary": "Photo publiée en juin 1944 : donner la deuxième localité citée dans la légende et le type d'attaque.",
+    "solve_path": [
+      "Identifier la photo de Robert Capa (série « The Magnificent Eleven » du 6 juin).",
+      "Capa travaillait pour LIFE : chercher le numéro du 19 juin 1944 dans l'archive Google Books.",
+      "Lire la légende en page 26 : attaque maritime entre Saint-Vaast-la-Hougue et Isigny."
+    ],
+    "key_insight": "Revenir à la publication d'origine (magazine numérisé) pour lire la légende exacte plutôt que les reprises.",
+    "reasoning_pattern": "photo célèbre -> photographe -> média d'origine -> numéro d'époque numérisé",
+    "tools": [
+      "Wikipédia",
+      "Google Books (archive LIFE)"
+    ],
+    "traps": [
+      "Les reprises modernes de la photo n'ont pas la légende originale"
+    ],
+    "flag_format": "ville_type_attaque",
+    "url": "https://www.aege.fr/docs/2025145156_511490732_write-up-ctf-bleuet.pdf"
+  },
+  {
+    "id": "bleuet-2025-memoire-chiffree",
+    "title": "Une mémoire chiffrée 1/2 et 2/2",
+    "ctf": "CTF Bleuet de France (AEGE)",
+    "year": 2025,
+    "difficulty": "medium",
+    "category": "documents",
+    "input_types": [
+      "text"
+    ],
+    "statement_summary": "Machine de chiffrement du Jour J conçue à partir de 1925 : donner ses désignations US Army / Navy et le pays de naissance de son inventeur.",
+    "solve_path": [
+      "Rechercher « machine à chiffrer » + 1925 : Boris Hagelin.",
+      "Fiche de la M-209 : désignations M-209 (Army) et CSP-1500 (Navy).",
+      "Biographie : né dans l'Empire russe, bien que suédois."
+    ],
+    "key_insight": "Distinguer nationalité et pays de naissance : l'énoncé demande le second.",
+    "reasoning_pattern": "lire la question au mot près (nationalité vs naissance)",
+    "tools": [
+      "Wikipédia"
+    ],
+    "traps": [
+      "Répondre « Suède » (nationalité) au lieu de « Russie » (naissance)"
+    ],
+    "flag_format": "m_209_csp_1500 / hagelin_russie",
+    "url": "https://www.aege.fr/docs/2025145156_511490732_write-up-ctf-bleuet.pdf"
+  },
+  {
+    "id": "hunt-v5-signal-faible",
+    "title": "Signal faible",
+    "ctf": "HUNT v5 (AEGE)",
+    "year": 2025,
+    "difficulty": "easy",
+    "category": "social",
+    "input_types": [
+      "text"
+    ],
+    "statement_summary": "Seul un mot-clé (nom d'un groupe fictif) est donné : trouver la personne qui en parle publiquement.",
+    "solve_path": [
+      "Google ne renvoie rien d'utile sur le mot-clé.",
+      "Rechercher le mot-clé directement dans Facebook, tri par publications les plus récentes.",
+      "Une publication d'un profil fictif ressort ; son nom est la réponse."
+    ],
+    "key_insight": "Le contenu des personnages fictifs est souvent non indexé : chercher dans le moteur interne du réseau social.",
+    "reasoning_pattern": "Google vide -> recherche native du réseau social triée par date",
+    "tools": [
+      "Facebook"
+    ],
+    "traps": [
+      "S'arrêter à l'absence de résultats Google"
+    ],
+    "flag_format": "prenom_nom",
+    "url": "https://www.aege.fr/docs/2025230819_1909846820_hunt-wu-qualifications.pdf"
+  },
+  {
+    "id": "hunt-v5-lcft",
+    "title": "LCFT",
+    "ctf": "HUNT v5 (AEGE)",
+    "year": 2025,
+    "difficulty": "easy",
+    "category": "documents",
+    "input_types": [
+      "irc",
+      "pdf"
+    ],
+    "statement_summary": "Un PDF partagé sur un canal IRC contient un RIB : trouver le code postal de l'agence bancaire.",
+    "solve_path": [
+      "Se connecter au canal via le client web Libera.Chat et récupérer le lien Proton Drive.",
+      "Ouvrir le PDF et relever l'IBAN du RIB.",
+      "Passer l'IBAN dans un vérificateur d'IBAN public qui renvoie banque, agence et adresse."
+    ],
+    "key_insight": "Un IBAN français encode code banque et code guichet, que les validateurs publics traduisent en agence.",
+    "reasoning_pattern": "IBAN -> code banque/guichet -> agence",
+    "tools": [
+      "Libera.Chat (web)",
+      "Vérificateur d'IBAN"
+    ],
+    "traps": [],
+    "flag_format": "code postal (5 chiffres)",
+    "url": "https://www.aege.fr/docs/2025230819_1909846820_hunt-wu-qualifications.pdf"
+  },
+  {
+    "id": "hunt-v5-qui-est-ce",
+    "title": "Qui-est-ce ?",
+    "ctf": "HUNT v5 (AEGE)",
+    "year": 2025,
+    "difficulty": "medium",
+    "category": "technical",
+    "input_types": [
+      "url"
+    ],
+    "statement_summary": "Le site du groupe est hébergé sur GitHub Pages : trouver l'adresse e-mail de son auteur.",
+    "solve_path": [
+      "Déduire de l'URL <user>.github.io le compte et le dépôt GitHub.",
+      "Ouvrir un commit et ajouter .patch à son URL.",
+      "L'en-tête From du patch expose l'e-mail de l'auteur, masqué sur son profil."
+    ],
+    "key_insight": "Ajouter .patch à un commit GitHub révèle l'e-mail d'auteur sans cloner.",
+    "reasoning_pattern": "github.io -> dépôt -> commit.patch -> e-mail",
+    "tools": [
+      "GitHub"
+    ],
+    "traps": [
+      "Ne fonctionne pas si l'auteur a activé la protection d'e-mail pour ses commits (adresse noreply)"
+    ],
+    "flag_format": "adresse e-mail",
+    "url": "https://www.aege.fr/docs/2025230819_1909846820_hunt-wu-qualifications.pdf"
+  },
+  {
+    "id": "hunt-v5-coup-de-bambou",
+    "title": "Coup de bambou",
+    "ctf": "HUNT v5 (AEGE)",
+    "year": 2025,
+    "difficulty": "medium",
+    "category": "social",
+    "input_types": [
+      "text"
+    ],
+    "statement_summary": "Un tag en bas d'un article mène à un profil : donner l'identifiant numérique Facebook de ce profil.",
+    "solve_path": [
+      "Rechercher le tag : seul Facebook renvoie un profil.",
+      "Passer l'URL du profil dans un outil d'extraction d'UID (commentpicker).",
+      "Relever l'identifiant numérique."
+    ],
+    "key_insight": "L'identifiant numérique d'un profil est stable alors que le nom d'affichage change : c'est la donnée à archiver.",
+    "reasoning_pattern": "profil -> identifiant numérique stable",
+    "tools": [
+      "Facebook",
+      "commentpicker.com"
+    ],
+    "traps": [],
+    "flag_format": "UID numérique",
+    "url": "https://www.aege.fr/docs/2025230819_1909846820_hunt-wu-qualifications.pdf"
+  },
+  {
+    "id": "hunt-v5-courant-air-promenade",
+    "title": "Courant d'air / Promenade de santé",
+    "ctf": "HUNT v5 (AEGE)",
+    "year": 2025,
+    "difficulty": "medium",
+    "category": "social",
+    "input_types": [
+      "text"
+    ],
+    "statement_summary": "Les indices évoquent la course à pied : trouver le profil Strava de la cible puis l'intention derrière certaines sorties.",
+    "solve_path": [
+      "Relier le thème course à pied à Strava et chercher le pseudo vu sur Facebook.",
+      "Donner l'URL d'athlète construite avec le pseudo (pas l'UID).",
+      "Examiner les sorties de janvier autour de Cadarache : tracés qui longent le site, donc du repérage."
+    ],
+    "key_insight": "Les traces sportives publiques révèlent les lieux fréquentés et les intentions (repérage d'un site sensible).",
+    "reasoning_pattern": "traces Strava -> lieux sensibles -> intention",
+    "tools": [
+      "Strava"
+    ],
+    "traps": [
+      "Format d'URL attendu avec le pseudo et non l'identifiant numérique"
+    ],
+    "flag_format": "URL / mot",
+    "url": "https://www.aege.fr/docs/2025230819_1909846820_hunt-wu-qualifications.pdf"
+  },
+  {
+    "id": "hunt-v5-coup-de-jus",
+    "title": "Coup de jus",
+    "ctf": "HUNT v5 (AEGE)",
+    "year": 2025,
+    "difficulty": "hard",
+    "category": "geoint",
+    "input_types": [
+      "text"
+    ],
+    "statement_summary": "D'après les traces de la cible, une coupure électrique est visée : trouver le poste du gestionnaire de réseau le plus proche (en Plus Code).",
+    "solve_path": [
+      "Localiser la zone de la coupure via les rues proches du tracé.",
+      "Sur l'open data de l'Agence ORE, identifier le gestionnaire de réseau (GRD) du point : Enedis.",
+      "Filtrer les postes Enedis et prendre le plus proche du point de coupure.",
+      "Convertir ses coordonnées en Plus Code dans Google Maps."
+    ],
+    "key_insight": "L'open data énergie (Agence ORE) cartographie les infrastructures par gestionnaire ; il faut d'abord savoir quel GRD dessert le point.",
+    "reasoning_pattern": "incident localisé -> open data infrastructure -> objet le plus proche",
+    "tools": [
+      "opendata.agenceore.fr",
+      "Google Maps Plus Codes"
+    ],
+    "traps": [
+      "Filtrer le mauvais gestionnaire de réseau"
+    ],
+    "flag_format": "Plus Code (ex. 69VH+7RR)",
+    "url": "https://www.aege.fr/docs/2025230819_1909846820_hunt-wu-qualifications.pdf"
+  },
+  {
+    "id": "hunt-v5-eco-responsable",
+    "title": "Eco-responsable",
+    "ctf": "HUNT v5 (AEGE)",
+    "year": 2025,
+    "difficulty": "hard",
+    "category": "documents",
+    "input_types": [
+      "text"
+    ],
+    "statement_summary": "Le point de départ de la dernière course de la cible est un immeuble parisien : donner son identifiant de bâtiment.",
+    "solve_path": [
+      "Zoomer sur le départ de la dernière sortie Strava : immeuble rue de Rivoli.",
+      "Saisir l'adresse dans Pappers Immobilier et ouvrir l'onglet « bâtiment ».",
+      "Relever l'identifiant BDNB (Base de données nationale des bâtiments)."
+    ],
+    "key_insight": "Pappers Immobilier expose, par adresse, l'identifiant BDNB du bâtiment en plus des données cadastrales.",
+    "reasoning_pattern": "point GPS -> adresse -> Pappers Immobilier -> identifiant BDNB",
+    "tools": [
+      "Strava",
+      "Pappers Immobilier",
+      "BDNB"
+    ],
+    "traps": [],
+    "flag_format": "Bdnb-bg-XXXX-XXXX-XXXX_NNNN",
+    "url": "https://www.aege.fr/docs/2025230819_1909846820_hunt-wu-qualifications.pdf"
+  },
+  {
+    "id": "hunt-v5-oups",
+    "title": "Oups...",
+    "ctf": "HUNT v5 (AEGE)",
+    "year": 2025,
+    "difficulty": "medium",
+    "category": "social",
+    "input_types": [
+      "text"
+    ],
+    "statement_summary": "Sur le compte Mastodon du hacker, retrouver un document sur ses TTP.",
+    "solve_path": [
+      "Parcourir les statuts : l'un porte la mention « modifié ».",
+      "Ouvrir l'historique des modifications : la version antérieure contenait un lien vers un document TTP.",
+      "Traduire le début du document pour obtenir la réponse."
+    ],
+    "key_insight": "Mastodon conserve publiquement l'historique des éditions d'un post.",
+    "reasoning_pattern": "post édité -> historique des versions",
+    "tools": [
+      "Mastodon",
+      "WhatsMyName",
+      "Traducteur"
+    ],
+    "traps": [],
+    "flag_format": "chaîne libre",
+    "url": "https://www.aege.fr/docs/2025230819_1909846820_hunt-wu-qualifications.pdf"
+  },
+  {
+    "id": "hunt-v5-terrier-du-lapin",
+    "title": "Le terrier du lapin",
+    "ctf": "HUNT v5 (AEGE)",
+    "year": 2025,
+    "difficulty": "hard",
+    "category": "technical",
+    "input_types": [
+      "url"
+    ],
+    "statement_summary": "Un site cité dans les métadonnées d'un document renvoie une erreur 500 : retrouver l'adresse .onion qu'il contenait.",
+    "solve_path": [
+      "Ouvrir la page morte sur archive.today (miroirs .is/.ph).",
+      "Basculer sur la capture d'origine et en lire le code source.",
+      "Y trouver l'adresse .onion et vérifier qu'elle répond via Tor."
+    ],
+    "key_insight": "Quand la Wayback Machine ne suffit pas, archive.today conserve aussi les pages et leur source.",
+    "reasoning_pattern": "page morte -> archive.today -> source -> .onion",
+    "tools": [
+      "archive.today",
+      "Tor Browser"
+    ],
+    "traps": [
+      "L'indice « sources » signifie lire le code source deux fois (document puis page archivée)"
+    ],
+    "flag_format": "adresse v3 .onion",
+    "url": "https://www.aege.fr/docs/2025230819_1909846820_hunt-wu-qualifications.pdf"
+  },
+  {
+    "id": "hunt-v5-coup-final",
+    "title": "Coup final",
+    "ctf": "HUNT v5 (AEGE)",
+    "year": 2025,
+    "difficulty": "hard",
+    "category": "documents",
+    "input_types": [
+      "email"
+    ],
+    "statement_summary": "Parmi des e-mails fuités, l'un contient une opération codée, des coordonnées et un PDF en base64 protégé par mot de passe.",
+    "solve_path": [
+      "Prendre l'e-mail le plus volumineux (le plus riche).",
+      "Décoder la pièce jointe base64 en PDF.",
+      "Rechercher le nom de l'opération (Séléné) + coordonnées + « Lune » : un cratère lunaire donne le mot de passe.",
+      "Ouvrir le PDF et lire la citation finale."
+    ],
+    "key_insight": "Le nom de code (déesse de la Lune) indique que les coordonnées sont sélénographiques : le mot de passe est le cratère à cet endroit.",
+    "reasoning_pattern": "nom de code thématique -> référentiel de coordonnées non terrestre",
+    "tools": [
+      "Décodeur base64",
+      "Cartes lunaires"
+    ],
+    "traps": [
+      "Chercher les coordonnées sur Terre"
+    ],
+    "flag_format": "phrase libre",
+    "url": "https://www.aege.fr/docs/2025230819_1909846820_hunt-wu-qualifications.pdf"
+  },
+  {
+    "id": "bleuet-2024-etagere-2",
+    "title": "Les étagères du conservateur 2/3",
+    "ctf": "CTF Bleuet de France (AEGE)",
+    "year": 2024,
+    "difficulty": "medium",
+    "category": "documents",
+    "input_types": [
+      "image"
+    ],
+    "statement_summary": "Une feuille déchirée porte un numéro d'inventaire : retrouver l'objet complémentaire exposé avec la pièce correspondante.",
+    "solve_path": [
+      "Lire le numéro d'inventaire sur la feuille.",
+      "Rechercher ce numéro avec « musée » : notices de la base photo RMN, uniforme de goumier marocain du Musée de l'Armée.",
+      "Consulter le parcours Seconde Guerre mondiale du musée : l'objet associé est l'insigne du Corps expéditionnaire français en Italie."
+    ],
+    "key_insight": "Un numéro d'inventaire muséal est un identifiant unique, cherchable dans les bases RMN et les catalogues de collections.",
+    "reasoning_pattern": "numéro d'inventaire -> base de collections muséales",
+    "tools": [
+      "Google",
+      "Photo RMN",
+      "Collections du Musée de l'Armée"
+    ],
+    "traps": [],
+    "flag_format": "objet_en_minuscules_avec_underscores",
+    "url": "https://www.aege.fr/docs/2025144422_1074445902_retour-sur-le-ctf-bleuet-de-france-2024.pdf"
+  },
+  {
+    "id": "bleuet-2024-etagere-3",
+    "title": "Les étagères du conservateur 3/3",
+    "ctf": "CTF Bleuet de France (AEGE)",
+    "year": 2024,
+    "difficulty": "medium",
+    "category": "documents",
+    "input_types": [
+      "text"
+    ],
+    "statement_summary": "À partir d'un numéro d'inventaire, trouver l'autre objet donné au musée par le même donateur.",
+    "solve_path": [
+      "Rechercher le numéro avec « musée » : un fusil de parachutiste allemand.",
+      "Sa notice dans la base de collections nomme le donateur.",
+      "Recherche avancée par donateur dans la même base : son autre don est un pistolet Walther P38."
+    ],
+    "key_insight": "Pivoter sur un champ secondaire de la notice (donateur) dans la recherche avancée de la base.",
+    "reasoning_pattern": "notice -> champ « donateur/auteur » -> recherche avancée inverse",
+    "tools": [
+      "Collections du Musée de l'Armée"
+    ],
+    "traps": [
+      "Plusieurs graphies acceptées : rester précis sur le modèle"
+    ],
+    "flag_format": "pistolet_automatique_walther_modele_P38",
+    "url": "https://www.aege.fr/docs/2025144422_1074445902_retour-sur-le-ctf-bleuet-de-france-2024.pdf"
+  },
+  {
+    "id": "bleuet-2024-riviere-pourpre",
+    "title": "Rivière pourpre",
+    "ctf": "CTF Bleuet de France (AEGE)",
+    "year": 2024,
+    "difficulty": "easy",
+    "category": "documents",
+    "input_types": [
+      "image",
+      "text"
+    ],
+    "statement_summary": "Une basilique près de deux rivières italiennes : trouver le dessinateur du timbre commémorant la bataille correspondante.",
+    "solve_path": [
+      "Les rivières Liri et Garigliano désignent la bataille du Garigliano (1944).",
+      "Chercher le timbre français commémoratif (1969) sur WikiTimbres.",
+      "La fiche du timbre nomme le dessinateur-graveur : Pierre Gandon."
+    ],
+    "key_insight": "Les bases philatéliques documentent dessinateur et graveur de chaque timbre commémoratif.",
+    "reasoning_pattern": "géographie -> évènement -> objet commémoratif -> base spécialisée",
+    "tools": [
+      "WikiTimbres"
+    ],
+    "traps": [],
+    "flag_format": "prenom_nom",
+    "url": "https://www.aege.fr/docs/2025144422_1074445902_retour-sur-le-ctf-bleuet-de-france-2024.pdf"
+  },
+  {
+    "id": "bleuet-2024-guerre-autre-1",
+    "title": "D'une guerre à l'autre 1/3",
+    "ctf": "CTF Bleuet de France (AEGE)",
+    "year": 2024,
+    "difficulty": "easy",
+    "category": "geoint",
+    "input_types": [
+      "text"
+    ],
+    "statement_summary": "Donner les coordonnées de l'antipode d'un point donné (lieu lié à Monte Cassino).",
+    "solve_path": [
+      "Utiliser antipodesmap.com ou calculer : inverser le signe de la latitude, longitude = 180° moins la longitude avec changement d'hémisphère.",
+      "Respecter exactement le nombre de décimales."
+    ],
+    "key_insight": "L'antipode est un calcul déterministe ; l'enjeu est l'arrondi exact.",
+    "reasoning_pattern": "transformation géométrique de coordonnées + format exact",
+    "tools": [
+      "antipodesmap.com"
+    ],
+    "traps": [
+      "Une variante d'arrondi à la dernière décimale est refusée"
+    ],
+    "flag_format": "lat, lon (6 décimales)",
+    "url": "https://www.aege.fr/docs/2025144422_1074445902_retour-sur-le-ctf-bleuet-de-france-2024.pdf"
+  },
+  {
+    "id": "bleuet-2024-encodage",
+    "title": "Encodage",
+    "ctf": "CTF Bleuet de France (AEGE)",
+    "year": 2024,
+    "difficulty": "hard",
+    "category": "mixed",
+    "input_types": [
+      "audio"
+    ],
+    "statement_summary": "Un audio en morse : trouver la date de décès du seul nom gravé sur le monument aux morts le plus proche du lieu codé.",
+    "solve_path": [
+      "Décoder le morse : coordonnées du col de Teghime (Corse).",
+      "Chercher le monument aux morts le plus proche : Barbaggio, un seul nom inscrit.",
+      "Recouper sur des sites de généalogie/mémoire corse et la photo de sa tombe pour la date."
+    ],
+    "key_insight": "Coordonnées -> monument aux morts le plus proche -> nom -> sources mémorielles locales.",
+    "reasoning_pattern": "audio codé -> coordonnées -> objet le plus proche -> personne",
+    "tools": [
+      "Décodeur morse",
+      "Google Maps",
+      "MémorialGenWeb / sites mémoriels locaux"
+    ],
+    "traps": [
+      "Confusion entre date de naissance et date de décès dans les sources"
+    ],
+    "flag_format": "JJ_MM_AAAA",
+    "url": "https://www.aege.fr/docs/2025144422_1074445902_retour-sur-le-ctf-bleuet-de-france-2024.pdf"
+  },
+  {
+    "id": "bleuet-2024-division-2",
+    "title": "Division 2/4",
+    "ctf": "CTF Bleuet de France (AEGE)",
+    "year": 2024,
+    "difficulty": "easy",
+    "category": "geoint",
+    "input_types": [
+      "text"
+    ],
+    "statement_summary": "À Bastia, trouver la voie portant le nom d'une unité militaire et son année de dénomination.",
+    "solve_path": [
+      "Chercher « Bastia rue division » sur une carte, ou interroger la Base adresse nationale (adresse.data.gouv.fr).",
+      "Une seule voie porte un nom d'unité : rue de la 4e Division marocaine de montagne.",
+      "Trouver l'année de dénomination (1993)."
+    ],
+    "key_insight": "La Base adresse nationale permet de lister les voies d'une commune et de filtrer par mot-clé.",
+    "reasoning_pattern": "toponymie -> Base adresse nationale",
+    "tools": [
+      "adresse.data.gouv.fr",
+      "Google Maps"
+    ],
+    "traps": [],
+    "flag_format": "rue_..._AAAA",
+    "url": "https://www.aege.fr/docs/2025144422_1074445902_retour-sur-le-ctf-bleuet-de-france-2024.pdf"
+  },
+  {
+    "id": "bleuet-2024-division-3",
+    "title": "Division 3/4",
+    "ctf": "CTF Bleuet de France (AEGE)",
+    "year": 2024,
+    "difficulty": "medium",
+    "category": "geoint",
+    "input_types": [
+      "image",
+      "text"
+    ],
+    "statement_summary": "Photo d'archive d'un village à 12-15 km de Cassino où stationnait l'unité : donner le numéro de la photo dans la base d'images de la Défense.",
+    "solve_path": [
+      "Tracer des cercles de 12 et 15 km autour de Cassino (mapdevelopers).",
+      "Croiser avec les positions historiques de l'unité : entrée du village de Viticuso.",
+      "Retrouver la photo dans la base ImagesDéfense (ECPAD) et relever son numéro."
+    ],
+    "key_insight": "Une distance donnée se traduit en anneau sur la carte, à croiser avec les données historiques.",
+    "reasoning_pattern": "anneau de distance + historique -> candidat -> fonds photo ECPAD",
+    "tools": [
+      "mapdevelopers.com (cercles)",
+      "imagesdefense.gouv.fr"
+    ],
+    "traps": [],
+    "flag_format": "numéro de photo",
+    "url": "https://www.aege.fr/docs/2025144422_1074445902_retour-sur-le-ctf-bleuet-de-france-2024.pdf"
+  },
+  {
+    "id": "bleuet-2024-division-4",
+    "title": "Division 4/4",
+    "ctf": "CTF Bleuet de France (AEGE)",
+    "year": 2024,
+    "difficulty": "hard",
+    "category": "geoint",
+    "input_types": [
+      "image"
+    ],
+    "statement_summary": "Photo de troupes devant un monument romain : donner le monument et l'heure de la prise de vue.",
+    "solve_path": [
+      "Recherche d'image inversée pour dater la photo (mi-juin 1944).",
+      "Identifier le monument : Vittoriano (Autel de la Patrie) à Rome.",
+      "Mesurer une ombre (~240 cm pour un objet de taille connue) et utiliser SunCalc à la date et au lieu pour estimer l'heure (~18h30)."
+    ],
+    "key_insight": "Date + lieu + rapport hauteur/ombre donnent l'heure via la position du soleil.",
+    "reasoning_pattern": "chronolocalisation par les ombres (SunCalc)",
+    "tools": [
+      "Recherche d'image inversée",
+      "SunCalc"
+    ],
+    "traps": [
+      "La date exacte est discutée selon les sources : tester plusieurs jours voisins"
+    ],
+    "flag_format": "monument_HH_MM",
+    "url": "https://www.aege.fr/docs/2025144422_1074445902_retour-sur-le-ctf-bleuet-de-france-2024.pdf"
+  },
+  {
+    "id": "bleuet-2024-game-of-thrones",
+    "title": "Game of Thrones",
+    "ctf": "CTF Bleuet de France (AEGE)",
+    "year": 2024,
+    "difficulty": "easy",
+    "category": "geoint",
+    "input_types": [
+      "text"
+    ],
+    "statement_summary": "Un Plus Code est fourni : identifier le général et l'opération commémorés à cet endroit.",
+    "solve_path": [
+      "Saisir le Plus Code dans Google.",
+      "Il pointe sur une stèle de 1943 en Corse commémorant la libération de l'île par le général Giraud.",
+      "Nom de l'opération : Vésuve."
+    ],
+    "key_insight": "Reconnaître un Plus Code (format XXXXXXXX+XX) et le saisir tel quel dans Google Maps.",
+    "reasoning_pattern": "Plus Code -> lieu -> stèle commémorative",
+    "tools": [
+      "Google Maps Plus Codes"
+    ],
+    "traps": [],
+    "flag_format": "nom_operation",
+    "url": "https://www.aege.fr/docs/2025144422_1074445902_retour-sur-le-ctf-bleuet-de-france-2024.pdf"
+  },
+  {
+    "id": "bleuet-2024-serpent-3",
+    "title": "Serpent 3/4",
+    "ctf": "CTF Bleuet de France (AEGE)",
+    "year": 2024,
+    "difficulty": "medium",
+    "category": "documents",
+    "input_types": [
+      "gif"
+    ],
+    "statement_summary": "Après avoir identifié un médecin militaire (nom lu en figeant un GIF), trouver le directeur de sa thèse.",
+    "solve_path": [
+      "Mettre le GIF en pause ou en extraire les images pour lire le nom.",
+      "Trouver le titre de sa thèse (Wikipédia).",
+      "Chercher la notice dans IdRef / Sudoc qui mentionne le directeur de thèse."
+    ],
+    "key_insight": "Les catalogues universitaires (Sudoc, IdRef) donnent les métadonnées des thèses françaises, y compris anciennes.",
+    "reasoning_pattern": "personne -> thèse -> catalogue universitaire",
+    "tools": [
+      "Extraction d'images de GIF",
+      "IdRef",
+      "Sudoc"
+    ],
+    "traps": [
+      "L'exemple de format est un leurre"
+    ],
+    "flag_format": "nom",
+    "url": "https://www.aege.fr/docs/2025144422_1074445902_retour-sur-le-ctf-bleuet-de-france-2024.pdf"
+  },
+  {
+    "id": "bleuet-2024-salutations-2",
+    "title": "Salutations distinguées 2/4",
+    "ctf": "CTF Bleuet de France (AEGE)",
+    "year": 2024,
+    "difficulty": "medium",
+    "category": "people",
+    "input_types": [
+      "text"
+    ],
+    "statement_summary": "À qui l'officier identifié a-t-il envoyé une carte en 1944 ?",
+    "solve_path": [
+      "Rechercher le nom de l'officier sans accents.",
+      "Une annonce eBay de collectionneur montre une carte de 1944 envoyée à une duchesse.",
+      "Relever le nom de la destinataire."
+    ],
+    "key_insight": "Les sites de vente de militaria et de cartes postales (eBay, Delcampe) sont des sources primaires sous-estimées.",
+    "reasoning_pattern": "nom sans accents -> marchés de collectionneurs",
+    "tools": [
+      "Google",
+      "eBay"
+    ],
+    "traps": [
+      "Les accents dans le nom empêchent de trouver l'annonce"
+    ],
+    "flag_format": "nom",
+    "url": "https://www.aege.fr/docs/2025144422_1074445902_retour-sur-le-ctf-bleuet-de-france-2024.pdf"
+  },
+  {
+    "id": "rootme-dgse-2025-mission6-osint",
+    "title": "Mission 6 - OSINT",
+    "ctf": "Challenge Root-Me x DGSE",
+    "year": 2025,
+    "difficulty": "medium",
+    "category": "people",
+    "input_types": [
+      "text"
+    ],
+    "statement_summary": "Fin d'une campagne multi-missions : trouver le prénom et le nom d'un membre du groupe d'attaquants fictif, en réutilisant les indices des missions précédentes.",
+    "solve_path": [
+      "Reprendre une note SSH trouvée dans un coffre KeePass d'une mission antérieure : l'IP de l'attaquant change, prendre celle de la dernière opération.",
+      "Se connecter en SSH au serveur d'attaque : la documentation développeur d'un malware contient un pseudonyme.",
+      "Chercher le pseudonyme sur GitHub : profil au logo du groupe hébergeant deux outils (le dépôt du malware est privé).",
+      "Ajouter .patch à l'URL d'un commit pour lire l'e-mail Proton de l'auteur.",
+      "Passer l'e-mail dans Holehe/Epieos : compte Google lié dont les avis Google Maps publics affichent le vrai nom."
+    ],
+    "key_insight": "Les métadonnées de commit exposent l'e-mail même si le code sensible est privé, et l'e-mail pivote vers un compte Google nominatif.",
+    "reasoning_pattern": "pseudo -> GitHub -> commit.patch -> e-mail -> compte Google -> avis Maps",
+    "tools": [
+      "SSH",
+      "GitHub",
+      "Holehe",
+      "Epieos",
+      "Google Maps (avis)"
+    ],
+    "traps": [
+      "Utiliser une ancienne IP d'attaquant",
+      "Le dépôt du malware est privé : passer par les autres dépôts du même profil"
+    ],
+    "flag_format": "RM{nom.prenom}",
+    "url": "https://blog.root-me.org/posts/writeup_dgse/"
+  },
+  {
+    "id": "amsi-2024-traque-au-scammer",
+    "title": "Traque Au Scammer",
+    "ctf": "AMSI CTF",
+    "year": 2024,
+    "difficulty": "medium",
+    "category": "mixed",
+    "input_types": [
+      "image"
+    ],
+    "statement_summary": "L'image qu'un arnaqueur envoie après chaque escroquerie : trouver son prénom et l'adresse de son domicile.",
+    "solve_path": [
+      "Exiftool : l'image est signée d'un pseudonyme.",
+      "WhatsMyName : compte GitHub du même pseudo ; un commit révèle une adresse de portefeuille « drainer ».",
+      "Etherscan : remonter au portefeuille qui a financé le drainer ; ChainAbuse sur ce second portefeuille renvoie un signalement fait depuis un compte X.",
+      "Les abonnements de ce compte mènent au second compte X de l'arnaqueur ; un commentaire donne son prénom.",
+      "Son compte personnel supprimé est archivé sur archive.ph : photo prise devant chez lui (dépôt-vente, cordonnerie).",
+      "Recherche Google Images sur les détails visibles : article de presse locale sur des travaux de réseau électrique dans une rue commerçante de Saint-Flour ; Street View pour trouver la cordonnerie et l'adresse."
+    ],
+    "key_insight": "Quand l'adresse surveillée n'a aucun signalement, remonter d'un cran (portefeuille qui l'a financée) ; et quand la recherche inversée échoue, la presse locale identifie la rue.",
+    "reasoning_pattern": "métadonnée -> pseudo -> chaîne crypto amont -> réseau social -> archive -> photo -> presse locale -> Street View",
+    "tools": [
+      "Exiftool",
+      "WhatsMyName",
+      "GitHub",
+      "Etherscan",
+      "ChainAbuse",
+      "archive.ph",
+      "Google Images",
+      "Street View"
+    ],
+    "traps": [
+      "Aucun signalement sur le portefeuille drainer lui-même",
+      "Le compte supprimé n'est pas sur archive.org mais sur archive.ph",
+      "Registres d'entreprises, Facebook et Overpass n'ont rien donné pour les commerces"
+    ],
+    "flag_format": "AMSI{Ville-numero-rue_Prenom}",
+    "url": "https://nozyzy.github.io/posts/traque/"
+  },
+  {
+    "id": "404ctf-2022-collaborateur-suspect",
+    "title": "Collaborateur suspect",
+    "ctf": "404CTF",
+    "year": 2022,
+    "difficulty": "easy",
+    "category": "documents",
+    "input_types": [
+      "text"
+    ],
+    "statement_summary": "Des informations confidentielles ont été publiées puis retirées d'un site : retrouver ce qui était affiché.",
+    "solve_path": [
+      "Ouvrir la Wayback Machine sur le domaine du CTF et lister les URL archivées (filtre « html »).",
+      "Repérer les pages ayant changé à une date précise (deux pages modifiées le même jour).",
+      "Ouvrir la capture de la page « crédits » à cette date : le flag y figure."
+    ],
+    "key_insight": "« Retiré » dans l'énoncé = comparer les captures datées dans les archives web.",
+    "reasoning_pattern": "contenu supprimé -> liste des URL archivées -> diff par date",
+    "tools": [
+      "Wayback Machine"
+    ],
+    "traps": [
+      "Regarder la page actuelle, où l'information a disparu"
+    ],
+    "flag_format": "404CTF{...}",
+    "url": "https://skallzou.github.io/ctf/404ctf/collaborateursuspect.html"
+  },
+  {
+    "id": "hexa-v2-the-law-firm",
+    "title": "The Law Firm",
+    "ctf": "Hexa OSINT CTF",
+    "year": 2023,
+    "difficulty": "easy",
+    "category": "documents",
+    "input_types": [
+      "image"
+    ],
+    "statement_summary": "Capture d'une publication LinkedIn (nom masqué) d'un employé d'un cabinet basé à Zurich : trouver le site du cabinet.",
+    "solve_path": [
+      "Déduire de la localisation (Zurich) un TLD probable : .ch.",
+      "Tester le nom de la société en .ch, en tenant compte d'une inversion de lettres dans le nom.",
+      "Consulter une page auteur archivée du site."
+    ],
+    "key_insight": "La localisation de l'entreprise prédit son nom de domaine national.",
+    "reasoning_pattern": "pays de l'entreprise -> TLD national -> site",
+    "tools": [
+      "LinkedIn",
+      "Wayback Machine"
+    ],
+    "traps": [
+      "Orthographe proche du nom de la société (lettres inversées)"
+    ],
+    "flag_format": "HEXA{...}",
+    "url": "https://matboivin.github.io/posts/2026/03/hexa-osint-ctf-v2"
+  },
+  {
+    "id": "hexa-v2-trustworthy",
+    "title": "Trustworthy",
+    "ctf": "Hexa OSINT CTF",
+    "year": 2023,
+    "difficulty": "medium",
+    "category": "technical",
+    "input_types": [
+      "url"
+    ],
+    "statement_summary": "Sur le site WordPress du cabinet fictif, trouver une information absente des pages affichées.",
+    "solve_path": [
+      "Identifier WordPress.",
+      "Interroger l'API REST publique /wp-json/wp/v2/pages pour lire le contenu brut de toutes les pages.",
+      "Une adresse e-mail apparaît dans un certificat référencé."
+    ],
+    "key_insight": "L'API REST d'un CMS expose plus de contenu (brouillons, pages non liées, champs) que le rendu du site.",
+    "reasoning_pattern": "CMS identifié -> API publique (wp-json)",
+    "tools": [
+      "WordPress REST API"
+    ],
+    "traps": [
+      "Bien reconstruire l'adresse si elle est neutralisée ([.])"
+    ],
+    "flag_format": "HEXA{...}",
+    "url": "https://matboivin.github.io/posts/2026/03/hexa-osint-ctf-v2"
+  },
+  {
+    "id": "hexa-v2-experts",
+    "title": "Experts",
+    "ctf": "Hexa OSINT CTF",
+    "year": 2023,
+    "difficulty": "medium",
+    "category": "technical",
+    "input_types": [
+      "url"
+    ],
+    "statement_summary": "Le back-end du cabinet tourne sur FastAPI : trouver le dossier lié à un nom.",
+    "solve_path": [
+      "Reconnaître FastAPI et ouvrir /docs (Swagger auto-généré).",
+      "Utiliser l'endpoint de recherche exposé avec le nom de la cible.",
+      "La description du dossier renvoyé contient le flag."
+    ],
+    "key_insight": "Les frameworks d'API publient souvent leur documentation interactive par défaut (/docs, /swagger).",
+    "reasoning_pattern": "framework identifié -> documentation d'API par défaut -> endpoint de recherche",
+    "tools": [
+      "FastAPI /docs"
+    ],
+    "traps": [
+      "Le serveur peut ne plus être en ligne après l'évènement"
+    ],
+    "flag_format": "HEXA{...}",
+    "url": "https://matboivin.github.io/posts/2026/03/hexa-osint-ctf-v2"
+  },
+  {
+    "id": "hexa-v2-decentralized",
+    "title": "Decentralized",
+    "ctf": "Hexa OSINT CTF",
+    "year": 2023,
+    "difficulty": "medium",
+    "category": "crypto",
+    "input_types": [
+      "text"
+    ],
+    "statement_summary": "Une adresse Ethereum trouvée sur un site .onion : en tirer un nom de code puis interroger l'API du cabinet.",
+    "solve_path": [
+      "Ouvrir l'adresse sur Etherscan et inspecter la transaction.",
+      "Décoder le champ input data (hexadécimal) en UTF-8 : un e-mail de contact et un nom de code.",
+      "Appeler l'API du cabinet avec ce nom de code."
+    ],
+    "key_insight": "Le champ input d'une transaction peut transporter un message en clair.",
+    "reasoning_pattern": "transaction blockchain -> input data hex -> texte",
+    "tools": [
+      "Etherscan",
+      "CyberChef"
+    ],
+    "traps": [
+      "Oublier de décoder l'hexadécimal"
+    ],
+    "flag_format": "HEXA{...}",
+    "url": "https://matboivin.github.io/posts/2026/03/hexa-osint-ctf-v2"
+  },
+  {
+    "id": "hexa-v2-listen-to-your-heart",
+    "title": "Listen to your heart",
+    "ctf": "Hexa OSINT CTF",
+    "year": 2023,
+    "difficulty": "easy",
+    "category": "social",
+    "input_types": [
+      "text"
+    ],
+    "statement_summary": "À partir du GitHub de la développeuse fictive, trouver son réseau social et le flag.",
+    "solve_path": [
+      "Regarder les dépôts étoilés : un client Mastodon.",
+      "Relever un second pseudo dans la bio GitHub.",
+      "Chercher ce pseudo sur Mastodon : les posts contiennent le flag."
+    ],
+    "key_insight": "Les étoiles GitHub trahissent les plateformes utilisées ; la bio donne le pseudo alternatif.",
+    "reasoning_pattern": "GitHub stars + bio -> plateforme et pseudo alternatifs",
+    "tools": [
+      "GitHub",
+      "Mastodon"
+    ],
+    "traps": [
+      "Le second pseudo n'est visible que dans la bio"
+    ],
+    "flag_format": "HEXA{...}",
+    "url": "https://matboivin.github.io/posts/2026/03/hexa-osint-ctf-v2"
+  },
+  {
+    "id": "hexa-v2-sovereign-city",
+    "title": "Sovereign City",
+    "ctf": "Hexa OSINT CTF",
+    "year": 2023,
+    "difficulty": "medium",
+    "category": "geoint",
+    "input_types": [
+      "text"
+    ],
+    "statement_summary": "Des consignes de fuite mentionnent des identifiants « node », « way » et « relation » : trouver la cachette et la destination finale.",
+    "solve_path": [
+      "Reconnaître le vocabulaire des objets OpenStreetMap.",
+      "Ouvrir chaque identifiant sur openstreetmap.org (node/<id>, way/<id>, relation/<id>) : atterrissage en Bretagne, cachette à Hougang (Singapour), changement de véhicule à Singapour.",
+      "La relation décrit l'itinéraire de sortie qui mène à Johor Bahru (Malaisie)."
+    ],
+    "key_insight": "node/way/relation + nombres = identifiants OSM directement consultables.",
+    "reasoning_pattern": "vocabulaire technique d'une base -> identifiants -> URL directe",
+    "tools": [
+      "OpenStreetMap"
+    ],
+    "traps": [
+      "L'itinéraire traverse plusieurs pays : vérifier chaque identifiant séparément"
+    ],
+    "flag_format": "HEXA{cachette_destination}",
+    "url": "https://matboivin.github.io/posts/2026/03/hexa-osint-ctf-v2"
+  },
+  {
+    "id": "hexa-v2-the-contract",
+    "title": "The contract",
+    "ctf": "Hexa OSINT CTF",
+    "year": 2023,
+    "difficulty": "hard",
+    "category": "transport",
+    "input_types": [
+      "image"
+    ],
+    "statement_summary": "Photo d'une aile d'avion et d'une piste : trouver la destination du vol.",
+    "solve_path": [
+      "Identifier la compagnie (Garuda Indonesia) à la livrée de l'aile.",
+      "Extraire la liste des destinations codée en dur en JavaScript dans le site de la compagnie (objet convertible en JSON).",
+      "Lire le marquage de piste 14/32 aux chiffres rouges et tester les aéroports internationaux desservis : Maurice (MRU)."
+    ],
+    "key_insight": "Croiser un marquage de piste avec la liste fermée des destinations de la compagnie.",
+    "reasoning_pattern": "livrée -> compagnie -> liste fermée de destinations -> filtre par orientation de piste",
+    "tools": [
+      "Site de la compagnie (source JS)",
+      "Données de pistes d'aéroports"
+    ],
+    "traps": [
+      "Beaucoup d'aéroports partagent la même orientation de piste"
+    ],
+    "flag_format": "HEXA{...}",
+    "url": "https://matboivin.github.io/posts/2026/03/hexa-osint-ctf-v2"
+  },
+  {
+    "id": "hexa-v2-sneak-beak-grow-owlder",
+    "title": "Sneak beak / Grow owlder",
+    "ctf": "Hexa OSINT CTF",
+    "year": 2023,
+    "difficulty": "medium",
+    "category": "mixed",
+    "input_types": [
+      "audio",
+      "text",
+      "image"
+    ],
+    "statement_summary": "Quiz via un bot Discord : chaque bonne réponse (chanson, article de loi, statistique, numéro de téléphone) donne un fragment de commande à concaténer.",
+    "solve_path": [
+      "Q1 : identifier une chanson fredonnée avec la recherche sonore Google.",
+      "Q2 : article du Code pénal français sur l'usurpation d'identité (226-4-1) via Légifrance.",
+      "Q3 : article du RGPD sur le droit à l'effacement (17).",
+      "Q4 : variation mensuelle du prix des œufs (statistiques officielles US).",
+      "Q5 : webcam de bord de mer en Vénétie montrant une enseigne : retrouver l'hôtel porteur de la webcam et son téléphone au format international."
+    ],
+    "key_insight": "Les quiz à fragments exigent un format de réponse strict ; chaque question pointe vers une source officielle unique.",
+    "reasoning_pattern": "question factuelle -> source officielle unique -> format strict",
+    "tools": [
+      "Google sound search",
+      "Légifrance",
+      "Texte du RGPD",
+      "BLS",
+      "Sites de webcams"
+    ],
+    "traps": [
+      "Formats stricts (indicatif pays dans le téléphone, pas de séparateurs)"
+    ],
+    "flag_format": "HEXA{!fragment1fragment2...}",
+    "url": "https://matboivin.github.io/posts/2026/03/hexa-osint-ctf-v2"
+  },
+  {
+    "id": "404ctf-2025-dposint",
+    "title": "DPOsint",
+    "ctf": "404CTF",
+    "year": 2025,
+    "difficulty": "hard",
+    "category": "people",
+    "input_types": [
+      "url",
+      "file"
+    ],
+    "statement_summary": "Un fichier ZIP chiffré (mot de passe de 12 caractères, caractères spéciaux possibles) et le site de l'entreprise de sa propriétaire, une DPO présente sur les réseaux : le déchiffrer.",
+    "solve_path": [
+      "Parcourir le site de l'entreprise : adresse Gmail de la DPO.",
+      "Rechercher le nom de l'entreprise sur X : identité de la DPO et son âge, donc son année de naissance.",
+      "Trouver son Instagram (pseudo dérivé prénom+nom+département) : photos de son enfant (prénom) et d'un chat.",
+      "Recherche d'image inversée du chat : publication Facebook d'un refuge SPA de Poitiers qui donne le nom de l'animal.",
+      "Générer une wordlist personnalisée (combinaisons, leetspeak, suffixes usuels) et attaquer le ZIP avec fcrackzip."
+    ],
+    "key_insight": "Les mots de passe se construisent avec les éléments personnels (animal, enfant, année de naissance) exposés sur les réseaux : le profilage alimente une wordlist ciblée.",
+    "reasoning_pattern": "profilage de la cible -> wordlist personnalisée -> cassage hors ligne",
+    "tools": [
+      "X/Twitter",
+      "Instagram",
+      "Recherche d'image inversée",
+      "Facebook",
+      "Python (générateur de wordlist)",
+      "fcrackzip"
+    ],
+    "traps": [
+      "Le nom du chat n'est pas sur le compte de la cible mais dans l'annonce d'adoption du refuge",
+      "L'âge donne l'année de naissance à un an près"
+    ],
+    "flag_format": "404CTF{...}",
+    "url": "https://github.com/HackademINT/404CTF-2025/tree/main/RenseignementEnSourcesOuvertes/DPOsint"
+  },
+  {
+    "id": "404ctf-2024-coup-de-circuit-2",
+    "title": "Coup de circuit [2/3]",
+    "ctf": "404CTF",
+    "year": 2024,
+    "difficulty": "easy",
+    "category": "technical",
+    "input_types": [
+      "hash"
+    ],
+    "statement_summary": "À partir du SHA1 d'un malware trouvé à l'étape précédente, retrouver l'interface web de son panneau de commande et contrôle.",
+    "solve_path": [
+      "Rechercher le SHA1 sur VirusTotal : domaine utilisé comme serveur C2.",
+      "Énumérer les sous-domaines via les certificats TLS émis pour ce domaine (transparence des certificats).",
+      "Ouvrir le sous-domaine du panneau d'administration : le flag y est visible."
+    ],
+    "key_insight": "La transparence des certificats révèle des sous-domaines non liés publiquement, comme des panneaux d'administration.",
+    "reasoning_pattern": "hash -> VirusTotal -> domaine C2 -> certificats TLS -> sous-domaine caché",
+    "tools": [
+      "VirusTotal",
+      "crt.sh"
+    ],
+    "traps": [
+      "Énumération automatique (bruteforce DNS) interdite : passer par les sources passives"
+    ],
+    "flag_format": "404CTF{...}",
+    "url": "https://github.com/HackademINT/404CTF-2024/tree/main/InvestigationNumerique/CoupDeCircuit"
+  }
+]

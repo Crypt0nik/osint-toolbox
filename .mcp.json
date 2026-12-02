@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "osint-toolbox": {
+      "command": "uv",
+      "args": ["run", "--with", "mcp", "python", "mcp-server/server.py"]
+    }
+  }
+}

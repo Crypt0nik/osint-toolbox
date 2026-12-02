@@ -1,0 +1,1624 @@
+[
+ {
+  "id": "nahamcon-2022-keeber-2",
+  "title": "Keeber 2",
+  "ctf": "NahamCon CTF",
+  "year": 2022,
+  "difficulty": "easy",
+  "category": "people",
+  "input_types": [
+   "company name",
+   "website"
+  ],
+  "statement_summary": "Retrouver un ex-employé de la société fictive Keeber Security Group, retiré depuis de la page équipe du site.",
+  "solve_path": [
+   "Comparer les contributeurs du GitHub de l'entreprise avec la page 'team' actuelle : une contributrice (Tiffany Douglas) n'apparaît plus sur le site.",
+   "Ouvrir la page /team dans la Wayback Machine sur un snapshot antérieur au CTF.",
+   "Le flag est affiché sous le nom de l'ex-employée dans l'ancienne version de la page."
+  ],
+  "key_insight": "Un employé 'disparu' du site existe encore dans les snapshots archivés et dans l'historique des contributeurs GitHub.",
+  "reasoning_pattern": "ex-employé -> diff page équipe actuelle vs archive",
+  "tools": [
+   "Wayback Machine",
+   "GitHub"
+  ],
+  "traps": [
+   "Chercher le flag sur le GitHub de la contributrice alors qu'il est sur la page archivée"
+  ],
+  "flag_format": "flag{md5}",
+  "url": "https://github.com/dreeSec/Nahamcon-CTF-2022-Keeber-OSINT-Writeups/blob/main/Keeber.md"
+ },
+ {
+  "id": "nahamcon-2022-keeber-5",
+  "title": "Keeber 5",
+  "ctf": "NahamCon CTF",
+  "year": 2022,
+  "difficulty": "easy",
+  "category": "people",
+  "input_types": [
+   "github account"
+  ],
+  "statement_summary": "L'ex-employée a parfois commité sans l'adresse pro imposée : retrouver son email personnel via GitHub.",
+  "solve_path": [
+   "Lister les commits de l'ex-employée dans le dépôt public de l'entreprise.",
+   "Ajouter '.patch' à l'URL de chaque commit pour afficher l'en-tête 'From: nom <email>'.",
+   "Un commit révèle un email Gmail personnel, le champ nom d'auteur contient le flag."
+  ],
+  "key_insight": "L'URL d'un commit GitHub suffixée par .patch expose le nom et l'email d'auteur git bruts.",
+  "reasoning_pattern": "commit .patch -> email d'auteur",
+  "tools": [
+   "GitHub (.patch)",
+   "Nymeria article"
+  ],
+  "traps": [
+   "Chercher des commits sur d'autres dépôts publics alors que tout est dans le dépôt de l'entreprise"
+  ],
+  "flag_format": "flag{md5}",
+  "url": "https://github.com/dreeSec/Nahamcon-CTF-2022-Keeber-OSINT-Writeups/blob/main/Keeber.md"
+ },
+ {
+  "id": "nahamcon-2022-keeber-6",
+  "title": "Keeber 6",
+  "ctf": "NahamCon CTF",
+  "year": 2022,
+  "difficulty": "medium",
+  "category": "mixed",
+  "input_types": [
+   "email"
+  ],
+  "statement_summary": "À partir de l'email perso trouvé précédemment, trouver le nouveau lieu de travail de l'ex-employée ; le flag est dans un avis Yelp récent.",
+  "solve_path": [
+   "Passer l'email dans Epieos : seulement le nom et le compte GitHub.",
+   "Utiliser la partie locale de l'email comme pseudo : un compte Instagram 'tif.hearts.science' lui appartient (la recherche par nom réel ne donnait rien).",
+   "Un post montre une vue avec un ferry ; le profil GitHub et l'indicatif 207 indiquent le Maine -> Portland.",
+   "Retrouver la photo exacte en Street View avec l'historique (2015) au port de Portland.",
+   "Mèmes 'la piscine est à l'intérieur' et photos de literie -> elle travaille dans un hôtel ; repérer en vue satellite un hôtel avec cour intérieure.",
+   "Ouvrir la page Yelp de l'hôtel : son avis contient le flag."
+  ],
+  "key_insight": "La partie locale d'un email est souvent réutilisée comme pseudo sur Instagram, et les mèmes du compte révèlent le type d'employeur (hôtel).",
+  "reasoning_pattern": "email local-part -> pseudo social -> contenu du compte = secteur d'emploi",
+  "tools": [
+   "Epieos",
+   "Instagram",
+   "Google Maps Street View (historique)",
+   "Yelp"
+  ],
+  "traps": [
+   "Chercher par nom réel sur Instagram/LinkedIn",
+   "Scanner toutes les cours intérieures de Portland au lieu d'inférer 'hôtel' via les posts"
+  ],
+  "flag_format": "flag{md5}",
+  "url": "https://github.com/dreeSec/Nahamcon-CTF-2022-Keeber-OSINT-Writeups/blob/main/Keeber.md"
+ },
+ {
+  "id": "nahamcon-2022-keeber-7",
+  "title": "Keeber 7",
+  "ctf": "NahamCon CTF",
+  "year": 2022,
+  "difficulty": "hard",
+  "category": "people",
+  "input_types": [
+   "pdf",
+   "email"
+  ],
+  "statement_summary": "Un PDF de phishing 'prince nigérian' contient un Gmail : identifier la vraie identité de l'escroc sans outil payant.",
+  "solve_path": [
+   "Extraire l'email de contact du PDF (métadonnées vides).",
+   "Epieos donne le nom associé au compte Google (Issac Anderson).",
+   "Holehe indique un compte Myspace enregistré avec cet email ; la mention de Justin Bieber dans le PDF conforte la piste musique/Myspace.",
+   "Rechercher ce nom sur Myspace et ouvrir TOUS les résultats homonymes jusqu'à trouver le profil contenant le flag."
+  ],
+  "key_insight": "Combiner Epieos (nom Google) + holehe (sites où l'email est inscrit) pour savoir sur quelle plateforme chercher le nom.",
+  "reasoning_pattern": "email -> nom Google + inscription plateforme -> recherche nom sur la plateforme",
+  "tools": [
+   "Epieos",
+   "holehe",
+   "Myspace"
+  ],
+  "traps": [
+   "Faire de la forensique sur le PDF",
+   "Abandonner trop tôt la liste d'homonymes Myspace"
+  ],
+  "flag_format": "flag{md5}",
+  "url": "https://github.com/dreeSec/Nahamcon-CTF-2022-Keeber-OSINT-Writeups/blob/main/Keeber.md"
+ },
+ {
+  "id": "nahamcon-2022-keeber-8",
+  "title": "Keeber 8",
+  "ctf": "NahamCon CTF",
+  "year": 2022,
+  "difficulty": "hard",
+  "category": "social",
+  "input_types": [
+   "username"
+  ],
+  "statement_summary": "Une employée a répondu au phishing : trouver où l'escroc a publié ses informations personnelles.",
+  "solve_path": [
+   "Récupérer le pseudo dans l'URL du profil Myspace trouvé précédemment (cereal_lover1990).",
+   "Lancer Sherlock sur ce pseudo.",
+   "Ignorer les faux positifs habituels ; Pastebin ressort de façon inhabituelle.",
+   "Le Pastebin de l'utilisateur contient une 'liste de pigeons' avec les données de la victime et le flag."
+  ],
+  "key_insight": "Dans un résultat Sherlock, ce qui compte est le site inhabituel et cohérent avec le scénario (Pastebin = lieu de dump).",
+  "reasoning_pattern": "pseudo -> énumération -> site cohérent avec le scénario",
+  "tools": [
+   "Sherlock",
+   "Pastebin"
+  ],
+  "traps": [
+   "Les faux positifs récurrents de Sherlock (ex. CapFriendly)"
+  ],
+  "flag_format": "flag{md5}",
+  "url": "https://github.com/dreeSec/Nahamcon-CTF-2022-Keeber-OSINT-Writeups/blob/main/Keeber.md"
+ },
+ {
+  "id": "uiuctf-2021-chaplin-1",
+  "title": "Chaplin's PR Nightmare - 1",
+  "ctf": "UIUCTF",
+  "year": 2021,
+  "difficulty": "easy",
+  "category": "social",
+  "input_types": [
+   "real name",
+   "context"
+  ],
+  "statement_summary": "Charlie Chaplin s'est mis au code et sa boîte a un scandale de relations presse : trouver son compte Twitter et y dénicher le flag.",
+  "solve_path": [
+   "Recherche Twitter 'charlie chaplin coding' filtrée sur l'onglet Personnes/Profils : un seul compte pertinent.",
+   "Confirmer via le lien YouTube en bio (point d'entrée du challenge suivant) et un fil de tweets qui parle de 'listes'.",
+   "Ouvrir le menu du profil -> 'Voir les listes' : le flag est dans le nom/description d'une liste."
+  ],
+  "key_insight": "Les flags se cachent dans les fonctionnalités secondaires d'une plateforme (listes Twitter) plutôt que dans les tweets.",
+  "reasoning_pattern": "fonctionnalité secondaire de la plateforme (listes, highlights, likes)",
+  "tools": [
+   "Twitter/X recherche avancée (filtre People)"
+  ],
+  "traps": [
+   "Fouiller tweets/hashtags au lieu des listes"
+  ],
+  "flag_format": "uiuctf{...}",
+  "url": "https://ctftime.org/writeup/29646"
+ },
+ {
+  "id": "uiuctf-2021-chaplin-5",
+  "title": "Chaplin's PR Nightmare - 5",
+  "ctf": "UIUCTF",
+  "year": 2021,
+  "difficulty": "medium",
+  "category": "social",
+  "input_types": [
+   "website",
+   "image"
+  ],
+  "statement_summary": "Le persona a un compte Imgur qui cache le secret du scandale : le retrouver.",
+  "solve_path": [
+   "Repérer sur le site/les comptes du persona une image hébergée sur Imgur (URL i.imgur.com).",
+   "Remonter de l'image vers le compte Imgur qui l'a postée.",
+   "Le compte contient une seconde image, non liée ailleurs, qui porte le flag."
+  ],
+  "key_insight": "Une image hébergée sur un service (Imgur) mène au compte uploader, qui contient d'autres médias non référencés.",
+  "reasoning_pattern": "média hébergé -> compte uploader -> autres uploads",
+  "tools": [
+   "Imgur"
+  ],
+  "traps": [
+   "Analyser la première image (stégano) au lieu d'explorer le compte"
+  ],
+  "flag_format": "uiuctf{...}",
+  "url": "https://github.com/sigpwny/UIUCTF-2021-Public/blob/main/osint/SOLUTIONS.md"
+ },
+ {
+  "id": "uiuctf-2021-chaplin-6",
+  "title": "Chaplin's PR Nightmare - 6",
+  "ctf": "UIUCTF",
+  "year": 2021,
+  "difficulty": "hard",
+  "category": "social",
+  "input_types": [
+   "website"
+  ],
+  "statement_summary": "Le persona a une page LinkedIn mal tenue ; le flag est quelque part dessus.",
+  "solve_path": [
+   "Depuis le site de l'entreprise (charliechaplin.dev), suivre le lien vers la page LinkedIn.",
+   "Parcourir les onglets de la page entreprise au-delà des posts.",
+   "Le flag est dans un événement LinkedIn organisé par la page."
+  ],
+  "key_insight": "Sur LinkedIn, les pages entreprise ont des 'Événements' séparés des posts, rarement consultés.",
+  "reasoning_pattern": "fonctionnalité secondaire de la plateforme (événements LinkedIn)",
+  "tools": [
+   "LinkedIn"
+  ],
+  "traps": [
+   "Se limiter au profil personnel et aux posts"
+  ],
+  "flag_format": "uiuctf{...}",
+  "url": "https://github.com/sigpwny/UIUCTF-2021-Public/blob/main/osint/SOLUTIONS.md"
+ },
+ {
+  "id": "uiuctf-2021-chaplin-7",
+  "title": "Chaplin's PR Nightmare - 7",
+  "ctf": "UIUCTF",
+  "year": 2021,
+  "difficulty": "hard",
+  "category": "people",
+  "input_types": [
+   "linkedin post"
+  ],
+  "statement_summary": "Le persona a laissé du code sur GitHub : retrouver le code fuité.",
+  "solve_path": [
+   "Un post LinkedIn du persona renvoie vers le compte GitHub charliechaplindev.",
+   "Dans le dépôt, examiner ce qui a été annulé : commits revert, PR fermées, issues.",
+   "Le flag est dans le contenu d'un commit annulé/une PR (historique, pas l'état courant).",
+   "L'historique révèle aussi un security.txt supprimé contenant l'email, réutilisé dans la partie 8 (GHunt)."
+  ],
+  "key_insight": "Sur GitHub, l'état actuel ne compte pas : les commits revert, fichiers supprimés et PR/issues gardent la fuite.",
+  "reasoning_pattern": "fichier supprimé/revert -> historique git",
+  "tools": [
+   "GitHub (commits, PR, issues)"
+  ],
+  "traps": [
+   "Lire uniquement la branche principale"
+  ],
+  "flag_format": "uiuctf{...}",
+  "url": "https://github.com/sigpwny/UIUCTF-2021-Public/blob/main/osint/SOLUTIONS.md"
+ },
+ {
+  "id": "uiuctf-2024-hip-with-the-youth",
+  "title": "Hip With the Youth",
+  "ctf": "UIUCTF",
+  "year": 2024,
+  "difficulty": "easy",
+  "category": "social",
+  "input_types": [
+   "organization name"
+  ],
+  "statement_summary": "Une régie de transport fictive (LISA) se met aux réseaux sociaux : trouver le flag à partir de son Instagram.",
+  "solve_path": [
+   "Chercher 'longislandsubwayauthority' sur Instagram : le compte existe mais les posts n'ont pas de flag.",
+   "Remarquer le badge Threads lié au profil Instagram.",
+   "Le flag est dans un post du compte Threads associé."
+  ],
+  "key_insight": "Un profil Instagram peut exposer un compte Threads lié (même écosystème Meta), qui est un second canal de publication.",
+  "reasoning_pattern": "compte lié intra-écosystème (Instagram -> Threads)",
+  "tools": [
+   "Instagram",
+   "Threads"
+  ],
+  "traps": [
+   "Threads n'est pas accessible dans tous les pays"
+  ],
+  "flag_format": "uiuctf{...}",
+  "url": "https://github.com/sigpwny/UIUCTF-2024-Public/blob/main/challenges/osint/hip-with-the-youth/challenge/SOLVE.md"
+ },
+ {
+  "id": "uiuctf-2024-an-unlikely-partnership",
+  "title": "An Unlikely Partnership",
+  "ctf": "UIUCTF",
+  "year": 2024,
+  "difficulty": "medium",
+  "category": "social",
+  "input_types": [
+   "threads account"
+  ],
+  "statement_summary": "LISA a noué un partenariat avec un influenceur surprise : l'identifier.",
+  "solve_path": [
+   "Le compte Threads de LISA contient un lien vers un profil LinkedIn 'LISA Transit'.",
+   "Les relations ne sont pas visibles sans connexion, mais la section Compétences montre une recommandation (endorsement) de 'UIUC-Chan'.",
+   "Ouvrir le profil UIUC-Chan : sa bio contient le flag.",
+   "Alternative : dork site:linkedin.com \"Long Island Subway Authority\"."
+  ],
+  "key_insight": "Les recommandations de compétences LinkedIn révèlent des liens entre comptes même quand la liste de relations est cachée.",
+  "reasoning_pattern": "relation cachée -> trace d'interaction publique (endorsement, like, commentaire)",
+  "tools": [
+   "LinkedIn",
+   "DuckDuckGo dork site:"
+  ],
+  "traps": [
+   "Essayer de voir la liste des relations"
+  ],
+  "flag_format": "uiuctf{...}",
+  "url": "https://github.com/sigpwny/UIUCTF-2024-Public/tree/main/challenges/osint/an-unlikely-partnership"
+ },
+ {
+  "id": "uiuctf-2024-the-weakest-link",
+  "title": "The Weakest Link",
+  "ctf": "UIUCTF",
+  "year": 2024,
+  "difficulty": "hard",
+  "category": "social",
+  "input_types": [
+   "linkedin profile"
+  ],
+  "statement_summary": "LISA et son partenaire préparent une collaboration Spotify secrète : retrouver la playlist non publique.",
+  "solve_path": [
+   "Les coordonnées LinkedIn de UIUC-Chan lient un compte Spotify ; profil public sans flag.",
+   "Bio LinkedIn : elle écoute de la musique en permanence et ses collabs secrètes ne sont pas sur son profil.",
+   "S'abonner au compte Spotify et regarder l''Activité des amis' (client desktop ou extension).",
+   "Une playlist collaborative non listée apparaît en écoute en cours ('songs for train lovers') ; sa description contient le flag."
+  ],
+  "key_insight": "Une playlist collaborative non listée fuit via l'activité d'écoute des amis, visible après un simple follow unilatéral.",
+  "reasoning_pattern": "contenu non listé -> fuite par flux d'activité temps réel",
+  "tools": [
+   "Spotify desktop (Friend Activity)",
+   "LinkedIn contact info"
+  ],
+  "traps": [
+   "Chercher la playlist sur le profil public",
+   "La fonctionnalité n'existe que sur desktop"
+  ],
+  "flag_format": "uiuctf{...}",
+  "url": "https://github.com/sigpwny/UIUCTF-2024-Public/blob/main/challenges/osint/the-weakest-link/challenge/SOLVE.MD"
+ },
+ {
+  "id": "uiuctf-2023-whats-for-dinner",
+  "title": "What's for Dinner?",
+  "ctf": "UIUCTF",
+  "year": 2023,
+  "difficulty": "easy",
+  "category": "people",
+  "input_types": [
+   "real name",
+   "place description"
+  ],
+  "statement_summary": "Jonah Explorer a été vu dans un restaurant italien 'joyeux' du West Loop à Chicago ; il documente ses voyages et critique la nourriture : trouver son profil.",
+  "solve_path": [
+   "Traduire 'joie' en italien (gioia) -> restaurant Gioia, West Loop.",
+   "Lire les avis Google du restaurant : un avis de Jonah Explorer mentionne son avis Yelp.",
+   "Pivoter vers Twitter avec le même nom : un tweet contient le flag."
+  ],
+  "key_insight": "Les avis Google/Yelp d'un lieu sont un annuaire des visiteurs : le persona y signe avec son nom.",
+  "reasoning_pattern": "lieu connu -> avis du lieu -> auteur -> autres réseaux",
+  "tools": [
+   "Google Maps reviews",
+   "Yelp",
+   "Twitter"
+  ],
+  "traps": [
+   "Chercher littéralement 'joyful' en anglais"
+  ],
+  "flag_format": "uiuctf{...}",
+  "url": "https://github.com/sigpwny/UIUCTF-2023-Public/tree/main/challenges/osint/explorer-3"
+ },
+ {
+  "id": "uiuctf-2023-jonahs-journal",
+  "title": "Jonah's Journal",
+  "ctf": "UIUCTF",
+  "year": 2023,
+  "difficulty": "medium",
+  "category": "people",
+  "input_types": [
+   "username"
+  ],
+  "statement_summary": "Jonah a pris des notes dans un carnet en ligne et 'pushé' ses changements : quel est son prochain pays ?",
+  "solve_path": [
+   "'push' + pseudos constants -> GitHub JonahExplorer, dépôt adventurecodes.",
+   "La valeur visible (china) est refusée.",
+   "Explorer les branches : une entrée 2 modifiée ; l'historique de commits contient l'ancienne valeur italy."
+  ],
+  "key_insight": "La réponse visible est un leurre : la vraie valeur est dans une autre branche/un commit antérieur.",
+  "reasoning_pattern": "vocabulaire git dans l'énoncé -> GitHub + branches/historique",
+  "tools": [
+   "GitHub"
+  ],
+  "traps": [
+   "Soumettre la valeur de la branche par défaut"
+  ],
+  "flag_format": "uiuctf{country}",
+  "url": "https://github.com/sigpwny/UIUCTF-2023-Public/tree/main/challenges/osint/explorer-4"
+ },
+ {
+  "id": "irisctf-2024-away-on-vacation",
+  "title": "Away on Vacation",
+  "ctf": "IrisCTF",
+  "year": 2024,
+  "difficulty": "easy",
+  "category": "social",
+  "input_types": [
+   "audio"
+  ],
+  "statement_summary": "Un message vocal de répondeur indique comment joindre l'assistant d'Iris, en vacances : en apprendre plus sur cet assistant.",
+  "solve_path": [
+   "Transcrire le message : il donne le prénom de l'assistant (Michel) et une adresse email.",
+   "Écrire à l'adresse : l'auto-réponse dit qu'il est aussi absent et renvoie vers ses réseaux sociaux.",
+   "Tester les grands réseaux avec le nom/pseudo : un compte Instagram de l'assistant contient le flag dans un post."
+  ],
+  "key_insight": "Une auto-réponse email est une source d'information active : elle oriente vers le canal où se trouve le persona.",
+  "reasoning_pattern": "auto-réponse email -> canal social indiqué",
+  "tools": [
+   "Email (auto-reply)",
+   "Instagram"
+  ],
+  "traps": [
+   "Analyser le fichier audio (spectrogramme) au lieu d'écouter le contenu"
+  ],
+  "flag_format": "irisctf{...}",
+  "url": "https://warlocksmurf.github.io/posts/irisctf2024"
+ },
+ {
+  "id": "irisctf-2024-personal-breach",
+  "title": "Personal Breach",
+  "ctf": "IrisCTF",
+  "year": 2024,
+  "difficulty": "medium",
+  "category": "people",
+  "input_types": [
+   "persona name"
+  ],
+  "statement_summary": "Répondre à des 'questions secrètes' sur Iris Stein : son âge, l'hôpital où elle est née et son employeur.",
+  "solve_path": [
+   "Trouver Iris parmi les abonnés Instagram de son assistant (challenge précédent) et lire ses posts.",
+   "Ses posts mentionnent sa mère ; retrouver la mère, active uniquement sur Facebook.",
+   "Un 'événement de vie' sur le Facebook de la mère donne la date de naissance d'Iris -> âge.",
+   "Recherche d'image inversée sur une photo d'hôpital publiée -> nom de l'hôpital (Lenox Hill).",
+   "LinkedIn pour l'employeur, cohérent avec le poste RH évoqué dans le vocal."
+  ],
+  "key_insight": "Les réponses aux questions de sécurité se trouvent chez les proches (la mère publie la naissance), pas chez la cible.",
+  "reasoning_pattern": "cible discrète -> pivot famille/abonnés -> événements de vie",
+  "tools": [
+   "Instagram (abonnés)",
+   "Facebook (life events)",
+   "Google Lens",
+   "LinkedIn"
+  ],
+  "traps": [
+   "Chercher uniquement sur les comptes de la cible"
+  ],
+  "flag_format": "irisctf{...}",
+  "url": "https://warlocksmurf.github.io/posts/irisctf2024"
+ },
+ {
+  "id": "swimmer-2026-lilica-virtual-identity",
+  "title": "lilica_02_virtual_identity / 03_virtual_world",
+  "ctf": "SWIMMER OSINT CTF (DIVER)",
+  "year": 2026,
+  "difficulty": "easy",
+  "category": "social",
+  "input_types": [
+   "handle (display name)"
+  ],
+  "statement_summary": "Le persona 'lilica', créatrice, s'intéresse à la VR : trouver son ID utilisateur VRChat puis l'ID de la 'world' visible sur un de ses posts X.",
+  "solve_path": [
+   "Se connecter au site web VRChat et rechercher le nom d'affichage japonais du persona -> URL usr_<uuid>.",
+   "Pour la world : prendre l'image du post X daté, la passer dans Google Lens -> nom de la world (NAGiSA).",
+   "Rechercher la world sur vrchat.com -> URL wrld_<uuid>."
+  ],
+  "key_insight": "VRChat expose utilisateurs et mondes via son site web (après connexion) avec des identifiants stables dans l'URL.",
+  "reasoning_pattern": "nom d'affichage -> recherche native dans la plateforme de niche",
+  "tools": [
+   "VRChat web",
+   "Google Lens",
+   "X"
+  ],
+  "traps": [
+   "Fuseau horaire de la date du post (JST)"
+  ],
+  "flag_format": "SWIMMER{usr_xxxxxxxx-...}",
+  "url": "https://github.com/diver-osint-ctf/writeups/tree/main/swimmer2026/tgt_lilica/lilica_02_virtual_identity"
+ },
+ {
+  "id": "swimmer-2026-lilica-name",
+  "title": "lilica_06_name",
+  "ctf": "SWIMMER OSINT CTF (DIVER)",
+  "year": 2026,
+  "difficulty": "medium",
+  "category": "people",
+  "input_types": [
+   "social post",
+   "3d file"
+  ],
+  "statement_summary": "Trouver le vrai nom de la créatrice 'lilica', connue seulement par son pseudo.",
+  "solve_path": [
+   "Un post X partage une barrette modélisée en 3D avec un lien GigaFile.",
+   "Télécharger le .fbx : l'ouvrir dans Blender ne montre que l'objet.",
+   "Rechercher 'FBX métadonnées' : le format enregistre le chemin d'export.",
+   "Ouvrir le fichier en texte : chemin C:\\Users\\<prénom_nom>\\... -> nom Windows = vrai nom."
+  ],
+  "key_insight": "Les fichiers 3D (FBX) et projets média conservent le chemin d'export, donc le nom d'utilisateur Windows/Mac.",
+  "reasoning_pattern": "fichier partagé -> chemin absolu dans métadonnées -> nom d'utilisateur OS",
+  "tools": [
+   "Blender",
+   "éditeur texte / strings"
+  ],
+  "traps": [
+   "Se contenter du rendu 3D"
+  ],
+  "flag_format": "SWIMMER{Prenom Nom}",
+  "url": "https://github.com/diver-osint-ctf/writeups/tree/main/swimmer2026/tgt_lilica/lilica_06_name"
+ },
+ {
+  "id": "swimmer-2026-lilica-work",
+  "title": "lilica_07_work",
+  "ctf": "SWIMMER OSINT CTF (DIVER)",
+  "year": 2026,
+  "difficulty": "medium",
+  "category": "people",
+  "input_types": [
+   "real name"
+  ],
+  "statement_summary": "Le persona a un autre réseau social : en déduire la station de métro de Tokyo la plus proche de son lieu de travail.",
+  "solve_path": [
+   "Chercher le vrai nom (trouvé via le FBX) sur Instagram, en ordre nom-prénom -> compte nanaogi_shiharu.",
+   "Les posts sur le quartier du travail portent le hashtag #中目黒.",
+   "Confirmer les lieux avec Google Lens -> station Naka-Meguro."
+  ],
+  "key_insight": "Une fois le vrai nom trouvé, il redevient un pseudo : tester l'ordre nom/prénom collé sur Instagram.",
+  "reasoning_pattern": "vrai nom -> pseudo dérivé -> hashtags de lieu",
+  "tools": [
+   "Instagram",
+   "Google Lens"
+  ],
+  "traps": [
+   "Chercher dans l'ordre prénom-nom à l'occidentale"
+  ],
+  "flag_format": "SWIMMER{nom de station}",
+  "url": "https://github.com/diver-osint-ctf/writeups/tree/main/swimmer2026/tgt_lilica/lilica_07_work"
+ },
+ {
+  "id": "swimmer-2026-debeyohiru-social",
+  "title": "debeyohiru_01_social",
+  "ctf": "SWIMMER OSINT CTF (DIVER)",
+  "year": 2026,
+  "difficulty": "easy",
+  "category": "social",
+  "input_types": [
+   "username"
+  ],
+  "statement_summary": "Trouver l'identifiant note.com d'une cible connue sous le pseudo 'debeyohiru', introuvable directement sur note.",
+  "solve_path": [
+   "Recherche directe sur note.com et Google : rien.",
+   "WhatsMyName/Sherlock sur le pseudo -> compte Bluesky.",
+   "La cible a renommé son compte Bluesky mais une capture d'écran postée laisse voir l'URL de son profil note (ancien pseudo furaigo5)."
+  ],
+  "key_insight": "Après un renommage, les captures d'écran publiées par la cible montrent encore l'ancien identifiant des autres plateformes.",
+  "reasoning_pattern": "pseudo renommé -> fuite dans une capture d'écran",
+  "tools": [
+   "WhatsMyName",
+   "Sherlock",
+   "Bluesky"
+  ],
+  "traps": [
+   "Supposer le même pseudo sur toutes les plateformes"
+  ],
+  "flag_format": "SWIMMER{id}",
+  "url": "https://github.com/diver-osint-ctf/writeups/tree/main/swimmer2026/tgt_debeyohiru/debeyohiru_01_social"
+ },
+ {
+  "id": "swimmer-2026-debeyohiru-meal",
+  "title": "debeyohiru_04_meal",
+  "ctf": "SWIMMER OSINT CTF (DIVER)",
+  "year": 2026,
+  "difficulty": "medium",
+  "category": "people",
+  "input_types": [
+   "social posts"
+  ],
+  "statement_summary": "Identifier le plat exact mangé par la cible un soir donné.",
+  "solve_path": [
+   "Le post Bluesky du jour répond à un post précédent avec une photo d'omelette au riz : le logo de l'assiette -> chaîne Pomme no Ki.",
+   "Les posts situent la cible autour de Shibuya -> restaurant de Shibuya Spain-zaka.",
+   "Dans les avis Google Maps du restaurant, un avis daté du jour par un compte au pseudo de la cible (version kana) montre la photo et dit 'menu limité d'hiver'.",
+   "Rechercher le menu de la foire d'hiver de la chaîne pour nommer le plat exact."
+  ],
+  "key_insight": "Croiser chaîne (logo) + zone de vie (posts) pour choisir la succursale, puis chercher l'avis Google de la cible le jour même.",
+  "reasoning_pattern": "logo de chaîne + zone de vie -> succursale -> avis Google du persona",
+  "tools": [
+   "Bluesky",
+   "Google Maps reviews",
+   "site de la chaîne"
+  ],
+  "traps": [
+   "Le post du jour n'a pas de photo, elle est dans le post parent"
+  ],
+  "flag_format": "SWIMMER{nom du plat}",
+  "url": "https://github.com/diver-osint-ctf/writeups/tree/main/swimmer2026/tgt_debeyohiru/debeyohiru_04_meal"
+ },
+ {
+  "id": "swimmer-2026-debeyohiru-hidden",
+  "title": "debeyohiru_05_hidden1 / 06_hidden2",
+  "ctf": "SWIMMER OSINT CTF (DIVER)",
+  "year": 2026,
+  "difficulty": "easy",
+  "category": "people",
+  "input_types": [
+   "website"
+  ],
+  "statement_summary": "Trouver le vrai nom de l'ingénieur absent de sa page profil GitHub Pages, puis le smartphone qu'il utilisait avant de le changer.",
+  "solve_path": [
+   "Ouvrir les outils de développement : script.js commence par un commentaire JSDoc avec @author <nom réel>.",
+   "Pour l'ancien téléphone : la page actuelle liste le nouveau modèle (post Bluesky sur l'achat au nouvel an).",
+   "Wayback Machine n'a rien ; archive.today a une capture du 2 janvier avec l'ancien modèle."
+  ],
+  "key_insight": "Les commentaires de code (@author) trahissent le nom ; si la Wayback Machine est vide, essayer archive.today.",
+  "reasoning_pattern": "code source (commentaire @author) + archives multiples",
+  "tools": [
+   "DevTools",
+   "archive.today",
+   "Wayback Machine"
+  ],
+  "traps": [
+   "S'arrêter à la Wayback Machine"
+  ],
+  "flag_format": "SWIMMER{Nom Prenom}",
+  "url": "https://github.com/diver-osint-ctf/writeups/tree/main/swimmer2026/tgt_debeyohiru"
+ },
+ {
+  "id": "swimmer-2026-rain-social",
+  "title": "rain_01_social",
+  "ctf": "SWIMMER OSINT CTF (DIVER)",
+  "year": 2026,
+  "difficulty": "easy",
+  "category": "social",
+  "input_types": [
+   "screenshot of a post"
+  ],
+  "statement_summary": "Une capture d'un message texte de la cible est fournie : trouver son compte X.",
+  "solve_path": [
+   "OCR du texte japonais (Google Lens si pas de clavier JP).",
+   "Rechercher la phrase exacte dans la recherche X -> un seul tweet -> compte de la cible."
+  ],
+  "key_insight": "Une phrase exacte capturée se retrouve par recherche plein texte native de la plateforme.",
+  "reasoning_pattern": "capture -> OCR -> recherche de phrase exacte",
+  "tools": [
+   "Google Lens (OCR)",
+   "X search"
+  ],
+  "traps": [],
+  "flag_format": "SWIMMER{@handle}",
+  "url": "https://github.com/diver-osint-ctf/writeups/tree/main/swimmer2026/tgt_rain/rain_01_social"
+ },
+ {
+  "id": "swimmer-2026-rain-ai",
+  "title": "rain_06_ai",
+  "ctf": "SWIMMER OSINT CTF (DIVER)",
+  "year": 2026,
+  "difficulty": "easy",
+  "category": "technical",
+  "input_types": [
+   "blog image"
+  ],
+  "statement_summary": "Le blog de la cible montre une photo 'prise avec un nouvel appareil' : quel service a réellement produit l'image ?",
+  "solve_path": [
+   "Ouvrir l'image WordPress : l'URL ?w=1024 sert un WebP sans métadonnées.",
+   "Retirer le paramètre de redimensionnement -> le JPEG original avec EXIF.",
+   "Le champ commentaire EXIF contient un JSON aigc_info avec source 'dreamina' (générateur IA de CapCut)."
+  ],
+  "key_insight": "Les CDN (WordPress, etc.) suppriment l'EXIF sur les versions redimensionnées : enlever les paramètres de taille donne l'original.",
+  "reasoning_pattern": "URL d'image redimensionnée -> original sans paramètre -> EXIF",
+  "tools": [
+   "exiftool",
+   "WordPress CDN"
+  ],
+  "traps": [
+   "Analyser la version WebP redimensionnée"
+  ],
+  "flag_format": "SWIMMER{service}",
+  "url": "https://github.com/diver-osint-ctf/writeups/tree/main/swimmer2026/tgt_rain/rain_06_ai"
+ },
+ {
+  "id": "swimmer-2026-rain-date",
+  "title": "rain_05_date",
+  "ctf": "SWIMMER OSINT CTF (DIVER)",
+  "year": 2026,
+  "difficulty": "easy",
+  "category": "people",
+  "input_types": [
+   "social post image"
+  ],
+  "statement_summary": "La cible publie une photo devant une salle de concert en disant être arrivée dans le Kansai : dater la photo.",
+  "solve_path": [
+   "Reconnaître l'Osaka-jo Hall.",
+   "Une affiche 'accueil invités/presse' porte un logo flou ; Google Lens sur le recadrage + mot-clé 'Osaka-jo' -> concert du 'Dai-ku de 10 000 personnes'.",
+   "Le site de l'événement donne la date -> photo prise ce jour-là, bien avant la date du post."
+  ],
+  "key_insight": "Lieu d'événements + signalétique temporaire = date via le calendrier de la salle, indépendamment de la date de publication.",
+  "reasoning_pattern": "signalétique temporaire -> événement -> date (chronolocalisation)",
+  "tools": [
+   "Google Lens (avec mot-clé)",
+   "site de l'événement"
+  ],
+  "traps": [
+   "Prendre la date du post comme date de prise de vue"
+  ],
+  "flag_format": "SWIMMER{YYYY/MM/DD}",
+  "url": "https://github.com/diver-osint-ctf/writeups/tree/main/swimmer2026/tgt_rain/rain_05_date"
+ },
+ {
+  "id": "diver-2025-recon-engineer",
+  "title": "00_engineer",
+  "ctf": "DIVER OSINT CTF",
+  "year": 2025,
+  "difficulty": "easy",
+  "category": "people",
+  "input_types": [
+   "image (badge)"
+  ],
+  "statement_summary": "Un badge d'ingénieur logiciel trouvé près de la gare de Tokyo : donner l'URL du site de l'entreprise qui l'emploie.",
+  "solve_path": [
+   "Lire le pseudo sur le badge (kodai_sn).",
+   "Sherlock -> compte X 'Kodai.S'.",
+   "Le lien en bio mène à sa page profil GitHub Pages : nom complet et lien vers l'employeur (Magneight Software)."
+  ],
+  "key_insight": "Un identifiant imprimé sur un objet physique est un pseudo réutilisé en ligne.",
+  "reasoning_pattern": "pseudo sur objet physique -> énumération -> page profil -> employeur",
+  "tools": [
+   "Sherlock",
+   "X",
+   "GitHub Pages"
+  ],
+  "traps": [],
+  "flag_format": "Diver25{https://...}",
+  "url": "https://github.com/diver-osint-ctf/writeups/tree/main/diver2025/recon/00_engineer"
+ },
+ {
+  "id": "diver-2025-recon-asset",
+  "title": "01_asset",
+  "ctf": "DIVER OSINT CTF",
+  "year": 2025,
+  "difficulty": "easy",
+  "category": "people",
+  "input_types": [
+   "company website"
+  ],
+  "statement_summary": "Trouver le numéro d'inventaire du smartphone du PDG de l'entreprise identifiée.",
+  "solve_path": [
+   "Nom du PDG sur la page 'à propos' du site.",
+   "Rechercher ce nom sur Instagram -> compte personnel au pseudo fantaisiste.",
+   "Remonter la timeline : un carrousel de mars montre le téléphone avec son étiquette d'inventaire (2e image)."
+  ],
+  "key_insight": "Les photos d'objets de travail postées en perso exposent étiquettes d'inventaire et badges.",
+  "reasoning_pattern": "dirigeant -> Instagram perso -> détail dans une photo de carrousel",
+  "tools": [
+   "Instagram"
+  ],
+  "traps": [
+   "Ne regarder que la 1re image des carrousels"
+  ],
+  "flag_format": "Diver25{ABCD-12345}",
+  "url": "https://github.com/diver-osint-ctf/writeups/tree/main/diver2025/recon/01_asset"
+ },
+ {
+  "id": "diver-2025-recon-recruit",
+  "title": "02_recruit",
+  "ctf": "DIVER OSINT CTF",
+  "year": 2025,
+  "difficulty": "hard",
+  "category": "people",
+  "input_types": [
+   "company website"
+  ],
+  "statement_summary": "Nommer la personne en charge du recrutement de l'entreprise (37 solves, 488 pts ; classé medium par le CTF, durci ici par le faible nombre de solves).",
+  "solve_path": [
+   "La page recrutement actuelle est vide ; la Wayback Machine montre une ancienne offre liée à un Google Docs.",
+   "Le Doc n'affiche pas de contact : lui mettre une étoile puis l'ouvrir dans son propre Google Drive, qui affiche l'email du propriétaire.",
+   "Passer cet email dans Epieos/GHunt : les avis Google Maps du compte affichent le nom complet."
+  ],
+  "key_insight": "Ajouter un Google Doc partagé à ses favoris Drive révèle l'adresse du propriétaire, qu'on pivote ensuite via GHunt/Epieos.",
+  "reasoning_pattern": "document Google partagé -> email propriétaire -> profil Google (avis)",
+  "tools": [
+   "Wayback Machine",
+   "Google Drive (star)",
+   "Epieos",
+   "GHunt"
+  ],
+  "traps": [
+   "Chercher le recruteur sur LinkedIn",
+   "Page actuelle sans offre"
+  ],
+  "flag_format": "Diver25{Prenom Nom}",
+  "url": "https://github.com/diver-osint-ctf/writeups/tree/main/diver2025/recon/02_recruit"
+ },
+ {
+  "id": "diver-2025-recon-ceo",
+  "title": "03_ceo",
+  "ctf": "DIVER OSINT CTF",
+  "year": 2025,
+  "difficulty": "medium",
+  "category": "people",
+  "input_types": [
+   "social account"
+  ],
+  "statement_summary": "Trouver l'adresse Gmail du PDG de l'entreprise.",
+  "solve_path": [
+   "Un tweet de l'ingénieur parle d'un atelier git interne ; les slides Speaker Deck demandent de forker un dépôt d'exercice.",
+   "Afficher la liste des forks du dépôt : un fork appartient au pseudo du PDG (vu sur Instagram).",
+   "Cloner le fork et lancer git log : l'email d'auteur Gmail du PDG apparaît.",
+   "Vérifier via Epieos/GHunt (calendrier) que le nom correspond au PDG."
+  ],
+  "key_insight": "La liste des forks d'un dépôt d'atelier recense les collègues ; leurs commits livrent leurs emails.",
+  "reasoning_pattern": "dépôt d'exercice -> forks -> git log des forkeurs",
+  "tools": [
+   "Speaker Deck",
+   "GitHub forks",
+   "git log",
+   "Epieos"
+  ],
+  "traps": [
+   "Chercher l'email sur le site corporate"
+  ],
+  "flag_format": "Diver25{x@gmail.com}",
+  "url": "https://github.com/diver-osint-ctf/writeups/tree/main/diver2025/recon/03_ceo"
+ },
+ {
+  "id": "diver-2025-recon-designer",
+  "title": "05_designer",
+  "ctf": "DIVER OSINT CTF",
+  "year": 2025,
+  "difficulty": "hard",
+  "category": "people",
+  "input_types": [
+   "company domain"
+  ],
+  "statement_summary": "Trouver l'email de contact du designer qui a réalisé le site de l'entreprise (7 solves).",
+  "solve_path": [
+   "L'ancien domaine redirige ; la Wayback Machine montre un site teaser avec une vidéo MP4.",
+   "exiftool sur le MP4 : métadonnées XMP Adobe (After Effects/Premiere) avec chemins de projet /Users/<pseudo>/...",
+   "Sherlock sur ce nom d'utilisateur -> Instagram ; un post du PDG confirme que cette personne a fait vidéo et web.",
+   "La bio Instagram donne un Bluesky ; sa page (connecté) lie un lit.link avec l'email de contact."
+  ],
+  "key_insight": "Les MP4 exportés depuis Adobe gardent du XMP avec le chemin du projet, donc le nom de session macOS du créateur.",
+  "reasoning_pattern": "média archivé -> XMP chemin de projet -> pseudo -> chaîne de bios",
+  "tools": [
+   "Wayback Machine",
+   "exiftool",
+   "Sherlock",
+   "Instagram",
+   "Bluesky",
+   "lit.link"
+  ],
+  "traps": [
+   "Chercher de l'EXIF dans un MP4 (il n'y en a pas, c'est du XMP)",
+   "Certains contenus Bluesky nécessitent d'être connecté"
+  ],
+  "flag_format": "Diver25{email}",
+  "url": "https://github.com/diver-osint-ctf/writeups/tree/main/diver2025/recon/05_designer"
+ },
+ {
+  "id": "diver-2025-recon-leaked",
+  "title": "06_leaked",
+  "ctf": "DIVER OSINT CTF",
+  "year": 2025,
+  "difficulty": "hard",
+  "category": "people",
+  "input_types": [
+   "github account"
+  ],
+  "statement_summary": "Le mot de passe de l'ingénieur a fuité publiquement puis été changé : retrouver l'ancien mot de passe (12 solves, classé medium).",
+  "solve_path": [
+   "Cloner le dépôt GitHub Pages de l'ingénieur : git log montre deux emails différents (pro de dev et perso).",
+   "Penser aux lieux classiques de fuite : Pastebin.",
+   "Rechercher l'email de dev sur Pastebin -> paste contenant le mot de passe."
+  ],
+  "key_insight": "Chaque email trouvé dans git log est une clé de recherche dans les sites de paste/fuite.",
+  "reasoning_pattern": "emails git log -> recherche dans les pastes",
+  "tools": [
+   "git log",
+   "Pastebin search"
+  ],
+  "traps": [
+   "Ne tester qu'une des deux adresses"
+  ],
+  "flag_format": "Diver25{password}",
+  "url": "https://github.com/diver-osint-ctf/writeups/tree/main/diver2025/recon/06_leaked"
+ },
+ {
+  "id": "diver-2024-uploader",
+  "title": "uploader",
+  "ctf": "DIVER OSINT CTF",
+  "year": 2024,
+  "difficulty": "hard",
+  "category": "social",
+  "input_types": [
+   "username (Mapillary)"
+  ],
+  "statement_summary": "La personne suivie a posté une vidéo de chat quelque part : donner l'heure de publication en unix time (2 solves, classé medium).",
+  "solve_path": [
+   "Le même identifiant que sur Mapillary existe sur X ; un tweet partage une URL TikTok.",
+   "Quand 'suggérer votre compte' est actif, un lien TikTok partagé affiche le nom du partageur en haut de page (vue mobile) -> compte de la cible et vidéo.",
+   "Décoder l'ID de la vidéo TikTok : les 32 bits de poids fort donnent le timestamp de publication."
+  ],
+  "key_insight": "Les IDs TikTok (type Snowflake) encodent l'horodatage, et les liens de partage peuvent identifier le partageur.",
+  "reasoning_pattern": "lien de partage -> identité du partageur ; ID -> timestamp",
+  "tools": [
+   "TikTok (vue mobile)",
+   "décodeur d'ID TikTok (dfir.blog)",
+   "X"
+  ],
+  "traps": [
+   "Chercher la vidéo par mots-clés 'chat'"
+  ],
+  "flag_format": "Diver24{unixtime}",
+  "url": "https://github.com/diver-osint-ctf/writeups/tree/main/diver2024/investigation_request/uploader"
+ },
+ {
+  "id": "diver-2026-recon-shopping2",
+  "title": "shopping2",
+  "ctf": "DIVER OSINT CTF",
+  "year": 2026,
+  "difficulty": "medium",
+  "category": "people",
+  "input_types": [
+   "github account"
+  ],
+  "statement_summary": "L'attaquant d'un skimmer e-commerce mène une campagne parallèle : trouver le FQDN du site.",
+  "solve_path": [
+   "Lister les gists de son compte GitHub : un tuto Cloudflare contient une capture du dashboard avec le nom d'un Worker.",
+   "L'email du compte Cloudflare est masqué sur la capture ; cloner le gist (c'est un dépôt git) -> git log donne l'email d'auteur.",
+   "La partie locale de l'email = sous-domaine workers.dev par défaut -> https://<worker>.<sous-domaine>.workers.dev/.",
+   "Confirmer l'attribution : même ID Google Analytics/GTM sur les deux sites."
+  ],
+  "key_insight": "Un gist se clone comme un dépôt : son auteur révèle l'email, qui reconstruit l'URL workers.dev par défaut.",
+  "reasoning_pattern": "gist -> email d'auteur -> URL déduite ; ID analytics partagé = même acteur",
+  "tools": [
+   "GitHub gist",
+   "git log",
+   "Cloudflare Workers",
+   "grep G-XXXX"
+  ],
+  "traps": [
+   "Croire l'email masqué dans la capture irrécupérable"
+  ],
+  "flag_format": "Diver26{fqdn}",
+  "url": "https://github.com/diver-osint-ctf/writeups/tree/main/diver2026/recon/shopping2"
+ },
+ {
+  "id": "wolvctf-2023-wannaflag-iii",
+  "title": "WannaFlag III: Infiltration",
+  "ctf": "WolvCTF",
+  "year": 2023,
+  "difficulty": "medium",
+  "category": "social",
+  "input_types": [
+   "group alias"
+  ],
+  "statement_summary": "Le groupe de rançongiciel fictif WannaFlag utilise l'alias w4nn4_fl4g : trouver son canal de communication et son site de rançon privé.",
+  "solve_path": [
+   "Un tweet d'un compte 'enquêteur' du scénario pointe l'alias.",
+   "Trouver le subreddit r/w4nn4_fl4g ; le post utile a été supprimé et la Wayback du subreddit ne montre rien de neuf.",
+   "Tester les archives sur des URL alternatives (URL complète du post /comments/<id>/) : un post archivé contient l'URL du site de rançon.",
+   "Le flag est sur la page d'accueil du site."
+  ],
+  "key_insight": "Archive.org indexe chaque variante d'URL séparément : chercher le post précis (et les variantes old./www.) plutôt que la racine du subreddit.",
+  "reasoning_pattern": "contenu supprimé -> archive de l'URL exacte/variante",
+  "tools": [
+   "Reddit",
+   "Wayback Machine (recherche wildcard)"
+  ],
+  "traps": [
+   "Ne regarder que l'archive de la page d'accueil du subreddit"
+  ],
+  "flag_format": "wctf{...}",
+  "url": "https://github.com/WolvSec/WolvCTF-2023-Challenges-Public/tree/main/osint/WannaFlag-III-Infiltration"
+ },
+ {
+  "id": "wolvctf-2023-wannaflag-v",
+  "title": "WannaFlag V: The Mastermind",
+  "ctf": "WolvCTF",
+  "year": 2023,
+  "difficulty": "hard",
+  "category": "people",
+  "input_types": [
+   "github org",
+   "previous clues"
+  ],
+  "statement_summary": "Identifier le cerveau du groupe WannaFlag en combinant tous les indices (6 solves, 500 pts).",
+  "solve_path": [
+   "Le commit d'origine de la liste de flags sur GitHub, en .patch, fuit l'email du cerveau.",
+   "Partie locale -> pseudo civilianengi3421 ; énumérer : GameBanana (WIP avec la 1re moitié d'une invitation Discord) et Steam.",
+   "Sur Steam, un élément du Workshop (carte) n'est plus visible : la Wayback Machine en garde la description avec la 2e moitié de l'invitation.",
+   "Dans le Discord (salons cachés) ou via Sherlock -> Pastebin : prénom et université.",
+   "Chercher sur LinkedIn prénom + université ; la bio contient du base64 = flag."
+  ],
+  "key_insight": "Un identifiant fragmenté (invitation Discord) est reconstitué en combinant plusieurs plateformes du même pseudo, dont une version archivée.",
+  "reasoning_pattern": "commit .patch -> email -> pseudo -> fragments multi-plateformes -> identité réelle",
+  "tools": [
+   "GitHub .patch",
+   "Sherlock",
+   "GameBanana",
+   "Steam Workshop",
+   "Wayback Machine",
+   "Discord",
+   "Pastebin",
+   "LinkedIn"
+  ],
+  "traps": [
+   "Croire qu'il faut télécharger le jeu/la carte ou contacter des utilisateurs (interdit et inutile)"
+  ],
+  "flag_format": "wctf{...}",
+  "url": "https://github.com/WolvSec/WolvCTF-2023-Challenges-Public/tree/main/osint/WannaFlag-V-The-Mastermind"
+ },
+ {
+  "id": "wolvctf-2024-wolphv-ii",
+  "title": "WOLPHV II: Infiltrate",
+  "ctf": "WolvCTF",
+  "year": 2024,
+  "difficulty": "easy",
+  "category": "social",
+  "input_types": [
+   "group name"
+  ],
+  "statement_summary": "Le compte X du faux groupe WOLPHV est hors service : trouver où il publie et infiltrer sa messagerie.",
+  "solve_path": [
+   "Chercher WOLPHV sur d'autres plateformes -> groupe Facebook 'WOLPHV OFFICIAL'.",
+   "Une vidéo du groupe passe en plein écran à la fin et laisse voir une invitation discord.com/<code> qui ne marche pas.",
+   "Un post du groupe ironise sur les sites en .gg -> discord.gg/<code> fonctionne ; flag dans #general."
+  ],
+  "key_insight": "Lire les frames de fin d'une vidéo et corriger le domaine d'invitation (discord.gg) grâce à un indice textuel du groupe.",
+  "reasoning_pattern": "vidéo -> frame révélatrice -> invitation corrigée",
+  "tools": [
+   "Facebook groups",
+   "Discord"
+  ],
+  "traps": [
+   "L'URL discord.com/<code> littérale est invalide"
+  ],
+  "flag_format": "wctf{...}",
+  "url": "https://github.com/WolvSec/WolvCTF-2024-Challenges-Public/tree/main/OSINT/wolphv2"
+ },
+ {
+  "id": "wolvctf-2024-wolphv-iv",
+  "title": "WOLPHV IV: d4wgbyte262",
+  "ctf": "WolvCTF",
+  "year": 2024,
+  "difficulty": "hard",
+  "category": "people",
+  "input_types": [
+   "discord messages",
+   "username"
+  ],
+  "statement_summary": "Trouver les coordonnées du domicile d'un membre du groupe à 4 décimales (32 solves, 432 pts).",
+  "solve_path": [
+   "Sur Discord, le membre parle de son chien et de ses 'flicks' -> Flickr.",
+   "Son compte Flickr : chaque photo a des coordonnées GPS EXIF autour de Calgary ; cartographier l'album 'dawgs'.",
+   "Un message Discord : il est le plus proche d'une caserne de pompiers parmi ses voisins ; la description d'album dit qu'une photo est prise chez lui.",
+   "Prendre la photo la plus proche de l'unique caserne et lire ses GPS avec exiftool -n."
+  ],
+  "key_insight": "Un jeu de mots ('flicks') désigne la plateforme ; les EXIF GPS d'un album entier se triangulent avec un indice de proximité (caserne).",
+  "reasoning_pattern": "jeu de mots -> plateforme ; nuage de points EXIF + repère -> domicile",
+  "tools": [
+   "Discord",
+   "Flickr",
+   "exiftool",
+   "freemaptools photo GPS"
+  ],
+  "traps": [
+   "Prendre la première photo géotaggée au lieu de filtrer par la contrainte caserne"
+  ],
+  "flag_format": "wctf{lat,lon}",
+  "url": "https://github.com/WolvSec/WolvCTF-2024-Challenges-Public/tree/main/OSINT/wolphv4"
+ },
+ {
+  "id": "wolvctf-2024-wolphv-v",
+  "title": "WOLPHV V: luvh4ck573",
+  "ctf": "WolvCTF",
+  "year": 2024,
+  "difficulty": "hard",
+  "category": "people",
+  "input_types": [
+   "discord messages",
+   "username"
+  ],
+  "statement_summary": "Localiser le domicile d'un membre qui 'drague par le moyen habituel' (8 solves, 497 pts).",
+  "solve_path": [
+   "Discord : il cherche des rencontres 'comme d'habitude' -> tester tinder.com/@<pseudo> : profil public avec photo.",
+   "Ouvrir/enregistrer l'image : un texte incrusté donne un pseudo de blog -> Tumblr.",
+   "Le Tumblr renvoie vers une vidéo YouTube ; la version archivée (Wayback) a une description avec un email business.",
+   "Epieos/GHunt sur l'email -> nom complet et photo de profil -> Instagram avec la même photo, bio = ville (Collingwood, Ontario).",
+   "Croiser indices Discord (près d'un Subway, McDo, pizzeria) et blog (appartement, arrêt de bus devant) dans Google Maps/Street View."
+  ],
+  "key_insight": "Les profils Tinder ont une URL publique tinder.com/@pseudo ; une description YouTube modifiée survit dans la Wayback Machine.",
+  "reasoning_pattern": "pseudo -> app de rencontre publique -> blog -> email archivé -> nom -> ville -> triangulation de commerces",
+  "tools": [
+   "Tinder web",
+   "Tumblr",
+   "YouTube",
+   "Wayback Machine",
+   "Epieos",
+   "GHunt",
+   "Instagram",
+   "Google Maps"
+  ],
+  "traps": [
+   "Créer un profil de rencontre (inutile)",
+   "Description YouTube actuelle déjà nettoyée"
+  ],
+  "flag_format": "wctf{lat,lon}",
+  "url": "https://github.com/WolvSec/WolvCTF-2024-Challenges-Public/tree/main/OSINT/wolphv5"
+ },
+ {
+  "id": "wolvctf-2024-wolphv-iii",
+  "title": "WOLPHV III: p1nesh4dow48",
+  "ctf": "WolvCTF",
+  "year": 2024,
+  "difficulty": "medium",
+  "category": "people",
+  "input_types": [
+   "discord image"
+  ],
+  "statement_summary": "Trouver les coordonnées du domicile d'un membre à partir d'une photo d'appartement postée sur Discord.",
+  "solve_path": [
+   "Lire le panneau 'PINE RIDGE VISITOR PARKING ONLY'.",
+   "Végétation nordique + voitures sans plaque avant -> Michigan (un des rares États nordiques sans plaque avant).",
+   "Chercher les résidences 'Pine Ridge' du Michigan -> Marquette, confirmer en Street View."
+  ],
+  "key_insight": "L'absence de plaque avant réduit les États US ; un nom de résidence sur un panneau se cherche directement dans Maps.",
+  "reasoning_pattern": "panneau privé + indice réglementaire (plaques) -> région -> résidence",
+  "tools": [
+   "Google Maps",
+   "Street View"
+  ],
+  "traps": [
+   "Multiples résidences 'Pine Ridge' aux USA"
+  ],
+  "flag_format": "wctf{lat,lon}",
+  "url": "https://github.com/WolvSec/WolvCTF-2024-Challenges-Public/tree/main/OSINT/wolphv3"
+ },
+ {
+  "id": "heroctf-v5-hero-agency-1",
+  "title": "Hero Agency 1/4",
+  "ctf": "HeroCTF",
+  "year": 2023,
+  "difficulty": "easy",
+  "category": "people",
+  "input_types": [
+   "audio"
+  ],
+  "statement_summary": "Un message d'urgence audio annonce la disparition de l'agent 'V5' : retrouver son pseudo.",
+  "solve_path": [
+   "Transcrire l'audio : 'AGENT V5 IS MISSING'.",
+   "'Hero Agency' -> penser à l'organisateur (HeroCTF) et ouvrir la page About du site.",
+   "Une bio dit 'fier Breton, mes collègues m'appellent pemp' ; 'pemp' = cinq en breton -> l'agent V5 est ce membre (SuperSaragora)."
+  ],
+  "key_insight": "Le nom de l'agence renvoie au site de l'organisateur, et un mot en langue régionale encode le numéro de l'agent.",
+  "reasoning_pattern": "univers du scénario = site de l'orga ; traduction d'un mot régional",
+  "tools": [
+   "Site HeroCTF (About)",
+   "dictionnaire breton (Glosbe)"
+  ],
+  "traps": [
+   "Chercher 'agent V5' littéralement sur le web"
+  ],
+  "flag_format": "Hero{pseudo}",
+  "url": "https://github.com/HeroCTF/HeroCTF_v5/tree/main/OSINT/hero_agency_1"
+ },
+ {
+  "id": "heroctf-v5-hero-agency-2",
+  "title": "Hero Agency 2/4",
+  "ctf": "HeroCTF",
+  "year": 2023,
+  "difficulty": "medium",
+  "category": "social",
+  "input_types": [
+   "username"
+  ],
+  "statement_summary": "Dans quelle rue l'agent a-t-il été enlevé ?",
+  "solve_path": [
+   "Chercher le pseudo sur Instagram : même avatar aigle que sur le site, drapeau breton dans un post -> c'est lui ; il est fan de course à pied.",
+   "Un commentaire de post contient un lien de partage Strava -> ses activités.",
+   "Une course a pour titre 'sauvegarde automatique' ; créer un compte Strava pour voir la description (enregistrée après perte de réseau) et les allures.",
+   "Les 640 derniers mètres passent à ~50 km/h (vitesse de voiture) : l'enlèvement a lieu juste avant, rue de la Coutume à Vannes."
+  ],
+  "key_insight": "Une rupture d'allure dans une trace Strava (course -> vitesse voiture) date et localise un événement.",
+  "reasoning_pattern": "trace d'activité sportive -> anomalie de vitesse = événement",
+  "tools": [
+   "Instagram",
+   "Strava (compte requis)"
+  ],
+  "traps": [
+   "Sans compte Strava, description et splits sont masqués"
+  ],
+  "flag_format": "Hero{street}",
+  "url": "https://github.com/HeroCTF/HeroCTF_v5/tree/main/OSINT/hero_agency_2"
+ },
+ {
+  "id": "heroctf-v5-hero-agency-3",
+  "title": "Hero Agency 3/4",
+  "ctf": "HeroCTF",
+  "year": 2023,
+  "difficulty": "medium",
+  "category": "social",
+  "input_types": [
+   "place",
+   "datetime"
+  ],
+  "statement_summary": "Quel indice les ravisseurs ont-ils laissé sur le lieu de l'enlèvement ?",
+  "solve_path": [
+   "On connaît lieu (rue à Vannes) et date/heure (fin de la course Strava).",
+   "Recherche avancée Twitter : since:<date> + geocode:<lat>,<lon>,1km.",
+   "Un témoin a tweeté avoir vu un enlèvement 5 min après la course, avec la photo d'un itinéraire abandonné."
+  ],
+  "key_insight": "Quand on connaît lieu + heure, chercher des témoins via la recherche géolocalisée de Twitter (opérateur geocode).",
+  "reasoning_pattern": "lieu + heure connus -> recherche géo-temporelle de témoins",
+  "tools": [
+   "X/Twitter advanced search (geocode:, since:)"
+  ],
+  "traps": [
+   "L'opérateur geocode n'est pas exposé dans l'interface, il faut le taper"
+  ],
+  "flag_format": "Hero{evidence}",
+  "url": "https://github.com/HeroCTF/HeroCTF_v5/tree/main/OSINT/hero_agency_3"
+ },
+ {
+  "id": "heroctf-v5-hero-agency-4",
+  "title": "Hero Agency 4/4",
+  "ctf": "HeroCTF",
+  "year": 2023,
+  "difficulty": "hard",
+  "category": "mixed",
+  "input_types": [
+   "image (itinerary)"
+  ],
+  "statement_summary": "Où exactement l'agent est-il retenu ? Être précis (pièce).",
+  "solve_path": [
+   "L'itinéraire mentionne un donjon, 2e étage d'une tour, moins de 30 min de Vannes.",
+   "Recherche 'donjon Vannes' -> forteresse de Largoët.",
+   "Sur le site du monument, menu Découvrir > Description : dépliants PDF de présentation.",
+   "Le dépliant décrit la pièce du 2e étage : la garde-robe."
+  ],
+  "key_insight": "La précision 'à la pièce près' vient des documents du lieu (plans/dépliants PDF), pas des cartes.",
+  "reasoning_pattern": "lieu identifié -> documentation officielle du lieu (PDF) pour le détail intérieur",
+  "tools": [
+   "Google",
+   "site du monument (PDF)"
+  ],
+  "traps": [
+   "S'arrêter au nom du château"
+  ],
+  "flag_format": "Hero{place}",
+  "url": "https://github.com/HeroCTF/HeroCTF_v5/tree/main/OSINT/hero_agency_4"
+ },
+ {
+  "id": "byuctf-2023-legoclones-2",
+  "title": "Legoclones 2",
+  "ctf": "BYUCTF",
+  "year": 2023,
+  "difficulty": "hard",
+  "category": "people",
+  "input_types": [
+   "wiki name"
+  ],
+  "statement_summary": "L'organisateur dit avoir 'adopté' un wiki Fandom : trouver le pseudo du fondateur original.",
+  "solve_path": [
+   "Comprendre qu'on cherche l'historique communautaire du wiki, pas l'admin actuel.",
+   "Seules 3 sources publiques le mentionnent : une page utilisateur racontant l'histoire d'un bataillon, la fiche du wiki sur un wiki de fans Star Wars, et un long fil de messages (~40 messages plus bas).",
+   "Relever le pseudo du fondateur (une source l'orthographie mal)."
+  ],
+  "key_insight": "L'histoire d'une communauté en ligne se lit dans les méta-wikis et pages utilisateur, pas dans l'accueil du site.",
+  "reasoning_pattern": "historique de communauté -> méta-pages / fils de discussion",
+  "tools": [
+   "Fandom (pages utilisateur, discussions)",
+   "wiki tiers"
+  ],
+  "traps": [
+   "Coquille dans le pseudo selon la source"
+  ],
+  "flag_format": "byuctf{Username}",
+  "url": "https://github.com/BYU-CSA/BYUCTF-2023/tree/main/legoclones"
+ },
+ {
+  "id": "byuctf-2023-legoclones-3",
+  "title": "Legoclones 3",
+  "ctf": "BYUCTF",
+  "year": 2023,
+  "difficulty": "hard",
+  "category": "technical",
+  "input_types": [
+   "wiki url"
+  ],
+  "statement_summary": "Trouver la date et l'heure exactes de création du wiki (la Wayback Machine l'a capturé trop tard).",
+  "solve_path": [
+   "Une fiche de wiki tiers donne la date mais pas l'heure (source peu fiable).",
+   "Utiliser la page d'info MediaWiki : <page>?action=info affiche la date/heure de création de la page.",
+   "Le flag = la minute de création."
+  ],
+  "key_insight": "MediaWiki/Fandom expose ?action=info (créateur, date de création, nb de modifs) pour toute page.",
+  "reasoning_pattern": "paramètre caché de la plateforme (?action=info / history)",
+  "tools": [
+   "MediaWiki ?action=info"
+  ],
+  "traps": [
+   "Se fier à la date d'une source secondaire"
+  ],
+  "flag_format": "byuctf{MM}",
+  "url": "https://github.com/BYU-CSA/BYUCTF-2023/tree/main/legoclones"
+ },
+ {
+  "id": "byuctf-2023-legoclones-5",
+  "title": "Legoclones 5",
+  "ctf": "BYUCTF",
+  "year": 2023,
+  "difficulty": "medium",
+  "category": "people",
+  "input_types": [
+   "wiki username"
+  ],
+  "statement_summary": "L'organisateur a brièvement publié une info personnelle sur son profil wiki puis l'a retirée : trouver le jour de publication.",
+  "solve_path": [
+   "Ouvrir l'historique de la page utilisateur sur le wiki.",
+   "Parcourir les diffs : une révision ajoute l'info, une suivante la retire.",
+   "Le jour de la révision ajoutant l'info est le flag. (Pour Legoclones 4, les champs de profil Wikia non versionnés se retrouvent seulement via la Wayback Machine.)"
+  ],
+  "key_insight": "Ce qui est supprimé d'une page wiki reste dans l'historique des révisions (diff), consultable par tous.",
+  "reasoning_pattern": "suppression -> historique de révisions",
+  "tools": [
+   "Fandom page history (diff)",
+   "Wayback Machine"
+  ],
+  "traps": [
+   "Les champs de profil Wikia ne sont pas dans l'historique, seulement dans les archives"
+  ],
+  "flag_format": "byuctf{DD}",
+  "url": "https://github.com/BYU-CSA/BYUCTF-2023/tree/main/legoclones"
+ },
+ {
+  "id": "byuctf-2022-buckeye-billy",
+  "title": "Buckeye Billy Blabbin' / Birthday",
+  "ctf": "BYUCTF",
+  "year": 2022,
+  "difficulty": "medium",
+  "category": "social",
+  "input_types": [
+   "persona description",
+   "what3words hints"
+  ],
+  "statement_summary": "Trouver le compte d'un persona bavard, puis le magasin où acheter son cadeau d'anniversaire à partir de trois Wordle.",
+  "solve_path": [
+   "Recherche multi-plateformes : compte Twitter du persona (logo BYU).",
+   "Le compte mélange paroles de chansons, lieux et thèmes ; le fil conducteur Michael Jackson 'Man in the Mirror' pointe un selfie miroir.",
+   "Le flag est incrusté dans le cadre de porte, couleur proche (visible en plans de bits avec StegOnline).",
+   "Birthday : les Wordle donnent 3 mots what3words -> adresse à Cincinnati ; aucun magasin là, mais l'adresse est le lieu de fondation historique du glacier Graeter's (persona 'gourmand, fan d'histoire'). Un tweet archivé le montre aussi près d'un Graeter's."
+  ],
+  "key_insight": "Sur un compte persona bruité, chercher le thème récurrent qui désigne un post précis ; une adresse sans commerce peut être un lieu historique.",
+  "reasoning_pattern": "thème récurrent -> post ciblé ; adresse -> histoire du lieu",
+  "tools": [
+   "Twitter",
+   "StegOnline",
+   "what3words",
+   "Wayback Machine"
+  ],
+  "traps": [
+   "L'adresse what3words ne contient pas de magasin actuel"
+  ],
+  "flag_format": "byuctf{...}",
+  "url": "https://github.com/BYU-CSA/BYUCTF-2022/tree/main/OSINT/buckeye-billy"
+ },
+ {
+  "id": "patriotctf-2024-dirty-laundry",
+  "title": "Dirty Laundry",
+  "ctf": "PatriotCTF",
+  "year": 2024,
+  "difficulty": "hard",
+  "category": "people",
+  "input_types": [
+   "first name",
+   "company name"
+  ],
+  "statement_summary": "Un chef de réseau blanchit via l'entreprise de sa compagne 'Adrianna' (Patriot Corporation LLC) : découvrir où ils sont partis (6/10, 'hard' pour l'OSINT selon l'auteur).",
+  "solve_path": [
+   "Rechercher l'entreprise sur LinkedIn -> profil d'Adrianna.",
+   "Son profil évoque un employé licencié ; le retrouver parmi ceux qui likaient tous ses posts puis ont arrêté (ou via la recherche entreprise).",
+   "Le profil de cet ex-employé affiche une certification avec son email pro.",
+   "En déduire la convention de nommage des emails et construire celui d'Adrianna.",
+   "Lui écrire : l'auto-réponse d'absence contient le flag (destination)."
+  ],
+  "key_insight": "Un seul email pro trouvé suffit à déduire la convention de nommage et générer l'adresse de la cible ; son message d'absence fuit l'info.",
+  "reasoning_pattern": "email d'un collègue -> convention de nommage -> email cible -> auto-réponse OOO",
+  "tools": [
+   "LinkedIn",
+   "Email (out-of-office)"
+  ],
+  "traps": [
+   "Chercher l'email d'Adrianna directement",
+   "Rater l'indice des likes qui s'arrêtent"
+  ],
+  "flag_format": "PCTF{...}",
+  "url": "https://github.com/MasonCompetitiveCyber/PatriotCTF2024/tree/main/osint/dirtylaundry"
+ },
+ {
+  "id": "patriotctf-2023-bad-documentation",
+  "title": "Bad Documentation",
+  "ctf": "PatriotCTF",
+  "year": 2023,
+  "difficulty": "easy",
+  "category": "people",
+  "input_types": [
+   "github repo"
+  ],
+  "statement_summary": "Un chercheur a fuité son mot de passe dans sa doc puis supprimé tous les fichiers du dépôt : le retrouver.",
+  "solve_path": [
+   "Ouvrir l'historique des commits du dépôt et les fichiers supprimés.",
+   "Une ancienne image de documentation montre un en-tête Authorization: Basic.",
+   "Décoder le base64 -> admin:<flag>."
+  ],
+  "key_insight": "Supprimer des fichiers ne les retire pas de l'historique git ; Basic Auth = base64 en clair.",
+  "reasoning_pattern": "fichier supprimé -> historique git",
+  "tools": [
+   "GitHub commits",
+   "base64"
+  ],
+  "traps": [
+   "Croire le dépôt vide = perdu"
+  ],
+  "flag_format": "PCTF{...}",
+  "url": "https://github.com/MasonCompetitiveCyber/PatriotCTF2023/tree/main/OSINT/Bad%20Documentation"
+ },
+ {
+  "id": "htb-infiltration",
+  "title": "Infiltration",
+  "ctf": "Hack The Box (challenge OSINT)",
+  "year": 2019,
+  "difficulty": "easy",
+  "category": "social",
+  "input_types": [
+   "company name"
+  ],
+  "statement_summary": "Trouver de quoi s'introduire chez la société fictive 'Evil Corp LLC' en faisant la reconnaissance de ses réseaux sociaux (30 pts).",
+  "solve_path": [
+   "Google 'evil corp llc' : la page LinkedIn de l'entreprise contient une chaîne au format HTB{...}.",
+   "Décoder le contenu base64 : simple encouragement, c'est un leurre.",
+   "Deuxième résultat : Instagram d'une employée ; parcourir tous ses posts.",
+   "Un post très commenté montre un badge/étiquette en bas à gauche : zoomer, le vrai flag y est écrit."
+  ],
+  "key_insight": "Les employés exposent badges et étiquettes sur leurs photos perso ; un flag 'trop facile' sur la page corporate est un leurre.",
+  "reasoning_pattern": "entreprise -> employés sur réseaux -> détail visuel (badge) ; méfiance envers les faux flags",
+  "tools": [
+   "Google",
+   "LinkedIn",
+   "Instagram",
+   "base64"
+  ],
+  "traps": [
+   "Faux flag base64 sur LinkedIn"
+  ],
+  "flag_format": "HTB{...}",
+  "url": "https://vivian-dai.github.io/Hack-the-Box-Writeups/OSINT/Infiltration"
+ },
+ {
+  "id": "thm-aoc-2024-day1-opsec",
+  "title": "Advent of Cyber 2024 - Day 1 (OPSEC)",
+  "ctf": "TryHackMe",
+  "year": 2024,
+  "difficulty": "easy",
+  "category": "people",
+  "input_types": [
+   "downloaded file"
+  ],
+  "statement_summary": "Un convertisseur YouTube->MP3 louche livre un faux MP3 : remonter jusqu'à l'auteur du malware et son identité.",
+  "solve_path": [
+   "file sur somg.mp3 : c'est en fait un raccourci Windows .lnk.",
+   "exiftool sur le .lnk : commande PowerShell qui télécharge un script depuis GitHub.",
+   "Le script contient une bannière signée 'M.M.'.",
+   "Rechercher le texte de la bannière dans la recherche de code GitHub -> dépôt de l'auteur dont le README révèle son nom, puis répondre sur ses issues/commits."
+  ],
+  "key_insight": "Une signature/bannière unique dans du code malveillant se retrouve via la recherche de code GitHub et mène au profil de l'auteur.",
+  "reasoning_pattern": "chaîne unique dans un artefact -> recherche de code GitHub -> auteur",
+  "tools": [
+   "file",
+   "exiftool",
+   "GitHub code search"
+  ],
+  "traps": [
+   "Se fier à l'extension .mp3"
+  ],
+  "flag_format": "réponses THM (texte)",
+  "url": "https://boogeyman57.github.io/posts/Tryhackme-AOC2024-Day1"
+ },
+ {
+  "id": "maltego-ctf-2026-account-attribution",
+  "title": "Account Attribution 1 & 2",
+  "ctf": "Maltego Community OSINT CTF",
+  "year": 2026,
+  "difficulty": "easy",
+  "category": "social",
+  "input_types": [
+   "intercepted email (username)"
+  ],
+  "statement_summary": "À partir d'un pseudo tiré d'un email intercepté, trouver le compte du suspect puis l'hôtel où il a rendez-vous.",
+  "solve_path": [
+   "Énumérer le pseudo sur les plateformes -> profil Bluesky ; la bio contient une chaîne préfixée 'synt' (= 'flag' en ROT13) -> décoder.",
+   "Dans un fil Bluesky sur une réunion, une réponse contient un lien raccourci vers un hébergeur d'image.",
+   "Recherche inversée : vue sur le Parlement de Budapest ; faire correspondre l'angle avec la webcam d'un hôtel -> Hotel Victoria.",
+   "(Partie 3) la date du post + SunCalc sur les ombres donne le créneau horaire."
+  ],
+  "key_insight": "'synt' est la signature ROT13 de 'flag' ; les liens dans les réponses d'un fil mènent hors plateforme.",
+  "reasoning_pattern": "pseudo -> Bluesky -> liens en réponse -> image -> point de vue (webcam)",
+  "tools": [
+   "WhatsMyName",
+   "Bluesky",
+   "ROT13 (CyberChef)",
+   "reverse image search",
+   "SunCalc"
+  ],
+  "traps": [],
+  "flag_format": "texte libre",
+  "url": "https://www.maltego.com/blog/osint-ctf-challenge-walkthroughs/"
+ },
+ {
+  "id": "uiuctf-2020-isabelle-bad-opsec-1",
+  "title": "Isabelle's Bad Opsec 1",
+  "ctf": "UIUCTF",
+  "year": 2020,
+  "difficulty": "medium",
+  "category": "people",
+  "input_types": [
+   "twitter account"
+  ],
+  "statement_summary": "Isabelle a laissé du code dans un dépôt public : trouver le secret.",
+  "solve_path": [
+   "Rechercher son pseudo Twitter sur GitHub : rien.",
+   "Relever dans ses tweets/bio d'autres identifiants : un alias hexadécimal, un nom de projet (mimidogz), un autre pseudo.",
+   "Chercher ces chaînes sur GitHub -> profil et dépôt mimidogz.",
+   "Dans dogz.py, une constante base64 décode en leurre ; git blame montre qu'elle a été modifiée -> ancienne valeur dans un commit antérieur = flag."
+  ],
+  "key_insight": "Quand le pseudo principal échoue, pivoter sur les noms de projets et alias mentionnés dans les posts.",
+  "reasoning_pattern": "pseudo principal KO -> identifiants secondaires (projets, alias) ; git blame -> valeur antérieure",
+  "tools": [
+   "Twitter",
+   "GitHub search",
+   "git blame",
+   "base64"
+  ],
+  "traps": [
+   "Recherche GitHub du pseudo Twitter seul",
+   "La valeur actuelle décode en leurre"
+  ],
+  "flag_format": "uiuctf{...}",
+  "url": "https://ctftime.org/writeup/22682"
+ },
+ {
+  "id": "uiuctf-2020-isabelle-bad-opsec-2",
+  "title": "Isabelle's Bad Opsec 2",
+  "ctf": "UIUCTF",
+  "year": 2020,
+  "difficulty": "medium",
+  "category": "social",
+  "input_types": [
+   "github repo"
+  ],
+  "statement_summary": "Isabelle a écrit une 'API YouTube maison' : retrouver sa chaîne et le flag.",
+  "solve_path": [
+   "Dans le dépôt GitHub de l'API, l'historique montre un ID de chaîne YouTube supprimé dans un commit.",
+   "Ouvrir youtube.com/channel/<ID> : la chaîne existe toujours.",
+   "Les liens de la chaîne pointent vers Twitter et un site perso ; l'URL du site contient le flag percent-encodé (%7B %7D)."
+  ],
+  "key_insight": "Un ID de chaîne YouTube (UC...) se résout directement en URL ; les liens 'à propos' d'une chaîne cachent des données dans leurs paramètres.",
+  "reasoning_pattern": "ID supprimé dans git -> URL canonique de la plateforme -> liens de profil",
+  "tools": [
+   "GitHub commits",
+   "YouTube channel URL",
+   "URL decode"
+  ],
+  "traps": [
+   "Ne pas décoder l'URL"
+  ],
+  "flag_format": "uiuctf{...}",
+  "url": "https://ctftime.org/writeup/22683"
+ },
+ {
+  "id": "uiuctf-2020-isabelle-bad-opsec-5",
+  "title": "Isabelle's Bad Opsec 5",
+  "ctf": "UIUCTF",
+  "year": 2020,
+  "difficulty": "medium",
+  "category": "social",
+  "input_types": [
+   "youtube channel"
+  ],
+  "statement_summary": "Isabelle 'avait' un secret embarrassant : le retrouver.",
+  "solve_path": [
+   "Le passé dans l'énoncé ('avait') indique un contenu retiré.",
+   "Chercher la chaîne YouTube dans la Wayback Machine.",
+   "Sur un snapshot ancien, le lien 'Mon site' de la chaîne contenait le flag dans son URL."
+  ],
+  "key_insight": "Le temps des verbes de l'énoncé ('had', 'was') signale qu'il faut chercher une version archivée.",
+  "reasoning_pattern": "énoncé au passé -> archives",
+  "tools": [
+   "Wayback Machine",
+   "YouTube"
+  ],
+  "traps": [
+   "Les snapshots peuvent disparaître après l'événement"
+  ],
+  "flag_format": "uiuctf{...}",
+  "url": "https://ctftime.org/writeup/22686"
+ }
+]
