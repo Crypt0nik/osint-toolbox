@@ -1,0 +1,44 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          { "type": "command", "command": "bash \"$CLAUDE_PROJECT_DIR/.claude/hooks/session.sh\"" }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          { "type": "command", "command": "python3 \"$CLAUDE_PROJECT_DIR/.claude/hooks/guard.py\"" }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Bash|WebFetch|WebSearch|mcp__.*",
+        "hooks": [
+          { "type": "command", "command": "python3 \"$CLAUDE_PROJECT_DIR/.claude/hooks/journal.py\"" }
+        ]
+      }
+    ]
+  },
+  "permissions": {
+    "allow": [
+      "Bash(osint-tool:*)",
+      "Bash(tools/osint-tool:*)",
+      "Bash(exiftool:*)",
+      "Bash(git log:*)",
+      "Bash(git status:*)",
+      "mcp__osint-toolbox__search_tools",
+      "mcp__osint-toolbox__tools_for_input",
+      "mcp__osint-toolbox__list_categories",
+      "mcp__osint-toolbox__list_playbooks",
+      "mcp__osint-toolbox__get_playbook",
+      "mcp__osint-toolbox__search_patterns",
+      "mcp__osint-toolbox__list_reasoning_patterns"
+    ]
+  },
+  "enableAllProjectMcpServers": true
+}

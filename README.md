@@ -13,6 +13,9 @@ Boîte à outils OSINT pour les CTF : **844 outils** triés par utilité en CTF,
 | `data/patterns.json` | 265 challenges résolus : énoncé, étapes, déclic, famille de raisonnement, outils, pièges, format du flag, lien du writeup |
 | `.claude/skills/osint-ctf/` | Skill de résolution (triage → hypothèses → pivots → checklist), chargé automatiquement par Claude Code |
 | `.mcp.json` | Déclare le serveur MCP pour Claude Code (ouvrir le dossier suffit) |
+| `CLAUDE.md`, `.claude/` | Consignes, hooks (journal auto, garde-fous, environnement SSD) et commandes `/osint-*` pour Claude Code |
+| `tools/` | `setup.sh` (SSD), `env.sh`, `osint-tool` (installations tracées), `kit.conf` (kit de base), `new-challenge.sh` |
+| `ctf/` | Un dossier par challenge (modèle dans `ctf/_template/`) ; `preuves/` n'est pas versionné |
 | `app/index.html` | L'app web (une seule page, sans dépendance) |
 | `docs/` | Site généré pour GitHub Pages (ne pas éditer à la main) |
 | `mcp-server/server.py` | Serveur MCP : expose la base et les fiches à Claude / un client MCP |
@@ -20,6 +23,29 @@ Boîte à outils OSINT pour les CTF : **844 outils** triés par utilité en CTF,
 | `scripts/merge.py` | Fusionne `raw/` → `data/tools.json` (dédoublonnage, métadonnées GitHub, vérification des liens) |
 | `scripts/merge_patterns.py`, `families.py`, `build_reasoning.py` | Fusion des writeups, classement en familles, génération de la fiche des déclics |
 | `scripts/build.py` | Génère `docs/` |
+
+## En CTF avec Claude Code (recommandé)
+
+**Première fois** (SSD externe branché) :
+```bash
+git clone https://github.com/Crypt0nik/osint-toolbox && cd osint-toolbox
+tools/setup.sh /Volumes/<TonSSD>     # crée l'environnement sur le SSD + installe le kit de base (10-15 min)
+claude                               # MCP, skill, hooks et commandes se chargent tout seuls
+```
+Tous les outils vont sur le SSD : un dossier `osint-env` si le SSD est en APFS, sinon un disque virtuel APFS `osint-env.sparsebundle` monté sur `/Volumes/OSINT-ENV`. Rien sur le disque du Mac. Tout supprimer = effacer ce dossier / ce fichier.
+
+**Pendant le CTF** :
+| Commande | Effet |
+|---|---|
+| `/osint-new 404CTF 2026 \| Un vol ? \| <énoncé>` | Crée `ctf/<event>/<challenge>/`, fait le triage, cherche les challenges similaires, propose les pistes classées |
+| `/osint-stuck` | Relit le journal, passe la checklist et les 24 déclics, propose 3 pistes neuves |
+| `/osint-tools image` | Outils de la base pour ce type d'entrée, avec ce qui est déjà installé |
+| `/osint-writeup <flag>` | Writeup, ajout du challenge à la base de patterns (la toolbox apprend), nettoyage, commit |
+| `/osint-cleanup` | Retire les outils installés en temporaire |
+
+**Suivre Claude en direct** : ouvre `ctf/<event>/<challenge>/journal.md` en aperçu Markdown dans VS Code (Cmd+K V). Les commandes, recherches et appels à la base s'y ajoutent automatiquement (hook) ; Claude y écrit ses hypothèses, impasses, déclics et installations.
+
+**Outils** : `osint-tool doctor | list | add [--temp] <conda|uv|go|git|npm|cargo> <spec> | rm <nom> | cleanup`. Claude installe lui-même les outils dont il a besoin, en temporaire, et les retire en fin de challenge. Un hook bloque toute installation hors SSD (`brew`, `pip`, `go install`, `npm -g`, `sudo`, `curl | sh`).
 
 ## Utiliser l'app
 

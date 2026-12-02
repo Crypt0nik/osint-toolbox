@@ -1,0 +1,142 @@
+#!/usr/bin/env bash
+# Gestion des outils OSINT sur le SSD (jamais sur le disque du Mac).
+#
+#   osint-tool kit                         installe le kit de base (tools/kit.conf), gardé en permanence
+#   osint-tool add [--temp] <méthode> <spec> [nom]
+#                                          méthodes : conda | uv | go | git | npm | cargo
+#                                          --temp : outil ponctuel, retiré par « osint-tool cleanup »
+#   osint-tool rm <nom>                    désinstalle un outil
+#   osint-tool cleanup                     désinstalle tous les outils temporaires
+#   osint-tool list                        outils installés (permanents / temporaires)
+#   osint-tool has <commande>              code 0 si la commande est disponible dans l'environnement
+#   osint-tool doctor                      état du disque, de l'environnement et du kit
+#
+# Exemples :
+#   osint-tool add --temp uv socialscan
+#   osint-tool add --temp go github.com/sundowndev/phoneinfoga/v2@latest phoneinfoga
+#   osint-tool add --temp git https://github.com/bellingcat/ShadowFinder shadowfinder
+set -uo pipefail
+
+ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+if [ -z "${OSINT_HOME:-}" ] || [ -z "${MAMBA_ROOT_PREFIX:-}" ]; then
+  # shellcheck source=/dev/null
+  . "$ROOT/tools/env.sh" || exit 1
+fi
+REG="$OSINT_HOME/state/installed.tsv"   # nom \t méthode \t spec \t temp(0/1) \t date
+mkdir -p "$OSINT_HOME/state" "$OSINT_HOME/src"
+touch "$REG"
+
+say() { printf '%s\n' "$*"; }
+die() { printf '✗ %s\n' "$*" >&2; exit 1; }
+
+default_name() { # nom déduit de la spec
+  local m="$1" s="$2"
+  case "$m" in
+    go)  s="${s%@*}"; s="${s%/}"; s="${s##*/}"; case "$s" in v[0-9]*) s="$(basename "$(dirname "${2%@*}")")";; esac; echo "$s" ;;
+    git) s="${s%.git}"; echo "${s##*/}" | tr '[:upper:]' '[:lower:]' ;;
+    *)   s="${s%%[<>=@\[]*}"; echo "${s##*/}" ;;
+  esac
+}
+
+registered() { awk -F'\t' -v n="$1" '$1==n{found=1} END{exit !found}' "$REG"; }
+record() { # nom méthode spec temp
+  awk -F'\t' -v n="$1" '$1!=n' "$REG" > "$REG.tmp" && mv "$REG.tmp" "$REG"
+  printf '%s\t%s\t%s\t%s\t%s\n' "$1" "$2" "$3" "$4" "$(date +%F)" >> "$REG"
+}
+unrecord() { awk -F'\t' -v n="$1" '$1!=n' "$REG" > "$REG.tmp" && mv "$REG.tmp" "$REG"; }
+
+do_install() { # méthode spec nom
+  local m="$1" s="$2" n="$3"
+  case "$m" in
+    conda) micromamba install -y -q -n osint -c conda-forge "$s" ;;
+    uv)    uv tool install --quiet "$s" ;;
+    go)    go install "$s" ;;
+    npm)   npm install -g --silent "$s" ;;
+    cargo) command -v cargo >/dev/null || micromamba install -y -q -n osint -c conda-forge rust
+           cargo install "$s" ;;
+    git)   local dir="$OSINT_HOME/src/$n"
+           [ -d "$dir/.git" ] || git clone --depth 1 "$s" "$dir" || return 1
+           if [ -f "$dir/pyproject.toml" ] || [ -f "$dir/setup.py" ]; then
+             uv tool install --quiet "$dir" || { uv venv -q "$dir/.venv" && uv pip install -q --python "$dir/.venv/bin/python" "$dir"; }
+           elif [ -f "$dir/requirements.txt" ]; then
+             uv venv -q "$dir/.venv" && uv pip install -q --python "$dir/.venv/bin/python" -r "$dir/requirements.txt"
+           fi
+           [ -f "$dir/go.mod" ] && (cd "$dir" && go install ./... 2>/dev/null)
+           say "  → sources dans $dir (venv : $dir/.venv si Python)" ;;
+    *) die "méthode inconnue : $m (conda|uv|go|git|npm|cargo)" ;;
+  esac
+}
+
+do_remove() { # nom méthode spec
+  local n="$1" m="$2" s="$3"
+  case "$m" in
+    conda) micromamba remove -y -q -n osint "${s%%[<>=]*}" ;;
+    uv)    uv tool uninstall "${s%%[<>=\[]*}" >/dev/null 2>&1 || uv tool uninstall "$n" ;;
+    go)    rm -f "$GOBIN/$n" ;;
+    npm)   npm uninstall -g --silent "${s%@*}" ;;
+    cargo) cargo uninstall "$n" ;;
+    git)   uv tool uninstall "$n" >/dev/null 2>&1 || true; rm -rf "$OSINT_HOME/src/$n" ;;
+  esac
+}
+
+cmd_add() {
+  local temp=0
+  [ "${1:-}" = "--temp" ] && { temp=1; shift; }
+  local m="${1:-}" s="${2:-}" n="${3:-}"
+  [ -n "$m" ] && [ -n "$s" ] || die "usage : osint-tool add [--temp] <méthode> <spec> [nom]"
+  [ -n "$n" ] || n="$(default_name "$m" "$s")"
+  if registered "$n"; then say "= $n déjà installé"; return 0; fi
+  if [ "$temp" = 1 ]; then say "+ $n ($m, temporaire)"; else say "+ $n ($m, permanent)"; fi
+  if do_install "$m" "$s" "$n"; then record "$n" "$m" "$s" "$temp"; else die "échec de l'installation de $n"; fi
+}
+
+cmd_rm() {
+  local n="${1:-}"; [ -n "$n" ] || die "usage : osint-tool rm <nom>"
+  local line; line="$(awk -F'\t' -v n="$n" '$1==n' "$REG")"
+  [ -n "$line" ] || die "$n n'est pas dans le registre (osint-tool list)"
+  local m s; m="$(printf '%s' "$line" | cut -f2)"; s="$(printf '%s' "$line" | cut -f3)"
+  do_remove "$n" "$m" "$s" && unrecord "$n" && say "- $n désinstallé"
+}
+
+cmd_cleanup() {
+  local names; names="$(awk -F'\t' '$4==1{print $1}' "$REG")"
+  [ -n "$names" ] || { say "Aucun outil temporaire."; return 0; }
+  for n in $names; do cmd_rm "$n"; done
+  say "✓ Outils temporaires retirés."
+}
+
+cmd_list() {
+  say "Permanents :";   awk -F'\t' '$4==0{printf "  %-22s %-6s %s\n",$1,$2,$3}' "$REG"
+  say "Temporaires :";  awk -F'\t' '$4==1{printf "  %-22s %-6s %s (depuis %s)\n",$1,$2,$3,$5}' "$REG"
+}
+
+cmd_kit() {
+  grep -vE '^\s*(#|$)' "$ROOT/tools/kit.conf" | while read -r m s n; do
+    cmd_add "$m" "$s" "${n:-}" || say "  ⚠ $s : échec, on continue"
+  done
+}
+
+cmd_doctor() {
+  say "OSINT_HOME : $OSINT_HOME ($(du -sh "$OSINT_HOME" 2>/dev/null | cut -f1))"
+  [ -d "$MAMBA_ROOT_PREFIX/envs/osint" ] && say "✓ environnement conda « osint »" || say "✗ environnement conda absent → tools/setup.sh"
+  local miss=0
+  while read -r m s n; do
+    n="${n:-$(default_name "$m" "$s")}"
+    case "$n" in poppler) n=pdfinfo;; imagemagick) n=magick;; dfir-unfurl) n=unfurl;; sqlite) n=sqlite3;; esac
+    if command -v "$n" >/dev/null 2>&1; then say "  ✓ $n"; else say "  ✗ $n"; miss=$((miss+1)); fi
+  done < <(grep -vE '^\s*(#|$)' "$ROOT/tools/kit.conf")
+  local t; t="$(awk -F'\t' '$4==1' "$REG" | wc -l | tr -d ' ')"
+  say "Outils temporaires installés : $t"
+  [ "$miss" -eq 0 ] && say "✓ Kit complet" || say "⚠ $miss outil(s) du kit manquant(s) → osint-tool kit"
+}
+
+case "${1:-}" in
+  kit)     shift; cmd_kit ;;
+  add)     shift; cmd_add "$@" ;;
+  rm)      shift; cmd_rm "$@" ;;
+  cleanup) cmd_cleanup ;;
+  list)    cmd_list ;;
+  has)     command -v "${2:-}" >/dev/null 2>&1 ;;
+  doctor)  cmd_doctor ;;
+  *) sed -n '2,17p' "$0" | sed 's/^# \{0,1\}//' ;;
+esac

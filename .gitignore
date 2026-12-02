@@ -4,3 +4,7 @@ __pycache__/
 raw/.github_cache.json
 work/
 refs/
+.osint.conf
+ctf/.current
+ctf/**/preuves/*
+!ctf/**/preuves/.gitkeep
