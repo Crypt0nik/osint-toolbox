@@ -31,6 +31,7 @@ Rends un bloc court :
 Monte d'un cran dès qu'un mode stagne. Dans Claude Code, la commande `/osint` applique ce déroulé.
 
 ### Où chercher (ne te limite pas à une source)
+Règle : au moins 3 outils ou sources en parallèle par piste, puis consolidation des trouvailles (ce qui est recoupé par deux sources indépendantes passe devant). Images : `reverse_image` (Lens + Yandex + Bing), `ocr`, `geo-hint`. Vidéo : `video_ask` (Gemini), `transcribe`.
 WebSearch + Perplexity (`perplexity_search`, `perplexity_ask`) + Grok pour X (`x_search`) si ces serveurs sont branchés ; navigateur Playwright pour Yandex, Bing, Baidu, Google Lens, TinEye, Epieos, Overpass, Street View et tout outil en ligne à remplir ; archives (Wayback, archive.today) ; `.onion` via `playwright-tor` quand le challenge en donne. Les réponses de Perplexity et Grok sont des pistes : vérifie toujours la source citée. Captcha ou connexion requise : demande à l'utilisateur d'agir dans la fenêtre du navigateur, ne contourne jamais.
 
 ### 2. Hypothèses classées

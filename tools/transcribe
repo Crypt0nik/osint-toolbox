@@ -1,0 +1,29 @@
+#!/usr/bin/env -S uv run --quiet --script
+# /// script
+# requires-python = ">=3.10,<3.13"
+# dependencies = ["mlx-whisper"]
+# ///
+"""Transcription locale (Whisper sur la puce Apple, via MLX) d'un audio ou d'une vidéo.
+Donne la langue détectée (indice de pays) et le texte horodaté. Modèle téléchargé une fois sur le SSD.
+
+  transcribe preuves/video.mp4
+  transcribe preuves/audio.m4a --lang fr --model mlx-community/whisper-large-v3-turbo
+  transcribe preuves/video.mp4 --translate        traduit en anglais
+"""
+import argparse
+
+import mlx_whisper
+
+ap = argparse.ArgumentParser()
+ap.add_argument("media")
+ap.add_argument("--lang", default=None)
+ap.add_argument("--model", default="mlx-community/whisper-large-v3-turbo")
+ap.add_argument("--translate", action="store_true")
+a = ap.parse_args()
+
+r = mlx_whisper.transcribe(a.media, path_or_hf_repo=a.model, language=a.lang,
+                           task="translate" if a.translate else "transcribe")
+print(f"langue détectée : {r.get('language')}")
+for s in r.get("segments", []):
+    m, sec = divmod(int(s["start"]), 60)
+    print(f"[{m:02d}:{sec:02d}] {s['text'].strip()}")

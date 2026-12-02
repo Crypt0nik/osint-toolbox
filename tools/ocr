@@ -1,0 +1,40 @@
+#!/usr/bin/env -S uv run --quiet --script
+# /// script
+# requires-python = ">=3.10"
+# dependencies = ["ocrmac>=1.0"]
+# ///
+"""OCR avec le moteur d'Apple (Vision / Live Text), bien meilleur que tesseract sur le texte flou,
+en biais ou en écriture asiatique. macOS uniquement.
+
+  ocr image.jpg                     texte, ligne par ligne, avec confiance et position
+  ocr image.jpg --lang ja-JP zh-Hans fr-FR
+  ocr image.jpg --fast              moteur Vision rapide (sinon Live Text)
+"""
+import argparse
+import sys
+
+from ocrmac import ocrmac
+
+ap = argparse.ArgumentParser()
+ap.add_argument("image")
+ap.add_argument("--lang", nargs="*", default=None, help="langues prioritaires (ex. fr-FR en-US ja-JP)")
+ap.add_argument("--fast", action="store_true")
+a = ap.parse_args()
+
+kw = {"language_preference": a.lang} if a.lang else {}
+try:
+    if a.fast:
+        res = ocrmac.OCR(a.image, recognition_level="fast", **kw).recognize()
+    else:
+        try:
+            res = ocrmac.OCR(a.image, framework="livetext", **kw).recognize()
+        except Exception:
+            res = ocrmac.OCR(a.image, recognition_level="accurate", **kw).recognize()
+except Exception as e:  # noqa: BLE001
+    sys.exit(f"OCR impossible : {e}")
+
+for text, conf, box in res:
+    x, y, w, h = (round(v, 3) for v in box)
+    print(f"{conf:.2f}\t[{x},{y},{w},{h}]\t{text}")
+if not res:
+    print("(aucun texte détecté)")

@@ -1,0 +1,45 @@
+#!/usr/bin/env -S uv run --quiet --script
+# /// script
+# requires-python = ">=3.10,<3.13"
+# dependencies = ["torch", "transformers", "pillow"]
+# ///
+"""Indice de localisation par StreetCLIP (modèle local, ~1,7 Go téléchargé une fois sur le SSD).
+C'est une PISTE pour orienter les recherches (pays, région), jamais une réponse.
+
+  geo-hint photo.jpg                          top 5 des pays
+  geo-hint photo.jpg --labels "Bretagne,Provence,Alsace,Normandie"   choisir parmi tes hypothèses
+"""
+import argparse
+
+import torch
+from PIL import Image
+from transformers import CLIPModel, CLIPProcessor
+
+COUNTRIES = """Afghanistan,Albania,Algeria,Andorra,Argentina,Armenia,Australia,Austria,Bangladesh,Belarus,Belgium,Bhutan,Bolivia,
+Bosnia and Herzegovina,Botswana,Brazil,Bulgaria,Cambodia,Canada,Chile,China,Colombia,Costa Rica,Croatia,Cuba,Cyprus,Czechia,Denmark,
+Dominican Republic,Ecuador,Egypt,Estonia,Eswatini,Ethiopia,Faroe Islands,Finland,France,Georgia,Germany,Ghana,Greece,Greenland,
+Guatemala,Hong Kong,Hungary,Iceland,India,Indonesia,Iran,Iraq,Ireland,Israel,Italy,Japan,Jordan,Kazakhstan,Kenya,Kyrgyzstan,Laos,
+Latvia,Lebanon,Lesotho,Lithuania,Luxembourg,Madagascar,Malaysia,Malta,Mexico,Moldova,Monaco,Mongolia,Montenegro,Morocco,Nepal,
+Netherlands,New Zealand,Nigeria,North Macedonia,Norway,Oman,Pakistan,Palestine,Panama,Paraguay,Peru,Philippines,Poland,Portugal,
+Puerto Rico,Qatar,Romania,Russia,Rwanda,Saudi Arabia,Senegal,Serbia,Singapore,Slovakia,Slovenia,South Africa,South Korea,Spain,
+Sri Lanka,Sweden,Switzerland,Taiwan,Tanzania,Thailand,Tunisia,Turkey,Uganda,Ukraine,United Arab Emirates,United Kingdom,
+United States,Uruguay,Uzbekistan,Venezuela,Vietnam,Zambia,Zimbabwe"""
+
+ap = argparse.ArgumentParser()
+ap.add_argument("image")
+ap.add_argument("--labels", default="", help="liste de lieux séparés par des virgules")
+ap.add_argument("--top", type=int, default=5)
+a = ap.parse_args()
+
+labels = [l.strip() for l in (a.labels or COUNTRIES).replace("\n", "").split(",") if l.strip()]
+dev = "mps" if torch.backends.mps.is_available() else "cpu"
+model = CLIPModel.from_pretrained("geolocal/StreetCLIP").to(dev)
+proc = CLIPProcessor.from_pretrained("geolocal/StreetCLIP")
+inputs = proc(text=[f"A Street View photo in {l}." for l in labels], images=Image.open(a.image).convert("RGB"),
+              return_tensors="pt", padding=True).to(dev)
+with torch.no_grad():
+    probs = model(**inputs).logits_per_image.softmax(dim=1)[0].cpu()
+top = probs.topk(min(a.top, len(labels)))
+print("Indice StreetCLIP (à confirmer par les méta et la recherche) :")
+for p, i in zip(top.values, top.indices):
+    print(f"  {p.item():6.1%}  {labels[i]}")

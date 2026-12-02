@@ -15,6 +15,7 @@ Méthode (lis la fiche adaptée : `domain-ip`, `git-github`, `crypto`, `aircraft
 - .onion : seulement si le challenge en donne un. `osint-tool tor start`, puis navigateur `playwright-tor` ou `curl --socks5-hostname 127.0.0.1:9050`. Lecture seule, rien à télécharger hors fichiers du challenge, jamais de marketplace.
 
 Règles :
+- Multiplie les outils sur chaque piste et ajoute chaque trouvaille à `trouvailles.md` (source, recoupement, confiance, pivot suivant).
 - Ne « teste » que l'infrastructure du challenge ; pas de scan agressif, pas de cassage de mot de passe, pas d'exploitation.
 - Outil manquant → `osint-tool add --temp ...` + **[install]** dans le journal.
 - Vérifie que la donnée a un sens physique (un « avion » immobile = émetteur fixe).

@@ -27,6 +27,7 @@ export PIP_CACHE_DIR="$OSINT_HOME/cache/pip" PIPX_HOME="$OSINT_HOME/pipx" PIPX_B
 export GOPATH="$OSINT_HOME/go" GOBIN="$OSINT_HOME/go/bin" GOCACHE="$OSINT_HOME/cache/go-build" GOMODCACHE="$OSINT_HOME/go/pkg/mod"
 export npm_config_prefix="$OSINT_HOME/npm" npm_config_cache="$OSINT_HOME/cache/npm"
 export CARGO_HOME="$OSINT_HOME/cargo" RUSTUP_HOME="$OSINT_HOME/rustup"
+export HF_HOME="$OSINT_HOME/cache/huggingface" TORCH_HOME="$OSINT_HOME/cache/torch"
 export HOMEBREW_NO_AUTO_UPDATE=1
 
 case ":$PATH:" in

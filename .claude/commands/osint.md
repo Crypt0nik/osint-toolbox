@@ -37,6 +37,15 @@ Mode approfondi : 2 vagues puis passe en acharné si rien. Mode acharné : conti
 ## 5. Fin
 `flag.md` rempli (flag, preuve, validation indépendante, variantes de format éventuelles). Réponse à l'utilisateur : le flag, la preuve en 2 lignes, le mode utilisé. Propose `/osint-writeup`.
 
+## Multiplier, puis consolider (règle de base, à tous les niveaux)
+- **Jamais un seul outil par question.** Pour chaque piste, au moins 3 sources ou outils différents lancés **en même temps** (plusieurs appels dans le même message), par exemple :
+  - image → `reverse_image` (Lens + Yandex + Bing) sur 3-5 recadrages + `ocr` + `geo-hint` + `exiftool` + `search_patterns` ;
+  - vidéo → `video_ask` (Gemini) + `transcribe` + extraction d'images puis `reverse_image` ;
+  - pseudo → `sherlock` + `maigret` + WhatsMyName + recherche web + `x_search` ;
+  - question ouverte → WebSearch + `perplexity_search` + `grok_web_search` + Wayback.
+- Après chaque salve : **consolide** dans `trouvailles.md` (une ligne par trouvaille, « Recoupé par » quand deux sources concordent, confiance, pivot suivant). Deux sources indépendantes qui concordent > une source « sûre ».
+- Les résultats d'IA (Perplexity, Grok, Gemini, StreetCLIP) sont des **indices** : confirme-les par une source ouvrable avant de t'en servir comme preuve.
+
 ## Toujours
 - Cherche partout : moteurs multiples (Yandex, Bing, Baidu inclus), archives, réseaux sociaux, registres, .onion si le challenge en donne. Installe sans hésiter les outils de la toolbox qui manquent (`osint-tool add --temp`).
 - Captcha, connexion requise, paiement : jamais contourné ; demande à l'utilisateur d'agir dans la fenêtre du navigateur.

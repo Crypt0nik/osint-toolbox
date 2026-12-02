@@ -24,6 +24,9 @@ if [ ! -f "$SECRETS" ]; then
 # PERPLEXITY_API_KEY=pplx-...        https://www.perplexity.ai/account/api  (facturé à l'usage)
 # XAI_API_KEY=xai-...                https://console.x.ai                    (recherche sur X via Grok)
 # XAI_MODEL=grok-4.7
+# SERPAPI_API_KEY=...               https://serpapi.com  (recherche inversée Lens/Yandex/Bing, 250 gratuites/mois)
+# GEMINI_API_KEY=...                https://aistudio.google.com/apikey  (analyse vidéo/audio)
+# GEMINI_MODEL=gemini-3.8-flash
 # SHODAN_API_KEY=...
 EOF
   chmod 600 "$SECRETS"
@@ -38,6 +41,8 @@ mkdir -p "$OSINT_HOME/browser/profile" "$PLAYWRIGHT_BROWSERS_PATH" ctf/_navigate
 
 [ -n "${PERPLEXITY_API_KEY:-}" ] && echo "✓ Perplexity" || echo "· Perplexity : pas de clé (optionnel)"
 [ -n "${XAI_API_KEY:-}" ] && echo "✓ Grok / recherche X" || echo "· Grok : pas de clé (optionnel)"
+[ -n "${SERPAPI_API_KEY:-}" ] && echo "✓ Recherche inversée (SerpApi)" || echo "· SerpApi : pas de clé (recommandé, gratuit)"
+[ -n "${GEMINI_API_KEY:-}" ] && echo "✓ Vidéo (Gemini)" || echo "· Gemini : pas de clé (recommandé, offre gratuite)"
 
 if [ "${1:-}" = "--tor" ]; then shift; osint-tool tor start; fi
 [ "${1:-}" = "--" ] && shift

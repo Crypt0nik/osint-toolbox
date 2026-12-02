@@ -41,6 +41,12 @@ tools/ctf                            # lance Claude Code avec l'environnement SS
 
 **Sources branchées** (`.mcp.json`) : base osint-toolbox · navigateur **Playwright** (Yandex, Bing, Baidu, Lens, TinEye, Epieos, Overpass… profil persistant sur le SSD : tu peux t'y connecter une fois à tes comptes d'enquête) · **playwright-tor** · **Perplexity** et **Grok** (recherche sur X) si tu mets les clés dans `$OSINT_HOME/secrets.env` (créé au premier `tools/ctf`). Les API Perplexity et xAI sont facturées à l'usage, à part des abonnements.
 
+**Image et vidéo** : serveur `media` → `reverse_image` (Google Lens + Yandex + Bing en parallèle via SerpApi, offre gratuite 250/mois) et `video_ask` (Gemini : vidéo locale ou YouTube, image + son, horodatages). Outils locaux gratuits (modèles en cache sur le SSD) : `ocr` (OCR Apple, bien meilleur que tesseract), `transcribe` (Whisper MLX), `geo-hint` (indice de pays StreetCLIP). Clés `SERPAPI_API_KEY` et `GEMINI_API_KEY` dans `secrets.env`.
+
+**Méthode** : Claude et ses agents ne s'arrêtent jamais à un seul outil : 3 sources minimum en parallèle par piste, tout est consolidé dans `trouvailles.md` (recoupements, confiance, pivot suivant).
+
+**Obsidian (optionnel)** : ouvre le dossier `ctf/` comme coffre Obsidian pour relire les challenges, les journaux et les cartes de pivots (bloc Mermaid de chaque writeup) avec la vue graphe. Inutile pendant le CTF : VS Code suffit.
+
 **Moins de demandes d'autorisation** (optionnel, à ajouter toi-même dans `.claude/settings.local.json`) :
 ```json
 { "permissions": { "allow": ["WebSearch", "WebFetch", "mcp__playwright", "mcp__perplexity", "mcp__grok",
