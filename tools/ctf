@@ -1,0 +1,44 @@
+#!/usr/bin/env bash
+# Lance Claude Code prêt pour un CTF OSINT :
+#   - environnement d'outils sur le SSD (tools/env.sh)
+#   - clés API lues depuis le SSD ($OSINT_HOME/secrets.env, jamais dans le repo)
+#   - navigateurs Playwright téléchargés sur le SSD
+#
+#   tools/ctf              session normale
+#   tools/ctf --tor        démarre aussi Tor (pour le navigateur playwright-tor et les liens .onion)
+#   tools/ctf -- <args>    arguments passés à claude (ex. tools/ctf -- --continue)
+set -euo pipefail
+ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+cd "$ROOT"
+
+if [ ! -f .osint.conf ]; then
+  echo "Première utilisation : branche ton SSD puis lance  tools/setup.sh /Volumes/<SSD>"; exit 1
+fi
+# shellcheck source=/dev/null
+. tools/env.sh || exit 1
+
+SECRETS="$OSINT_HOME/secrets.env"
+if [ ! -f "$SECRETS" ]; then
+  cat > "$SECRETS" <<'EOF'
+# Clés API (optionnelles) — fichier sur le SSD, jamais versionné.
+# PERPLEXITY_API_KEY=pplx-...        https://www.perplexity.ai/account/api  (facturé à l'usage)
+# XAI_API_KEY=xai-...                https://console.x.ai                    (recherche sur X via Grok)
+# XAI_MODEL=grok-4.7
+# SHODAN_API_KEY=...
+EOF
+  chmod 600 "$SECRETS"
+  echo "→ Fichier de clés créé : $SECRETS (à remplir si tu veux Perplexity / Grok)"
+fi
+set -a
+# shellcheck source=/dev/null
+. "$SECRETS"
+set +a
+export PLAYWRIGHT_BROWSERS_PATH="$OSINT_HOME/browser/engines"
+mkdir -p "$OSINT_HOME/browser/profile" "$PLAYWRIGHT_BROWSERS_PATH" ctf/_navigateur
+
+[ -n "${PERPLEXITY_API_KEY:-}" ] && echo "✓ Perplexity" || echo "· Perplexity : pas de clé (optionnel)"
+[ -n "${XAI_API_KEY:-}" ] && echo "✓ Grok / recherche X" || echo "· Grok : pas de clé (optionnel)"
+
+if [ "${1:-}" = "--tor" ]; then shift; osint-tool tor start; fi
+[ "${1:-}" = "--" ] && shift
+exec claude "$@"

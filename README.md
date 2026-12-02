@@ -30,14 +30,29 @@ Boîte à outils OSINT pour les CTF : **844 outils** triés par utilité en CTF,
 ```bash
 git clone https://github.com/Crypt0nik/osint-toolbox && cd osint-toolbox
 tools/setup.sh /Volumes/<TonSSD>     # crée l'environnement sur le SSD + installe le kit de base (10-15 min)
-claude                               # MCP, skill, hooks et commandes se chargent tout seuls
+tools/ctf                            # lance Claude Code avec l'environnement SSD et les clés API
+```
+`tools/ctf --tor` démarre aussi Tor (liens `.onion` donnés par un challenge).
+
+**Résolution automatique** : `/osint 404CTF 2026 | Titre | énoncé | 50 pts, 300 solves`. Claude fait le triage puis **calibre l'effort** :
+- **Rapide** (facile) : seul, réponse en quelques minutes ;
+- **Approfondi** : vague de 2-3 agents en parallèle ;
+- **Acharné** (dur) : vagues successives d'agents (`osint-geoint`, `osint-people`, `osint-tech`, `osint-searcher`) avec un `osint-verifier` qui conteste les hypothèses, jusqu'au flag validé. Point d'étape toutes les 3 vagues.
+
+**Sources branchées** (`.mcp.json`) : base osint-toolbox · navigateur **Playwright** (Yandex, Bing, Baidu, Lens, TinEye, Epieos, Overpass… profil persistant sur le SSD : tu peux t'y connecter une fois à tes comptes d'enquête) · **playwright-tor** · **Perplexity** et **Grok** (recherche sur X) si tu mets les clés dans `$OSINT_HOME/secrets.env` (créé au premier `tools/ctf`). Les API Perplexity et xAI sont facturées à l'usage, à part des abonnements.
+
+**Moins de demandes d'autorisation** (optionnel, à ajouter toi-même dans `.claude/settings.local.json`) :
+```json
+{ "permissions": { "allow": ["WebSearch", "WebFetch", "mcp__playwright", "mcp__perplexity", "mcp__grok",
+  "Bash(exiftool:*)", "Bash(magick:*)", "Bash(ffmpeg:*)", "Bash(yt-dlp:*)", "Bash(sherlock:*)", "Bash(maigret:*)",
+  "Bash(holehe:*)", "Bash(dig:*)", "Bash(whois:*)", "Bash(curl:*)", "Bash(jq:*)", "Bash(tools/new-challenge.sh:*)"] } }
 ```
 Tous les outils vont sur le SSD : un dossier `osint-env` si le SSD est en APFS, sinon un disque virtuel APFS `osint-env.sparsebundle` monté sur `/Volumes/OSINT-ENV`. Rien sur le disque du Mac. Tout supprimer = effacer ce dossier / ce fichier.
 
 **Pendant le CTF** :
 | Commande | Effet |
 |---|---|
-| `/osint-new 404CTF 2026 \| Un vol ? \| <énoncé>` | Crée `ctf/<event>/<challenge>/`, fait le triage, cherche les challenges similaires, propose les pistes classées |
+| `/osint 404CTF 2026 \| Un vol ? \| <énoncé>` | Résolution complète : dossier, triage, calibrage de la difficulté, agents en parallèle si besoin, vérification du flag |
 | `/osint-stuck` | Relit le journal, passe la checklist et les 24 déclics, propose 3 pistes neuves |
 | `/osint-tools image` | Outils de la base pour ce type d'entrée, avec ce qui est déjà installé |
 | `/osint-writeup <flag>` | Writeup, ajout du challenge à la base de patterns (la toolbox apprend), nettoyage, commit |

@@ -55,6 +55,18 @@ def main():
     elif tool.startswith("mcp__osint-toolbox__"):
         args = ", ".join(f"{k}={v}" for k, v in inp.items() if v not in ("", None))
         tag, what = "base", f"{tool.split('__')[-1]}({args})"
+    elif tool in ("Task", "Agent"):
+        who = inp.get("subagent_type") or "agent"
+        tag, what = "agent", f"{who} : {inp.get('description', '')}"
+    elif tool.startswith("mcp__playwright"):
+        short = tool.split("__")[-1]
+        if short not in ("browser_navigate", "browser_type", "browser_fill_form", "browser_file_upload", "browser_tabs"):
+            return
+        target = inp.get("url") or inp.get("text") or ""
+        tag, what = "nav", f"{short.replace('browser_', '')} {str(target)[:140]}".strip()
+    elif tool.startswith("mcp__perplexity") or tool.startswith("mcp__grok"):
+        q = inp.get("query") or inp.get("question") or inp.get("messages") or ""
+        tag, what = "ia", f"{tool.split('__')[-1]} « {str(q)[:140]} »"
     elif tool.startswith("mcp__"):
         short = tool.split("__")[-1]
         target = inp.get("url") or inp.get("query") or inp.get("text") or ""

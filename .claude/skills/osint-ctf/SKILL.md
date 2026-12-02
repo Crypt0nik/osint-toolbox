@@ -24,6 +24,15 @@ Rends un bloc court :
 - **Format du flag** : ce qu'il implique (adresse, coordonnées à N décimales, ID OSM, URL, accents, casse…).
 - **Indices dans l'énoncé** : chaque mot inhabituel, titre, jeu de mots, temps au passé, majuscules. Le titre indique souvent la méthode (« way back » = archives, « ID » = identifiant Google, « crop » = image recadrée). Les CTF français désignent souvent l'outil par une périphrase (« réseau des sportifs connectés » = Strava, « mémorandum » = Google Agenda).
 
+### 1 bis. Calibrer l'effort
+- **Rapide** (facile, un seul saut évident) : résous seul, vise moins de 10 minutes, réponse directe avec preuve.
+- **Approfondi** (2-4 sauts, plusieurs pistes) : une vague de 2-3 agents en parallèle (`osint-geoint`, `osint-people`, `osint-tech`, `osint-searcher`), puis synthèse.
+- **Acharné** (dur, peu de solves, chaîne longue) : vagues successives d'agents, `osint-verifier` en contradicteur entre deux vagues, jusqu'au flag validé.
+Monte d'un cran dès qu'un mode stagne. Dans Claude Code, la commande `/osint` applique ce déroulé.
+
+### Où chercher (ne te limite pas à une source)
+WebSearch + Perplexity (`perplexity_search`, `perplexity_ask`) + Grok pour X (`x_search`) si ces serveurs sont branchés ; navigateur Playwright pour Yandex, Bing, Baidu, Google Lens, TinEye, Epieos, Overpass, Street View et tout outil en ligne à remplir ; archives (Wayback, archive.today) ; `.onion` via `playwright-tor` quand le challenge en donne. Les réponses de Perplexity et Grok sont des pistes : vérifie toujours la source citée. Captcha ou connexion requise : demande à l'utilisateur d'agir dans la fenêtre du navigateur, ne contourne jamais.
+
 ### 2. Hypothèses classées
 Propose 2 à 4 pistes, de la plus probable à la moins probable. Pour chacune : la famille de raisonnement, l'action concrète (outil + quoi chercher), et ce qui la confirmerait. Appuie-toi sur les challenges similaires trouvés par `search_patterns`.
 

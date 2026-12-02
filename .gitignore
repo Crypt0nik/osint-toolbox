@@ -8,3 +8,4 @@ refs/
 ctf/.current
 ctf/**/preuves/*
 !ctf/**/preuves/.gitkeep
+ctf/_navigateur/

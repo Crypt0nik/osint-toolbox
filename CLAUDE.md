@@ -10,7 +10,15 @@ Pour résoudre un challenge : skill `osint-ctf` + serveur MCP `osint-toolbox` (b
   `- \`HH:MM\` **[hypothèse]** …` puis **[résultat]**, **[impasse]**, **[déclic]**, **[install]**, **[flag]**.
   Écris une entrée au moins à chaque changement de piste, et mets à jour le tableau « Pivots » quand tu trouves un identifiant. L'utilisateur suit ce fichier en direct dans VS Code : il doit pouvoir comprendre où tu en es sans lire le terminal.
 - Avant de proposer un flag : relis la question et le format, valide par une source indépendante, remplis `flag.md`.
-- Commandes : `/osint-new`, `/osint-stuck`, `/osint-tools`, `/osint-writeup`, `/osint-cleanup`.
+- Commandes : **`/osint`** (résolution complète : triage, calibrage rapide / approfondi / acharné, vagues d'agents), `/osint-stuck`, `/osint-tools`, `/osint-writeup`, `/osint-cleanup`.
+
+## Multi-agents et sources
+- Agents (`.claude/agents/`) : `osint-geoint`, `osint-people`, `osint-tech`, `osint-searcher`, `osint-verifier`. Lance-les **en parallèle** (plusieurs dans le même message), une piste précise chacun, avec ce qui a déjà été essayé. Rapports dans `agents/` du challenge.
+- Un seul agent à la fois pilote le navigateur Playwright (profil persistant sur le SSD, partagé).
+- Serveurs MCP (`.mcp.json`) : `osint-toolbox`, `playwright` (navigateur pour outils en ligne et moteurs non couverts par WebSearch), `playwright-tor` (après `osint-tool tor start`), `perplexity` et `grok` (si clés dans `$OSINT_HOME/secrets.env`). S'ils ne répondent pas, continue sans eux.
+- Lancer Claude via `tools/ctf` (charge l'environnement SSD et les clés).
+- Captcha, connexion, paiement : jamais contournés ; demande à l'utilisateur d'agir dans la fenêtre du navigateur.
+- `.onion` : uniquement ceux donnés par le challenge, en lecture seule, jamais de marketplace ni de téléchargement hors fichiers du challenge.
 
 ## Outils : uniquement sur le SSD externe, via `osint-tool`
 - Rien ne s'installe sur le disque du Mac. L'environnement (`tools/env.sh`, chargé par le hook de session) redirige tout vers le SSD. Un hook bloque `brew install`, `pip install`, `go install`, `npm -g`, `cargo install`, `sudo`, `curl | sh`.

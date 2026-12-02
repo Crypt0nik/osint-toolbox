@@ -10,6 +10,7 @@
 #   osint-tool list                        outils installés (permanents / temporaires)
 #   osint-tool has <commande>              code 0 si la commande est disponible dans l'environnement
 #   osint-tool doctor                      état du disque, de l'environnement et du kit
+#   osint-tool tor start|stop|status       Tor local (SOCKS 127.0.0.1:9050) pour les liens .onion
 #
 # Exemples :
 #   osint-tool add --temp uv socialscan
@@ -116,6 +117,23 @@ cmd_kit() {
   done
 }
 
+cmd_tor() {
+  local dir="$OSINT_HOME/tor" pidf="$OSINT_HOME/tor/tor.pid"
+  mkdir -p "$dir/data"; chmod 700 "$dir/data"
+  case "${1:-status}" in
+    start)
+      command -v tor >/dev/null || cmd_add conda tor
+      if [ -f "$pidf" ] && kill -0 "$(cat "$pidf")" 2>/dev/null; then say "= Tor tourne déjà"; return 0; fi
+      tor --RunAsDaemon 1 --SocksPort 9050 --DataDirectory "$dir/data" --PidFile "$pidf" --Log "notice file $dir/tor.log" || die "Tor n'a pas démarré (voir $dir/tor.log)"
+      local i=0; while [ $i -lt 60 ]; do grep -q "Bootstrapped 100%" "$dir/tor.log" 2>/dev/null && break; sleep 1; i=$((i+1)); done
+      grep -q "Bootstrapped 100%" "$dir/tor.log" && say "✓ Tor prêt : socks5://127.0.0.1:9050 (navigateur playwright-tor, curl --socks5-hostname 127.0.0.1:9050)" || say "⚠ Tor démarre encore (voir $dir/tor.log)" ;;
+    stop)
+      [ -f "$pidf" ] && kill "$(cat "$pidf")" 2>/dev/null && rm -f "$pidf" && say "- Tor arrêté" || say "Tor ne tournait pas" ;;
+    *)
+      if [ -f "$pidf" ] && kill -0 "$(cat "$pidf")" 2>/dev/null; then say "Tor : actif (9050)"; else say "Tor : arrêté"; fi ;;
+  esac
+}
+
 cmd_doctor() {
   say "OSINT_HOME : $OSINT_HOME ($(du -sh "$OSINT_HOME" 2>/dev/null | cut -f1))"
   [ -d "$MAMBA_ROOT_PREFIX/envs/osint" ] && say "✓ environnement conda « osint »" || say "✗ environnement conda absent → tools/setup.sh"
@@ -138,5 +156,6 @@ case "${1:-}" in
   list)    cmd_list ;;
   has)     command -v "${2:-}" >/dev/null 2>&1 ;;
   doctor)  cmd_doctor ;;
+  tor)     shift; cmd_tor "$@" ;;
   *) sed -n '2,17p' "$0" | sed 's/^# \{0,1\}//' ;;
 esac
